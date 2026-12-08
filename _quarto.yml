@@ -1,0 +1,45 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - robots.txt
+
+book:
+  title: "Mathematics — S7M5"
+  subtitle: "Interactive Course Notes"
+  search: true
+  sidebar:
+    style: docked
+    background: "#0d1321"
+  chapters:
+    - index.qmd
+    - part: "Part I: Algebra"
+      chapters:
+        - 1_Algebra/1_ComplexNumbers/ch1_ComplexNumbers.qmd
+        - 1_Algebra/2_Sequences/ch2_Sequences.qmd
+    - part: "Part II: Analysis"
+      chapters:
+        - 2_Analysis/1_RealFunctions/ch1_RealFunctions.qmd
+        - 2_Analysis/2_Integration/ch2_Integration.qmd
+    - part: "Part III: Geometry"
+      chapters:
+        - 3_Geometry/1_3DVectors/ch1_3DVectors.qmd
+        - 3_Geometry/2_LinesAndPlanes/ch2_LinesAndPlanes.qmd
+        - 3_Geometry/3_DistancesAndAngles/ch3_DistancesAndAngles.qmd
+    - part: "Part IV: Stochastics"
+      chapters:
+        - 4_Stochastics/1_BivariateStatistics/ch1_BivariateStatistics.qmd
+        - 4_Stochastics/2_ContinuousDistributions/ch2_ContinuousDistributions.qmd
+
+format:
+  html:
+    theme: darkly
+    html-math-method: mathjax
+    toc: true
+    toc-depth: 2
+    toc-location: body
+    toc-title: "Chapter Contents"
+    number-sections: false
+    css: assets/style.css
+    include-in-header: assets/shared-header.html
+    include-after-body: assets/shared-scripts.html

@@ -1,0 +1,5 @@
+# Sequences
+
+{{< include sections/s1_ArithmeticGeometricTerms.qmd >}}
+
+{{< include sections/s2_SigmaSumsApplications.qmd >}}

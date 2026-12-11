@@ -1,0 +1,7 @@
+# Real Functions
+
+{{< include sections/s1_IndeterminateLimits.qmd >}}
+
+{{< include sections/s2_ObliqueAsymptotes.qmd >}}
+
+{{< include sections/s3_FunctionStudySynthesis.qmd >}}

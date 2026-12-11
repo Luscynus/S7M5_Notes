@@ -1,0 +1,8 @@
+# Complex Numbers
+
+{{< include sections/s1_ArgandModulusArgument.qmd >}}
+
+{{< include sections/s2_TrigExponentialForms.qmd >}}
+
+{{< include sections/s3_NthRoots.qmd >}}
+

@@ -1,0 +1,504 @@
+## 2. Trigonometric & Exponential Forms {#sec-complex-trig-exp}
+
+In Section 1, we saw how every non-zero complex number $z = a + bi$ can be located on the Argand plane by its **modulus** $r = |z|$ and its **argument** $\theta = \arg(z)$. However, we still had to write the number itself in Cartesian coordinates $a + bi$.
+
+In this section, we write $z$ directly in terms of $r$ and $\theta$ using two compact representations: **trigonometric form** and **exponential form**. These forms turn multiplication, division, and high powers into simple exponent rules—letting us compute expressions like $(1 + i)^{12}$ in seconds instead of expanding twelve brackets.
+
+---
+
+### Trigonometric Form of a Complex Number
+
+Using right-triangle trigonometry on the Argand plane, the horizontal and vertical components of $z = a + bi$ are $a = r\cos\theta$ and $b = r\sin\theta$. Substituting both into $z = a + bi$ factors out $r$ cleanly.
+
+::: {.block-definition}
+**Trigonometric Form:**
+
+Every non-zero complex number $z = a + bi$ with modulus $r = |z| > 0$ and argument $\theta = \arg(z)$ can be written in **trigonometric form** as:
+$$z = r(\cos\theta + i\sin\theta)$$
+
+where:
+$$r = \sqrt{a^2 + b^2}, \qquad \cos\theta = \frac{a}{r}, \qquad \sin\theta = \frac{b}{r}$$
+:::
+
+::: {.block-attention}
+**Strict Rules for Valid Trigonometric Form:**
+
+An expression is in valid trigonometric form $r(\cos\theta + i\sin\theta)$ **only if all three conditions hold**:
+
+1. The modulus $r$ outside the parentheses is **strictly positive** ($r > 0$).
+2. There is a **plus sign** ($+$) between $\cos\theta$ and $i\sin\theta$.
+3. Both $\cos\theta$ and $\sin\theta$ share the **exact same angle** $\theta$ (with $\cos$ on the real part and $\sin$ on the imaginary part).
+
+For example, $2\left(\cos\frac{\pi}{3} - i\sin\frac{\pi}{3}\right)$ is **not** in trigonometric form because of the minus sign; using even/odd trig identities, rewrite it as $2\left(\cos\left(-\frac{\pi}{3}\right) + i\sin\left(-\frac{\pi}{3}\right)\right)$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Polar Decomposition: z = r(cos θ + i sin θ)</div>
+  <svg viewBox="0 0 560 300" width="100%" style="max-width:540px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-s2-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+      <marker id="arr-s2-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="120" y1="20" x2="120" y2="280"/><line x1="180" y1="20" x2="180" y2="280"/>
+      <line x1="240" y1="20" x2="240" y2="280"/><line x1="300" y1="20" x2="300" y2="280"/>
+      <line x1="360" y1="20" x2="360" y2="280"/><line x1="420" y1="20" x2="420" y2="280"/>
+      <line x1="60" y1="60" x2="500" y2="60"/><line x1="60" y1="120" x2="500" y2="120"/>
+      <line x1="60" y1="180" x2="500" y2="180"/><line x1="60" y1="240" x2="500" y2="240"/>
+    </g>
+
+    <line x1="50" y1="240" x2="510" y2="240" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-s2-axis)"/>
+    <line x1="120" y1="290" x2="120" y2="15" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-s2-axis)"/>
+    <text x="490" y="228" fill="#94a3b8" font-size="12" font-weight="bold">Re(z)</text>
+    <text x="130" y="25" fill="#94a3b8" font-size="12" font-weight="bold">Im(z)</text>
+    <text x="104" y="256" fill="#94a3b8" font-size="11">O</text>
+
+    <line x1="120" y1="240" x2="360" y2="240" stroke="#10b981" stroke-width="2.5"/>
+    <line x1="360" y1="240" x2="360" y2="80" stroke="#a855f7" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <rect x="348" y="228" width="12" height="12" fill="none" stroke="#94a3b8" stroke-width="1"/>
+
+    <path d="M 120 240 L 175 240 A 55 55 0 0 0 165.8 209.5 Z" fill="rgba(245, 158, 11, 0.2)" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="182" y="228" fill="#f59e0b" font-size="13" font-weight="bold">θ</text>
+
+    <line x1="120" y1="240" x2="356" y2="83" stroke="#06b6d4" stroke-width="2.8" marker-end="url(#arr-s2-cyan)"/>
+    <text x="210" y="148" fill="#06b6d4" font-size="13" font-weight="bold" transform="rotate(-33.7 210 148)">r = |z|</text>
+
+    <text x="195" y="262" fill="#10b981" font-size="13" font-weight="bold">a = r cos θ</text>
+    <text x="370" y="165" fill="#a855f7" font-size="13" font-weight="bold">b = r sin θ</text>
+
+    <circle cx="360" cy="80" r="5" fill="#06b6d4"/>
+    <text x="368" y="74" fill="#06b6d4" font-size="13" font-weight="bold">M : z = r(cos θ + i sin θ)</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Converting Between Cartesian and Trigonometric Forms**
+
+Convert each complex number into the requested form:
+
+
+1. Write $z_1 = -\sqrt{3} + i$ in trigonometric form using its principal argument.
+2. Convert $z_2 = 4\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)$ into Cartesian form $a + bi$.
+
+
+::: {.block-solution}
+**Solution Steps:**
+
+**1. For $z_1 = -\sqrt{3} + i$ (Cartesian $\to$ Trigonometric):**
+
+**Step 1: Compute the modulus $r_1$:**
+$$r_1 = |z_1| = \sqrt{(-\sqrt{3})^2 + 1^2} = \sqrt{3 + 1} = \mathbf{2}$$
+
+**Step 2: Determine the principal argument $\theta_1 \in ]-\pi, \pi]$:**
+Since $a = -\sqrt{3} < 0$ and $b = 1 > 0$, $z_1$ lies in **Quadrant II**:
+$$\cos\theta_1 = -\frac{\sqrt{3}}{2} \qquad \text{and} \qquad \sin\theta_1 = \frac{1}{2} \implies \theta_1 = \frac{5\pi}{6}$$
+
+**Step 3: Write the trigonometric form $r_1(\cos\theta_1 + i\sin\theta_1)$:**
+$$z_1 = \mathbf{2\left(\cos\frac{5\pi}{6} + i\sin\frac{5\pi}{6}\right)}$$
+
+---
+
+**2. For $z_2 = 4\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)$ (Trigonometric $\to$ Cartesian):**
+
+**Step 1: Evaluate $\cos\theta_2$ and $\sin\theta_2$ at $\theta_2 = \dfrac{2\pi}{3}$:**
+In Quadrant II:
+$$\cos\frac{2\pi}{3} = -\frac{1}{2} \qquad \text{and} \qquad \sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$$
+
+**Step 2: Distribute the modulus $r_2 = 4$:**
+$$z_2 = 4\left(-\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = \mathbf{-2 + 2i\sqrt{3}}$$
+:::
+:::
+---
+
+### Exponential Form and De Moivre's Theorem
+
+Writing $\cos\theta + i\sin\theta$ repeatedly becomes lengthy. In the 18th century, Leonhard Euler discovered that the function $f(\theta) = \cos\theta + i\sin\theta$ obeys the exact same algebraic law as an exponential function:
+$$f(\theta_1) \cdot f(\theta_2) = (\cos\theta_1 + i\sin\theta_1)(\cos\theta_2 + i\sin\theta_2) = \cos(\theta_1 + \theta_2) + i\sin(\theta_1 + \theta_2) = f(\theta_1 + \theta_2)$$
+
+This leads to the most compact and powerful representation of a complex number.
+
+::: {.block-definition}
+**Euler's Notation & Exponential Form:**
+
+For any real angle $\theta \in \mathbb{R}$, we define:
+$$e^{i\theta} = \cos\theta + i\sin\theta$$
+
+Consequently, every non-zero complex number $z$ with modulus $r > 0$ and argument $\theta$ can be written in **exponential form** as:
+$$z = r e^{i\theta}$$
+
+*(Setting $\theta = \pi$ gives **Euler's Identity**: $e^{i\pi} + 1 = 0$, linking the five fundamental constants $e, i, \pi, 1, 0$.)*
+:::
+
+Because $e^{i\theta}$ obeys standard index laws, operations on complex numbers become effortless:
+
+::: {.block-theorem}
+**Operations in Exponential Form & De Moivre's Theorem:**
+
+Let $z = r e^{i\theta}$, $z_1 = r_1 e^{i\theta_1}$, and $z_2 = r_2 e^{i\theta_2}$ ($r, r_1, r_2 > 0$), and let $n \in \mathbb{Z}$.
+
+1. **Conjugate:** $\bar{z} = r e^{-i\theta}$
+2. **Inverse:** $\dfrac{1}{z} = \dfrac{1}{r} e^{-i\theta}$
+3. **Product:** $z_1 z_2 = (r_1 r_2) e^{i(\theta_1 + \theta_2)}$
+4. **Quotient:** $\dfrac{z_1}{z_2} = \left(\dfrac{r_1}{r_2}\right) e^{i(\theta_1 - \theta_2)}$
+5. **Power:** $z^n = r^n e^{in\theta}$
+6. **De Moivre's Theorem:** For any $\theta \in \mathbb{R}$ and $n \in \mathbb{Z}$:
+   $$(\cos\theta + i\sin\theta)^n = \cos(n\theta) + i\sin(n\theta)$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Power Explorer: <em>z<sup>n</sup></em> = <em>r<sup>n</sup> e<sup>inθ</sup></em></div>
+  <svg id="pow-svg" viewBox="0 0 420 420" width="100%" style="max-width:380px; display:block; margin:auto;">
+    <circle cx="210" cy="210" r="55" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle cx="210" cy="210" r="110" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="210" cy="210" r="165" fill="none" stroke="#1e293b" stroke-width="1"/>
+    <line x1="15" y1="210" x2="405" y2="210" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="210" y1="405" x2="210" y2="15" stroke="#64748b" stroke-width="1.5"/>
+    <text x="378" y="202" fill="#94a3b8" font-size="11">Re</text>
+    <text x="218" y="25" fill="#94a3b8" font-size="11">Im</text>
+    <text x="268" y="222" fill="#64748b" font-size="10">1</text>
+
+    <g id="pow-trail"></g>
+
+    <line id="base-vec" x1="210" y1="210" x2="265" y2="155" stroke="#06b6d4" stroke-width="2.5"/>
+    <circle id="base-pt" cx="265" cy="155" r="5" fill="#06b6d4"/>
+    <text id="base-lbl" x="272" y="150" fill="#06b6d4" font-size="12" font-weight="bold">z</text>
+
+    <line id="res-vec" x1="210" y1="210" x2="265" y2="155" stroke="#10b981" stroke-width="3"/>
+    <circle id="res-pt" cx="265" cy="155" r="6" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+    <text id="res-lbl" x="272" y="170" fill="#10b981" font-size="12" font-weight="bold">z^n</text>
+  </svg>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; max-width:500px; margin:12px auto 0; color:#e2e8f0; font-size:0.86rem;">
+    <div>
+      <label for="r-slider">Modulus <em>r</em>: <strong id="r-val" style="color:#06b6d4;">1.10</strong></label>
+      <input id="r-slider" type="range" min="0.7" max="1.3" step="0.05" value="1.1" style="width:100%;">
+    </div>
+    <div>
+      <label for="th-slider">Angle <em>θ</em>: <strong id="th-val" style="color:#06b6d4;">30°</strong></label>
+      <input id="th-slider" type="range" min="15" max="120" step="15" value="30" style="width:100%;">
+    </div>
+    <div>
+      <label for="n-slider">Power <em>n</em>: <strong id="n-val" style="color:#10b981;">4</strong></label>
+      <input id="n-slider" type="range" min="1" max="8" step="1" value="4" style="width:100%;">
+    </div>
+  </div>
+  <div id="pow-readout" style="max-width:500px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#10b981; font-size:0.9rem;">
+    <em>z</em><sup>4</sup>: Modulus <em>r</em><sup>4</sup> = <strong>1.46</strong> &nbsp;|&nbsp; Angle 4<em>θ</em> = <strong>120°</strong>
+  </div>
+</div>
+
+<script>
+(function() {
+  const rSl = document.getElementById('r-slider');
+  const thSl = document.getElementById('th-slider');
+  const nSl = document.getElementById('n-slider');
+  const rVal = document.getElementById('r-val');
+  const thVal = document.getElementById('th-val');
+  const nVal = document.getElementById('n-val');
+  const baseVec = document.getElementById('base-vec');
+  const basePt = document.getElementById('base-pt');
+  const baseLbl = document.getElementById('base-lbl');
+  const resVec = document.getElementById('res-vec');
+  const resPt = document.getElementById('res-pt');
+  const resLbl = document.getElementById('res-lbl');
+  const trail = document.getElementById('pow-trail');
+  const readout = document.getElementById('pow-readout');
+
+  function update() {
+    const r = parseFloat(rSl.value);
+    const deg = parseInt(thSl.value, 10);
+    const n = parseInt(nSl.value, 10);
+    rVal.textContent = r.toFixed(2);
+    thVal.textContent = deg + '°';
+    nVal.textContent = n;
+
+    const cx = 210, cy = 210, scale = 55;
+    const rad = deg * Math.PI / 180;
+
+    const bx = cx + r * scale * Math.cos(rad);
+    const by = cy - r * scale * Math.sin(rad);
+    baseVec.setAttribute('x2', bx); baseVec.setAttribute('y2', by);
+    basePt.setAttribute('cx', bx); basePt.setAttribute('cy', by);
+    baseLbl.setAttribute('x', bx + 7); baseLbl.setAttribute('y', by - 5);
+
+    trail.innerHTML = '';
+    let prevX = bx, prevY = by;
+    const svgNS = 'http://www.' + 'w3.org' + '/2000/svg';
+    for (let k = 2; k <= n; k++) {
+      const rk = Math.pow(r, k);
+      const ak = k * rad;
+      const kx = cx + rk * scale * Math.cos(ak);
+      const ky = cy - rk * scale * Math.sin(ak);
+      const seg = document.createElementNS(svgNS, 'line');
+      seg.setAttribute('x1', prevX); seg.setAttribute('y1', prevY);
+      seg.setAttribute('x2', kx); seg.setAttribute('y2', ky);
+      seg.setAttribute('stroke', '#a855f7'); seg.setAttribute('stroke-width', '1.4');
+      seg.setAttribute('stroke-dasharray', '3,3');
+      trail.appendChild(seg);
+
+      if (k < n) {
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('cx', kx); dot.setAttribute('cy', ky); dot.setAttribute('r', '3.5');
+        dot.setAttribute('fill', '#a855f7');
+        trail.appendChild(dot);
+      }
+      prevX = kx; prevY = ky;
+    }
+
+    const rn = Math.pow(r, n);
+    const an = n * rad;
+    const rx = cx + rn * scale * Math.cos(an);
+    const ry = cy - rn * scale * Math.sin(an);
+    resVec.setAttribute('x2', rx); resVec.setAttribute('y2', ry);
+    resPt.setAttribute('cx', rx); resPt.setAttribute('cy', ry);
+    resLbl.textContent = `z^${n}`;
+    resLbl.setAttribute('x', Math.min(Math.max(rx + 8, 15), 375));
+    resLbl.setAttribute('y', Math.min(Math.max(ry - 8, 20), 395));
+
+    const totalDeg = n * deg;
+    readout.innerHTML = `<em>z</em><sup>${n}</sup>: Modulus <em>r</em><sup>${n}</sup> = <strong>${rn.toFixed(2)}</strong> &nbsp;|&nbsp; Angle ${n}<em>θ</em> = <strong>${totalDeg}°</strong>`;
+  }
+  rSl.addEventListener('input', update);
+  thSl.addEventListener('input', update);
+  nSl.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Evaluating High Powers via Exponential Form**
+
+Compute $(1 + i)^{12}$ and express the final result in Cartesian form $a + bi$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Convert the base $z = 1 + i$ to exponential form:**
+Compute the modulus $r = \sqrt{1^2 + 1^2} = \sqrt{2}$ and principal argument $\theta = \dfrac{\pi}{4}$ (Quadrant I):
+$$1 + i = \sqrt{2}\,e^{i\frac{\pi}{4}}$$
+
+**Step 2: Raise to the 12th power using $z^n = r^n e^{in\theta}$:**
+$$(1 + i)^{12} = \left(\sqrt{2}\right)^{12} e^{i \cdot 12 \cdot \frac{\pi}{4}} = 2^6 e^{i 3\pi} = 64 e^{i 3\pi}$$
+
+**Step 3: Reduce the angle modulo $2\pi$ and convert back to Cartesian form:**
+Since $3\pi = 2\pi + \pi \equiv \pi \pmod{2\pi}$:
+$$64 e^{i 3\pi} = 64(\cos\pi + i\sin\pi) = 64(-1 + 0i) = \mathbf{-64}$$
+:::
+:::
+---
+
+### Products, Quotients, and Geometric Loci
+
+Exponential form turns multi-step rational expressions involving powers into simple exponent arithmetic: multiply moduli, add exponents in the numerator, and subtract exponents in the denominator.
+
+::: {.block-example}
+**Example 3: Simplifying a Quotient of Powers**
+
+Simplify the complex number
+
+$$W = \frac{(\sqrt{3} - i)^5}{(1 + i)^4}$$
+and write the result in exponential form (with principal argument) and in Cartesian form.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Convert numerator and denominator bases to exponential form:**<br>
+For $z_1 = \sqrt{3} - i$, $r_1 = \sqrt{3 + 1} = 2$ and $\theta_1 = -\dfrac{\pi}{6}$ (Quadrant IV), so $z_1 = 2e^{-i\frac{\pi}{6}}$.<br>
+For $z_2 = 1 + i$, $r_2 = \sqrt{1 + 1} = \sqrt{2}$ and $\theta_2 = \dfrac{\pi}{4}$ (Quadrant I), so $z_2 = \sqrt{2}\,e^{i\frac{\pi}{4}}$.
+
+**Step 2: Apply power rules to the numerator and denominator:**
+$$z_1^5 = 2^5 e^{-i\frac{5\pi}{6}} = 32 e^{-i\frac{5\pi}{6}} \qquad \text{and} \qquad z_2^4 = (\sqrt{2})^4 e^{i \cdot 4 \cdot \frac{\pi}{4}} = 4 e^{i\pi}$$
+
+**Step 3: Divide moduli and subtract arguments:**
+$$W = \frac{32 e^{-i\frac{5\pi}{6}}}{4 e^{i\pi}} = \frac{32}{4} e^{i\left(-\frac{5\pi}{6} - \pi\right)} = 8 e^{-i\frac{11\pi}{6}}$$
+
+**Step 4: Reduce the argument to $]-\pi, \pi]$ and convert to Cartesian form:**
+Add $2\pi = \dfrac{12\pi}{6}$ to $-\dfrac{11\pi}{6}$:
+$$-\frac{11\pi}{6} + \frac{12\pi}{6} = \frac{\pi}{6} \in ]-\pi, \pi]$$
+Therefore, $W = \mathbf{8 e^{i\frac{\pi}{6}}}$ in exponential form, and in Cartesian form:
+$$W = 8\left(\cos\frac{\pi}{6} + i\sin\frac{\pi}{6}\right) = 8\left(\frac{\sqrt{3}}{2} + \frac{1}{2}i\right) = \mathbf{4\sqrt{3} + 4i}$$
+:::
+:::
+
+::: {.block-preview}
+**Geometric Loci with Modulus and Argument:**
+
+In the Argand plane, let $M$ be the image of $z \in \mathbb{C}$ and $A$ be the image of $z_A$:
+
+- $|z - z_A| = R$ ($R > 0$) describes the **circle** centered at $A$ with radius $R$.
+- $\arg(z - z_A) \equiv \alpha \pmod{2\pi}$ describes the **open half-line (ray)** starting at $A$ (excluding $A$) making an angle $\alpha$ with the positive real direction.
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Converting Between Forms**
+
+Write each complex number in **exponential form** $r e^{i\theta}$ with $\theta \in ]-\pi, \pi]$:
+
+::: {.grid-2}
+1. $z_1 = -3 + 3i$
+2. $z_2 = -2\sqrt{3} - 2i$
+3. $z_3 = -5i$
+4. $z_4 = 3\left(\cos\frac{\pi}{4} - i\sin\frac{\pi}{4}\right)$
+5. $z_5 = -2\left(\cos\frac{\pi}{3} + i\sin\frac{\pi}{3}\right)$
+6. $z_6 = 4\left(\sin\frac{\pi}{6} + i\cos\frac{\pi}{6}\right)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $3\sqrt{2}\,e^{i\frac{3\pi}{4}}$
+2. $4 e^{-i\frac{5\pi}{6}}$
+3. $5 e^{-i\frac{\pi}{2}}$
+4. $3 e^{-i\frac{\pi}{4}}$
+5. $2 e^{-i\frac{2\pi}{3}}$
+6. $4 e^{i\frac{\pi}{3}}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: From Exponential to Cartesian Form**
+
+Express each complex number in Cartesian form $a + bi$:
+
+::: {.grid-2}
+1. $w_1 = 6 e^{i\frac{5\pi}{6}}$
+2. $w_2 = 2\sqrt{2}\,e^{-i\frac{\pi}{4}}$
+3. $w_3 = 3 e^{i\pi}$
+4. $w_4 = \left(\sqrt{2}\,e^{i\frac{\pi}{12}}\right)^4$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $-3\sqrt{3} + 3i$
+2. $2 - 2i$
+3. $-3$
+4. $4 e^{i\frac{\pi}{3}} = 2 + 2i\sqrt{3}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Powers and Quotients**
+
+Let $z_1 = -1 + i\sqrt{3}$ and $z_2 = 1 - i$:
+
+a. Write $z_1$ and $z_2$ in exponential form using principal arguments.
+b. Compute $z_1^4$ and $z_2^6$ in Cartesian form.
+c. Find the modulus and principal argument of $\dfrac{z_1^4}{z_2^6}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $z_1 = 2 e^{i\frac{2\pi}{3}}$, $z_2 = \sqrt{2}\,e^{-i\frac{\pi}{4}}$.
+b. $z_1^4 = 16 e^{i\frac{8\pi}{3}} = 16 e^{i\frac{2\pi}{3}} = -8 + 8i\sqrt{3}$; $z_2^6 = 8 e^{-i\frac{6\pi}{4}} = 8 e^{i\frac{\pi}{2}} = 8i$.
+c. $\dfrac{z_1^4}{z_2^6} = \dfrac{16 e^{i\frac{2\pi}{3}}}{8 e^{i\frac{\pi}{2}}} = 2 e^{i\frac{\pi}{6}}$, so modulus is $2$ and principal argument is $\dfrac{\pi}{6}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] De Moivre's Theorem & Trigonometric Identities**
+
+Use De Moivre's theorem $(\cos\theta + i\sin\theta)^3 = \cos(3\theta) + i\sin(3\theta)$ together with the binomial expansion $(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$:
+
+a. Expand $(\cos\theta + i\sin\theta)^3$ and separate its real and imaginary parts.
+b. Deduce the triple-angle identities expressing $\cos(3\theta)$ purely in terms of $\cos\theta$, and $\sin(3\theta)$ purely in terms of $\sin\theta$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $(\cos^3\theta - 3\cos\theta\sin^2\theta) + i(3\cos^2\theta\sin\theta - \sin^3\theta)$.
+b. Equating real and imaginary parts and substituting $\sin^2\theta = 1 - \cos^2\theta$ and $\cos^2\theta = 1 - \sin^2\theta$ gives $\cos(3\theta) = 4\cos^3\theta - 3\cos\theta$ and $\sin(3\theta) = 3\sin\theta - 4\sin^3\theta$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Loci on the Argand Plane**
+
+The diagram below shows two geometric loci in the Argand plane associated with point $A(2, 1)$ (affix $z_A = 2 + i$):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 360 320" width="100%" style="max-width:340px; display:block; margin:auto;">
+  <defs>
+    <marker id="arr-s2-ray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="60" y1="20" x2="60" y2="300"/><line x1="140" y1="20" x2="140" y2="300"/>
+    <line x1="180" y1="20" x2="180" y2="300"/><line x1="220" y1="20" x2="220" y2="300"/>
+    <line x1="260" y1="20" x2="260" y2="300"/><line x1="300" y1="20" x2="300" y2="300"/>
+    <line x1="20" y1="60" x2="340" y2="60"/><line x1="20" y1="100" x2="340" y2="100"/>
+    <line x1="20" y1="140" x2="340" y2="140"/><line x1="20" y1="180" x2="340" y2="180"/>
+    <line x1="20" y1="260" x2="340" y2="260"/>
+  </g>
+
+  <line x1="20" y1="220" x2="345" y2="220" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="100" y1="300" x2="100" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="325" y="212" fill="#94a3b8" font-size="11">Re</text>
+  <text x="108" y="26" fill="#94a3b8" font-size="11">Im</text>
+  <text x="86" y="234" fill="#94a3b8" font-size="10">O</text>
+
+  <circle cx="180" cy="180" r="80" fill="none" stroke="#06b6d4" stroke-width="2.2"/>
+  <text x="242" y="112" fill="#06b6d4" font-size="12" font-weight="bold">L₁</text>
+
+  <line x1="180" y1="180" x2="285" y2="180" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
+  <path d="M 212 180 A 32 32 0 0 0 202.6 157.4" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="217" y="172" fill="#f59e0b" font-size="10" font-weight="bold">π/4</text>
+
+  <line x1="180" y1="180" x2="280" y2="80" stroke="#10b981" stroke-width="2.4" marker-end="url(#arr-s2-ray)"/>
+  <text x="284" y="76" fill="#10b981" font-size="12" font-weight="bold">L₂</text>
+
+  <circle cx="180" cy="180" r="4.5" fill="#090d16" stroke="#ffffff" stroke-width="2"/>
+  <text x="155" y="195" fill="#e2e8f0" font-size="11" font-weight="bold">A(2, 1)</text>
+</svg>
+</div>
+```
+
+a. Write the complex equation of the cyan circle $\mathcal{L}_1$ in the form $|z - z_A| = R$.
+b. Write the complex equation of the emerald open ray $\mathcal{L}_2$ in the form $\arg(z - z_A) = \alpha$.
+c. Find the exponential form of $z - z_A$ for the unique intersection point $P$ of $\mathcal{L}_1$ and $\mathcal{L}_2$, and deduce the Cartesian coordinates of $P$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $|z - (2 + i)| = 2$ (or $|z - 2 - i| = 2$).
+b. $\arg(z - 2 - i) = \dfrac{\pi}{4}$.
+c. $z_P - z_A = 2 e^{i\frac{\pi}{4}} = \sqrt{2} + i\sqrt{2} \implies z_P = (2 + \sqrt{2}) + i(1 + \sqrt{2})$, so $P(2 + \sqrt{2}, 1 + \sqrt{2})$.
+</div>
+</details>
+:::
+

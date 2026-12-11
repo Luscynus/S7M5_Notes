@@ -1,0 +1,506 @@
+## 1. Geometric Representation, Modulus & Argument {#sec-complex-argand}
+
+In Year 6, we introduced complex numbers algebraically in Cartesian form $z = a + bi$ and learned how to add, multiply, divide, and solve quadratic equations with $\Delta < 0$. While Cartesian form makes addition and subtraction effortless, multiplying or dividing several complex numbers—or finding high powers and roots—quickly becomes tedious.
+
+In this section, we give every complex number a geometric home on the **Argand plane**. By describing a point using its **distance from the origin** (modulus) and its **direction angle** (argument), we unlock a geometric way to multiply and divide complex numbers with minimal algebra.
+
+---
+
+### The Complex (Argand) Plane
+
+Just as every real number corresponds to a point on a 1D number line, every complex number $z = a + bi$ ($a, b \in \mathbb{R}$) corresponds uniquely to a point $M(a, b)$ or a position vector $\overrightarrow{OM} = \begin{pmatrix} a \\ b \end{pmatrix}$ in a 2D orthonormal coordinate system $(O; \vec{e}_1, \vec{e}_2)$.
+
+::: {.block-definition}
+**The Complex Plane (Argand Plane):**
+
+When the Cartesian plane is used to represent complex numbers $z = a + bi$:
+
+- The horizontal $x$-axis is called the **real axis** ($\operatorname{Re}(z) = a$).
+- The vertical $y$-axis is called the **imaginary axis** ($\operatorname{Im}(z) = b$).
+- The point $M(a, b)$ is called the **image** of $z$, and $z$ is called the **affix** of point $M$ (or of vector $\overrightarrow{OM}$).
+:::
+
+::: {.block-theorem}
+**Geometric Operations on the Argand Plane:**
+
+Let $z_1, z_2, z \in \mathbb{C}$ have image points $M_1, M_2, M$, and let $A, B$ have affixes $z_A, z_B$:
+
+- **Vector Addition:** The affix of $\overrightarrow{OM_1} + \overrightarrow{OM_2}$ is $z_1 + z_2$ (parallelogram rule).
+- **Vector Connecting Two Points:** The affix of $\overrightarrow{AB}$ is $z_B - z_A$, and the distance between $A$ and $B$ is $AB = |z_B - z_A|$.
+- **Complex Conjugate ($\bar{z} = a - bi$):** Reflects $M(a, b)$ across the **real axis** to $\overline{M}(a, -b)$.
+- **Opposite ($-z = -a - bi$):** Reflects $M(a, b)$ through the **origin** $O$ to $M'(-a, -b)$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">The Argand Plane: Affix, Conjugate &amp; Opposite</div>
+  <svg viewBox="0 0 600 320" width="100%" style="max-width:580px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+      <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+      <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+      <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="100" y1="20" x2="100" y2="300"/><line x1="150" y1="20" x2="150" y2="300"/>
+      <line x1="200" y1="20" x2="200" y2="300"/><line x1="250" y1="20" x2="250" y2="300"/>
+      <line x1="350" y1="20" x2="350" y2="300"/><line x1="400" y1="20" x2="400" y2="300"/>
+      <line x1="450" y1="20" x2="450" y2="300"/><line x1="500" y1="20" x2="500" y2="300"/>
+      <line x1="60" y1="60" x2="540" y2="60"/><line x1="60" y1="110" x2="540" y2="110"/>
+      <line x1="60" y1="210" x2="540" y2="210"/><line x1="60" y1="260" x2="540" y2="260"/>
+    </g>
+
+    <line x1="50" y1="160" x2="555" y2="160" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-axis)"/>
+    <line x1="300" y1="305" x2="300" y2="15" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-axis)"/>
+    <text x="530" y="148" fill="#94a3b8" font-size="12" font-weight="bold">Re(z)</text>
+    <text x="310" y="26" fill="#94a3b8" font-size="12" font-weight="bold">Im(z)</text>
+    <text x="285" y="175" fill="#94a3b8" font-size="11">O</text>
+
+    <line x1="450" y1="60" x2="450" y2="260" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <line x1="150" y1="60" x2="450" y2="60" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/>
+    <line x1="150" y1="260" x2="450" y2="260" stroke="#475569" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+    <line x1="300" y1="160" x2="446" y2="63" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#arr-cyan)"/>
+    <line x1="300" y1="160" x2="446" y2="257" stroke="#a855f7" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-purple)"/>
+    <line x1="300" y1="160" x2="154" y2="257" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+
+    <circle cx="450" cy="60" r="5" fill="#06b6d4"/>
+    <text x="460" y="56" fill="#06b6d4" font-size="13" font-weight="bold">M(a, b) : z = a + bi</text>
+
+    <circle cx="450" cy="260" r="4.5" fill="#a855f7"/>
+    <text x="460" y="265" fill="#a855f7" font-size="13" font-weight="bold">M̄(a, −b) : z̄ = a − bi</text>
+
+    <circle cx="150" cy="260" r="4.5" fill="#f59e0b"/>
+    <text x="68" y="278" fill="#f59e0b" font-size="13" font-weight="bold">M'(−a, −b) : −z</text>
+
+    <text x="446" y="175" fill="#cbd5e1" font-size="11">a</text>
+    <text x="285" y="64" fill="#cbd5e1" font-size="11">b</text>
+    <text x="278" y="264" fill="#cbd5e1" font-size="11">−b</text>
+  </svg>
+</div>
+```
+---
+
+### Modulus and Principal Argument
+
+To locate a point $M(a, b)$ using polar coordinates $(r, \theta)$ instead of rectangular coordinates $(a, b)$, we measure its distance $r$ from the origin and its directed angle $\theta$ from the positive real axis.
+
+::: {.block-definition}
+**Modulus and Argument of a Complex Number:**
+
+Let $z = a + bi$ be a non-zero complex number ($z \neq 0$) represented by point $M(a, b)$:
+
+1. **Modulus ($|z|$ or $r$):** The Euclidean distance from the origin $O$ to $M$:
+   $$r = |z| = \sqrt{a^2 + b^2}$$
+   *(For $z = 0$, $|0| = 0$. Note also that $z \cdot \bar{z} = a^2 + b^2 = |z|^2$.)*
+
+2. **Argument ($\arg(z)$ or $\theta$):** Any directed angle $(\vec{e}_1, \overrightarrow{OM})$ measured in radians counterclockwise from the positive real axis. Since adding full rotations gives the same direction, $\arg(z)$ is defined modulo $2\pi$:
+   $$\theta = \arg(z) \pmod{2\pi}$$
+   where $\theta$ satisfies:
+   $$\cos\theta = \frac{a}{r} \qquad \text{and} \qquad \sin\theta = \frac{b}{r}$$
+
+3. **Principal Argument ($\operatorname{Arg}(z)$):** The unique value of the argument lying in the half-open interval $]-\pi, \pi]$ (i.e., $-\pi < \theta \leq \pi$).
+:::
+
+::: {.block-attention}
+**Avoid the $\arctan(b/a)$ Trap!**
+
+Many students blindly type $\theta = \tan^{-1}(b/a)$ into their calculator. Because $\tan^{-1}$ only outputs angles in $]-\frac{\pi}{2}, \frac{\pi}{2}[$ (Quadrants I and IV), it gives the **wrong angle** whenever $a < 0$ (Quadrants II and III) and divides by zero when $a = 0$!
+
+Always determine the quadrant of $(a, b)$ first—or use $\cos\theta = \frac{a}{r}$ and $\sin\theta = \frac{b}{r}$ together—to place $\theta$ in the correct quadrant inside $]-\pi, \pi]$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Argand Plane Explorer (Modulus &amp; Principal Argument)</div>
+  <svg id="argand-svg" viewBox="0 0 420 420" width="100%" style="max-width:380px; display:block; margin:auto; background:#0b132b; border-radius:6px; border:1px solid #1e293b;">
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="50" y1="10" x2="50" y2="410"/><line x1="90" y1="10" x2="90" y2="410"/>
+      <line x1="130" y1="10" x2="130" y2="410"/><line x1="170" y1="10" x2="170" y2="410"/>
+      <line x1="250" y1="10" x2="250" y2="410"/><line x1="290" y1="10" x2="290" y2="410"/>
+      <line x1="330" y1="10" x2="330" y2="410"/><line x1="370" y1="10" x2="370" y2="410"/>
+      <line x1="10" y1="50" x2="410" y2="50"/><line x1="10" y1="90" x2="410" y2="90"/>
+      <line x1="10" y1="130" x2="410" y2="130"/><line x1="10" y1="170" x2="410" y2="170"/>
+      <line x1="10" y1="250" x2="410" y2="250"/><line x1="10" y1="290" x2="410" y2="290"/>
+      <line x1="10" y1="330" x2="410" y2="330"/><line x1="10" y1="370" x2="410" y2="370"/>
+    </g>
+    <line x1="10" y1="210" x2="410" y2="210" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="210" y1="410" x2="210" y2="10" stroke="#64748b" stroke-width="1.5"/>
+    <text x="378" y="202" fill="#94a3b8" font-size="11">Re</text>
+    <text x="218" y="22" fill="#94a3b8" font-size="11">Im</text>
+
+    <circle id="mod-circle" cx="210" cy="210" r="113" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="3,3" opacity="0.5"/>
+    <path id="angle-arc" d="" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2"/>
+    <line id="proj-x" x1="290" y1="130" x2="290" y2="210" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+    <line id="proj-y" x1="290" y1="130" x2="210" y2="130" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3"/>
+    <line id="vec-line" x1="210" y1="210" x2="290" y2="130" stroke="#06b6d4" stroke-width="3"/>
+    <circle id="vec-pt" cx="290" cy="130" r="6" fill="#06b6d4" stroke="#ffffff" stroke-width="1.5"/>
+    <text id="vec-label" x="298" y="122" fill="#06b6d4" font-size="12" font-weight="bold">z = 2 + 2i</text>
+  </svg>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:480px; margin:12px auto 0; color:#e2e8f0; font-size:0.9rem;">
+    <div>
+      <label for="re-slider">Real part <em>a</em> = Re(<em>z</em>): <strong id="re-val" style="color:#06b6d4;">2.0</strong></label>
+      <input id="re-slider" type="range" min="-4" max="4" step="0.5" value="2" style="width:100%;">
+    </div>
+    <div>
+      <label for="im-slider">Imaginary part <em>b</em> = Im(<em>z</em>): <strong id="im-val" style="color:#06b6d4;">2.0</strong></label>
+      <input id="im-slider" type="range" min="-4" max="4" step="0.5" value="2" style="width:100%;">
+    </div>
+  </div>
+  <div id="polar-readout" style="max-width:480px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#10b981; font-size:0.92rem;">
+    Modulus |<em>z</em>| = <strong>2.83</strong> &nbsp;|&nbsp; Principal Argument Arg(<em>z</em>) = <strong>0.79 rad</strong> (45.0°)
+  </div>
+</div>
+
+<script>
+(function() {
+  const reSlider = document.getElementById('re-slider');
+  const imSlider = document.getElementById('im-slider');
+  const reVal = document.getElementById('re-val');
+  const imVal = document.getElementById('im-val');
+  const vecLine = document.getElementById('vec-line');
+  const vecPt = document.getElementById('vec-pt');
+  const vecLabel = document.getElementById('vec-label');
+  const projX = document.getElementById('proj-x');
+  const projY = document.getElementById('proj-y');
+  const modCircle = document.getElementById('mod-circle');
+  const angleArc = document.getElementById('angle-arc');
+  const readout = document.getElementById('polar-readout');
+
+  function update() {
+    const a = parseFloat(reSlider.value);
+    const b = parseFloat(imSlider.value);
+    reVal.textContent = a.toFixed(1);
+    imVal.textContent = b.toFixed(1);
+
+    const cx = 210, cy = 210, scale = 40;
+    const px = cx + a * scale;
+    const py = cy - b * scale;
+    const r = Math.hypot(a, b);
+    const theta = Math.atan2(b, a);
+
+    vecLine.setAttribute('x2', px);
+    vecLine.setAttribute('y2', py);
+    vecPt.setAttribute('cx', px);
+    vecPt.setAttribute('cy', py);
+    projX.setAttribute('x1', px); projX.setAttribute('y1', py); projX.setAttribute('x2', px);
+    projY.setAttribute('x1', px); projY.setAttribute('y1', py); projY.setAttribute('y2', py);
+    modCircle.setAttribute('r', r * scale);
+
+    const sign = b >= 0 ? '+' : '−';
+    vecLabel.textContent = `z = ${a} ${sign} ${Math.abs(b)}i`;
+    vecLabel.setAttribute('x', Math.min(Math.max(px + 8, 15), 320));
+    vecLabel.setAttribute('y', Math.min(Math.max(py - 8, 22), 400));
+
+    if (r > 0.01) {
+      const arcR = Math.min(34, r * scale * 0.6);
+      const ax = cx + arcR * Math.cos(theta);
+      const ay = cy - arcR * Math.sin(theta);
+      const sweep = theta >= 0 ? 0 : 1;
+      angleArc.setAttribute('d', `M ${cx} ${cy} L ${cx + arcR} ${cy} A ${arcR} ${arcR} 0 0 ${sweep} ${ax} ${ay} Z`);
+      const deg = (theta * 180 / Math.PI).toFixed(1);
+      readout.innerHTML = `Modulus |<em>z</em>| = <strong>${r.toFixed(2)}</strong> &nbsp;|&nbsp; Principal Argument Arg(<em>z</em>) = <strong>${theta.toFixed(2)} rad</strong> (${deg}°)`;
+    } else {
+      angleArc.setAttribute('d', '');
+      readout.innerHTML = `Modulus |<em>z</em>| = <strong>0</strong> &nbsp;|&nbsp; Principal Argument is <strong>undefined</strong> at the origin.`;
+    }
+  }
+  reSlider.addEventListener('input', update);
+  imSlider.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Finding Exact Modulus and Principal Argument**
+
+Determine the exact modulus and principal argument $\theta \in ]-\pi, \pi]$ for each complex number:
+
+::: {.grid-2}
+1. $z_1 = 1 - i\sqrt{3}$
+2. $z_2 = -2 - 2i$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+**1. For $z_1 = 1 - i\sqrt{3}$:**
+
+**Step 1: Compute the modulus:**
+   $$r_1 = |z_1| = \sqrt{1^2 + (-\sqrt{3})^2} = \sqrt{1 + 3} = \mathbf{2}$$
+
+**Step 2: Identify the quadrant and evaluate $\cos\theta_1$ and $\sin\theta_1$:**
+   Since $a = 1 > 0$ and $b = -\sqrt{3} < 0$, $z_1$ lies in **Quadrant IV**, so $\theta_1 \in ]-\frac{\pi}{2}, 0[$:
+   $$\cos\theta_1 = \frac{1}{2} \qquad \text{and} \qquad \sin\theta_1 = -\frac{\sqrt{3}}{2}$$
+
+**Step 3: State the principal argument:**
+   From the unit circle, the unique angle in $]-\pi, \pi]$ is $\theta_1 = \mathbf{-\dfrac{\pi}{3}}$.
+
+---
+
+**2. For $z_2 = -2 - 2i$:**
+
+**Step 1: Compute the modulus:**
+   $$r_2 = |z_2| = \sqrt{(-2)^2 + (-2)^2} = \sqrt{8} = \mathbf{2\sqrt{2}}$$
+
+**Step 2: Identify the quadrant and evaluate $\cos\theta_2$ and $\sin\theta_2$:**
+   Since $a = -2 < 0$ and $b = -2 < 0$, $z_2$ lies in **Quadrant III**, so $\theta_2 \in ]-\pi, -\frac{\pi}{2}[$:
+   $$\cos\theta_2 = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2} \qquad \text{and} \qquad \sin\theta_2 = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2}$$
+
+**Step 3: State the principal argument:**
+   Moving clockwise from $0$ into Quadrant III gives $\theta_2 = \mathbf{-\dfrac{3\pi}{4}}$.
+:::
+:::
+
+---
+
+### Properties of Modulus and Argument
+
+Here is why polar coordinates are so powerful: when you multiply complex numbers, **moduli multiply and arguments add**; when you divide them, **moduli divide and arguments subtract**.
+
+::: {.block-theorem}
+**Algebraic Rules for Modulus and Argument:**
+
+Let $z, z_1, z_2 \in \mathbb{C} \setminus \{0\}$ and $n \in \mathbb{Z}$.
+
+| **Operation** | **Modulus Property** | **Argument Property ($\pmod{2\pi}$)** |
+|---|---|---|
+| **Conjugate** ($\bar{z}$) | $\lvert\bar{z}\rvert = \lvert z\rvert$ | $\arg(\bar{z}) \equiv -\arg(z)$ |
+| **Opposite** ($-z$) | $\lvert -z\rvert = \lvert z\rvert$ | $\arg(-z) \equiv \arg(z) + \pi$ |
+| **Inverse** ($\frac{1}{z}$) | $\left\lvert\frac{1}{z}\right\rvert = \frac{1}{\lvert z\rvert}$ | $\arg\!\left(\frac{1}{z}\right) \equiv -\arg(z)$ |
+| **Product** ($z_1 z_2$) | $\lvert z_1 z_2\rvert = \lvert z_1\rvert \cdot \lvert z_2\rvert$ | $\arg(z_1 z_2) \equiv \arg(z_1) + \arg(z_2)$ |
+| **Quotient** ($\frac{z_1}{z_2}$) | $\left\lvert\frac{z_1}{z_2}\right\rvert = \frac{\lvert z_1\rvert}{\lvert z_2\rvert}$ | $\arg\!\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2)$ |
+| **Power** ($z^n$) | $\lvert z^n\rvert = \lvert z\rvert^n$ | $\arg(z^n) \equiv n \cdot \arg(z)$ |
+:::
+
+::: {.block-preview}
+**Geometric Meaning of Multiplication by $z_2$:**
+
+Multiplying any complex number $z_1$ by $z_2$ scales its distance from the origin by a factor of $|z_2|$ and rotates its vector counterclockwise by an angle of $\arg(z_2)$. In particular, multiplying by $i$ (where $|i| = 1$ and $\arg(i) = \frac{\pi}{2}$) rotates a point by **$90^\circ$ counterclockwise** around the origin!
+:::
+
+::: {.block-example}
+**Example 2: Inverse, Product, and Quotient Without Expanding**
+
+Using $z_1 = 1 - i\sqrt{3}$ ($|z_1| = 2$, $\operatorname{Arg}(z_1) = -\dfrac{\pi}{3}$) and $z_2 = -2 - 2i$ ($|z_2| = 2\sqrt{2}$, $\operatorname{Arg}(z_2) = -\dfrac{3\pi}{4}$) from Example 1, find the modulus and **principal argument** of:
+
+::: {.grid-2}
+1. $\dfrac{1}{z_1}$
+2. $\dfrac{z_1}{z_2}$
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+**1. For $\dfrac{1}{z_1}$:**
+
+**Step 1: Apply the inverse modulus rule:**
+   $$\left|\frac{1}{z_1}\right| = \frac{1}{|z_1|} = \mathbf{\frac{1}{2}}$$
+
+**Step 2: Apply the inverse argument rule:**
+   $$\arg\!\left(\frac{1}{z_1}\right) \equiv -\arg(z_1) = -\left(-\frac{\pi}{3}\right) = \frac{\pi}{3}$$
+
+**Step 3: Verify the principal interval:**
+   Since $\dfrac{\pi}{3} \in ]-\pi, \pi]$, we conclude $\operatorname{Arg}\!\left(\dfrac{1}{z_1}\right) = \mathbf{\dfrac{\pi}{3}}$.
+
+---
+
+**2. For $\dfrac{z_1}{z_2}$:**
+
+**Step 1: Apply the quotient modulus rule:**
+   $$\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|} = \frac{2}{2\sqrt{2}} = \frac{1}{\sqrt{2}} = \mathbf{\frac{\sqrt{2}}{2}}$$
+
+**Step 2: Apply the quotient argument rule:**
+   $$\arg\!\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2) = -\frac{\pi}{3} - \left(-\frac{3\pi}{4}\right) = -\frac{4\pi}{12} + \frac{9\pi}{12} = \frac{5\pi}{12}$$
+
+**Step 3: Verify the principal interval:**
+   Since $\dfrac{5\pi}{12} \in ]-\pi, \pi]$, we conclude $\operatorname{Arg}\!\left(\dfrac{z_1}{z_2}\right) = \mathbf{\dfrac{5\pi}{12}}$.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Reducing an Argument to Principal Form ($]-\pi, \pi]$)**
+
+Let $w = (-2 - 2i)^3$. Find $|w|$ and $\operatorname{Arg}(w)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Apply the power modulus rule**
+From Example 1, $z_2 = -2 - 2i$ has $|z_2| = 2\sqrt{2}$. Raise the modulus to the third power:
+$$|w| = |z_2|^3 = (2\sqrt{2})^3 = 8 \cdot 2\sqrt{2} = \mathbf{16\sqrt{2}}$$
+
+**Step 2: Apply the power argument rule**
+Multiply $\arg(z_2) = -\dfrac{3\pi}{4}$ by $3$:
+$$\arg(w) \equiv 3 \cdot \left(-\frac{3\pi}{4}\right) = -\frac{9\pi}{4}$$
+
+**Step 3: Reduce the argument to the principal interval $]-\pi, \pi]$**
+Because $-\dfrac{9\pi}{4} < -\pi$, add one full rotation $2\pi = \dfrac{8\pi}{4}$:
+$$-\frac{9\pi}{4} + \frac{8\pi}{4} = -\frac{\pi}{4} \in ]-\pi, \pi] \implies \operatorname{Arg}(w) = \mathbf{-\frac{\pi}{4}}$$
+:::
+:::
+
+---
+
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Special Axes & Basic Polar Coordinates**
+
+Find the exact modulus and principal argument $\theta \in ]-\pi, \pi]$ of each complex number:
+
+::: {.grid-2}
+1. $z_1 = 5$
+2. $z_2 = -4$
+3. $z_3 = 3i$
+4. $z_4 = -7i$
+5. $z_5 = -\sqrt{3} + i$
+6. $z_6 = 4 + 4i$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $|z_1| = 5$, $\operatorname{Arg}(z_1) = 0$
+2. $|z_2| = 4$, $\operatorname{Arg}(z_2) = \pi$
+3. $|z_3| = 3$, $\operatorname{Arg}(z_3) = \dfrac{\pi}{2}$
+4. $|z_4| = 7$, $\operatorname{Arg}(z_4) = -\dfrac{\pi}{2}$
+5. $|z_5| = 2$, $\operatorname{Arg}(z_5) = \dfrac{5\pi}{6}$
+6. $|z_6| = 4\sqrt{2}$, $\operatorname{Arg}(z_6) = \dfrac{\pi}{4}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Products, Quotients & Inverses**
+
+Consider $u = -1 + i$ and $v = \sqrt{3} + i$:
+
+a. Compute the modulus and principal argument of $u$ and $v$.
+b. Deduce the modulus and principal argument of $\dfrac{1}{v}$, $u \cdot v$, and $\dfrac{u}{v}$.
+c. Compute $\dfrac{u}{v}$ in Cartesian form $a + bi$, and use your result from b. to deduce the exact values of $\cos\!\left(\frac{7\pi}{12}\right)$ and $\sin\!\left(\frac{7\pi}{12}\right)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $|u| = \sqrt{2}$, $\operatorname{Arg}(u) = \dfrac{3\pi}{4}$; $|v| = 2$, $\operatorname{Arg}(v) = \dfrac{\pi}{6}$.
+b. $\left|\dfrac{1}{v}\right| = \dfrac{1}{2}$, $\operatorname{Arg}\!\left(\dfrac{1}{v}\right) = -\dfrac{\pi}{6}$; $|uv| = 2\sqrt{2}$, $\operatorname{Arg}(uv) = \dfrac{11\pi}{12}$; $\left|\dfrac{u}{v}\right| = \dfrac{\sqrt{2}}{2}$, $\operatorname{Arg}\!\left(\dfrac{u}{v}\right) = \dfrac{7\pi}{12}$.
+c. $\dfrac{u}{v} = \dfrac{(1 - \sqrt{3}) + (1 + \sqrt{3})i}{4}$; comparing $\cos\!\left(\dfrac{7\pi}{12}\right) = \dfrac{\operatorname{Re}(u/v)}{|u/v|}$ gives $\cos\!\left(\dfrac{7\pi}{12}\right) = \dfrac{\sqrt{2} - \sqrt{6}}{4}$ and $\sin\!\left(\dfrac{7\pi}{12}\right) = \dfrac{\sqrt{2} + \sqrt{6}}{4}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Powers and Principal Reduction**
+
+Let $z = \dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$:
+
+a. Find $|z|$ and $\operatorname{Arg}(z)$.
+b. Find $|z^5|$ and $\operatorname{Arg}(z^5)$.
+c. Show that $z^6$ is a positive real number and state its value.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $|z| = 1$, $\operatorname{Arg}(z) = -\dfrac{\pi}{3}$.
+b. $|z^5| = 1$, $\arg(z^5) \equiv -\dfrac{5\pi}{3} \equiv \dfrac{\pi}{3} \implies \operatorname{Arg}(z^5) = \dfrac{\pi}{3}$.
+c. $|z^6| = 1$ and $\arg(z^6) \equiv -\dfrac{6\pi}{3} = -2\pi \equiv 0$, so $z^6 = 1 \in \mathbb{R}^+$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Geometric Loci in the Argand Plane**
+
+In the Argand plane, let $M$ be the image of $z \in \mathbb{C}$, $A$ be the image of $z_A = 2 - i$, and $B$ be the image of $z_B = -1 + 3i$. Recall that $|z_M - z_A| = AM$:
+
+a. Describe geometrically and write the Cartesian equation of the set of points $M(x, y)$ satisfying $|z - 2 + i| = 4$.
+b. Describe geometrically and write the Cartesian equation of the set of points $M(x, y)$ satisfying $|z - 2 + i| = |z + 1 - 3i|$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Circle centered at $A(2, -1)$ with radius $R = 4$: $(x - 2)^2 + (y + 1)^2 = 16$.
+b. Perpendicular bisector of segment $[AB]$ (points equidistant from $A(2, -1)$ and $B(-1, 3)$): $6x - 8y + 5 = 0$ (or $y = \dfrac{3}{4}x + \dfrac{5}{8}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading the Argand Plane**
+
+The diagram below shows four points $A, B, C, D$ in the Argand plane lying on circles centered at the origin $O$ of radii $1$, $2$, and $3$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 360 360" width="100%" style="max-width:340px; display:block; margin:auto;">
+  <circle cx="180" cy="180" r="45" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <circle cx="180" cy="180" r="90" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <circle cx="180" cy="180" r="135" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="25" y1="180" x2="335" y2="180"/><line x1="180" y1="25" x2="180" y2="335"/>
+    <line x1="45" y1="102" x2="315" y2="258"/><line x1="45" y1="258" x2="315" y2="102"/>
+    <line x1="102" y1="45" x2="258" y2="315"/><line x1="258" y1="45" x2="102" y2="315"/>
+    <line x1="74" y1="74" x2="286" y2="286"/><line x1="286" y1="74" x2="74" y2="286"/>
+  </g>
+  <line x1="20" y1="180" x2="340" y2="180" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="340" x2="180" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="322" y="172" fill="#94a3b8" font-size="11">Re</text>
+  <text x="186" y="30" fill="#94a3b8" font-size="11">Im</text>
+  <text x="222" y="193" fill="#64748b" font-size="10">1</text>
+  <text x="267" y="193" fill="#64748b" font-size="10">2</text>
+  <text x="312" y="193" fill="#64748b" font-size="10">3</text>
+  <line x1="180" y1="180" x2="258" y2="135" stroke="#06b6d4" stroke-width="2"/>
+  <circle cx="258" cy="135" r="4.5" fill="#06b6d4"/>
+  <text x="265" y="132" fill="#06b6d4" font-size="12" font-weight="bold">A</text>
+  <line x1="180" y1="180" x2="112.5" y2="63" stroke="#10b981" stroke-width="2"/>
+  <circle cx="112.5" cy="63" r="4.5" fill="#10b981"/>
+  <text x="98" y="58" fill="#10b981" font-size="12" font-weight="bold">B</text>
+  <line x1="180" y1="180" x2="116.4" y2="243.6" stroke="#a855f7" stroke-width="2"/>
+  <circle cx="116.4" cy="243.6" r="4.5" fill="#a855f7"/>
+  <text x="100" y="254" fill="#a855f7" font-size="12" font-weight="bold">C</text>
+  <line x1="180" y1="180" x2="202.5" y2="219" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="202.5" cy="219" r="4.5" fill="#f59e0b"/>
+  <text x="209" y="231" fill="#f59e0b" font-size="12" font-weight="bold">D</text>
+</svg>
+</div>
+```
+
+a. Read the modulus $r$ and principal argument $\theta \in ]-\pi, \pi]$ for each point $A$, $B$, $C$, and $D$.
+b. Write the Cartesian form $z = a + bi$ of each point using $a = r\cos\theta$ and $b = r\sin\theta$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $A: \left(2, \dfrac{\pi}{6}\right)$; $B: \left(3, \dfrac{2\pi}{3}\right)$; $C: \left(2, -\dfrac{3\pi}{4}\right)$; $D: \left(1, -\dfrac{\pi}{3}\right)$.
+b. $z_A = \sqrt{3} + i$; $z_B = -\dfrac{3}{2} + i\dfrac{3\sqrt{3}}{2}$; $z_C = -\sqrt{2} - i\sqrt{2}$; $z_D = \dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$.
+</div>
+</details>
+:::

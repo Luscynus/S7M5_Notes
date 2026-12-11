@@ -1,0 +1,444 @@
+## 3. n^th^ Roots of a Complex Number {#sec-complex-nth-roots}
+
+
+In the real number system $\mathbb{R}$, the equation $x^n = a$ has at most two solutions (and none at all when $n$ is even and $a < 0$). In the complex number system $\mathbb{C}$, however, the Fundamental Theorem of Algebra guarantees that every non-zero complex number $a$ has **exactly $n$ distinct $n^{\text{th}}$ roots**.
+
+In this section, we combine exponential form with periodicity modulo $2\pi$ to solve $z^n = a$ systematically—and discover why those $n$ roots always form the vertices of a regular $n$-gon on the Argand plane.
+
+---
+
+### Finding the n^th^ Roots of a Complex Number
+
+Let $a \in \mathbb{C} \setminus \{0\}$ and $n \in \mathbb{N}$ with $n \geq 2$. To solve the equation $z^n = a$, we write both the unknown $z$ and the given constant $a$ in exponential form:
+
+$$z = r e^{i\theta} \qquad \text{and} \qquad a = R e^{i\alpha}$$
+where $r = |z| > 0$ and $R = |a| > 0$. Raising $z$ to the $n^{\text{th}}$ power gives:
+$$z^n = a \iff r^n e^{in\theta} = R e^{i\alpha}$$
+
+Two non-zero complex numbers in exponential form are equal if and only if their **moduli are equal** and their **arguments differ by an integer multiple of $2\pi$**:
+$$\begin{cases}
+r^n = R \implies r = \sqrt[n]{R} \\
+n\theta = \alpha + 2k\pi \quad (k \in \mathbb{Z}) \implies \theta_k = \dfrac{\alpha + 2k\pi}{n}
+\end{cases}$$
+
+Evaluating $\theta_k$ for $k = 0, 1, 2, \dots, n - 1$ produces $n$ distinct angles (any further integer $k \geq n$ simply adds multiples of $2\pi$ and repeats the same roots).
+
+::: {.block-theorem}
+**The $n^{\text{th}}$ Roots Formula:**
+
+Let $a = R e^{i\alpha} \in \mathbb{C} \setminus \{0\}$ ($R > 0$) and $n \in \mathbb{N}$ ($n \geq 2$). The equation $z^n = a$ has **exactly $n$ distinct solutions** in $\mathbb{C}$ given by:
+
+$$z_k = \sqrt[n]{R}\,e^{i\left(\frac{\alpha + 2k\pi}{n}\right)}, \qquad k \in \{0, 1, 2, \dots, n - 1\}$$
+
+In particular, when $a = 1 = 1e^{i \cdot 0}$, the solutions of $z^n = 1$ are called the **$n^{\text{th}}$ roots of unity**:
+$$\omega_k = e^{i\frac{2k\pi}{n}}, \qquad k \in \{0, 1, 2, \dots, n - 1\}$$
+:::
+
+::: {.block-preview}
+**Protocol: Solving $z^n = a$ in 4 Steps**
+
+1. **Convert $a$ to exponential form:** Find $R = |a|$ and principal argument $\alpha = \operatorname{Arg}(a)$ so $a = R e^{i\alpha}$.
+2. **Set up the general root:** Write $z_k = r e^{i\theta_k}$ with common modulus $r = \sqrt[n]{R}$ and angle $\theta_k = \dfrac{\alpha + 2k\pi}{n}$.
+3. **Evaluate for $k = 0, 1, \dots, n - 1$:** Substitute each integer $k$ to obtain all $n$ distinct angles $\theta_k$.
+4. **Reduce and convert:** Adjust any angle outside $]-\pi, \pi]$ by adding or subtracting $2\pi$, and convert to $a + bi$ if requested.
+:::
+
+::: {.block-attention}
+**Do Not Forget the $+ 2k\pi$ Before Dividing by $n$!**
+
+A classic exam error is dividing $\alpha$ by $n$ first and adding $2k\pi$ afterward (writing $\frac{\alpha}{n} + 2k\pi$). Because $2k\pi$ is inside the original argument $n\theta = \alpha + 2k\pi$, it **must** be divided by $n$ as well:
+
+$$\theta_k = \frac{\alpha}{n} + \frac{2k\pi}{n}$$
+Each consecutive root rotates forward by a constant step angle of $\Delta\theta = \dfrac{2\pi}{n}$.
+:::
+
+::: {.block-example}
+**Example 1: Cube Roots of a Complex Number ($n = 3$)**
+
+Solve the equation $z^3 = -8i$ in $\mathbb{C}$, giving all solutions in both exponential form (with principal arguments) and Cartesian form.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Write $a = -8i$ in exponential form:**
+Since $-8i$ lies on the negative imaginary axis, its modulus is $R = |-8i| = 8$ and its principal argument is $\alpha = -\dfrac{\pi}{2}$:
+$$z^3 = 8 e^{-i\frac{\pi}{2}}$$
+
+**Step 2: Set up the general root formula for $n = 3$:**
+Setting $z_k = r e^{i\theta_k}$ gives $r = \sqrt[3]{8} = 2$ and:
+$$\theta_k = \frac{-\frac{\pi}{2} + 2k\pi}{3} = -\frac{\pi}{6} + \frac{2k\pi}{3}, \qquad k \in \{0, 1, 2\}$$
+
+**Step 3: Evaluate $z_k$ for $k = 0, 1, 2$ and reduce angles to $]-\pi, \pi]$:**
+
+1. **For $k = 0$:** $\theta_0 = -\dfrac{\pi}{6} \in ]-\pi, \pi]$
+   $$z_0 = \mathbf{2e^{-i\frac{\pi}{6}}} = 2\left(\cos\left(-\frac{\pi}{6}\right) + i\sin\left(-\frac{\pi}{6}\right)\right) = \mathbf{\sqrt{3} - i}$$
+
+2. **For $k = 1$:** $\theta_1 = -\dfrac{\pi}{6} + \dfrac{2\pi}{3} = \dfrac{3\pi}{6} = \dfrac{\pi}{2} \in ]-\pi, \pi]$
+   $$z_1 = \mathbf{2e^{i\frac{\pi}{2}}} = \mathbf{2i}$$
+
+3. **For $k = 2$:** $\theta_2 = -\dfrac{\pi}{6} + \dfrac{4\pi}{3} = \dfrac{7\pi}{6} \notin ]-\pi, \pi]$; subtracting $2\pi$ gives $\dfrac{7\pi}{6} - 2\pi = -\dfrac{5\pi}{6} \in ]-\pi, \pi]$:
+   $$z_2 = \mathbf{2e^{-i\frac{5\pi}{6}}} = 2\left(-\frac{\sqrt{3}}{2} - \frac{1}{2}i\right) = \mathbf{-\sqrt{3} - i}$$
+:::
+:::
+
+---
+
+### Geometric Symmetry on the Argand Plane
+
+Look closely at the three roots $z_0, z_1, z_2$ from Example 1:
+
+- Every root shares the **exact same modulus** $r = \sqrt[3]{8} = 2$, so all three points lie on the circle centered at the origin $O$ with radius $R_{\text{circle}} = 2$.
+- Consecutive arguments differ by a constant rotation angle of $\Delta\theta = \dfrac{2\pi}{3}$ ($120^\circ$).
+
+::: {.block-theorem}
+**Geometric Property of the $n^{\text{th}}$ Roots:**
+
+For any non-zero complex number $a = R e^{i\alpha}$ and integer $n \geq 3$, the image points $M_0, M_1, \dots, M_{n-1}$ of the $n^{\text{th}}$ roots of $a$ on the Argand plane:
+
+1. All lie on the **circle centered at the origin $O$ of radius $r = \sqrt[n]{R}$**.
+2. Are equally spaced around the circle by a central angle of $\Delta\theta = \dfrac{2\pi}{n}$, forming the vertices of a **regular $n$-gon** inscribed in that circle.
+3. Have a sum equal to zero:
+   $$z_0 + z_1 + z_2 + \dots + z_{n-1} = 0$$
+:::
+
+::: {.block-preview}
+**Rotation Shortcut Once You Find $z_0$:**
+
+1. **Compute the first root:** Find $z_0 = \sqrt[n]{R}\,e^{i\frac{\alpha}{n}}$ and convert it to Cartesian form if needed.
+2. **Multiply repeatedly by $\omega = e^{i\frac{2\pi}{n}}$:** Generate each subsequent root by rotating counterclockwise by $\Delta\theta = \dfrac{2\pi}{n}$:
+   $$z_{k+1} = z_k \cdot e^{i\frac{2\pi}{n}}$$
+3. **Special shortcut for $n = 4$:** Since $\omega = e^{i\frac{\pi}{2}} = i$, the four fourth roots of $a$ are simply $z_0$, $iz_0$, $-z_0$, and $-iz_0$.
+:::
+
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive <em>n</em><sup>th</sup> Roots Explorer: Regular Polygons in &#8450;</div>
+  <svg id="roots-svg" viewBox="0 0 360 360" width="100%" style="max-width:410px; display:block; margin:auto;">
+    <line x1="20" y1="180" x2="340" y2="180" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="180" y1="340" x2="180" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="320" y="196" fill="#94a3b8" font-size="11">Re</text>
+    <text x="188" y="30" fill="#94a3b8" font-size="11">Im</text>
+
+    <line id="target-vec" x1="180" y1="180" x2="300" y2="180" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3"/>
+    <circle id="target-pt" cx="300" cy="180" r="5" fill="#f59e0b"/>
+    <text id="target-lbl" x="306" y="174" fill="#f59e0b" font-size="12" font-weight="bold">a</text>
+
+    <circle id="roots-circle" cx="180" cy="180" r="90" fill="none" stroke="#06b6d4" stroke-width="1.3" stroke-dasharray="3,3"/>
+    <polygon id="roots-poly" points="" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="2.2"/>
+    <g id="roots-group"></g>
+  </svg>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; max-width:500px; margin:12px auto 0; color:#e2e8f0; font-size:0.86rem;">
+    <div>
+      <label for="rn-slider">Order <em>n</em>: <strong id="rn-val" style="color:#10b981;">4</strong></label>
+      <input id="rn-slider" type="range" min="2" max="8" step="1" value="4" style="width:100%;">
+    </div>
+    <div>
+      <label for="rr-slider">Modulus |<em>a</em>|: <strong id="rr-val" style="color:#f59e0b;">1.8</strong></label>
+      <input id="rr-slider" type="range" min="0.5" max="2.1" step="0.1" value="1.8" style="width:100%;">
+    </div>
+    <div>
+      <label for="ra-slider">Angle <em>α</em>: <strong id="ra-val" style="color:#f59e0b;">60°</strong></label>
+      <input id="ra-slider" type="range" min="-180" max="180" step="30" value="60" style="width:100%;">
+    </div>
+  </div>
+  <div id="roots-readout" style="max-width:500px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#10b981; font-size:0.9rem;">
+    Radius <em>r</em> = <strong>1.16</strong> &nbsp;|&nbsp; Step angle Δ<em>θ</em> = <strong>90.0°</strong>
+  </div>
+</div>
+
+<script>
+(function() {
+  const nSl = document.getElementById('rn-slider');
+  const rSl = document.getElementById('rr-slider');
+  const aSl = document.getElementById('ra-slider');
+  const nVal = document.getElementById('rn-val');
+  const rVal = document.getElementById('rr-val');
+  const aVal = document.getElementById('ra-val');
+  const tVec = document.getElementById('target-vec');
+  const tPt = document.getElementById('target-pt');
+  const tLbl = document.getElementById('target-lbl');
+  const rCirc = document.getElementById('roots-circle');
+  const rPoly = document.getElementById('roots-poly');
+  const rGrp = document.getElementById('roots-group');
+  const readout = document.getElementById('roots-readout');
+
+  function update() {
+    const n = parseInt(nSl.value, 10);
+    const R = parseFloat(rSl.value);
+    const alphaDeg = parseInt(aSl.value, 10);
+    nVal.textContent = n;
+    rVal.textContent = R.toFixed(1);
+    aVal.textContent = alphaDeg + '°';
+
+    const cx = 180, cy = 180, scale = 72;
+    const alpha = alphaDeg * Math.PI / 180;
+    const svgNS = 'http://www.' + 'w3.org' + '/2000/svg';
+
+    const ax = cx + R * scale * Math.cos(alpha);
+    const ay = cy - R * scale * Math.sin(alpha);
+    tVec.setAttribute('x2', ax); tVec.setAttribute('y2', ay);
+    tPt.setAttribute('cx', ax); tPt.setAttribute('cy', ay);
+    tLbl.setAttribute('x', Math.min(Math.max(ax + 7, 15), 330));
+    tLbl.setAttribute('y', Math.min(Math.max(ay - 6, 20), 340));
+
+    const r = Math.pow(R, 1 / n);
+    rCirc.setAttribute('r', r * scale);
+
+    rGrp.innerHTML = '';
+    const pts = new Array();
+    for (let k = 0; k < n; k++) {
+      const th = (alpha + 2 * Math.PI * k) / n;
+      const px = cx + r * scale * Math.cos(th);
+      const py = cy - r * scale * Math.sin(th);
+      pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+
+      const line = document.createElementNS(svgNS, 'line');
+      line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+      line.setAttribute('x2', px); line.setAttribute('y2', py);
+      line.setAttribute('stroke', '#06b6d4'); line.setAttribute('stroke-width', '1.4');
+      line.setAttribute('opacity', '0.7');
+      rGrp.appendChild(line);
+
+      const dot = document.createElementNS(svgNS, 'circle');
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('r', '5.5');
+      dot.setAttribute('fill', k === 0 ? '#06b6d4' : '#10b981');
+      dot.setAttribute('stroke', '#ffffff'); dot.setAttribute('stroke-width', '1.2');
+      rGrp.appendChild(dot);
+
+      const lbl = document.createElementNS(svgNS, 'text');
+      const lx = cx + (r * scale + 16) * Math.cos(th) - 6;
+      const ly = cy - (r * scale + 16) * Math.sin(th) + 4;
+      lbl.setAttribute('x', lx); lbl.setAttribute('y', ly);
+      lbl.setAttribute('fill', k === 0 ? '#06b6d4' : '#10b981');
+      lbl.setAttribute('font-size', '11'); lbl.setAttribute('font-weight', 'bold');
+      lbl.textContent = `z${k}`;
+      rGrp.appendChild(lbl);
+    }
+    rPoly.setAttribute('points', n >= 3 ? pts.join(' ') : '');
+
+    const stepDeg = (360 / n).toFixed(1);
+    readout.innerHTML = `Radius <em>r</em> = <strong>${r.toFixed(2)}</strong> &nbsp;|&nbsp; Step angle Δ<em>θ</em> = <strong>${stepDeg}°</strong>`;
+  }
+  nSl.addEventListener('input', update);
+  rSl.addEventListener('input', update);
+  aSl.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Fourth Roots of a Complex Number ($n = 4$)**
+
+Solve the equation $z^4 = -8 + 8i\sqrt{3}$ in $\mathbb{C}$ and express all four solutions in Cartesian form.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Write $a = -8 + 8i\sqrt{3}$ in exponential form:**
+Compute the modulus $R = \sqrt{(-8)^2 + (8\sqrt{3})^2} = \sqrt{64 + 192} = \sqrt{256} = 16$.
+Since $\cos\alpha = -\dfrac{8}{16} = -\dfrac{1}{2}$ and $\sin\alpha = \dfrac{8\sqrt{3}}{16} = \dfrac{\sqrt{3}}{2}$ (Quadrant II), we get $\alpha = \dfrac{2\pi}{3}$:
+$$z^4 = 16 e^{i\frac{2\pi}{3}}$$
+
+**Step 2: Compute the first root $z_0$ ($k = 0$):**
+With common modulus $r = \sqrt[4]{16} = 2$ and initial angle $\theta_0 = \dfrac{2\pi / 3}{4} = \dfrac{\pi}{6}$:
+$$z_0 = 2e^{i\frac{\pi}{6}} = 2\left(\frac{\sqrt{3}}{2} + \frac{1}{2}i\right) = \mathbf{\sqrt{3} + i}$$
+
+**Step 3: Generate the remaining three roots by rotating by $90^\circ$ ($\omega = i$):**
+- $z_1 = i \cdot z_0 = i(\sqrt{3} + i) = \mathbf{-1 + i\sqrt{3}}$
+- $z_2 = i \cdot z_1 = -z_0 = \mathbf{-\sqrt{3} - i}$
+- $z_3 = i \cdot z_2 = -z_1 = \mathbf{1 - i\sqrt{3}}$
+:::
+:::
+
+---
+
+### Factoring Polynomials and Technological Verification
+
+Finding all $n$ solutions $z_0, z_1, \dots, z_{n-1}$ of $z^n = a$ immediately gives the complete linear factorisation of the polynomial $P(z) = z^n - a$ over $\mathbb{C}$:
+$$z^n - a = (z - z_0)(z - z_1)\cdots(z - z_{n-1})$$
+
+To verify your solutions on a CAS calculator (set to **Radians**), use $\text{cSolve}(z^n = a, z)$ to list all $n$ roots and confirm with $\text{abs}(z_k)$ and $\text{angle}(z_k)$ that every root shares radius $r = \sqrt[n]{|a|}$ and advances by $\Delta\theta = \dfrac{2\pi}{n}$.
+
+
+::: {.block-example}
+**Example 3: Solving a Disguised Power Equation**
+
+Solve the equation $(z - 1)^3 + 27 = 0$ in $\mathbb{C}$, leaving your answers in Cartesian form.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Substitute $u = z - 1$ and write $-27$ in exponential form:**
+Isolating the cube gives $u^3 = -27$. Since $-27$ lies on the negative real axis, $R = 27$ and $\alpha = \pi$:
+$$u^3 = 27 e^{i\pi}$$
+
+**Step 2: Find the three cube roots $u_0, u_1, u_2$ ($n = 3$):**<br>
+With common modulus $r = \sqrt[3]{27} = 3$ and angles $\theta_k = \dfrac{\pi + 2k\pi}{3}$ for $k \in \{0, 1, 2\}$:
+
+- **For $k = 0$:** $u_0 = 3e^{i\frac{\pi}{3}} = 3\left(\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = \frac{3}{2} + i\frac{3\sqrt{3}}{2}$
+- **For $k = 1$:** $u_1 = 3e^{i\pi} = -3$
+- **For $k = 2$:** $u_2 = 3e^{i\frac{5\pi}{3}} = 3e^{-i\frac{\pi}{3}} = \frac{3}{2} - i\frac{3\sqrt{3}}{2}$
+
+**Step 3: Back-substitute $z_k = u_k + 1$:**
+
+- $z_0 = \left(\frac{3}{2} + 1\right) + i\frac{3\sqrt{3}}{2} = \mathbf{\frac{5}{2} + i\frac{3\sqrt{3}}{2}}$
+- $z_1 = -3 + 1 = \mathbf{-2}$
+- $z_2 = \left(\frac{3}{2} + 1\right) - i\frac{3\sqrt{3}}{2} = \mathbf{\frac{5}{2} - i\frac{3\sqrt{3}}{2}}$
+
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Roots of Unity**
+
+Solve each root-of-unity equation in $\mathbb{C}$:
+
+a. Find the three cube roots of unity ($z^3 = 1$) in exponential and Cartesian form, and verify that their sum equals $0$.
+b. Find the four fourth roots of unity ($z^4 = 1$) in Cartesian form.
+c. Find the six sixth roots of unity ($z^6 = 1$) in exponential form with principal arguments $\theta \in ]-\pi, \pi]$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\omega_0 = 1$, $\omega_1 = e^{i\frac{2\pi}{3}} = -\dfrac{1}{2} + i\dfrac{\sqrt{3}}{2}$, $\omega_2 = e^{-i\frac{2\pi}{3}} = -\dfrac{1}{2} - i\dfrac{\sqrt{3}}{2}$; sum $= 1 - \dfrac{1}{2} - \dfrac{1}{2} + i\left(\dfrac{\sqrt{3}}{2} - \dfrac{\sqrt{3}}{2}\right) = 0$.
+b. $1, \; i, \; -1, \; -i$.
+c. $1, \; e^{i\frac{\pi}{3}}, \; e^{i\frac{2\pi}{3}}, \; -1, \; e^{-i\frac{2\pi}{3}}, \; e^{-i\frac{\pi}{3}}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Solving $z^n = a$ in $\mathbb{C}$**
+
+Solve each equation in $\mathbb{C}$, expressing all roots in exponential form (with principal arguments $\theta \in ]-\pi, \pi]$) and in Cartesian form $a + bi$:
+
+::: {.grid-3}
+1. $z^2 = -2 + 2i\sqrt{3}$
+2. $z^3 = 8i$
+3. $z^4 = -4$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $z_0 = 2e^{i\frac{\pi}{3}} = 1 + i\sqrt{3}$; $z_1 = 2e^{-i\frac{2\pi}{3}} = -1 - i\sqrt{3}$.
+2. $z_0 = 2e^{i\frac{\pi}{6}} = \sqrt{3} + i$; $z_1 = 2e^{i\frac{5\pi}{6}} = -\sqrt{3} + i$; $z_2 = 2e^{-i\frac{\pi}{2}} = -2i$.
+3. $z_0 = \sqrt{2}\,e^{i\frac{\pi}{4}} = 1 + i$; $z_1 = \sqrt{2}\,e^{i\frac{3\pi}{4}} = -1 + i$; $z_2 = \sqrt{2}\,e^{-i\frac{3\pi}{4}} = -1 - i$; $z_3 = \sqrt{2}\,e^{-i\frac{\pi}{4}} = 1 - i$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Shifted Power Equations**
+
+Solve the equation $(z + 2i)^3 = -8$ in $\mathbb{C}$, giving all solutions in Cartesian form.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+Setting $u = z + 2i$ gives $u^3 = 8e^{i\pi}$, so $u_0 = 1 + i\sqrt{3}$, $u_1 = -2$, $u_2 = 1 - i\sqrt{3}$. Subtracting $2i$ yields:
+$$z_0 = 1 + (\sqrt{3} - 2)i, \qquad z_1 = -2 - 2i, \qquad z_2 = 1 - (\sqrt{3} + 2)i$$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Cyclotomic Polynomials & Exact Cosine**
+
+Let $\omega = e^{i\frac{2\pi}{5}}$ be the first non-trivial fifth root of unity ($\omega^5 = 1$, $\omega \neq 1$):
+
+a. Using the identity $\omega^5 - 1 = (\omega - 1)(1 + \omega + \omega^2 + \omega^3 + \omega^4)$, prove that:
+   $$1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0$$
+b. Express $\omega + \omega^4$ and $\omega^2 + \omega^3$ in terms of $\cos\!\left(\dfrac{2\pi}{5}\right)$ and $\cos\!\left(\dfrac{4\pi}{5}\right)$.
+c. Using $\cos\!\left(\dfrac{4\pi}{5}\right) = 2\cos^2\!\left(\dfrac{2\pi}{5}\right) - 1$, form a quadratic equation in $x = \cos\!\left(\dfrac{2\pi}{5}\right)$ and deduce its exact value.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Since $\omega^5 = 1$ and $\omega \neq 1$, dividing $\omega^5 - 1 = 0$ by $\omega - 1 \neq 0$ gives $1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0$.
+b. $\omega^4 = \bar{\omega} = e^{-i\frac{2\pi}{5}} \implies \omega + \omega^4 = 2\cos\!\left(\dfrac{2\pi}{5}\right)$; similarly, $\omega^3 = \overline{\omega^2} \implies \omega^2 + \omega^3 = 2\cos\!\left(\dfrac{4\pi}{5}\right)$.
+c. $1 + 2x + 2(2x^2 - 1) = 0 \implies 4x^2 + 2x - 1 = 0$. Since $\dfrac{2\pi}{5} \in \left]0, \dfrac{\pi}{2}\right[$, $x > 0$, giving $\cos\!\left(\dfrac{2\pi}{5}\right) = \dfrac{\sqrt{5} - 1}{4}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Regular Polygons in $\mathbb{C}$**
+
+The diagram below displays the five vertices $M_0, M_1, M_2, M_3, M_4$ of a regular pentagon inscribed in the circle of radius $2$ centered at the origin $O$, representing the solutions of $z^5 = a$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 360 360" width="100%" style="max-width:340px; display:block; margin:auto;">
+  <circle cx="180" cy="180" r="55" fill="none" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3"/>
+  <circle cx="180" cy="180" r="110" fill="none" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <line x1="25" y1="180" x2="335" y2="180" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="335" x2="180" y2="25" stroke="#64748b" stroke-width="1.5"/>
+  <text x="320" y="172" fill="#94a3b8" font-size="11">Re</text>
+  <text x="186" y="36" fill="#94a3b8" font-size="11">Im</text>
+  <text x="232" y="193" fill="#64748b" font-size="10">1</text>
+  <text x="287" y="193" fill="#64748b" font-size="10">2</text>
+
+  <polygon points="284.6,146.0 180,70 75.4,146.0 115.3,269.0 244.7,269.0" fill="rgba(16, 185, 129, 0.14)" stroke="#10b981" stroke-width="2"/>
+
+  <g stroke="#06b6d4" stroke-width="1.3" opacity="0.7">
+    <line x1="180" y1="180" x2="284.6" y2="146.0"/>
+    <line x1="180" y1="180" x2="180" y2="70"/>
+    <line x1="180" y1="180" x2="75.4" y2="146.0"/>
+    <line x1="180" y1="180" x2="115.3" y2="269.0"/>
+    <line x1="180" y1="180" x2="244.7" y2="269.0"/>
+  </g>
+
+  <circle cx="284.6" cy="146.0" r="4.5" fill="#06b6d4"/>
+  <text x="292" y="144" fill="#06b6d4" font-size="11" font-weight="bold">M₀ (θ = π/10)</text>
+
+  <circle cx="180" cy="70" r="4.5" fill="#10b981"/>
+  <text x="188" y="66" fill="#10b981" font-size="11" font-weight="bold">M₁</text>
+
+  <circle cx="75.4" cy="146.0" r="4.5" fill="#10b981"/>
+  <text x="52" y="144" fill="#10b981" font-size="11" font-weight="bold">M₂</text>
+
+  <circle cx="115.3" cy="269.0" r="4.5" fill="#10b981"/>
+  <text x="92" y="283" fill="#10b981" font-size="11" font-weight="bold">M₃</text>
+
+  <circle cx="244.7" cy="269.0" r="4.5" fill="#10b981"/>
+  <text x="250" y="283" fill="#10b981" font-size="11" font-weight="bold">M₄</text>
+</svg>
+</div>
+```
+
+a. Write the exponential form of $z_0$ (represented by $M_0$) and $z_1$ (represented by $M_1$).
+b. By computing $z_0^5$, determine the exact exponential and Cartesian forms of the complex number $a$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $z_0 = 2e^{i\frac{\pi}{10}}$; since $\Delta\theta = \dfrac{2\pi}{5} = \dfrac{4\pi}{10}$, $\theta_1 = \dfrac{\pi}{10} + \dfrac{4\pi}{10} = \dfrac{5\pi}{10} = \dfrac{\pi}{2}$, so $z_1 = 2e^{i\frac{\pi}{2}} = 2i$.
+b. $a = z_0^5 = 2^5 e^{i \cdot 5 \cdot \frac{\pi}{10}} = 32e^{i\frac{\pi}{2}} = 32i$.
+</div>
+</details>
+:::
+

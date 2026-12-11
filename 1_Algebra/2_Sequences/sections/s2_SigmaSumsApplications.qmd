@@ -1,0 +1,505 @@
+## 2. Sigma Notation, Partial Sums & Applications {#sec-sequences-sums}
+
+In Section 1, we learned how to jump directly to any individual term $u_n$ of an arithmetic or geometric sequence. In real-world problems—such as calculating total loan repayments, cumulative savings, or the total distance traveled by a bouncing ball—we need to **add up** many consecutive terms at once.
+
+In this section, we introduce **sigma ($\sum$) notation** for compactly writing sums, derive closed-form formulas for partial sums of arithmetic and geometric sequences, and apply them to financial and scientific growth models.
+
+---
+
+### Sigma Notation & Arithmetic Partial Sums
+
+To avoid writing long sums with ellipses like $u_1 + u_2 + \dots + u_n$, mathematicians use the uppercase Greek letter **sigma ($\sum$)**.
+
+::: {.block-definition}
+**Sigma ($\sum$) Notation & Term Count:**
+
+For integers $p \leq q$ and a sequence $(u_k)$:
+$$\sum_{k=p}^{q} u_k = u_p + u_{p+1} + u_{p+2} + \dots + u_q$$
+
+- $k$ is the **index of summation** (a dummy variable that can be replaced by $i$ or $j$).
+- $p$ is the **lower limit** (starting index) and $q$ is the **upper limit** (ending index).
+- **Number of terms:** $\text{Count} = q - p + 1$. *(For example, $\sum_{k=0}^{n} u_k$ contains $n - 0 + 1 = n + 1$ terms!)*
+:::
+
+Carl Friedrich Gauss famously noticed that pairing the first and last terms of an arithmetic progression ($u_1 + u_n$), the second and second-to-last ($u_2 + u_{n-1}$), and so on always yields the **exact same sum**.
+
+::: {.block-theorem}
+**Sum of Consecutive Terms of an Arithmetic Sequence:**
+
+Let $(u_n)$ be an arithmetic sequence with common difference $d$:
+
+- **Sum of the first $n$ terms ($u_1$ to $u_n$):**
+  $$S_n = \sum_{k=1}^{n} u_k = n \cdot \frac{u_1 + u_n}{2} = \frac{n}{2}\bigl(2u_1 + (n - 1)d\bigr)$$
+- **General sum of any $N$ consecutive terms (from $u_p$ to $u_q$, where $N = q - p + 1$):**
+  $$\sum_{k=p}^{q} u_k = (\text{Number of terms}) \times \frac{\text{First term} + \text{Last term}}{2} = (q - p + 1) \cdot \frac{u_p + u_q}{2}$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Gauss Pairing Principle: Sₙ = n · (u₁ + uₙ) / 2</div>
+  <svg viewBox="0 0 540 210" width="100%" style="max-width:520px; display:block; margin:auto;">
+    <!-- Forward staircase bars: u1=2, u2=4, u3=6, u4=8, u5=10 (scale: 12px per unit height) -->
+    <!-- Inverted partner bars stacked on top to form a uniform 5 x 12 rectangle! -->
+    <g stroke="#0b132b" stroke-width="1.5">
+      <!-- Column 1: u1 (cyan) + u5 (emerald) -->
+      <rect x="85" y="156" width="56" height="24" fill="#06b6d4" opacity="0.85"/>
+      <rect x="85" y="36" width="56" height="120" fill="#10b981" opacity="0.35" stroke="#10b981" stroke-dasharray="3,2"/>
+      <!-- Column 2: u2 + u4 -->
+      <rect x="155" y="132" width="56" height="48" fill="#06b6d4" opacity="0.85"/>
+      <rect x="155" y="36" width="56" height="96" fill="#10b981" opacity="0.35" stroke="#10b981" stroke-dasharray="3,2"/>
+      <!-- Column 3: u3 + u3 -->
+      <rect x="225" y="108" width="56" height="72" fill="#06b6d4" opacity="0.85"/>
+      <rect x="225" y="36" width="56" height="72" fill="#10b981" opacity="0.35" stroke="#10b981" stroke-dasharray="3,2"/>
+      <!-- Column 4: u4 + u2 -->
+      <rect x="295" y="84" width="56" height="96" fill="#06b6d4" opacity="0.85"/>
+      <rect x="295" y="36" width="56" height="48" fill="#10b981" opacity="0.35" stroke="#10b981" stroke-dasharray="3,2"/>
+      <!-- Column 5: u5 + u1 -->
+      <rect x="365" y="60" width="56" height="120" fill="#06b6d4" opacity="0.85"/>
+      <rect x="365" y="36" width="56" height="24" fill="#10b981" opacity="0.35" stroke="#10b981" stroke-dasharray="3,2"/>
+    </g>
+
+    <!-- Labels inside bars -->
+    <text x="106" y="172" fill="#090d16" font-size="11" font-weight="bold">u₁</text>
+    <text x="176" y="160" fill="#090d16" font-size="11" font-weight="bold">u₂</text>
+    <text x="246" y="148" fill="#090d16" font-size="11" font-weight="bold">u₃</text>
+    <text x="316" y="136" fill="#090d16" font-size="11" font-weight="bold">u₄</text>
+    <text x="386" y="124" fill="#090d16" font-size="11" font-weight="bold">u₅</text>
+
+    <text x="106" y="100" fill="#10b981" font-size="11" font-weight="bold">u₅</text>
+    <text x="176" y="88" fill="#10b981" font-size="11" font-weight="bold">u₄</text>
+    <text x="246" y="76" fill="#10b981" font-size="11" font-weight="bold">u₃</text>
+    <text x="316" y="64" fill="#10b981" font-size="11" font-weight="bold">u₂</text>
+    <text x="386" y="52" fill="#10b981" font-size="11" font-weight="bold">u₁</text>
+
+    <!-- Dimension callouts -->
+    <line x1="85" y1="194" x2="421" y2="194" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="220" y="207" fill="#94a3b8" font-size="11" font-weight="bold">Width = n terms</text>
+
+    <line x1="436" y1="36" x2="436" y2="180" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="444" y="105" fill="#f59e0b" font-size="11" font-weight="bold">Height =</text>
+    <text x="444" y="120" fill="#f59e0b" font-size="11" font-weight="bold">u₁ + uₙ</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Evaluating Arithmetic Sums & Sigma Notation**
+
+Evaluate each arithmetic sum:
+
+::: {.grid-2}
+1. Compute $\sum_{k=4}^{20} (3k - 2)$.
+2. Find the sum of all multiples of $7$ between $100$ and $300$.
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+**1. For $\sum_{k=4}^{20} (3k - 2)$:**
+
+**Step 1: Verify arithmetic structure and count the terms:**
+Here $u_k = 3k - 2$ is linear in $k$, so it is an arithmetic sequence with $d = 3$. The number of terms from $k = 4$ to $k = 20$ is:
+$$N = 20 - 4 + 1 = 17 \text{ terms}$$
+
+**Step 2: Compute the first term ($u_4$) and last term ($u_{20}$):**
+$$u_4 = 3(4) - 2 = 10 \qquad \text{and} \qquad u_{20} = 3(20) - 2 = 58$$
+
+**Step 3: Apply the arithmetic sum formula:**
+$$\sum_{k=4}^{20} (3k - 2) = 17 \cdot \frac{10 + 58}{2} = 17 \cdot 34 = \mathbf{578}$$
+
+---
+
+**2. Sum of all multiples of $7$ between $100$ and $300$:**
+
+**Step 1: Identify the first and last multiples of $7$ in $[100, 300]$:**<br>
+Dividing $100$ by $7$ gives $14.28\dots$, so the first multiple is $u_1 = 15 \times 7 = 105$.<br>
+Dividing $300$ by $7$ gives $42.85\dots$, so the last multiple is $u_N = 42 \times 7 = 294$.
+
+**Step 2: Count the number of terms $N$:**<br>
+From $15 \times 7$ to $42 \times 7$, there are $N = 42 - 15 + 1 = 28$ terms (or via $294 = 105 + (N - 1)7 \implies N = 28$).
+
+**Step 3: Apply the arithmetic sum formula:**
+$$S_{28} = 28 \cdot \frac{105 + 294}{2} = 14 \cdot 399 = \mathbf{5586}$$
+:::
+:::
+
+---
+
+### Geometric Partial Sums & Infinite Geometric Series
+
+To sum a geometric progression $S_n = v_1 + v_1 r + v_1 r^2 + \dots + v_1 r^{n-1}$, we multiply $S_n$ by $r$ and subtract the two equations so that every middle term telescopes away:
+$$S_n - r S_n = v_1 - v_1 r^n \implies S_n(1 - r) = v_1(1 - r^n)$$
+
+::: {.block-theorem}
+**Sum of Consecutive Terms of a Geometric Sequence:**
+
+Let $(v_n)$ be a geometric sequence with common ratio $r \neq 1$:
+
+- **Sum of the first $n$ terms ($v_1$ to $v_n$):**
+  $$S_n = \sum_{k=1}^{n} v_k = v_1 \cdot \frac{1 - r^n}{1 - r} = v_1 \cdot \frac{r^n - 1}{r - 1}$$
+- **General sum of any $N$ consecutive terms (starting at $v_p$, where $N = q - p + 1$):**
+  $$\sum_{k=p}^{q} v_k = (\text{First term}) \times \frac{1 - r^{\text{number of terms}}}{1 - r} = v_p \cdot \frac{1 - r^{q - p + 1}}{1 - r}$$
+- **Infinite Geometric Series ($|r| < 1$):** When $-1 < r < 1$, $\lim_{n \to +\infty} r^n = 0$, so the sum converges to:
+  $$S_{\infty} = \lim_{n \to +\infty} S_n = \frac{v_1}{1 - r}$$
+:::
+
+::: {.block-attention}
+**Count the Exponent Carefully ($N = q - p + 1$)!**
+
+In the geometric sum formula $v_p \cdot \dfrac{1 - r^N}{1 - r}$, the exponent $N$ is the **total number of terms being added**, *not* the ending index $q$!
+- For $\sum_{k=0}^{n} r^k = 1 + r + r^2 + \dots + r^n$, there are **$n + 1$** terms, so the sum is $\dfrac{1 - r^{n+1}}{1 - r}$.
+- Also remember: if $r = 1$, the formula divides by zero—instead, all $N$ terms equal $v_p$, so the sum is simply $N \cdot v_p$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Geometric Series Explorer: Partial Sums Sₙ vs. Limit v₁ / (1 − r)</div>
+  <svg id="gsum-svg" viewBox="0 0 540 270" width="100%" style="max-width:520px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="60" y1="40" x2="500" y2="40"/><line x1="60" y1="90" x2="500" y2="90"/>
+      <line x1="60" y1="140" x2="500" y2="140"/><line x1="60" y1="190" x2="500" y2="190"/>
+    </g>
+    <!-- Axes -->
+    <line x1="50" y1="230" x2="510" y2="230" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="60" y1="245" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="498" y="246" fill="#94a3b8" font-size="11">n</text>
+    <text x="34" y="28" fill="#94a3b8" font-size="11">Sₙ</text>
+    <text x="34" y="194" fill="#64748b" font-size="10">4</text>
+    <text x="34" y="144" fill="#64748b" font-size="10">8</text>
+    <text x="28" y="94" fill="#64748b" font-size="10">12</text>
+    <text x="28" y="44" fill="#64748b" font-size="10">16</text>
+
+    <!-- Asymptote line S_inf -->
+    <line id="sinf-line" x1="60" y1="130" x2="500" y2="130" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4"/>
+    <text id="sinf-lbl" x="395" y="122" fill="#f59e0b" font-size="11" font-weight="bold">S∞ = 8.00</text>
+
+    <!-- Bars for S_1 .. S_8 -->
+    <g id="gsum-bars"></g>
+  </svg>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:480px; margin:12px auto 0; color:#e2e8f0; font-size:0.88rem;">
+    <div>
+      <label for="gr-slider">Common ratio <em>r</em> (<em>v</em><sub>1</sub> = 4): <strong id="gr-val" style="color:#06b6d4;">0.50</strong></label>
+      <input id="gr-slider" type="range" min="0.2" max="0.8" step="0.05" value="0.5" style="width:100%;">
+    </div>
+    <div>
+      <label for="gn-slider">Number of terms <em>n</em>: <strong id="gn-val" style="color:#10b981;">6</strong></label>
+      <input id="gn-slider" type="range" min="1" max="8" step="1" value="6" style="width:100%;">
+    </div>
+  </div>
+  <div id="gsum-readout" style="max-width:480px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#e2e8f0; font-size:0.88rem;">
+    Partial Sum <em>S</em><sub>6</sub> = <strong>7.88</strong> &nbsp;|&nbsp; Infinite Limit <em>S</em><sub>∞</sub> = <strong>8.00</strong>
+  </div>
+</div>
+
+<script>
+(function() {
+  const rSl = document.getElementById('gr-slider');
+  const nSl = document.getElementById('gn-slider');
+  const rVal = document.getElementById('gr-val');
+  const nVal = document.getElementById('gn-val');
+  const sinfLine = document.getElementById('sinf-line');
+  const sinfLbl = document.getElementById('sinf-lbl');
+  const barsGrp = document.getElementById('gsum-bars');
+  const readout = document.getElementById('gsum-readout');
+
+  function update() {
+    const r = parseFloat(rSl.value);
+    const n = parseInt(nSl.value, 10);
+    const v1 = 4;
+    rVal.textContent = r.toFixed(2);
+    nVal.textContent = n;
+
+    const svgNS = 'http://www.' + 'w3.org' + '/2000/svg';
+    const y0 = 230, yScale = 12.5; // 12.5px per unit, max 16 units = 200px
+    const sInf = v1 / (1 - r);
+    const yInf = Math.max(20, y0 - sInf * yScale);
+
+    sinfLine.setAttribute('y1', yInf);
+    sinfLine.setAttribute('y2', yInf);
+    sinfLbl.setAttribute('y', Math.max(16, yInf - 6));
+    sinfLbl.textContent = `S∞ = ${sInf.toFixed(2)}`;
+
+    barsGrp.innerHTML = '';
+    let snCurrent = 0;
+    for (let k = 1; k <= 8; k++) {
+      const sk = v1 * (1 - Math.pow(r, k)) / (1 - r);
+      if (k === n) snCurrent = sk;
+      const bx = 75 + (k - 1) * 52;
+      const bh = Math.min(205, sk * yScale);
+      const by = y0 - bh;
+
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', bx); rect.setAttribute('y', by);
+      rect.setAttribute('width', '34'); rect.setAttribute('height', bh);
+      rect.setAttribute('fill', k === n ? '#10b981' : (k < n ? '#06b6d4' : '#1e293b'));
+      rect.setAttribute('opacity', k <= n ? '0.85' : '0.45');
+      rect.setAttribute('rx', '2');
+      barsGrp.appendChild(rect);
+
+      const tick = document.createElementNS(svgNS, 'text');
+      tick.setAttribute('x', bx + 13); tick.setAttribute('y', 245);
+      tick.setAttribute('fill', k === n ? '#10b981' : '#94a3b8');
+      tick.setAttribute('font-size', '10');
+      if (k === n) tick.setAttribute('font-weight', 'bold');
+      tick.textContent = k;
+      barsGrp.appendChild(tick);
+    }
+
+    readout.innerHTML = `Partial Sum <em>S</em><sub>${n}</sub> = <strong>${snCurrent.toFixed(2)}</strong> &nbsp;|&nbsp; Infinite Limit <em>S</em><sub>∞</sub> = <strong>${sInf.toFixed(2)}</strong>`;
+  }
+  rSl.addEventListener('input', update);
+  nSl.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Evaluating Geometric Sums**
+
+Evaluate each geometric sum:
+
+::: {.grid-2}
+1. Compute $S = 3 + 6 + 12 + 24 + \dots + 3072$.
+2. Compute $\sum_{k=2}^{9} 16 \cdot \left(\dfrac{1}{2}\right)^k$ (give an exact fraction).
+:::
+
+::: {.block-solution}
+**Solution Steps:**
+
+**1. For $S = 3 + 6 + 12 + \dots + 3072$:**
+
+**Step 1: Identify $v_1$, $r$, and the number of terms $n$:**
+Here $v_1 = 3$ and $r = \dfrac{6}{3} = 2$. Solve $v_n = 3072$ for $n$:
+$$3 \cdot 2^{n-1} = 3072 \implies 2^{n-1} = 1024 = 2^{10} \implies n - 1 = 10 \implies n = 11$$
+
+**Step 2: Apply the geometric sum formula with $n = 11$:**
+$$S_{11} = 3 \cdot \frac{2^{11} - 1}{2 - 1} = 3(2048 - 1) = 3 \cdot 2047 = \mathbf{6141}$$
+
+---
+
+**2. For $\sum_{k=2}^{9} 16 \cdot \left(\dfrac{1}{2}\right)^k$:**
+
+**Step 1: Identify the first term ($v_2$), common ratio ($r$), and term count ($N$):**
+- First term: $v_2 = 16 \cdot \left(\dfrac{1}{2}\right)^2 = 16 \cdot \dfrac{1}{4} = 4$
+- Common ratio: $r = \dfrac{1}{2}$
+- Number of terms: $N = 9 - 2 + 1 = 8$ terms
+
+**Step 2: Apply the geometric sum formula:**
+$$\sum_{k=2}^{9} 16 \cdot \left(\frac{1}{2}\right)^k = 4 \cdot \frac{1 - \left(\frac{1}{2}\right)^8}{1 - \frac{1}{2}} = 4 \cdot \frac{1 - \frac{1}{256}}{\frac{1}{2}} = 8 \cdot \frac{255}{256} = \mathbf{\frac{255}{32}}$$
+:::
+:::
+
+---
+
+### Applications: Compound Interest, Growth & Solving for $n$
+
+Arithmetic and geometric sequences directly model the two standard types of financial interest and percentage change:
+
+- **Simple Interest / Constant Change (Arithmetic):** Adding a fixed amount $d = p\% \cdot C_0$ every period gives $C_n = C_0 + nd$.
+- **Compound Interest / Percentage Growth or Decay (Geometric):** Increasing or decreasing by $p\%$ every period multiplies the previous value by $r = 1 \pm \dfrac{p}{100}$, giving $C_n = C_0 \cdot r^n$.
+
+::: {.block-preview}
+**Protocol: Finding the Minimum Number of Terms $n$ (Using Logarithms)**
+
+When an exam question asks *"After how many years/terms does the amount or sum first exceed a target value $M$?"*:
+
+1. **Set up the inequality:** Write $u_n > M$ or $S_n > M$ using the explicit formula.
+2. **Isolate the exponential term $r^n$:** Simplify algebraically until you obtain $r^n > K$ (or $r^n < K$).
+3. **Apply $\ln$ to both sides:** Bring down the exponent using $\ln(r^n) = n\ln(r)$. Remember: if $0 < r < 1$, then $\ln(r) < 0$, so **dividing by $\ln(r)$ reverses the inequality sign**!
+4. **Round up to the next integer:** Since $n \in \mathbb{N}$, round up to the smallest integer satisfying the inequality.
+:::
+
+::: {.block-example}
+**Example 3: Compound Savings & Threshold Detection**
+
+A student deposits $€2000$ into a savings account earning $4\%$ annual compound interest.
+
+a. Write an explicit formula for the account balance $C_n$ after $n$ years ($n \geq 0$).
+b. Calculate the balance after $8$ years, rounded to the nearest cent.
+c. Determine the minimum whole number of years $n$ required for the balance to exceed $€3500$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Model the balance $C_n$ as a geometric sequence:**
+Each year, a $4\%$ increase multiplies the balance by $r = 1 + 0.04 = 1.04$. Starting from $C_0 = 2000$:
+$$C_n = \mathbf{2000 \cdot (1.04)^n}$$
+
+**Step 2: Evaluate $C_8$:**
+$$C_8 = 2000 \cdot (1.04)^8 \approx 2000 \cdot 1.368569 = \mathbf{€2737.14}$$
+
+**Step 3: Solve $C_n > 3500$ using natural logarithms:**
+
+$$2000 \cdot (1.04)^n > 3500 \implies (1.04)^n > \frac{3500}{2000} = 1.75$$
+Take $\ln$ of both sides (since $\ln(1.04) > 0$, the inequality direction stays the same):
+$$n \ln(1.04) > \ln(1.75) \implies n > \frac{\ln(1.75)}{\ln(1.04)} \approx 14.27$$
+Rounding up to the next whole year gives $n = \mathbf{15 \text{ years}}$.
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Sigma Notation & Arithmetic Sums**
+
+Evaluate each sum:
+
+::: {.grid-2}
+1. $\sum_{k=1}^{30} (4k + 1)$
+2. $\sum_{k=5}^{18} (50 - 3k)$
+3. $2 + 5 + 8 + \dots + 92$
+4. The sum of all odd integers between $50$ and $150$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $30 \cdot \dfrac{5 + 121}{2} = 1890$
+2. $14 \cdot \dfrac{35 + (-4)}{2} = 217$
+3. $31 \cdot \dfrac{2 + 92}{2} = 1457$
+4. $50 \cdot \dfrac{51 + 149}{2} = 5000$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Geometric Partial Sums & Infinite Series**
+
+Evaluate each geometric sum (give exact fractions where appropriate):
+
+::: {.grid-2}
+1. $\sum_{k=0}^{7} 3^k$
+2. $\sum_{k=1}^{6} 81 \cdot \left(-\dfrac{1}{3}\right)^{k-1}$
+3. $5 + 10 + 20 + \dots + 2560$
+4. $\sum_{k=1}^{+\infty} 12 \cdot \left(\dfrac{1}{4}\right)^{k-1}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{3^8 - 1}{3 - 1} = \dfrac{6560}{2} = 3280$
+2. $81 \cdot \dfrac{1 - (-1/3)^6}{1 - (-1/3)} = \dfrac{243}{4}\left(1 - \dfrac{1}{729}\right) = \dfrac{182}{3}$
+3. $n = 10$ terms: $5 \cdot \dfrac{2^{10} - 1}{2 - 1} = 5115$
+4. $\dfrac{12}{1 - 1/4} = \dfrac{12}{3/4} = 16$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Radioactive Decay & Solving for $n$**
+
+A medical isotope starts with an initial mass of $m_0 = 240\,\text{mg}$ and decays by $12\%$ every hour:
+
+a. Write an explicit formula for the remaining mass $m_n$ after $n$ hours ($n \geq 0$).
+b. Calculate the remaining mass after $6$ hours (to 2 decimal places).
+c. Determine the minimum whole number of hours $n$ required for the mass to drop below $30\,\text{mg}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $m_n = 240 \cdot (0.88)^n$.
+b. $m_6 = 240 \cdot (0.88)^6 \approx 111.46\,\text{mg}$.
+c. $240(0.88)^n < 30 \implies (0.88)^n < 0.125 \implies n > \dfrac{\ln(0.125)}{\ln(0.88)} \approx 16.26 \implies n = 17 \text{ hours}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Bouncing Ball Total Distance**
+
+A rubber ball is dropped from a vertical height of $h_0 = 10\,\text{m}$. Each time it hits the floor, it rebounds to $75\%$ of its previous height:
+
+a. Write an expression for the height $h_n$ reached after the $n^{\text{th}}$ bounce ($n \geq 1$).
+b. Find the total vertical distance traveled by the ball just as it hits the floor for the $6^{\text{th}}$ time. *(Hint: After the initial drop, each rebound goes both up and down!)*
+c. Find the theoretical total vertical distance traveled by the ball before coming completely to rest ($n \to +\infty$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $h_n = 10 \cdot (0.75)^n$.
+b. $D_6 = 10 + 2 \sum_{k=1}^{5} 10(0.75)^k = 10 + 2 \cdot 7.5 \cdot \dfrac{1 - 0.75^5}{1 - 0.75} = 10 + 60(1 - 0.75^5) \approx 55.76\,\text{m}$.
+c. $D_{\infty} = 10 + 2 \cdot \dfrac{7.5}{1 - 0.75} = 10 + 60 = 70\,\text{m}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Partial Sum Charts**
+
+The bar chart below displays the first five partial sums $S_1, S_2, S_3, S_4, S_5$ of an arithmetic sequence $(u_n)$ ($n \geq 1$):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 420 250" width="100%" style="max-width:400px; display:block; margin:auto;">
+  <!-- Grid -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="60" y1="30" x2="390" y2="30"/><line x1="60" y1="75" x2="390" y2="75"/>
+    <line x1="60" y1="120" x2="390" y2="120"/><line x1="60" y1="165" x2="390" y2="165"/>
+  </g>
+  <!-- Axes -->
+  <line x1="50" y1="210" x2="395" y2="210" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="60" y1="225" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="382" y="226" fill="#94a3b8" font-size="11">n</text>
+  <text x="34" y="28" fill="#94a3b8" font-size="11">Sₙ</text>
+  <text x="32" y="169" fill="#64748b" font-size="10">10</text>
+  <text x="32" y="124" fill="#64748b" font-size="10">20</text>
+  <text x="32" y="79" fill="#64748b" font-size="10">30</text>
+  <text x="32" y="34" fill="#64748b" font-size="10">40</text>
+
+  <!-- Scale: 4.5px per unit (40 units = 180px) -->
+  <!-- S1=3 (h=13.5, y=196.5), S2=8 (h=36, y=174), S3=15 (h=67.5, y=142.5), S4=24 (h=108, y=102), S5=35 (h=157.5, y=52.5) -->
+  <rect x="82" y="196.5" width="38" height="13.5" fill="#06b6d4" opacity="0.85" rx="2"/>
+  <text x="97" y="191" fill="#06b6d4" font-size="11" font-weight="bold">3</text>
+  <text x="97" y="225" fill="#94a3b8" font-size="10">1</text>
+
+  <rect x="146" y="174" width="38" height="36" fill="#06b6d4" opacity="0.85" rx="2"/>
+  <text x="161" y="168" fill="#06b6d4" font-size="11" font-weight="bold">8</text>
+  <text x="161" y="225" fill="#94a3b8" font-size="10">2</text>
+
+  <rect x="210" y="142.5" width="38" height="67.5" fill="#06b6d4" opacity="0.85" rx="2"/>
+  <text x="222" y="136" fill="#06b6d4" font-size="11" font-weight="bold">15</text>
+  <text x="225" y="225" fill="#94a3b8" font-size="10">3</text>
+
+  <rect x="274" y="102" width="38" height="108" fill="#06b6d4" opacity="0.85" rx="2"/>
+  <text x="286" y="96" fill="#06b6d4" font-size="11" font-weight="bold">24</text>
+  <text x="289" y="225" fill="#94a3b8" font-size="10">4</text>
+
+  <rect x="338" y="52.5" width="38" height="157.5" fill="#10b981" opacity="0.85" rx="2"/>
+  <text x="350" y="46" fill="#10b981" font-size="11" font-weight="bold">35</text>
+  <text x="353" y="225" fill="#94a3b8" font-size="10">5</text>
+</svg>
+</div>
+```
+
+a. Using the relation $u_n = S_n - S_{n-1}$ (with $u_1 = S_1$), find the first five terms $u_1, u_2, u_3, u_4, u_5$.
+b. Deduce the common difference $d$ of $(u_n)$ and compute $S_{20}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $u_1 = 3$, $u_2 = 8 - 3 = 5$, $u_3 = 15 - 8 = 7$, $u_4 = 24 - 15 = 9$, $u_5 = 35 - 24 = 11$.
+b. Common difference $d = 2$; $u_{20} = 3 + 19(2) = 41 \implies S_{20} = 20 \cdot \dfrac{3 + 41}{2} = 440$.
+</div>
+</details>
+:::
+

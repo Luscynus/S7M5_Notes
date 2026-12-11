@@ -1,0 +1,9 @@
+# Bivariate Statistics
+
+{{< include sections/s1_ScatterCorrelation.qmd >}}
+
+{{< include sections/s2_LeastSquaresRegression.qmd >}}
+
+{{< include sections/s3_NonLinearModelsOutliers.qmd >}}
+
+{{< include sections/s4_RegressionForecasting.qmd >}}

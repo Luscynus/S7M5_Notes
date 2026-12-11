@@ -1,0 +1,7 @@
+# 3D Vectors
+
+{{< include sections/s1_3DCoordinatesDotProduct.qmd >}}
+
+{{< include sections/s2_VectorCrossProduct.qmd >}}
+
+{{< include sections/s3_ScalarTripleProduct.qmd >}}

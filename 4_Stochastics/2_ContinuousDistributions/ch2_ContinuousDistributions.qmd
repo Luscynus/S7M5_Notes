@@ -1,0 +1,9 @@
+# Continuous Distributions
+
+{{< include sections/s1_ContinuousPDF.qmd >}}
+
+{{< include sections/s2_CDFExpectationVariance.qmd >}}
+
+{{< include sections/s3_NormalDistribution.qmd >}}
+
+{{< include sections/s4_StandardisationModelling.qmd >}}

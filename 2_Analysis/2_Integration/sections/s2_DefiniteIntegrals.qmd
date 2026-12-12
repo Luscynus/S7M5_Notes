@@ -1,0 +1,404 @@
+## 2. Definite Integrals & Fundamental Theorem {#sec-analysis-definite-integrals}
+
+In Section 1, we found indefinite integrals $\int f(x)\,dx = F(x) + C$ as families of functions. When we evaluate an integral between two fixed endpoints $a$ and $b$, the result is a **single real number** rather than a family of functions—measuring net accumulated change and signed area under a curve.
+
+In this section, we connect the geometric idea of approximating area with rectangles (**Riemann sums**) to antiderivatives through the **Fundamental Theorem of Calculus**, and master the algebraic properties of definite integrals.
+
+---
+
+### Riemann Sums & The Fundamental Theorem of Calculus
+
+Suppose $f$ is continuous and positive on a closed interval $[a, b]$. If we divide $[a, b]$ into $n$ subintervals of equal width $\Delta x = \dfrac{b - a}{n}$ and build a rectangle of height $f(x_k)$ on each subinterval, the total area of the $n$ rectangles approximates the exact area under $\mathcal{C}_f$:
+
+$$R_n = \sum_{k=1}^{n} f(x_k)\,\Delta x$$
+As $n \to +\infty$, the rectangle width $\Delta x \to 0$, and $R_n$ converges to the **definite integral** $\int_a^b f(x)\,dx$.
+
+::: {.block-definition}
+**Definite Integral & Signed Area:**
+
+Let $f$ be a continuous function on $[a, b]$:
+
+1. The **definite integral** of $f$ from $a$ to $b$, denoted $\displaystyle \int_a^b f(x)\,dx$, is the limit of Riemann sums as the number of subintervals $n \to +\infty$. Here $a$ is the **lower limit** and $b$ is the **upper limit**.
+2. **Geometric Meaning (Signed Area):**
+
+   - Wherever $f(x) \geq 0$ on $[a, b]$, the integral contributes **positively** ($+$ Area).
+   - Wherever $f(x) \leq 0$ on $[a, b]$, the integral contributes **negatively** ($-$ Area).
+   Thus, $\int_a^b f(x)\,dx = (\text{Area above } x\text{-axis}) - (\text{Area below } x\text{-axis})$.
+:::
+
+Computing limits of Riemann sums by hand would be tedious—thankfully, Newton and Leibniz proved that definite integrals can be evaluated in two lines using *any* antiderivative $F$ of $f$.
+
+::: {.block-theorem}
+**Fundamental Theorem of Calculus (Newton–Leibniz Formula):**
+
+If $f$ is continuous on $[a, b]$ and $F$ is **any** antiderivative of $f$ on $[a, b]$ (so $F'(x) = f(x)$), then:
+$$\int_a^b f(x)\,dx = \Bigl[F(x)\Bigr]_a^b = F(b) - F(a)$$
+
+*(Notice why the constant $+C$ disappears: $\bigl(F(b) + C\bigr) - \bigl(F(a) + C\bigr) = F(b) - F(a)$.)*
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Riemann Sum Explorer: Approximating ∫<sub>0</sub><sup>4</sup> (0.25x<sup>2</sup> + 1) dx</div>
+  <svg id="riemann-svg" viewBox="0 0 480 260" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="60" y1="40" x2="420" y2="40"/><line x1="60" y1="85" x2="420" y2="85"/>
+      <line x1="60" y1="130" x2="420" y2="130"/><line x1="60" y1="175" x2="420" y2="175"/>
+    </g>
+
+    <!-- Axes: Origin at (60, 220), x-scale: 90px = 1 unit (0 to 4 -> 360px), y-scale: 36px = 1 unit (0 to 5 -> 180px) -->
+    <line x1="45" y1="220" x2="435" y2="220" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="60" y1="240" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="424" y="236" fill="#94a3b8" font-size="11">x</text>
+    <text x="42" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- X ticks (0 to 4) -->
+    <text x="56" y="236" fill="#64748b" font-size="10">0</text>
+    <text x="147" y="236" fill="#64748b" font-size="10">1</text>
+    <text x="237" y="236" fill="#64748b" font-size="10">2</text>
+    <text x="327" y="236" fill="#64748b" font-size="10">3</text>
+    <text x="417" y="236" fill="#64748b" font-size="10">4</text>
+
+    <!-- Y ticks (1 to 5) -->
+    <text x="42" y="188" fill="#64748b" font-size="10">1</text>
+    <text x="42" y="152" fill="#64748b" font-size="10">2</text>
+    <text x="42" y="116" fill="#64748b" font-size="10">3</text>
+    <text x="42" y="80" fill="#64748b" font-size="10">4</text>
+    <text x="42" y="44" fill="#64748b" font-size="10">5</text>
+
+    <!-- Dynamic Rectangles -->
+    <g id="riemann-rects"></g>
+
+    <!-- Exact Curve f(x) = 0.25x^2 + 1: (0,1)->(60,184), (2,2)->(240,148), (4,5)->(420,40) -->
+    <!-- Quadratic Bezier control point at x=2: y_ctrl = 2*148 - 0.5*(184+40) = 296 - 112 = 184 -> (240, 184) -->
+    <path d="M 60 184 Q 240 184 420 40" fill="none" stroke="#06b6d4" stroke-width="2.6"/>
+  </svg>
+
+  <div style="max-width:440px; margin:12px auto 0; color:#e2e8f0; font-size:0.9rem;">
+    <label for="n-riemann-slider">Number of rectangles <em>n</em>: <strong id="n-riemann-val" style="color:#10b981;">4</strong></label>
+    <input id="n-riemann-slider" type="range" min="2" max="24" step="1" value="4" style="width:100%;">
+  </div>
+  <div id="riemann-readout" style="max-width:440px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#e2e8f0; font-size:0.88rem;">
+    Left Riemann Sum <em>L</em><sub>4</sub> = <strong>7.50</strong> &nbsp;|&nbsp; Exact Integral = <strong>9.33</strong> (28/3)
+  </div>
+</div>
+
+<script>
+(function() {
+  const nSl = document.getElementById('n-riemann-slider');
+  const nVal = document.getElementById('n-riemann-val');
+  const rectsGrp = document.getElementById('riemann-rects');
+  const readout = document.getElementById('riemann-readout');
+
+  function update() {
+    const n = parseInt(nSl.value, 10);
+    nVal.textContent = n;
+
+    const svgNS = 'http://www.' + 'w3.org' + '/2000/svg';
+    const x0 = 60, y0 = 220, xScale = 90, yScale = 36;
+    const dx = 4 / n;
+
+    rectsGrp.innerHTML = '';
+    let leftSum = 0;
+
+    for (let k = 0; k < n; k++) {
+      const xk = k * dx;
+      const hVal = 0.25 * xk * xk + 1;
+      leftSum += hVal * dx;
+
+      const rx = x0 + xk * xScale;
+      const rw = dx * xScale;
+      const rh = hVal * yScale;
+      const ry = y0 - rh;
+
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', rx.toFixed(1));
+      rect.setAttribute('y', ry.toFixed(1));
+      rect.setAttribute('width', rw.toFixed(1));
+      rect.setAttribute('height', rh.toFixed(1));
+      rect.setAttribute('fill', 'rgba(16, 185, 129, 0.28)');
+      rect.setAttribute('stroke', '#10b981');
+      rect.setAttribute('stroke-width', n <= 12 ? '1.2' : '0.7');
+      rectsGrp.appendChild(rect);
+    }
+
+    readout.innerHTML = `Left Riemann Sum <em>L</em><sub>${n}</sub> = <strong>${leftSum.toFixed(2)}</strong> &nbsp;|&nbsp; Exact Integral = <strong>9.33</strong> (28/3)`;
+  }
+  nSl.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 1: Evaluating a Definite Integral via the Fundamental Theorem**
+
+Evaluate the definite integral $\displaystyle \int_1^4 \left(3x^2 - \frac{4}{\sqrt{x}} + 2\right)dx$ exactly.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Rewrite radicals in power form and find an antiderivative $F(x)$:**
+Using $\dfrac{4}{\sqrt{x}} = 4x^{-1/2}$:
+
+$$F(x) = \int \left(3x^2 - 4x^{-1/2} + 2\right)dx = x^3 - 4 \cdot \frac{x^{1/2}}{1/2} + 2x = x^3 - 8\sqrt{x} + 2x$$
+
+**Step 2: Apply the Newton–Leibniz formula $\Bigl[F(x)\Bigr]_1^4 = F(4) - F(1)$:**
+
+$$\int_1^4 \left(3x^2 - \frac{4}{\sqrt{x}} + 2\right)dx = \Bigl[x^3 - 8\sqrt{x} + 2x\Bigr]_1^4$$
+
+- At $x = 4$: $F(4) = 4^3 - 8\sqrt{4} + 2(4) = 64 - 16 + 8 = 56$
+- At $x = 1$: $F(1) = 1^3 - 8\sqrt{1} + 2(1) = 1 - 8 + 2 = -5$
+
+**Step 3: Subtract carefully (watch double negatives):**
+$$F(4) - F(1) = 56 - (-5) = \mathbf{61}$$
+:::
+:::
+---
+
+### Properties of Definite Integrals & Mean Value
+
+Because definite integrals represent signed accumulated area, they obey intuitive geometric rules for splitting intervals, reversing bounds, and comparing functions.
+
+::: {.block-theorem}
+**Algebraic & Order Properties of Definite Integrals:**
+
+Let $f$ and $g$ be continuous functions on an interval containing $a$, $b$, and $c$, and let $k \in \mathbb{R}$:
+
+1. **Zero-Width Interval & Reversing Limits:**
+   $$\int_a^a f(x)\,dx = 0 \qquad \text{and} \qquad \int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$$
+
+2. **Linearity:**
+   $$\int_a^b \bigl[f(x) + g(x)\bigr]\,dx = \int_a^b f(x)\,dx + \int_a^b g(x)\,dx \qquad \text{and} \qquad \int_a^b k f(x)\,dx = k \int_a^b f(x)\,dx$$
+
+3. **Chasles' Relation (Additivity of Intervals):** For any $c \in \mathbb{R}$:
+   $$\int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx$$
+
+4. **Positivity & Comparison (assuming $a \leq b$):**
+   - If $f(x) \geq 0$ on $[a, b]$, then $\displaystyle \int_a^b f(x)\,dx \geq 0$.
+   - If $f(x) \leq g(x)$ on $[a, b]$, then $\displaystyle \int_a^b f(x)\,dx \leq \int_a^b g(x)\,dx$.
+
+5. **Symmetry on $[-a, a]$:**
+   - If $f$ is **even** ($f(-x) = f(x)$), then $\displaystyle \int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx$.
+   - If $f$ is **odd** ($f(-x) = -f(x)$), then $\displaystyle \int_{-a}^{a} f(x)\,dx = 0$.
+:::
+
+::: {.block-definition}
+**Mean Value of a Function on $[a, b]$:**
+
+For a continuous function $f$ on $[a, b]$ ($a < b$), the **mean (average) value** of $f$ on $[a, b]$ is:
+
+$$\mu = \frac{1}{b - a} \int_a^b f(x)\,dx$$
+Geometrically, $\mu$ is the height of the rectangle with base $(b - a)$ that has the exact same signed area as $\mathcal{C}_f$ over $[a, b]$.
+:::
+
+::: {.block-attention}
+**Signed Integral vs. Absolute Value Integral ($\int_a^b |f(x)|\,dx$):**
+
+- A definite integral $\int_a^b f(x)\,dx$ can be **negative** or **zero** even when $f$ is not zero (for instance, $\int_0^{2\pi} \sin x\,dx = 0$ because the positive and negative arches cancel out).
+- To integrate an absolute value $\int_a^b |f(x)|\,dx$, you **must** find where $f(x) = 0$, split the integral at those roots using Chasles' relation, and remove the absolute value bars with the appropriate $+$ or $-$ sign on each subinterval!
+:::
+
+::: {.block-example}
+**Example 2: Splitting an Integral with Chasles' Relation**
+
+Evaluate the definite integral $\displaystyle \int_0^3 |2x - 2|\,dx$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Determine where $2x - 2$ changes sign on $[0, 3]$:**
+Solve $2x - 2 = 0 \iff x = 1$:
+
+- On $[0, 1]$, $2x - 2 \leq 0$, so $|2x - 2| = -(2x - 2) = -2x + 2$.
+- On $[1, 3]$, $2x - 2 \geq 0$, so $|2x - 2| = 2x - 2$.
+
+**Step 2: Split the integral at $x = 1$ using Chasles' relation:**
+$$\int_0^3 |2x - 2|\,dx = \int_0^1 (-2x + 2)\,dx + \int_1^3 (2x - 2)\,dx$$
+
+**Step 3: Evaluate each definite integral separately and add:**
+
+$$\int_0^1 (-2x + 2)\,dx = \Bigl[-x^2 + 2x\Bigr]_0^1 = (-1 + 2) - 0 = 1$$
+$$\int_1^3 (2x - 2)\,dx = \Bigl[x^2 - 2x\Bigr]_1^3 = (9 - 6) - (1 - 2) = 3 - (-1) = 4$$
+Adding the two results gives:
+$$\int_0^3 |2x - 2|\,dx = 1 + 4 = \mathbf{5}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Computing the Mean Value of a Function**
+
+Find the exact mean value $\mu$ of the function $f(x) = 6\sin(2x)$ on the interval $\left[0,\, \dfrac{\pi}{2}\right]$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the mean value formula on $[a, b] = \left[0,\, \dfrac{\pi}{2}\right]$:**
+Here $b - a = \dfrac{\pi}{2} - 0 = \dfrac{\pi}{2}$, so $\dfrac{1}{b - a} = \dfrac{2}{\pi}$:
+$$\mu = \frac{2}{\pi} \int_0^{\pi/2} 6\sin(2x)\,dx$$
+
+**Step 2: Find an antiderivative of $6\sin(2x)$ and apply Newton–Leibniz:**
+Since $\int \sin(2x)\,dx = -\dfrac{1}{2}\cos(2x)$, an antiderivative is $F(x) = 6 \cdot \left(-\dfrac{1}{2}\cos(2x)\right) = -3\cos(2x)$:
+$$\int_0^{\pi/2} 6\sin(2x)\,dx = \Bigl[-3\cos(2x)\Bigr]_0^{\pi/2} = -3\cos(\pi) - \bigl(-3\cos(0)\bigr) = -3(-1) + 3(1) = 6$$
+
+**Step 3: Multiply by $\dfrac{1}{b - a} = \dfrac{2}{\pi}$:**
+$$\mu = \frac{2}{\pi} \cdot 6 = \mathbf{\frac{12}{\pi}}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Definite Integrals**
+
+Compute the exact value of each definite integral using the Fundamental Theorem of Calculus:
+
+::: {.grid-2}
+1. $\displaystyle \int_0^3 (3x^2 - 4x + 1)\,dx$
+2. $\displaystyle \int_1^e \left(2x + \frac{3}{x}\right)dx$
+3. $\displaystyle \int_0^{\ln 2} 4e^{2x}\,dx$
+4. $\displaystyle \int_0^{\pi/3} \bigl(2\cos x - \sin(3x)\bigr)\,dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2}
+1. $12$
+2. $e^2 + 2$
+3. $6$
+4. $\sqrt{3} - \dfrac{2}{3}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Chasles' Relation, Symmetry & Absolute Values**
+
+Evaluate each definite integral using interval splitting or even/odd symmetry:
+
+::: {.grid-2}
+1. $\displaystyle \int_{-2}^2 (x^5 - 4x^3 + 3x^2)\,dx$
+2. $\displaystyle \int_0^4 |x - 3|\,dx$
+3. $\displaystyle \int_{-\pi}^{\pi} (x^3\cos x + 2)\,dx$
+4. $\displaystyle \int_1^4 \left|1 - \frac{2}{x}\right|dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2}
+1. $16$ *(odd terms vanish; $2\int_0^2 3x^2\,dx = 2[x^3]_0^2 = 16$)*
+2. $\dfrac{9}{2} + \dfrac{1}{2} = 5$
+3. $4\pi$ *($x^3\cos x$ is odd on $[-\pi, \pi]$)*
+4. $(1 - 2\ln 2) + (2 - 2\ln 2) = 3 - 4\ln 2$ *(splits at $x = 2$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Mean Value & Unknown Upper Limit**
+
+a. Find the exact mean value $\mu$ of $f(x) = \dfrac{4}{x^2}$ on the interval $[1, 4]$.
+b. Find the positive real number $b > 0$ such that $\displaystyle \int_0^b (2x - 3)\,dx = 4$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\mu = \dfrac{1}{4 - 1}\left[-\dfrac{4}{x}\right]_1^4 = \dfrac{1}{3}(-1 + 4) = 1$.
+b. $\Bigl[x^2 - 3x\Bigr]_0^b = b^2 - 3b = 4 \implies b^2 - 3b - 4 = 0 \implies (b - 4)(b + 1) = 0$. Since $b > 0$, $b = 4$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Integral Bounds & Inequalities**
+
+Consider the integral $I_n = \displaystyle \int_0^1 x^n e^{-x}\,dx$ for every integer $n \geq 1$:
+
+a. Show that for all $x \in [0, 1]$, $0 \leq x^n e^{-x} \leq x^n$.
+b. Using the comparison property of definite integrals, deduce that $0 \leq I_n \leq \dfrac{1}{n + 1}$ for all $n \geq 1$.
+c. Conclude $\lim_{n \to +\infty} I_n$ using the Squeeze Theorem.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. On $[0, 1]$, $x \geq 0 \implies x^n \geq 0$ and $-x \leq 0 \implies 0 < e^{-x} \leq e^0 = 1$. Multiplying by $x^n \geq 0$ gives $0 \leq x^n e^{-x} \leq x^n$.
+b. Integrating across $[0, 1]$ yields $\int_0^1 0\,dx \leq I_n \leq \int_0^1 x^n\,dx = \left[\dfrac{x^{n+1}}{n+1}\right]_0^1 = \dfrac{1}{n+1}$.
+c. Since $\lim_{n \to +\infty} \dfrac{1}{n + 1} = 0$, the Squeeze Theorem forces $\lim_{n \to +\infty} I_n = 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Signed Area vs. Total Area from a Graph**
+
+The graph below shows a continuous function $f$ on $[0, 7]$ whose curve forms three geometric regions with the $x$-axis of areas $A_1 = 6$, $A_2 = 2$, and $A_3 = 5$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 480 240" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Axes: x=0 at 55, y=0 at 120 -->
+  <line x1="40" y1="120" x2="445" y2="120" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="55" y1="220" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="434" y="136" fill="#94a3b8" font-size="11">x</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Shaded Region A1: x in [0, 3] -> px in [55, 215] (above axis) -->
+  <path d="M 55 120 C 95 30, 175 30, 215 120 Z" fill="rgba(16, 185, 129, 0.25)"/>
+  <text x="122" y="88" fill="#10b981" font-size="12" font-weight="bold">A₁ = 6</text>
+
+  <!-- Shaded Region A2: x in [3, 5] -> px in [215, 315] (below axis) -->
+  <path d="M 215 120 C 240 175, 290 175, 315 120 Z" fill="rgba(245, 158, 11, 0.25)"/>
+  <text x="252" y="150" fill="#f59e0b" font-size="12" font-weight="bold">A₂ = 2</text>
+
+  <!-- Shaded Region A3: x in [5, 7] -> px in [315, 420] (above axis) -->
+  <path d="M 315 120 C 345 45, 390 45, 420 120 Z" fill="rgba(16, 185, 129, 0.25)"/>
+  <text x="355" y="92" fill="#10b981" font-size="12" font-weight="bold">A₃ = 5</text>
+
+  <!-- Continuous curve f(x) -->
+  <path d="M 55 120 C 95 30, 175 30, 215 120 C 240 175, 290 175, 315 120 C 345 45, 390 45, 420 120" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+
+  <!-- X-axis root labels -->
+  <text x="51" y="135" fill="#94a3b8" font-size="10">0</text>
+  <text x="211" y="135" fill="#94a3b8" font-size="10">3</text>
+  <text x="311" y="135" fill="#94a3b8" font-size="10">5</text>
+  <text x="416" y="135" fill="#94a3b8" font-size="10">7</text>
+</svg>
+</div>
+```
+
+Using the given geometric areas $A_1 = 6$, $A_2 = 2$, and $A_3 = 5$, evaluate:
+
+::: {.grid-2}
+1. $\displaystyle \int_0^5 f(x)\,dx$
+2. $\displaystyle \int_0^7 f(x)\,dx$
+3. $\displaystyle \int_0^7 |f(x)|\,dx$
+4. The mean value $\mu$ of $f$ on $[0, 7]$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $A_1 - A_2 = 6 - 2 = 4$
+2. $A_1 - A_2 + A_3 = 6 - 2 + 5 = 9$
+3. $A_1 + A_2 + A_3 = 6 + 2 + 5 = 13$
+4. $\mu = \dfrac{1}{7 - 0}\displaystyle \int_0^7 f(x)\,dx = \dfrac{9}{7}$
+:::
+</details>
+:::

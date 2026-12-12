@@ -79,42 +79,26 @@ For example, $2\left(\cos\frac{\pi}{3} - i\sin\frac{\pi}{3}\right)$ is **not** i
 ```
 
 ::: {.block-example}
-**Example 1: Converting Between Cartesian and Trigonometric Forms**
+**Example 1: Converting from Cartesian to Trigonometric Form**
 
-Convert each complex number into the requested form:
-
-
-1. Write $z_1 = -\sqrt{3} + i$ in trigonometric form using its principal argument.
-2. Convert $z_2 = 4\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)$ into Cartesian form $a + bi$.
-
+Write $z = -\sqrt{3} + i$ in trigonometric form using its principal argument $\theta \in ]-\pi, \pi]$.
 
 ::: {.block-solution}
 **Solution Steps:**
 
-**1. For $z_1 = -\sqrt{3} + i$ (Cartesian $\to$ Trigonometric):**
+**Step 1: Compute the modulus $r = |z|$:**
+$$r = |z| = \sqrt{(-\sqrt{3})^2 + 1^2} = \sqrt{3 + 1} = \mathbf{2}$$
 
-**Step 1: Compute the modulus $r_1$:**
-$$r_1 = |z_1| = \sqrt{(-\sqrt{3})^2 + 1^2} = \sqrt{3 + 1} = \mathbf{2}$$
+**Step 2: Determine the principal argument $\theta \in ]-\pi, \pi]$:**
+Since $a = -\sqrt{3} < 0$ and $b = 1 > 0$, $z$ lies in **Quadrant II**:
+$$\cos\theta = -\frac{\sqrt{3}}{2} \qquad \text{and} \qquad \sin\theta = \frac{1}{2} \implies \theta = \frac{5\pi}{6}$$
 
-**Step 2: Determine the principal argument $\theta_1 \in ]-\pi, \pi]$:**
-Since $a = -\sqrt{3} < 0$ and $b = 1 > 0$, $z_1$ lies in **Quadrant II**:
-$$\cos\theta_1 = -\frac{\sqrt{3}}{2} \qquad \text{and} \qquad \sin\theta_1 = \frac{1}{2} \implies \theta_1 = \frac{5\pi}{6}$$
-
-**Step 3: Write the trigonometric form $r_1(\cos\theta_1 + i\sin\theta_1)$:**
-$$z_1 = \mathbf{2\left(\cos\frac{5\pi}{6} + i\sin\frac{5\pi}{6}\right)}$$
-
----
-
-**2. For $z_2 = 4\left(\cos\frac{2\pi}{3} + i\sin\frac{2\pi}{3}\right)$ (Trigonometric $\to$ Cartesian):**
-
-**Step 1: Evaluate $\cos\theta_2$ and $\sin\theta_2$ at $\theta_2 = \dfrac{2\pi}{3}$:**
-In Quadrant II:
-$$\cos\frac{2\pi}{3} = -\frac{1}{2} \qquad \text{and} \qquad \sin\frac{2\pi}{3} = \frac{\sqrt{3}}{2}$$
-
-**Step 2: Distribute the modulus $r_2 = 4$:**
-$$z_2 = 4\left(-\frac{1}{2} + i\frac{\sqrt{3}}{2}\right) = \mathbf{-2 + 2i\sqrt{3}}$$
+**Step 3: Write the trigonometric form $r(\cos\theta + i\sin\theta)$:**
+$$z = \mathbf{2\left(\cos\frac{5\pi}{6} + i\sin\frac{5\pi}{6}\right)}$$
 :::
 :::
+
+
 ---
 
 ### Exponential Form and De Moivre's Theorem

@@ -83,6 +83,35 @@ $$
 $$
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/style.css">
 
@@ -204,6 +233,24 @@ $$
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -232,9 +279,2210 @@ $$
 
 </header>
 
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-analysis-indefinite-integrals" id="toc-sec-analysis-indefinite-integrals">1. Indefinite Integrals &amp; Antiderivatives</a></li>
+  <li><a href="#sec-analysis-definite-integrals" id="toc-sec-analysis-definite-integrals">2. Definite Integrals &amp; Fundamental Theorem</a></li>
+  <li><a href="#sec-analysis-substitution" id="toc-sec-analysis-substitution">3. Integration by Substitution</a></li>
+  <li><a href="#sec-analysis-integration-by-parts" id="toc-sec-analysis-integration-by-parts">4. Integration by Parts</a></li>
+  <li><a href="#sec-analysis-improper-integrals" id="toc-sec-analysis-improper-integrals">5. Improper Integrals on Unbounded Intervals</a></li>
+  <li><a href="#sec-analysis-areas-in-plane" id="toc-sec-analysis-areas-in-plane">6. Areas in the Plane</a></li>
+  <li><a href="#sec-analysis-volumes-of-revolution" id="toc-sec-analysis-volumes-of-revolution">7. Volumes of Solids of Revolution</a></li>
+  </ul>
+</nav>
+<section id="sec-analysis-indefinite-integrals" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-indefinite-integrals">1. Indefinite Integrals &amp; Antiderivatives</h2>
+<p>Throughout differential calculus, we started with a known function <span class="math inline">\(F(x)\)</span> and differentiated it to find its rate of change <span class="math inline">\(f(x) = F'(x)\)</span>. In science, economics, and geometry, we very often face the <strong>reverse problem</strong>: we know the rate of change <span class="math inline">\(f(x)\)</span>—such as velocity, marginal cost, or the slope of a curve—and want to recover the original function <span class="math inline">\(F(x)\)</span>.</p>
+<p>In this section, we define <strong>antiderivatives</strong> (also called <strong>primitives</strong>) and <strong>indefinite integrals</strong>, understand why an arbitrary constant <span class="math inline">\(+C\)</span> always appears, and learn how to verify any antiderivative by differentiating.</p>
+<hr>
+<section id="antiderivatives-the-constant-of-integration" class="level3">
+<h3 class="anchored" data-anchor-id="antiderivatives-the-constant-of-integration">Antiderivatives &amp; The Constant of Integration</h3>
+<p>Reversing differentiation leads directly to the concept of an antiderivative on a given interval <span class="math inline">\(I\)</span>.</p>
+<div class="block-definition">
+<p><strong>Antiderivative (Primitive) &amp; Indefinite Integral:</strong></p>
+<p>Let <span class="math inline">\(f\)</span> be a function defined on an interval <span class="math inline">\(I\)</span>:</p>
+<ol type="1">
+<li><p>A differentiable function <span class="math inline">\(F\)</span> is called an <strong>antiderivative</strong> (or <strong>primitive</strong>) of <span class="math inline">\(f\)</span> on <span class="math inline">\(I\)</span> if for every <span class="math inline">\(x \in I\)</span>: <span class="math display">\[F'(x) = f(x)\]</span></p></li>
+<li><p>Because adding any constant <span class="math inline">\(C \in \mathbb{R}\)</span> does not change the derivative—since <span class="math inline">\(\bigl(F(x) + C\bigr)' = F'(x) + 0 = f(x)\)</span>—the set of <strong>all</strong> antiderivatives of <span class="math inline">\(f\)</span> on <span class="math inline">\(I\)</span> is called the <strong>indefinite integral</strong> of <span class="math inline">\(f\)</span> and is denoted:</p>
+<p><span class="math display">\[\int f(x)\,dx = F(x) + C \qquad (C \in \mathbb{R})\]</span> Here <span class="math inline">\(\int\)</span> is the <strong>integral sign</strong>, <span class="math inline">\(f(x)\)</span> is the <strong>integrand</strong>, <span class="math inline">\(dx\)</span> identifies the <strong>variable of integration</strong>, and <span class="math inline">\(C\)</span> is the <strong>constant of integration</strong>.</p></li>
+</ol>
+</div>
+<p>Geometrically, changing the constant <span class="math inline">\(C\)</span> shifts the graph of <span class="math inline">\(y = F(x) + C\)</span> vertically without altering its slope at any <span class="math inline">\(x\)</span>-coordinate.</p>
+<div class="visual-wrapper">
+  <div class="visual-title">Family of Antiderivatives: F(x) = x² + C Share Identical Slopes f(x) = 2x</div>
+  <svg viewbox="0 0 480 260" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="60" y1="40" x2="420" y2="40"></line><line x1="60" y1="85" x2="420" y2="85"></line>
+      <line x1="60" y1="130" x2="420" y2="130"></line><line x1="60" y1="220" x2="420" y2="220"></line>
+      <line x1="120" y1="15" x2="120" y2="245"></line><line x1="180" y1="15" x2="180" y2="245"></line>
+      <line x1="300" y1="15" x2="300" y2="245"></line><line x1="360" y1="15" x2="360" y2="245"></line>
+    </g>
+
+    <!-- Axes: Origin at (240, 175), x-scale: 60px = 1 unit (-3 to 3), y-scale: 22.5px = 1 unit (-3 to 7) -->
+    <line x1="50" y1="175" x2="430" y2="175" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="240" y1="248" x2="240" y2="15" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="418" y="191" fill="#94a3b8" font-size="11">x</text>
+    <text x="248" y="25" fill="#94a3b8" font-size="11">y</text>
+    <text x="297" y="190" fill="#64748b" font-size="10">1</text>
+    <text x="357" y="190" fill="#64748b" font-size="10">2</text>
+
+    <!-- Parabola C = +2: vertex (0,2)->(240, 130), at x=+-2 -> y=6 -> (120/360, 40) -->
+    <path d="M 120 40 Q 240 220 360 40" fill="none" stroke="#a855f7" stroke-width="2.2"></path>
+    <text x="366" y="46" fill="#a855f7" font-size="11" font-weight="bold">C = +2</text>
+
+    <!-- Parabola C = 0: vertex (0,0)->(240, 175), at x=+-2 -> y=4 -> (120/360, 85) -->
+    <path d="M 120 85 Q 240 265 360 85" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+    <text x="366" y="90" fill="#06b6d4" font-size="11" font-weight="bold">C = 0</text>
+
+    <!-- Parabola C = -2: vertex (0,-2)->(240, 220), at x=+-2 -> y=2 -> (120/360, 130) -->
+    <path d="M 120 130 Q 240 310 360 130" fill="none" stroke="#10b981" stroke-width="2.2"></path>
+    <text x="366" y="135" fill="#10b981" font-size="11" font-weight="bold">C = −2</text>
+
+    <!-- Parallel tangent segments at x = 1 (px = 300), slope = 2 -->
+    <line x1="276" y1="125.5" x2="324" y2="89.5" stroke="#f59e0b" stroke-width="2"></line>
+    <circle cx="300" cy="107.5" r="3.5" fill="#f59e0b"></circle>
+
+    <line x1="276" y1="170.5" x2="324" y2="134.5" stroke="#f59e0b" stroke-width="2"></line>
+    <circle cx="300" cy="152.5" r="3.5" fill="#f59e0b"></circle>
+
+    <line x1="276" y1="215.5" x2="324" y2="179.5" stroke="#f59e0b" stroke-width="2"></line>
+    <circle cx="300" cy="197.5" r="3.5" fill="#f59e0b"></circle>
+
+    <text x="112" y="232" fill="#f59e0b" font-size="11" font-weight="bold">Parallel tangents at x = 1 (slope f(1) = 2)</text>
+  </svg>
+</div>
+<div class="block-theorem">
+<p><strong>Uniqueness &amp; Linearity of Antiderivatives:</strong></p>
+<ol type="1">
+<li><strong>Uniqueness up to a Constant:</strong> Two differentiable functions <span class="math inline">\(F_1\)</span> and <span class="math inline">\(F_2\)</span> have the same derivative on an interval <span class="math inline">\(I\)</span> if and only if they differ by a constant (<span class="math inline">\(F_2(x) - F_1(x) = C\)</span>). Specifying one initial condition <span class="math inline">\(F(x_0) = y_0\)</span> pins down <span class="math inline">\(C\)</span> uniquely.</li>
+<li><strong>Linearity of Integration:</strong> For any integrable functions <span class="math inline">\(f, g\)</span> and constants <span class="math inline">\(a, b \in \mathbb{R}\)</span>: <span class="math display">\[\int \bigl[a f(x) + b g(x)\bigr]\,dx = a \int f(x)\,dx + b \int g(x)\,dx\]</span></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Always Write <span class="math inline">\(+ C\)</span> and Verify by Differentiating!</strong></p>
+<ul>
+<li>Omitting <span class="math inline">\(+ C\)</span> in an indefinite integral loses points on every European Baccalaureate paper because <span class="math inline">\(\int f(x)\,dx\)</span> represents the entire family of primitives, not a single function.</li>
+<li><strong>Built-in self-check:</strong> Whenever you finish computing <span class="math inline">\(\int f(x)\,dx = F(x) + C\)</span>, mentally differentiate <span class="math inline">\(F(x)\)</span>—if <span class="math inline">\(F'(x)\)</span> does not match the original integrand <span class="math inline">\(f(x)\)</span> identically, check your coefficients or signs!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Verifying an Antiderivative by Differentiation</strong></p>
+<p>Show that the function <span class="math inline">\(F(x) = (2x - 1)e^{3x}\)</span> is an antiderivative of <span class="math inline">\(f(x) = (6x - 1)e^{3x}\)</span> on <span class="math inline">\(\mathbb{R}\)</span>, and deduce all antiderivatives of <span class="math inline">\(f\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Differentiate <span class="math inline">\(F(x) = (2x - 1)e^{3x}\)</span> using the product rule:</strong> Set <span class="math inline">\(u(x) = 2x - 1\)</span> (so <span class="math inline">\(u'(x) = 2\)</span>) and <span class="math inline">\(v(x) = e^{3x}\)</span> (so <span class="math inline">\(v'(x) = 3e^{3x}\)</span>): <span class="math display">\[F'(x) = u'(x)v(x) + u(x)v'(x) = 2e^{3x} + (2x - 1)\bigl(3e^{3x}\bigr)\]</span></p>
+<p><strong>Step 2: Factor out <span class="math inline">\(e^{3x}\)</span> and simplify:</strong> <span class="math display">\[F'(x) = e^{3x}\bigl[2 + 3(2x - 1)\bigr] = e^{3x}(2 + 6x - 3) = (6x - 1)e^{3x} = f(x)\]</span></p>
+<p><strong>Step 3: State the general indefinite integral:</strong> Since <span class="math inline">\(F'(x) = f(x)\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span>, <span class="math inline">\(F\)</span> is an antiderivative of <span class="math inline">\(f\)</span>, and all antiderivatives of <span class="math inline">\(f\)</span> are given by: <span class="math display">\[\int (6x - 1)e^{3x}\,dx = \mathbf{(2x - 1)e^{3x} + C} \qquad (C \in \mathbb{R})\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="table-of-basic-antiderivative-rules" class="level3">
+<h3 class="anchored" data-anchor-id="table-of-basic-antiderivative-rules">Table of Basic Antiderivative Rules</h3>
+<p>Every differentiation formula from Year 6 reads backward as an antiderivative rule. Before integrating powers, roots, or reciprocals, rewrite them in exponent form (<span class="math inline">\(x^n\)</span>) first.</p>
+<div class="block-theorem">
+<p><strong>Reference Table of Elementary Indefinite Integrals:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Function <span class="math inline">\(f(x)\)</span></strong></th>
+<th><strong>Indefinite Integral <span class="math inline">\(\int f(x)\,dx\)</span></strong></th>
+<th><strong>Valid Domain</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(k\)</span> (constant)</td>
+<td><span class="math inline">\(kx + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(x^n \quad (n \neq -1)\)</span></td>
+<td><span class="math inline">\(\dfrac{x^{n+1}}{n + 1} + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span> (or <span class="math inline">\(]0, +\infty[\)</span> for <span class="math inline">\(n \notin \mathbb{Z}\)</span>)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\dfrac{1}{x} = x^{-1}\)</span></td>
+<td><span class="math inline">\(\ln|x| + C\)</span></td>
+<td><span class="math inline">\(]-\infty, 0[\)</span> or <span class="math inline">\(]0, +\infty[\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(e^x\)</span></td>
+<td><span class="math inline">\(e^x + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(e^{kx} \quad (k \neq 0)\)</span></td>
+<td><span class="math inline">\(\dfrac{1}{k}e^{kx} + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\cos x\)</span></td>
+<td><span class="math inline">\(\sin x + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sin x\)</span></td>
+<td><span class="math inline">\(-\cos x + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\cos(kx) \quad (k \neq 0)\)</span></td>
+<td><span class="math inline">\(\dfrac{1}{k}\sin(kx) + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\sin(kx) \quad (k \neq 0)\)</span></td>
+<td><span class="math inline">\(-\dfrac{1}{k}\cos(kx) + C\)</span></td>
+<td><span class="math inline">\(\mathbb{R}\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\dfrac{1}{\cos^2 x} = 1 + \tan^2 x\)</span></td>
+<td><span class="math inline">\(\tan x + C\)</span></td>
+<td><span class="math inline">\(\left]-\dfrac{\pi}{2} + m\pi,\, \dfrac{\pi}{2} + m\pi\right[\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="block-attention">
+<p><strong>Common Integration Traps to Avoid:</strong></p>
+<ul>
+<li><strong>Absolute value in <span class="math inline">\(\ln|x|\)</span>:</strong> Because <span class="math inline">\(\frac{d}{dx}\bigl(\ln(-x)\bigr) = \frac{-1}{-x} = \frac{1}{x}\)</span> for <span class="math inline">\(x &lt; 0\)</span>, the antiderivative of <span class="math inline">\(\frac{1}{x}\)</span> is <span class="math inline">\(\ln|x| + C\)</span> (you may drop the absolute value bars only when the problem restricts <span class="math inline">\(x &gt; 0\)</span>).</li>
+<li><strong>Sign of <span class="math inline">\(\int \sin x\,dx\)</span>:</strong> Differentiating <span class="math inline">\(\cos x\)</span> gives <span class="math inline">\(-\sin x\)</span>, so integrating <span class="math inline">\(\sin x\)</span> requires a minus sign: <span class="math inline">\(\int \sin x\,dx = -\cos x + C\)</span>.</li>
+<li><strong>Never integrate products or quotients term-by-term:</strong> <span class="math inline">\(\int f(x)g(x)\,dx \neq \left(\int f(x)\,dx\right)\!\left(\int g(x)\,dx\right)\)</span>. Always expand products or split numerators over a single-term denominator first!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Integrating Powers, Roots, and Rational Sums</strong></p>
+<p>Find the indefinite integral <span class="math inline">\(\int \left(4x^3 - \frac{3}{x^2} + \sqrt{x} - \frac{5}{x}\right)dx\)</span> on <span class="math inline">\(]0, +\infty[\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Rewrite every term in power form <span class="math inline">\(x^n\)</span> (except <span class="math inline">\(\dfrac{1}{x}\)</span>):</strong> Using <span class="math inline">\(\dfrac{1}{x^2} = x^{-2}\)</span> and <span class="math inline">\(\sqrt{x} = x^{1/2}\)</span>: <span class="math display">\[\int \left(4x^3 - 3x^{-2} + x^{1/2} - \frac{5}{x}\right)dx\]</span></p>
+<p><strong>Step 2: Apply linearity and the power/logarithm rules term-by-term:</strong></p>
+<ul>
+<li><span class="math inline">\(\int 4x^3\,dx = 4 \cdot \dfrac{x^{3+1}}{3+1} = 4 \cdot \dfrac{x^4}{4} = x^4\)</span></li>
+<li><span class="math inline">\(\int (-3x^{-2})\,dx = -3 \cdot \dfrac{x^{-2+1}}{-2+1} = -3 \cdot \dfrac{x^{-1}}{-1} = 3x^{-1} = \dfrac{3}{x}\)</span></li>
+<li><span class="math inline">\(\int x^{1/2}\,dx = \dfrac{x^{1/2 + 1}}{1/2 + 1} = \dfrac{x^{3/2}}{3/2} = \dfrac{2}{3}x^{3/2} = \dfrac{2}{3}x\sqrt{x}\)</span></li>
+<li><span class="math inline">\(\int \left(-\dfrac{5}{x}\right)dx = -5\ln|x| = -5\ln x\)</span> <em>(since <span class="math inline">\(x &gt; 0\)</span> on <span class="math inline">\(]0, +\infty[\)</span>)</em></li>
+</ul>
+<p><strong>Step 3: Combine all terms and add the constant of integration <span class="math inline">\(+ C\)</span>:</strong> <span class="math display">\[\int \left(4x^3 - \frac{3}{x^2} + \sqrt{x} - \frac{5}{x}\right)dx = \mathbf{x^4 + \frac{3}{x} + \frac{2}{3}x\sqrt{x} - 5\ln x + C}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Finding a Particular Antiderivative Using an Initial Condition</strong></p>
+<p>Find the unique antiderivative <span class="math inline">\(F(x)\)</span> of <span class="math inline">\(f(x) = 3e^{2x} - 4\sin(2x)\)</span> on <span class="math inline">\(\mathbb{R}\)</span> that satisfies <span class="math inline">\(F(0) = 5\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the general antiderivative <span class="math inline">\(F(x) = \int \bigl(3e^{2x} - 4\sin(2x)\bigr)\,dx\)</span>:</strong> Using <span class="math inline">\(\int e^{kx}\,dx = \dfrac{1}{k}e^{kx}\)</span> and <span class="math inline">\(\int \sin(kx)\,dx = -\dfrac{1}{k}\cos(kx)\)</span> with <span class="math inline">\(k = 2\)</span>: <span class="math display">\[F(x) = 3 \cdot \frac{1}{2}e^{2x} - 4 \cdot \left(-\frac{1}{2}\cos(2x)\right) + C = \frac{3}{2}e^{2x} + 2\cos(2x) + C\]</span></p>
+<p><strong>Step 2: Use the initial condition <span class="math inline">\(F(0) = 5\)</span> to solve for <span class="math inline">\(C\)</span>:</strong> Substitute <span class="math inline">\(x = 0\)</span> into <span class="math inline">\(F(x)\)</span>: <span class="math display">\[F(0) = \frac{3}{2}e^0 + 2\cos(0) + C = \frac{3}{2}(1) + 2(1) + C = \frac{7}{2} + C\]</span> Setting <span class="math inline">\(\dfrac{7}{2} + C = 5\)</span> gives: <span class="math display">\[C = 5 - \frac{7}{2} = \frac{3}{2}\]</span></p>
+<p><strong>Step 3: Write the unique particular antiderivative <span class="math inline">\(F(x)\)</span>:</strong> <span class="math display">\[F(x) = \mathbf{\frac{3}{2}e^{2x} + 2\cos(2x) + \frac{3}{2}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Elementary Power, Exponential &amp; Trigonometric Integrals</strong></p>
+<p>Find the general indefinite integral of each function (state <span class="math inline">\(+ C\)</span>):</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\int (6x^2 - 4x + 7)\,dx\)</span></li>
+<li><span class="math inline">\(\int \left(\frac{2}{x^3} - \frac{3}{\sqrt{x}}\right)dx \quad (x &gt; 0)\)</span></li>
+<li><span class="math inline">\(\int \bigl(5e^{-x} + 3\cos(3x)\bigr)\,dx\)</span></li>
+<li><span class="math inline">\(\int \left(\frac{4}{x} - 2\sin(4x)\right)dx \quad (x &lt; 0)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(2x^3 - 2x^2 + 7x + C\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{x^2} - 6\sqrt{x} + C\)</span></li>
+<li><span class="math inline">\(-5e^{-x} + \sin(3x) + C\)</span></li>
+<li><span class="math inline">\(4\ln(-x) + \dfrac{1}{2}\cos(4x) + C\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Algebraic Simplification Before Integrating</strong></p>
+<p>Expand or split each expression first, then find its indefinite integral on <span class="math inline">\(]0, +\infty[\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\int (2x - 3)^2\,dx\)</span></li>
+<li><span class="math inline">\(\int \dfrac{x^3 - 4x + 5}{x^2}\,dx\)</span></li>
+<li><span class="math inline">\(\int \sqrt{x}\,(x^2 - 1)\,dx\)</span></li>
+<li><span class="math inline">\(\int \dfrac{(x + 1)^2}{\sqrt{x}}\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{4}{3}x^3 - 6x^2 + 9x + C\)</span></li>
+<li><span class="math inline">\(\dfrac{1}{2}x^2 - 4\ln x - \dfrac{5}{x} + C\)</span></li>
+<li><span class="math inline">\(\dfrac{2}{7}x^{7/2} - \dfrac{2}{3}x^{3/2} + C\)</span></li>
+<li><span class="math inline">\(\dfrac{2}{5}x^{5/2} + \dfrac{4}{3}x^{3/2} + 2x^{1/2} + C\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Particular Antiderivatives &amp; Initial Value Problems</strong></p>
+<p>Find the unique function <span class="math inline">\(F(x)\)</span> satisfying both conditions:</p>
+<ol type="a">
+<li><span class="math inline">\(F'(x) = 3x^2 - \dfrac{2}{x^2}\)</span> on <span class="math inline">\(]0, +\infty[\)</span> and <span class="math inline">\(F(1) = 4\)</span>.</li>
+<li><span class="math inline">\(F'(x) = 4e^{2x} - \cos x\)</span> on <span class="math inline">\(\mathbb{R}\)</span> and <span class="math inline">\(F(0) = 3\)</span>.</li>
+<li>A particle moves along a straight line with velocity <span class="math inline">\(v(t) = 6t - 2\sin(2t)\)</span> (in <span class="math inline">\(\text{m/s}\)</span>). Find its position function <span class="math inline">\(s(t)\)</span> given that <span class="math inline">\(s(0) = 5\,\text{m}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<ol type="a">
+<li><span class="math inline">\(F(x) = x^3 + \dfrac{2}{x} + C\)</span>; <span class="math inline">\(F(1) = 1 + 2 + C = 4 \implies C = 1\)</span>, so <span class="math inline">\(F(x) = x^3 + \dfrac{2}{x} + 1\)</span>.</li>
+<li><span class="math inline">\(F(x) = 2e^{2x} - \sin x + C\)</span>; <span class="math inline">\(F(0) = 2 - 0 + C = 3 \implies C = 1\)</span>, so <span class="math inline">\(F(x) = 2e^{2x} - \sin x + 1\)</span>.</li>
+<li><span class="math inline">\(s(t) = 3t^2 + \cos(2t) + C\)</span>; <span class="math inline">\(s(0) = 0 + 1 + C = 5 \implies C = 4\)</span>, so <span class="math inline">\(s(t) = 3t^2 + \cos(2t) + 4\)</span>.</li>
+</ol>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Undetermined Coefficients for <span class="math inline">\(P(x)e^{kx}\)</span></strong></p>
+<p>Consider the function <span class="math inline">\(f(x) = (4x + 5)e^{-2x}\)</span> defined on <span class="math inline">\(\mathbb{R}\)</span>:</p>
+<ol type="a">
+<li>Let <span class="math inline">\(F(x) = (ax + b)e^{-2x}\)</span> where <span class="math inline">\(a, b \in \mathbb{R}\)</span>. Compute <span class="math inline">\(F'(x)\)</span> in terms of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>.</li>
+<li>By equating <span class="math inline">\(F'(x)\)</span> with <span class="math inline">\(f(x)\)</span>, find the exact values of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> so that <span class="math inline">\(F\)</span> is an antiderivative of <span class="math inline">\(f\)</span>.</li>
+<li>Deduce the unique antiderivative of <span class="math inline">\(f\)</span> whose graph passes through the point <span class="math inline">\((0, 1)\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<ol type="a">
+<li><span class="math inline">\(F'(x) = ae^{-2x} - 2(ax + b)e^{-2x} = \bigl(-2ax + (a - 2b)\bigr)e^{-2x}\)</span>.</li>
+<li>Matching coefficients with <span class="math inline">\((4x + 5)e^{-2x}\)</span> gives <span class="math inline">\(-2a = 4 \implies a = -2\)</span>, and <span class="math inline">\(-2 - 2b = 5 \implies b = -\dfrac{7}{2}\)</span>. Thus, <span class="math inline">\(F(x) = \left(-2x - \dfrac{7}{2}\right)e^{-2x}\)</span>.</li>
+<li>Setting <span class="math inline">\(F(0) + C = 1\)</span> gives <span class="math inline">\(-\dfrac{7}{2} + C = 1 \implies C = \dfrac{9}{2}\)</span>, so <span class="math inline">\(F_1(x) = \left(-2x - \dfrac{7}{2}\right)e^{-2x} + \dfrac{9}{2}\)</span>.</li>
+</ol>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Identifying a Particular Antiderivative from a Graph</strong></p>
+<p>The diagram below displays three antiderivatives <span class="math inline">\(F_1, F_2, F_3\)</span> of the function <span class="math inline">\(f(x) = 3x^2 - 3\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 270" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 75px = 1 unit, y: 22px = 1 unit, origin at (230, 145)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="60" y1="35" x2="400" y2="35"></line><line x1="60" y1="79" x2="400" y2="79"></line>
+    <line x1="60" y1="101" x2="400" y2="101"></line><line x1="60" y1="189" x2="400" y2="189"></line>
+    <line x1="60" y1="233" x2="400" y2="233"></line>
+    <line x1="80" y1="15" x2="80" y2="255"></line><line x1="155" y1="15" x2="155" y2="255"></line>
+    <line x1="305" y1="15" x2="305" y2="255"></line><line x1="380" y1="15" x2="380" y2="255"></line>
+  </g>
+
+  <!-- Axes: Origin (230, 145) -->
+  <line x1="50" y1="145" x2="415" y2="145" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="230" y1="260" x2="230" y2="15" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="404" y="160" fill="#94a3b8" font-size="11">x</text>
+  <text x="238" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="148" y="160" fill="#64748b" font-size="10">−1</text>
+  <text x="302" y="160" fill="#64748b" font-size="10">1</text>
+  <text x="216" y="105" fill="#64748b" font-size="10">2</text>
+  <text x="210" y="193" fill="#64748b" font-size="10">−2</text>
+
+  <!-- F1(x) = x^3 - 3x + 3: (-1,5)->(155,35), (0,3)->(230,79), (1,1)->(305,123), (1.7, 2.81)->(357.5, 83) -->
+  <path d="M 95 162 C 122 50, 142 35, 155 35 C 185 35, 275 123, 305 123 C 322 123, 344 92, 368 25" fill="none" stroke="#a855f7" stroke-width="2.2"></path>
+  <text x="372" y="34" fill="#a855f7" font-size="11" font-weight="bold">F₁</text>
+
+  <!-- F2(x) = x^3 - 3x + 1: (-1,3)->(155,79), (0,1)->(230,123), (1,-1)->(305,167), (1.8, 0.43)->(365, 135) -->
+  <path d="M 95 206 C 122 94, 142 79, 155 79 C 185 79, 275 167, 305 167 C 322 167, 348 130, 376 52" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+  <text x="380" y="60" fill="#06b6d4" font-size="11" font-weight="bold">F₂</text>
+
+  <!-- F3(x) = x^3 - 3x - 2: (-1,0)->(155,145), (0,-2)->(230,189), (1,-4)->(305,233), (1.9, -0.84)->(372.5, 163) -->
+  <path d="M 102 252 C 126 156, 142 145, 155 145 C 185 145, 275 233, 305 233 C 324 233, 355 186, 386 96" fill="none" stroke="#10b981" stroke-width="2.2"></path>
+  <text x="390" y="104" fill="#10b981" font-size="11" font-weight="bold">F₃</text>
+
+  <!-- Highlighted points: (0, 3) on F1, (0, 1) on F2, (0, -2) on F3 -->
+  <circle cx="230" cy="79" r="4" fill="#a855f7"></circle>
+  <circle cx="230" cy="123" r="4" fill="#06b6d4"></circle>
+  <circle cx="230" cy="189" r="4" fill="#10b981"></circle>
+</svg>
+</div>
+<ol type="a">
+<li>Find the general antiderivative <span class="math inline">\(F(x) = \int (3x^2 - 3)\,dx\)</span>.</li>
+<li>Read the <span class="math inline">\(y\)</span>-intercept of each curve <span class="math inline">\(F_1\)</span>, <span class="math inline">\(F_2\)</span>, and <span class="math inline">\(F_3\)</span> from the graph and write the explicit formula for each function.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<ol type="a">
+<li><span class="math inline">\(F(x) = x^3 - 3x + C\)</span>.</li>
+<li><span class="math inline">\(F_1(0) = 3 \implies F_1(x) = x^3 - 3x + 3\)</span>; <span class="math inline">\(F_2(0) = 1 \implies F_2(x) = x^3 - 3x + 1\)</span>; <span class="math inline">\(F_3(0) = -2 \implies F_3(x) = x^3 - 3x - 2\)</span>.</li>
+</ol>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-analysis-definite-integrals" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-definite-integrals">2. Definite Integrals &amp; Fundamental Theorem</h2>
+<p>In Section 1, we found indefinite integrals <span class="math inline">\(\int f(x)\,dx = F(x) + C\)</span> as families of functions. When we evaluate an integral between two fixed endpoints <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the result is a <strong>single real number</strong> rather than a family of functions—measuring net accumulated change and signed area under a curve.</p>
+<p>In this section, we connect the geometric idea of approximating area with rectangles (<strong>Riemann sums</strong>) to antiderivatives through the <strong>Fundamental Theorem of Calculus</strong>, and master the algebraic properties of definite integrals.</p>
+<hr>
+<section id="riemann-sums-the-fundamental-theorem-of-calculus" class="level3">
+<h3 class="anchored" data-anchor-id="riemann-sums-the-fundamental-theorem-of-calculus">Riemann Sums &amp; The Fundamental Theorem of Calculus</h3>
+<p>Suppose <span class="math inline">\(f\)</span> is continuous and positive on a closed interval <span class="math inline">\([a, b]\)</span>. If we divide <span class="math inline">\([a, b]\)</span> into <span class="math inline">\(n\)</span> subintervals of equal width <span class="math inline">\(\Delta x = \dfrac{b - a}{n}\)</span> and build a rectangle of height <span class="math inline">\(f(x_k)\)</span> on each subinterval, the total area of the <span class="math inline">\(n\)</span> rectangles approximates the exact area under <span class="math inline">\(\mathcal{C}_f\)</span>:</p>
+<p><span class="math display">\[R_n = \sum_{k=1}^{n} f(x_k)\,\Delta x\]</span> As <span class="math inline">\(n \to +\infty\)</span>, the rectangle width <span class="math inline">\(\Delta x \to 0\)</span>, and <span class="math inline">\(R_n\)</span> converges to the <strong>definite integral</strong> <span class="math inline">\(\int_a^b f(x)\,dx\)</span>.</p>
+<div class="block-definition">
+<p><strong>Definite Integral &amp; Signed Area:</strong></p>
+<p>Let <span class="math inline">\(f\)</span> be a continuous function on <span class="math inline">\([a, b]\)</span>:</p>
+<ol type="1">
+<li><p>The <strong>definite integral</strong> of <span class="math inline">\(f\)</span> from <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span>, denoted <span class="math inline">\(\displaystyle \int_a^b f(x)\,dx\)</span>, is the limit of Riemann sums as the number of subintervals <span class="math inline">\(n \to +\infty\)</span>. Here <span class="math inline">\(a\)</span> is the <strong>lower limit</strong> and <span class="math inline">\(b\)</span> is the <strong>upper limit</strong>.</p></li>
+<li><p><strong>Geometric Meaning (Signed Area):</strong></p>
+<ul>
+<li>Wherever <span class="math inline">\(f(x) \geq 0\)</span> on <span class="math inline">\([a, b]\)</span>, the integral contributes <strong>positively</strong> (<span class="math inline">\(+\)</span> Area).</li>
+<li>Wherever <span class="math inline">\(f(x) \leq 0\)</span> on <span class="math inline">\([a, b]\)</span>, the integral contributes <strong>negatively</strong> (<span class="math inline">\(-\)</span> Area). Thus, <span class="math inline">\(\int_a^b f(x)\,dx = (\text{Area above } x\text{-axis}) - (\text{Area below } x\text{-axis})\)</span>.</li>
+</ul></li>
+</ol>
+</div>
+<p>Computing limits of Riemann sums by hand would be tedious—thankfully, Newton and Leibniz proved that definite integrals can be evaluated in two lines using <em>any</em> antiderivative <span class="math inline">\(F\)</span> of <span class="math inline">\(f\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Fundamental Theorem of Calculus (Newton–Leibniz Formula):</strong></p>
+<p>If <span class="math inline">\(f\)</span> is continuous on <span class="math inline">\([a, b]\)</span> and <span class="math inline">\(F\)</span> is <strong>any</strong> antiderivative of <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span> (so <span class="math inline">\(F'(x) = f(x)\)</span>), then: <span class="math display">\[\int_a^b f(x)\,dx = \Bigl[F(x)\Bigr]_a^b = F(b) - F(a)\]</span></p>
+<p><em>(Notice why the constant <span class="math inline">\(+C\)</span> disappears: <span class="math inline">\(\bigl(F(b) + C\bigr) - \bigl(F(a) + C\bigr) = F(b) - F(a)\)</span>.)</em></p>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Riemann Sum Explorer: Approximating ∫<sub>0</sub><sup>4</sup> (0.25x<sup>2</sup> + 1) dx</div>
+  <svg id="riemann-svg" viewbox="0 0 480 260" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="60" y1="40" x2="420" y2="40"></line><line x1="60" y1="85" x2="420" y2="85"></line>
+      <line x1="60" y1="130" x2="420" y2="130"></line><line x1="60" y1="175" x2="420" y2="175"></line>
+    </g>
+
+    <!-- Axes: Origin at (60, 220), x-scale: 90px = 1 unit (0 to 4 -> 360px), y-scale: 36px = 1 unit (0 to 5 -> 180px) -->
+    <line x1="45" y1="220" x2="435" y2="220" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="60" y1="240" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="424" y="236" fill="#94a3b8" font-size="11">x</text>
+    <text x="42" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- X ticks (0 to 4) -->
+    <text x="56" y="236" fill="#64748b" font-size="10">0</text>
+    <text x="147" y="236" fill="#64748b" font-size="10">1</text>
+    <text x="237" y="236" fill="#64748b" font-size="10">2</text>
+    <text x="327" y="236" fill="#64748b" font-size="10">3</text>
+    <text x="417" y="236" fill="#64748b" font-size="10">4</text>
+
+    <!-- Y ticks (1 to 5) -->
+    <text x="42" y="188" fill="#64748b" font-size="10">1</text>
+    <text x="42" y="152" fill="#64748b" font-size="10">2</text>
+    <text x="42" y="116" fill="#64748b" font-size="10">3</text>
+    <text x="42" y="80" fill="#64748b" font-size="10">4</text>
+    <text x="42" y="44" fill="#64748b" font-size="10">5</text>
+
+    <!-- Dynamic Rectangles -->
+    <g id="riemann-rects"></g>
+
+    <!-- Exact Curve f(x) = 0.25x^2 + 1: (0,1)->(60,184), (2,2)->(240,148), (4,5)->(420,40) -->
+    <!-- Quadratic Bezier control point at x=2: y_ctrl = 2*148 - 0.5*(184+40) = 296 - 112 = 184 -> (240, 184) -->
+    <path d="M 60 184 Q 240 184 420 40" fill="none" stroke="#06b6d4" stroke-width="2.6"></path>
+  </svg>
+
+  <div style="max-width:440px; margin:12px auto 0; color:#e2e8f0; font-size:0.9rem;">
+    <label for="n-riemann-slider">Number of rectangles <em>n</em>: <strong id="n-riemann-val" style="color:#10b981;">4</strong></label>
+    <input id="n-riemann-slider" type="range" min="2" max="24" step="1" value="4" style="width:100%;">
+  </div>
+  <div id="riemann-readout" style="max-width:440px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#e2e8f0; font-size:0.88rem;">
+    Left Riemann Sum <em>L</em><sub>4</sub> = <strong>7.50</strong> &nbsp;|&nbsp; Exact Integral = <strong>9.33</strong> (28/3)
+  </div>
+</div>
+
+<script>
+(function() {
+  const nSl = document.getElementById('n-riemann-slider');
+  const nVal = document.getElementById('n-riemann-val');
+  const rectsGrp = document.getElementById('riemann-rects');
+  const readout = document.getElementById('riemann-readout');
+
+  function update() {
+    const n = parseInt(nSl.value, 10);
+    nVal.textContent = n;
+
+    const svgNS = 'http://www.' + 'w3.org' + '/2000/svg';
+    const x0 = 60, y0 = 220, xScale = 90, yScale = 36;
+    const dx = 4 / n;
+
+    rectsGrp.innerHTML = '';
+    let leftSum = 0;
+
+    for (let k = 0; k < n; k++) {
+      const xk = k * dx;
+      const hVal = 0.25 * xk * xk + 1;
+      leftSum += hVal * dx;
+
+      const rx = x0 + xk * xScale;
+      const rw = dx * xScale;
+      const rh = hVal * yScale;
+      const ry = y0 - rh;
+
+      const rect = document.createElementNS(svgNS, 'rect');
+      rect.setAttribute('x', rx.toFixed(1));
+      rect.setAttribute('y', ry.toFixed(1));
+      rect.setAttribute('width', rw.toFixed(1));
+      rect.setAttribute('height', rh.toFixed(1));
+      rect.setAttribute('fill', 'rgba(16, 185, 129, 0.28)');
+      rect.setAttribute('stroke', '#10b981');
+      rect.setAttribute('stroke-width', n <= 12 ? '1.2' : '0.7');
+      rectsGrp.appendChild(rect);
+    }
+
+    readout.innerHTML = `Left Riemann Sum <em>L</em><sub>${n}</sub> = <strong>${leftSum.toFixed(2)}</strong> &nbsp;|&nbsp; Exact Integral = <strong>9.33</strong> (28/3)`;
+  }
+  nSl.addEventListener('input', update);
+  update();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Evaluating a Definite Integral via the Fundamental Theorem</strong></p>
+<p>Evaluate the definite integral <span class="math inline">\(\displaystyle \int_1^4 \left(3x^2 - \frac{4}{\sqrt{x}} + 2\right)dx\)</span> exactly.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Rewrite radicals in power form and find an antiderivative <span class="math inline">\(F(x)\)</span>:</strong> Using <span class="math inline">\(\dfrac{4}{\sqrt{x}} = 4x^{-1/2}\)</span>:</p>
+<p><span class="math display">\[F(x) = \int \left(3x^2 - 4x^{-1/2} + 2\right)dx = x^3 - 4 \cdot \frac{x^{1/2}}{1/2} + 2x = x^3 - 8\sqrt{x} + 2x\]</span></p>
+<p><strong>Step 2: Apply the Newton–Leibniz formula <span class="math inline">\(\Bigl[F(x)\Bigr]_1^4 = F(4) - F(1)\)</span>:</strong></p>
+<p><span class="math display">\[\int_1^4 \left(3x^2 - \frac{4}{\sqrt{x}} + 2\right)dx = \Bigl[x^3 - 8\sqrt{x} + 2x\Bigr]_1^4\]</span></p>
+<ul>
+<li>At <span class="math inline">\(x = 4\)</span>: <span class="math inline">\(F(4) = 4^3 - 8\sqrt{4} + 2(4) = 64 - 16 + 8 = 56\)</span></li>
+<li>At <span class="math inline">\(x = 1\)</span>: <span class="math inline">\(F(1) = 1^3 - 8\sqrt{1} + 2(1) = 1 - 8 + 2 = -5\)</span></li>
+</ul>
+<p><strong>Step 3: Subtract carefully (watch double negatives):</strong> <span class="math display">\[F(4) - F(1) = 56 - (-5) = \mathbf{61}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="properties-of-definite-integrals-mean-value" class="level3">
+<h3 class="anchored" data-anchor-id="properties-of-definite-integrals-mean-value">Properties of Definite Integrals &amp; Mean Value</h3>
+<p>Because definite integrals represent signed accumulated area, they obey intuitive geometric rules for splitting intervals, reversing bounds, and comparing functions.</p>
+<div class="block-theorem">
+<p><strong>Algebraic &amp; Order Properties of Definite Integrals:</strong></p>
+<p>Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be continuous functions on an interval containing <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, and <span class="math inline">\(c\)</span>, and let <span class="math inline">\(k \in \mathbb{R}\)</span>:</p>
+<ol type="1">
+<li><p><strong>Zero-Width Interval &amp; Reversing Limits:</strong> <span class="math display">\[\int_a^a f(x)\,dx = 0 \qquad \text{and} \qquad \int_b^a f(x)\,dx = -\int_a^b f(x)\,dx\]</span></p></li>
+<li><p><strong>Linearity:</strong> <span class="math display">\[\int_a^b \bigl[f(x) + g(x)\bigr]\,dx = \int_a^b f(x)\,dx + \int_a^b g(x)\,dx \qquad \text{and} \qquad \int_a^b k f(x)\,dx = k \int_a^b f(x)\,dx\]</span></p></li>
+<li><p><strong>Chasles’ Relation (Additivity of Intervals):</strong> For any <span class="math inline">\(c \in \mathbb{R}\)</span>: <span class="math display">\[\int_a^c f(x)\,dx + \int_c^b f(x)\,dx = \int_a^b f(x)\,dx\]</span></p></li>
+<li><p><strong>Positivity &amp; Comparison (assuming <span class="math inline">\(a \leq b\)</span>):</strong></p>
+<ul>
+<li>If <span class="math inline">\(f(x) \geq 0\)</span> on <span class="math inline">\([a, b]\)</span>, then <span class="math inline">\(\displaystyle \int_a^b f(x)\,dx \geq 0\)</span>.</li>
+<li>If <span class="math inline">\(f(x) \leq g(x)\)</span> on <span class="math inline">\([a, b]\)</span>, then <span class="math inline">\(\displaystyle \int_a^b f(x)\,dx \leq \int_a^b g(x)\,dx\)</span>.</li>
+</ul></li>
+<li><p><strong>Symmetry on <span class="math inline">\([-a, a]\)</span>:</strong></p>
+<ul>
+<li>If <span class="math inline">\(f\)</span> is <strong>even</strong> (<span class="math inline">\(f(-x) = f(x)\)</span>), then <span class="math inline">\(\displaystyle \int_{-a}^{a} f(x)\,dx = 2\int_0^a f(x)\,dx\)</span>.</li>
+<li>If <span class="math inline">\(f\)</span> is <strong>odd</strong> (<span class="math inline">\(f(-x) = -f(x)\)</span>), then <span class="math inline">\(\displaystyle \int_{-a}^{a} f(x)\,dx = 0\)</span>.</li>
+</ul></li>
+</ol>
+</div>
+<div class="block-definition">
+<p><strong>Mean Value of a Function on <span class="math inline">\([a, b]\)</span>:</strong></p>
+<p>For a continuous function <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>), the <strong>mean (average) value</strong> of <span class="math inline">\(f\)</span> on <span class="math inline">\([a, b]\)</span> is:</p>
+<p><span class="math display">\[\mu = \frac{1}{b - a} \int_a^b f(x)\,dx\]</span> Geometrically, <span class="math inline">\(\mu\)</span> is the height of the rectangle with base <span class="math inline">\((b - a)\)</span> that has the exact same signed area as <span class="math inline">\(\mathcal{C}_f\)</span> over <span class="math inline">\([a, b]\)</span>.</p>
+</div>
+<div class="block-attention">
+<p><strong>Signed Integral vs.&nbsp;Absolute Value Integral (<span class="math inline">\(\int_a^b |f(x)|\,dx\)</span>):</strong></p>
+<ul>
+<li>A definite integral <span class="math inline">\(\int_a^b f(x)\,dx\)</span> can be <strong>negative</strong> or <strong>zero</strong> even when <span class="math inline">\(f\)</span> is not zero (for instance, <span class="math inline">\(\int_0^{2\pi} \sin x\,dx = 0\)</span> because the positive and negative arches cancel out).</li>
+<li>To integrate an absolute value <span class="math inline">\(\int_a^b |f(x)|\,dx\)</span>, you <strong>must</strong> find where <span class="math inline">\(f(x) = 0\)</span>, split the integral at those roots using Chasles’ relation, and remove the absolute value bars with the appropriate <span class="math inline">\(+\)</span> or <span class="math inline">\(-\)</span> sign on each subinterval!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Splitting an Integral with Chasles’ Relation</strong></p>
+<p>Evaluate the definite integral <span class="math inline">\(\displaystyle \int_0^3 |2x - 2|\,dx\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Determine where <span class="math inline">\(2x - 2\)</span> changes sign on <span class="math inline">\([0, 3]\)</span>:</strong> Solve <span class="math inline">\(2x - 2 = 0 \iff x = 1\)</span>:</p>
+<ul>
+<li>On <span class="math inline">\([0, 1]\)</span>, <span class="math inline">\(2x - 2 \leq 0\)</span>, so <span class="math inline">\(|2x - 2| = -(2x - 2) = -2x + 2\)</span>.</li>
+<li>On <span class="math inline">\([1, 3]\)</span>, <span class="math inline">\(2x - 2 \geq 0\)</span>, so <span class="math inline">\(|2x - 2| = 2x - 2\)</span>.</li>
+</ul>
+<p><strong>Step 2: Split the integral at <span class="math inline">\(x = 1\)</span> using Chasles’ relation:</strong> <span class="math display">\[\int_0^3 |2x - 2|\,dx = \int_0^1 (-2x + 2)\,dx + \int_1^3 (2x - 2)\,dx\]</span></p>
+<p><strong>Step 3: Evaluate each definite integral separately and add:</strong></p>
+<p><span class="math display">\[\int_0^1 (-2x + 2)\,dx = \Bigl[-x^2 + 2x\Bigr]_0^1 = (-1 + 2) - 0 = 1\]</span> <span class="math display">\[\int_1^3 (2x - 2)\,dx = \Bigl[x^2 - 2x\Bigr]_1^3 = (9 - 6) - (1 - 2) = 3 - (-1) = 4\]</span> Adding the two results gives: <span class="math display">\[\int_0^3 |2x - 2|\,dx = 1 + 4 = \mathbf{5}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Computing the Mean Value of a Function</strong></p>
+<p>Find the exact mean value <span class="math inline">\(\mu\)</span> of the function <span class="math inline">\(f(x) = 6\sin(2x)\)</span> on the interval <span class="math inline">\(\left[0,\, \dfrac{\pi}{2}\right]\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the mean value formula on <span class="math inline">\([a, b] = \left[0,\, \dfrac{\pi}{2}\right]\)</span>:</strong> Here <span class="math inline">\(b - a = \dfrac{\pi}{2} - 0 = \dfrac{\pi}{2}\)</span>, so <span class="math inline">\(\dfrac{1}{b - a} = \dfrac{2}{\pi}\)</span>: <span class="math display">\[\mu = \frac{2}{\pi} \int_0^{\pi/2} 6\sin(2x)\,dx\]</span></p>
+<p><strong>Step 2: Find an antiderivative of <span class="math inline">\(6\sin(2x)\)</span> and apply Newton–Leibniz:</strong> Since <span class="math inline">\(\int \sin(2x)\,dx = -\dfrac{1}{2}\cos(2x)\)</span>, an antiderivative is <span class="math inline">\(F(x) = 6 \cdot \left(-\dfrac{1}{2}\cos(2x)\right) = -3\cos(2x)\)</span>: <span class="math display">\[\int_0^{\pi/2} 6\sin(2x)\,dx = \Bigl[-3\cos(2x)\Bigr]_0^{\pi/2} = -3\cos(\pi) - \bigl(-3\cos(0)\bigr) = -3(-1) + 3(1) = 6\]</span></p>
+<p><strong>Step 3: Multiply by <span class="math inline">\(\dfrac{1}{b - a} = \dfrac{2}{\pi}\)</span>:</strong> <span class="math display">\[\mu = \frac{2}{\pi} \cdot 6 = \mathbf{\frac{12}{\pi}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Evaluating Definite Integrals</strong></p>
+<p>Compute the exact value of each definite integral using the Fundamental Theorem of Calculus:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_0^3 (3x^2 - 4x + 1)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_1^e \left(2x + \frac{3}{x}\right)dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^{\ln 2} 4e^{2x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^{\pi/3} \bigl(2\cos x - \sin(3x)\bigr)\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(12\)</span></li>
+<li><span class="math inline">\(e^2 + 2\)</span></li>
+<li><span class="math inline">\(6\)</span></li>
+<li><span class="math inline">\(\sqrt{3} - \dfrac{2}{3}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Chasles’ Relation, Symmetry &amp; Absolute Values</strong></p>
+<p>Evaluate each definite integral using interval splitting or even/odd symmetry:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_{-2}^2 (x^5 - 4x^3 + 3x^2)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^4 |x - 3|\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_{-\pi}^{\pi} (x^3\cos x + 2)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_1^4 \left|1 - \frac{2}{x}\right|dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(16\)</span> <em>(odd terms vanish; <span class="math inline">\(2\int_0^2 3x^2\,dx = 2[x^3]_0^2 = 16\)</span>)</em></li>
+<li><span class="math inline">\(\dfrac{9}{2} + \dfrac{1}{2} = 5\)</span></li>
+<li><span class="math inline">\(4\pi\)</span> <em>(<span class="math inline">\(x^3\cos x\)</span> is odd on <span class="math inline">\([-\pi, \pi]\)</span>)</em></li>
+<li><span class="math inline">\((1 - 2\ln 2) + (2 - 2\ln 2) = 3 - 4\ln 2\)</span> <em>(splits at <span class="math inline">\(x = 2\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Mean Value &amp; Unknown Upper Limit</strong></p>
+<ol type="a">
+<li>Find the exact mean value <span class="math inline">\(\mu\)</span> of <span class="math inline">\(f(x) = \dfrac{4}{x^2}\)</span> on the interval <span class="math inline">\([1, 4]\)</span>.</li>
+<li>Find the positive real number <span class="math inline">\(b &gt; 0\)</span> such that <span class="math inline">\(\displaystyle \int_0^b (2x - 3)\,dx = 4\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\mu = \dfrac{1}{4 - 1}\left[-\dfrac{4}{x}\right]_1^4 = \dfrac{1}{3}(-1 + 4) = 1\)</span>.</li>
+<li><span class="math inline">\(\Bigl[x^2 - 3x\Bigr]_0^b = b^2 - 3b = 4 \implies b^2 - 3b - 4 = 0 \implies (b - 4)(b + 1) = 0\)</span>. Since <span class="math inline">\(b &gt; 0\)</span>, <span class="math inline">\(b = 4\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Integral Bounds &amp; Inequalities</strong></p>
+<p>Consider the integral <span class="math inline">\(I_n = \displaystyle \int_0^1 x^n e^{-x}\,dx\)</span> for every integer <span class="math inline">\(n \geq 1\)</span>:</p>
+<ol type="a">
+<li>Show that for all <span class="math inline">\(x \in [0, 1]\)</span>, <span class="math inline">\(0 \leq x^n e^{-x} \leq x^n\)</span>.</li>
+<li>Using the comparison property of definite integrals, deduce that <span class="math inline">\(0 \leq I_n \leq \dfrac{1}{n + 1}\)</span> for all <span class="math inline">\(n \geq 1\)</span>.</li>
+<li>Conclude <span class="math inline">\(\lim_{n \to +\infty} I_n\)</span> using the Squeeze Theorem.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>On <span class="math inline">\([0, 1]\)</span>, <span class="math inline">\(x \geq 0 \implies x^n \geq 0\)</span> and <span class="math inline">\(-x \leq 0 \implies 0 &lt; e^{-x} \leq e^0 = 1\)</span>. Multiplying by <span class="math inline">\(x^n \geq 0\)</span> gives <span class="math inline">\(0 \leq x^n e^{-x} \leq x^n\)</span>.</li>
+<li>Integrating across <span class="math inline">\([0, 1]\)</span> yields <span class="math inline">\(\int_0^1 0\,dx \leq I_n \leq \int_0^1 x^n\,dx = \left[\dfrac{x^{n+1}}{n+1}\right]_0^1 = \dfrac{1}{n+1}\)</span>.</li>
+<li>Since <span class="math inline">\(\lim_{n \to +\infty} \dfrac{1}{n + 1} = 0\)</span>, the Squeeze Theorem forces <span class="math inline">\(\lim_{n \to +\infty} I_n = 0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading Signed Area vs.&nbsp;Total Area from a Graph</strong></p>
+<p>The graph below shows a continuous function <span class="math inline">\(f\)</span> on <span class="math inline">\([0, 7]\)</span> whose curve forms three geometric regions with the <span class="math inline">\(x\)</span>-axis of areas <span class="math inline">\(A_1 = 6\)</span>, <span class="math inline">\(A_2 = 2\)</span>, and <span class="math inline">\(A_3 = 5\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 480 240" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Axes: x=0 at 55, y=0 at 120 -->
+  <line x1="40" y1="120" x2="445" y2="120" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="55" y1="220" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="434" y="136" fill="#94a3b8" font-size="11">x</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Shaded Region A1: x in [0, 3] -> px in [55, 215] (above axis) -->
+  <path d="M 55 120 C 95 30, 175 30, 215 120 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+  <text x="122" y="88" fill="#10b981" font-size="12" font-weight="bold">A₁ = 6</text>
+
+  <!-- Shaded Region A2: x in [3, 5] -> px in [215, 315] (below axis) -->
+  <path d="M 215 120 C 240 175, 290 175, 315 120 Z" fill="rgba(245, 158, 11, 0.25)"></path>
+  <text x="252" y="150" fill="#f59e0b" font-size="12" font-weight="bold">A₂ = 2</text>
+
+  <!-- Shaded Region A3: x in [5, 7] -> px in [315, 420] (above axis) -->
+  <path d="M 315 120 C 345 45, 390 45, 420 120 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+  <text x="355" y="92" fill="#10b981" font-size="12" font-weight="bold">A₃ = 5</text>
+
+  <!-- Continuous curve f(x) -->
+  <path d="M 55 120 C 95 30, 175 30, 215 120 C 240 175, 290 175, 315 120 C 345 45, 390 45, 420 120" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+
+  <!-- X-axis root labels -->
+  <text x="51" y="135" fill="#94a3b8" font-size="10">0</text>
+  <text x="211" y="135" fill="#94a3b8" font-size="10">3</text>
+  <text x="311" y="135" fill="#94a3b8" font-size="10">5</text>
+  <text x="416" y="135" fill="#94a3b8" font-size="10">7</text>
+</svg>
+</div>
+<p>Using the given geometric areas <span class="math inline">\(A_1 = 6\)</span>, <span class="math inline">\(A_2 = 2\)</span>, and <span class="math inline">\(A_3 = 5\)</span>, evaluate:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_0^5 f(x)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^7 f(x)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^7 |f(x)|\,dx\)</span></li>
+<li>The mean value <span class="math inline">\(\mu\)</span> of <span class="math inline">\(f\)</span> on <span class="math inline">\([0, 7]\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(A_1 - A_2 = 6 - 2 = 4\)</span></li>
+<li><span class="math inline">\(A_1 - A_2 + A_3 = 6 - 2 + 5 = 9\)</span></li>
+<li><span class="math inline">\(A_1 + A_2 + A_3 = 6 + 2 + 5 = 13\)</span></li>
+<li><span class="math inline">\(\mu = \dfrac{1}{7 - 0}\displaystyle \int_0^7 f(x)\,dx = \dfrac{9}{7}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-analysis-substitution" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-substitution">3. Integration by Substitution</h2>
+<p>In Sections 1 and 2, we integrated basic powers, exponentials, and trigonometric functions directly. However, when a function is a <strong>composition</strong>—such as <span class="math inline">\(2x e^{x^2}\)</span>, <span class="math inline">\(\dfrac{3x^2}{x^3 + 1}\)</span>, or <span class="math inline">\(\sin(x)\cos^4(x)\)</span>—the basic table rules do not apply immediately.</p>
+<p>In this section, we reverse the <strong>chain rule</strong> of differentiation: first by recognizing direct <span class="math inline">\(u' \cdot f'(u)\)</span> patterns at a glance, and then by using formal <strong><span class="math inline">\(u\)</span>-substitution</strong> to transform complex indefinite and definite integrals into simple standard integrals.</p>
+<hr>
+<section id="reverse-chain-rule-recognition-patterns" class="level3">
+<h3 class="anchored" data-anchor-id="reverse-chain-rule-recognition-patterns">Reverse Chain Rule Recognition Patterns</h3>
+<p>Recall the chain rule for differentiating a composite function <span class="math inline">\(F(u(x))\)</span>:</p>
+<p><span class="math display">\[\frac{d}{dx}\Bigl[F\bigl(u(x)\bigr)\Bigr] = u'(x) \cdot F'\bigl(u(x)\bigr)\]</span> Reading this equation from right to left gives our first major integration tool: whenever an integrand contains a function <span class="math inline">\(u(x)\)</span> multiplied by its own derivative <span class="math inline">\(u'(x)\)</span> (up to a constant factor), we can write down the antiderivative immediately.</p>
+<div class="block-theorem">
+<p><strong>Table of Reverse Chain Rule Antiderivatives:</strong></p>
+<p>Let <span class="math inline">\(u\)</span> be a differentiable function on an interval <span class="math inline">\(I\)</span>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Integrand Form</strong></th>
+<th><strong>Indefinite Integral</strong></th>
+<th><strong>Condition on <span class="math inline">\(u(x)\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(u'(x) \cdot \bigl[u(x)\bigr]^n\)</span></td>
+<td><span class="math inline">\(\dfrac{\bigl[u(x)\bigr]^{n+1}}{n + 1} + C\)</span></td>
+<td><span class="math inline">\(n \neq -1\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\dfrac{u'(x)}{u(x)}\)</span></td>
+<td><span class="math inline">\(\ln\bigl|u(x)\bigr| + C\)</span></td>
+<td><span class="math inline">\(u(x) \neq 0\)</span> on <span class="math inline">\(I\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\dfrac{u'(x)}{\sqrt{u(x)}}\)</span></td>
+<td><span class="math inline">\(2\sqrt{u(x)} + C\)</span></td>
+<td><span class="math inline">\(u(x) &gt; 0\)</span> on <span class="math inline">\(I\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(u'(x) \cdot e^{u(x)}\)</span></td>
+<td><span class="math inline">\(e^{u(x)} + C\)</span></td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(u'(x) \cdot \cos\bigl(u(x)\bigr)\)</span></td>
+<td><span class="math inline">\(\sin\bigl(u(x)\bigr) + C\)</span></td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(u'(x) \cdot \sin\bigl(u(x)\bigr)\)</span></td>
+<td><span class="math inline">\(-\cos\bigl(u(x)\bigr) + C\)</span></td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="block-attention">
+<p><strong>Adjusting Missing Constants (Never Missing Variables!):</strong></p>
+<ul>
+<li>If <span class="math inline">\(u'(x)\)</span> is missing a <strong>constant factor</strong> <span class="math inline">\(k \neq 0\)</span>, you can insert <span class="math inline">\(k\)</span> inside the integral and balance it with <span class="math inline">\(\dfrac{1}{k}\)</span> outside: <span class="math display">\[\int x e^{x^2}\,dx = \frac{1}{2} \int \underbrace{2x}_{u'(x)} e^{\overbrace{x^2}^{u(x)}}\,dx = \frac{1}{2}e^{x^2} + C\]</span></li>
+<li><strong>Never</strong> pull a variable <span class="math inline">\(x\)</span> outside the integral sign (<span class="math inline">\(\int x f(x)\,dx \neq x \int f(x)\,dx\)</span>). Only constants may cross the <span class="math inline">\(\int\)</span> symbol!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Recognizing <span class="math inline">\(\dfrac{u'(x)}{u(x)}\)</span> and <span class="math inline">\(u'(x)e^{u(x)}\)</span> Patterns</strong></p>
+<p>Find the indefinite integral <span class="math inline">\(\displaystyle \int \frac{x + 1}{x^2 + 2x + 5}\,dx\)</span> on <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Identify the inner function <span class="math inline">\(u(x)\)</span> and compute its derivative <span class="math inline">\(u'(x)\)</span>:</strong> Set <span class="math inline">\(u(x) = x^2 + 2x + 5\)</span>. Differentiating gives: <span class="math display">\[u'(x) = 2x + 2 = 2(x + 1)\]</span></p>
+<p><strong>Step 2: Adjust the constant factor in the numerator to match <span class="math inline">\(u'(x)\)</span>:</strong> Multiply the numerator by <span class="math inline">\(2\)</span> and place <span class="math inline">\(\dfrac{1}{2}\)</span> in front of the integral: <span class="math display">\[\int \frac{x + 1}{x^2 + 2x + 5}\,dx = \frac{1}{2} \int \frac{2(x + 1)}{x^2 + 2x + 5}\,dx = \frac{1}{2} \int \frac{u'(x)}{u(x)}\,dx\]</span></p>
+<p><strong>Step 3: Apply <span class="math inline">\(\displaystyle \int \frac{u'(x)}{u(x)}\,dx = \ln|u(x)| + C\)</span>:</strong> Since <span class="math inline">\(x^2 + 2x + 5 = (x + 1)^2 + 4 &gt; 0\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span>, we can drop the absolute value bars: <span class="math display">\[\int \frac{x + 1}{x^2 + 2x + 5}\,dx = \mathbf{\frac{1}{2}\ln(x^2 + 2x + 5) + C}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="formal-u-substitution-changing-limits-in-definite-integrals" class="level3">
+<h3 class="anchored" data-anchor-id="formal-u-substitution-changing-limits-in-definite-integrals">Formal <em>u</em>-Substitution &amp; Changing Limits in Definite Integrals</h3>
+<p>When an integrand involves a linear or algebraic substitution such as <span class="math inline">\(\int x\sqrt{2x + 1}\,dx\)</span>—where the outside factor <span class="math inline">\(x\)</span> is <em>not</em> immediately the derivative of <span class="math inline">\(2x + 1\)</span>—formal <strong><span class="math inline">\(u\)</span>-substitution</strong> replaces both <span class="math inline">\(x\)</span> and <span class="math inline">\(dx\)</span> cleanly with a new variable <span class="math inline">\(u\)</span>.</p>
+<div class="block-preview">
+<p><strong>Protocol: Integration by <span class="math inline">\(u\)</span>-Substitution (Indefinite &amp; Definite)</strong></p>
+<ol type="1">
+<li><p><strong>Choose <span class="math inline">\(u = g(x)\)</span>:</strong> Pick the “inside” expression (under a root, inside a power, in an exponent, or in a denominator) whose derivative simplifies the remaining factors.</p></li>
+<li><p><strong>Compute <span class="math inline">\(du = g'(x)\,dx\)</span>:</strong> Differentiate <span class="math inline">\(u\)</span> with respect to <span class="math inline">\(x\)</span> and solve for <span class="math inline">\(dx\)</span> (or isolate <span class="math inline">\(g'(x)\,dx\)</span>).</p></li>
+<li><p><strong>Rewrite the entire integral in terms of <span class="math inline">\(u\)</span>:</strong> Every <span class="math inline">\(x\)</span> and <span class="math inline">\(dx\)</span> must disappear—if any <span class="math inline">\(x\)</span> remains, express it in terms of <span class="math inline">\(u\)</span> using <span class="math inline">\(u = g(x)\)</span>.</p></li>
+<li><p><strong>Integrate with respect to <span class="math inline">\(u\)</span>, then finish:</strong></p>
+<ul>
+<li><strong>Indefinite integral:</strong> Back-substitute <span class="math inline">\(u = g(x)\)</span> at the end so the final answer is in terms of <span class="math inline">\(x\)</span> (plus <span class="math inline">\(+ C\)</span>).</li>
+<li><strong>Definite integral (<span class="math inline">\(\int_a^b\)</span>):</strong> Convert the limits <span class="math inline">\(x = a \to u(a)\)</span> and <span class="math inline">\(x = b \to u(b)\)</span> directly, and evaluate <span class="math inline">\(\Bigl[F(u)\Bigr]_{u(a)}^{u(b)}\)</span> <strong>without</strong> back-substituting!</li>
+</ul></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Never Mix Old <span class="math inline">\(x\)</span>-Limits with the New Variable <span class="math inline">\(u\)</span>!</strong></p>
+<p>When evaluating a definite integral <span class="math inline">\(\int_a^b f(x)\,dx\)</span> by substitution, either:</p>
+<ul>
+<li><strong>Recommended:</strong> Change the bounds immediately to <span class="math inline">\(u(a)\)</span> and <span class="math inline">\(u(b)\)</span> when you switch from <span class="math inline">\(dx\)</span> to <span class="math inline">\(du\)</span>, <strong>or</strong></li>
+<li>Leave the bounds off while finding the antiderivative in <span class="math inline">\(u\)</span>, substitute <span class="math inline">\(u = g(x)\)</span> back, and only then evaluate from <span class="math inline">\(x = a\)</span> to <span class="math inline">\(x = b\)</span>.</li>
+</ul>
+<p>Writing <span class="math inline">\(\int_0^4 \sqrt{u}\,du\)</span> when <span class="math inline">\(0\)</span> and <span class="math inline">\(4\)</span> are still <span class="math inline">\(x\)</span>-values is a classic exam error!</p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Indefinite Integral Using Algebraic <span class="math inline">\(u\)</span>-Substitution</strong></p>
+<p>Evaluate <span class="math inline">\(\displaystyle \int x\sqrt{2x + 1}\,dx\)</span> on <span class="math inline">\(\left[-\dfrac{1}{2}, +\infty\right[\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Choose <span class="math inline">\(u = 2x + 1\)</span> and compute <span class="math inline">\(du\)</span> and <span class="math inline">\(x\)</span> in terms of <span class="math inline">\(u\)</span>:</strong></p>
+<ul>
+<li>Differentiating <span class="math inline">\(u = 2x + 1\)</span> gives <span class="math inline">\(du = 2\,dx \implies dx = \dfrac{1}{2}\,du\)</span>.</li>
+<li>Solving <span class="math inline">\(u = 2x + 1\)</span> for <span class="math inline">\(x\)</span> gives <span class="math inline">\(x = \dfrac{u - 1}{2}\)</span>.</li>
+</ul>
+<p><strong>Step 2: Substitute <span class="math inline">\(x\)</span>, <span class="math inline">\(\sqrt{2x + 1}\)</span>, and <span class="math inline">\(dx\)</span> into the integral:</strong> <span class="math display">\[\int x\sqrt{2x + 1}\,dx = \int \left(\frac{u - 1}{2}\right) u^{1/2} \left(\frac{1}{2}\,du\right) = \frac{1}{4} \int (u - 1)u^{1/2}\,du = \frac{1}{4} \int \left(u^{3/2} - u^{1/2}\right)du\]</span></p>
+<p><strong>Step 3: Integrate with respect to <span class="math inline">\(u\)</span> using the power rule:</strong> <span class="math display">\[\frac{1}{4}\left(\frac{u^{5/2}}{5/2} - \frac{u^{3/2}}{3/2}\right) + C = \frac{1}{4}\left(\frac{2}{5}u^{5/2} - \frac{2}{3}u^{3/2}\right) + C = \frac{1}{10}u^{5/2} - \frac{1}{6}u^{3/2} + C\]</span></p>
+<p><strong>Step 4: Back-substitute <span class="math inline">\(u = 2x + 1\)</span>:</strong> <span class="math display">\[\int x\sqrt{2x + 1}\,dx = \mathbf{\frac{1}{10}(2x + 1)^{5/2} - \frac{1}{6}(2x + 1)^{3/2} + C}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Definite Integral with Change of Limits</strong></p>
+<p>Compute the exact value of <span class="math inline">\(\displaystyle \int_0^{\pi/2} \sin(x)\cos^3(x)\,dx\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Choose <span class="math inline">\(u = \cos x\)</span> and compute <span class="math inline">\(du\)</span>:</strong> Let <span class="math inline">\(u = \cos x\)</span>. Then <span class="math inline">\(du = -\sin x\,dx \implies \sin x\,dx = -du\)</span>.</p>
+<p><strong>Step 2: Convert the integration limits from <span class="math inline">\(x\)</span> to <span class="math inline">\(u\)</span>:</strong></p>
+<ul>
+<li>When <span class="math inline">\(x = 0\)</span>: <span class="math inline">\(u = \cos(0) = 1\)</span>.</li>
+<li>When <span class="math inline">\(x = \dfrac{\pi}{2}\)</span>: <span class="math inline">\(u = \cos\!\left(\dfrac{\pi}{2}\right) = 0\)</span>.</li>
+</ul>
+<p><strong>Step 3: Rewrite the integral in <span class="math inline">\(u\)</span> and evaluate:</strong></p>
+<p><span class="math display">\[\int_0^{\pi/2} \sin(x)\cos^3(x)\,dx = \int_1^0 u^3(-du) = \int_0^1 u^3\,du\]</span> Applying the Newton–Leibniz formula directly in <span class="math inline">\(u\)</span>: <span class="math display">\[\int_0^1 u^3\,du = \left[\frac{u^4}{4}\right]_0^1 = \frac{1^4}{4} - \frac{0^4}{4} = \mathbf{\frac{1}{4}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Direct Reverse Chain Rule Recognition</strong></p>
+<p>Find each indefinite integral by identifying <span class="math inline">\(u(x)\)</span> and <span class="math inline">\(u'(x)\)</span>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int 3x^2 (x^3 + 4)^5\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int \frac{4x}{2x^2 + 1}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int x^2 e^{-x^3}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int \frac{e^x}{e^x + 3}\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{1}{6}(x^3 + 4)^6 + C\)</span></li>
+<li><span class="math inline">\(\ln(2x^2 + 1) + C\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{3}e^{-x^3} + C\)</span></li>
+<li><span class="math inline">\(\ln(e^x + 3) + C\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Trigonometric &amp; Logarithmic Substitutions</strong></p>
+<p>Evaluate each indefinite integral on its valid domain:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int \cos(x)\sin^4(x)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int \frac{\ln x}{x}\,dx \quad (x &gt; 0)\)</span></li>
+<li><span class="math inline">\(\displaystyle \int \tan x\,dx \quad \left(x \in \left]-\frac{\pi}{2}, \frac{\pi}{2}\right[\right)\)</span></li>
+<li><span class="math inline">\(\displaystyle \int \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx \quad (x &gt; 0)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{1}{5}\sin^5(x) + C\)</span></li>
+<li><span class="math inline">\(\dfrac{1}{2}(\ln x)^2 + C\)</span></li>
+<li><span class="math inline">\(-\ln(\cos x) + C\)</span> <em>(write <span class="math inline">\(\tan x = \dfrac{\sin x}{\cos x}\)</span> with <span class="math inline">\(u = \cos x\)</span>)</em></li>
+<li><span class="math inline">\(2e^{\sqrt{x}} + C\)</span> <em>(use <span class="math inline">\(u = \sqrt{x} \implies du = \dfrac{1}{2\sqrt{x}}\,dx\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Definite Integrals with Change of Limits</strong></p>
+<p>Compute the exact value of each definite integral using <span class="math inline">\(u\)</span>-substitution and changing the limits:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_0^2 x\sqrt{x^2 + 5}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_1^e \frac{(\ln x)^2}{x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^4 \frac{x}{\sqrt{2x + 1}}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^{\pi/4} \frac{\sin x}{\cos^2 x}\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{1}{2}\int_5^9 u^{1/2}\,du = \dfrac{1}{3}(27 - 5\sqrt{5})\)</span></li>
+<li><span class="math inline">\(\int_0^1 u^2\,du = \dfrac{1}{3}\)</span></li>
+<li><span class="math inline">\(\dfrac{1}{4}\int_1^9 (u^{1/2} - u^{-1/2})\,du = \dfrac{10}{3}\)</span></li>
+<li><span class="math inline">\(\int_{\sqrt{2}/2}^1 u^{-2}\,du = \sqrt{2} - 1\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Rational &amp; Exponential Substitutions</strong></p>
+<p>Evaluate each integral using the suggested substitution:</p>
+<ol type="a">
+<li><span class="math inline">\(\displaystyle \int_0^{\ln 3} \frac{e^x}{e^{2x} + 1}\,dx\)</span> <em>(Hint: Notice <span class="math inline">\(e^{2x} = (e^x)^2\)</span>, and recall <span class="math inline">\(\dfrac{d}{du}(\arctan u) = \dfrac{1}{u^2 + 1}\)</span>, or evaluate numerically/symbolically after setting <span class="math inline">\(u = e^x\)</span>.)</em></li>
+<li><span class="math inline">\(\displaystyle \int \frac{1}{x\ln x}\,dx\)</span> on <span class="math inline">\(]1, +\infty[\)</span> <em>(Set <span class="math inline">\(u = \ln x\)</span>.)</em></li>
+<li><span class="math inline">\(\displaystyle \int_0^1 \frac{x^3}{\sqrt{1 + x^2}}\,dx\)</span> <em>(Set <span class="math inline">\(u = 1 + x^2\)</span>, noting <span class="math inline">\(x^3\,dx = x^2 \cdot x\,dx\)</span>.)</em></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Setting <span class="math inline">\(u = e^x\)</span> transforms the integral into <span class="math inline">\(\displaystyle \int_1^3 \frac{1}{u^2 + 1}\,du = \Bigl[\arctan u\Bigr]_1^3 = \arctan(3) - \frac{\pi}{4}\)</span>.</li>
+<li>Setting <span class="math inline">\(u = \ln x\)</span> gives <span class="math inline">\(\displaystyle \int \frac{1}{u}\,du = \ln|u| + C = \ln(\ln x) + C\)</span>.</li>
+<li>Setting <span class="math inline">\(u = 1 + x^2\)</span> gives <span class="math inline">\(\dfrac{1}{2}\displaystyle \int_1^2 (u - 1)u^{-1/2}\,du = \dfrac{1}{2}\left[\frac{2}{3}u^{3/2} - 2u^{1/2}\right]_1^2 = \dfrac{2 - \sqrt{2}}{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Geometric Meaning of Change of Variables</strong></p>
+<p>The two panels below illustrate how the substitution <span class="math inline">\(u = x^2\)</span> transforms the integral <span class="math inline">\(\displaystyle \int_0^2 2x\sqrt{x^2 + 1}\,dx\)</span> (left, in the <span class="math inline">\(x\)</span>-plane) into <span class="math inline">\(\displaystyle \int_0^4 \sqrt{u + 1}\,du\)</span> (right, in the <span class="math inline">\(u\)</span>-plane):</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 540 220" width="100%" style="max-width:520px; display:block; margin:auto;">
+  <!-- Left Panel: x-plane [0, 2] -->
+  <line x1="35" y1="185" x2="235" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="50" y1="200" x2="50" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="225" y="200" fill="#94a3b8" font-size="11">x</text>
+  <text x="34" y="28" fill="#94a3b8" font-size="11">y</text>
+  <text x="46" y="200" fill="#64748b" font-size="10">0</text>
+  <text x="122" y="200" fill="#64748b" font-size="10">1</text>
+  <text x="197" y="200" fill="#64748b" font-size="10">2</text>
+
+  <!-- Shaded area in x-plane: y = 2x sqrt(x^2+1), x in [0,2] -> px in, y(0)=0->185, y(1)=2.83->136, y(2)=8.94->32 -->
+  <path d="M 50 185 Q 115 155 200 32 L 200 185 Z" fill="rgba(6, 182, 212, 0.25)"></path>
+  <path d="M 50 185 Q 115 155 200 32" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+  <text x="72" y="45" fill="#06b6d4" font-size="11" font-weight="bold">y = 2x√(x² + 1)</text>
+  <text x="115" y="165" fill="#06b6d4" font-size="11" font-weight="bold">Area = A</text>
+
+  <!-- Arrow between panels -->
+  <text x="246" y="102" fill="#f59e0b" font-size="11" font-weight="bold">u = x²</text>
+  <line x1="244" y1="112" x2="286" y2="112" stroke="#f59e0b" stroke-width="2"></line>
+  <polygon points="286,108 294,112 286,116" fill="#f59e0b"></polygon>
+
+  <!-- Right Panel: u-plane [0, 4] -->
+  <line x1="305" y1="185" x2="510" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="320" y1="200" x2="320" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="500" y="200" fill="#94a3b8" font-size="11">u</text>
+  <text x="304" y="28" fill="#94a3b8" font-size="11">y</text>
+  <text x="316" y="200" fill="#64748b" font-size="10">0</text>
+  <text x="401" y="200" fill="#64748b" font-size="10">2</text>
+  <text x="486" y="200" fill="#64748b" font-size="10">4</text>
+
+  <!-- Shaded area in u-plane: y = sqrt(u+1), u in [0,4] -> px in, y(0)=1->145, y(4)=2.24->95 -->
+  <path d="M 320 185 L 320 145 Q 405 114 490 95 L 490 185 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+  <path d="M 320 145 Q 405 114 490 95" fill="none" stroke="#10b981" stroke-width="2.5"></path>
+  <text x="348" y="82" fill="#10b981" font-size="11" font-weight="bold">y = √(u + 1)</text>
+  <text x="380" y="155" fill="#10b981" font-size="11" font-weight="bold">Area = A</text>
+</svg>
+</div>
+<ol type="a">
+<li>Explain why the upper limit <span class="math inline">\(x = 2\)</span> becomes <span class="math inline">\(u = 4\)</span> and why the factor <span class="math inline">\(2x\)</span> disappears in the right-hand integral.</li>
+<li>Compute the exact common area <span class="math inline">\(A\)</span> using the right-hand integral <span class="math inline">\(\displaystyle \int_0^4 \sqrt{u + 1}\,du\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Substituting <span class="math inline">\(x = 2\)</span> into <span class="math inline">\(u = x^2\)</span> gives <span class="math inline">\(u = 2^2 = 4\)</span>, and differentiating gives <span class="math inline">\(du = 2x\,dx\)</span>, which absorbs the <span class="math inline">\(2x\,dx\)</span> factor cleanly.</li>
+<li><span class="math inline">\(A = \displaystyle \int_0^4 (u + 1)^{1/2}\,du = \left[\frac{2}{3}(u + 1)^{3/2}\right]_0^4 = \frac{2}{3}\bigl(5^{3/2} - 1^{3/2}\bigr) = \frac{2(5\sqrt{5} - 1)}{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-analysis-integration-by-parts" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-integration-by-parts">4. Integration by Parts</h2>
+<p>In Section 3, we reversed the <strong>chain rule</strong> using substitution whenever an integrand contained a composite function <span class="math inline">\(f(u(x)) \cdot u'(x)\)</span>. However, many products of unrelated functions—such as <span class="math inline">\(x e^x\)</span>, <span class="math inline">\(x \cos x\)</span>, or <span class="math inline">\(x^2 \ln x\)</span>—cannot be solved by substitution because neither factor is the derivative of the other.</p>
+<p>In this section, we reverse the <strong>product rule</strong> of differentiation to obtain <strong>integration by parts</strong>, use the <strong>LIATE</strong> priority rule to choose the right factors every time, and apply the method to both indefinite and definite integrals.</p>
+<hr>
+<section id="integration-by-parts-the-liate-choice-rule" class="level3">
+<h3 class="anchored" data-anchor-id="integration-by-parts-the-liate-choice-rule">Integration by Parts &amp; The LIATE Choice Rule</h3>
+<p>Recall the product rule for two differentiable functions <span class="math inline">\(u(x)\)</span> and <span class="math inline">\(v(x)\)</span>:</p>
+<p><span class="math display">\[\bigl(u(x)v(x)\bigr)' = u'(x)v(x) + u(x)v'(x)\]</span> Integrating both sides and rearranging isolates <span class="math inline">\(\int u(x)v'(x)\,dx\)</span>:</p>
+<div class="block-theorem">
+<p><strong>Integration by Parts (IBP) Formula:</strong></p>
+<p>Let <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> be two functions with continuous derivatives on an interval <span class="math inline">\(I\)</span>:</p>
+<ul>
+<li><p><strong>Indefinite Integral Form:</strong> <span class="math display">\[\int u(x)\,v'(x)\,dx = u(x)v(x) - \int u'(x)\,v(x)\,dx\]</span></p></li>
+<li><p><strong>Definite Integral Form (on <span class="math inline">\([a, b] \subset I\)</span>):</strong> <span class="math display">\[\int_a^b u(x)\,v'(x)\,dx = \Bigl[u(x)v(x)\Bigr]_a^b - \int_a^b u'(x)\,v(x)\,dx\]</span></p></li>
+</ul>
+</div>
+<p>The entire success of integration by parts comes down to choosing which factor to differentiate (<span class="math inline">\(u\)</span>) and which factor to integrate (<span class="math inline">\(v'\)</span>). We want <span class="math inline">\(u'(x)\)</span> to become <strong>simpler</strong> than <span class="math inline">\(u(x)\)</span>, while <span class="math inline">\(v'(x)\)</span> must be <strong>easy to integrate</strong>.</p>
+<div class="block-preview">
+<p><strong>Protocol: Choosing <span class="math inline">\(u(x)\)</span> and <span class="math inline">\(v'(x)\)</span> with the LIATE Rule</strong></p>
+<p>To pick <span class="math inline">\(u(x)\)</span> (the factor to <strong>differentiate</strong>), scan the product from top to bottom in the <strong>LIATE</strong> order—the first function type that appears becomes <strong><span class="math inline">\(u(x)\)</span></strong>, and the remaining factor becomes <strong><span class="math inline">\(v'(x)\)</span></strong>:</p>
+<ol type="1">
+<li><strong>L — Logarithmic</strong> (<span class="math inline">\(\ln x\)</span>, <span class="math inline">\(\ln(2x + 1)\)</span>) <span class="math inline">\(\leftarrow\)</span> <em>Always differentiate <span class="math inline">\(\ln\)</span>!</em></li>
+<li><strong>I — Inverse Trigonometric</strong> (<span class="math inline">\(\arctan x\)</span>, <span class="math inline">\(\arcsin x\)</span>)</li>
+<li><strong>A — Algebraic / Polynomial</strong> (<span class="math inline">\(x\)</span>, <span class="math inline">\(x^2\)</span>, <span class="math inline">\(3x - 1\)</span>)</li>
+<li><strong>T — Trigonometric</strong> (<span class="math inline">\(\sin x\)</span>, <span class="math inline">\(\cos(2x)\)</span>)</li>
+<li><strong>E — Exponential</strong> (<span class="math inline">\(e^x\)</span>, <span class="math inline">\(e^{-3x}\)</span>) <span class="math inline">\(\leftarrow\)</span> <em>Easiest to integrate!</em></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Classic Integration by Parts Traps:</strong></p>
+<ul>
+<li><strong>Integrating <span class="math inline">\(\ln x\)</span> alone:</strong> Write <span class="math inline">\(\ln x = \ln x \cdot 1\)</span>, set <span class="math inline">\(u(x) = \ln x\)</span> (so <span class="math inline">\(u'(x) = \frac{1}{x}\)</span>) and <span class="math inline">\(v'(x) = 1\)</span> (so <span class="math inline">\(v(x) = x\)</span>).</li>
+<li><strong>Don’t forget <span class="math inline">\(+ C\)</span> on <span class="math inline">\(v(x)\)</span> is not needed:</strong> When finding <span class="math inline">\(v(x) = \int v'(x)\,dx\)</span>, always choose the simplest antiderivative with constant <span class="math inline">\(0\)</span> (and add <span class="math inline">\(+ C\)</span> only once at the very end of an indefinite integral).</li>
+<li><strong>Double negatives:</strong> Because the formula subtracts <span class="math inline">\(\int u'(x)v(x)\,dx\)</span>, watch signs carefully when <span class="math inline">\(u'(x)\)</span> or <span class="math inline">\(v(x)\)</span> is negative!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Integrating a Polynomial Times an Exponential</strong></p>
+<p>Find the indefinite integral <span class="math inline">\(\displaystyle \int (2x + 3)e^{-x}\,dx\)</span> on <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Assign <span class="math inline">\(u(x)\)</span> and <span class="math inline">\(v'(x)\)</span> using LIATE:</strong> Here we have an <strong>Algebraic</strong> factor <span class="math inline">\((2x + 3)\)</span> and an <strong>Exponential</strong> factor <span class="math inline">\(e^{-x}\)</span>. Since <strong>A</strong> comes before <strong>E</strong>, choose: <span class="math display">\[\begin{cases}
+u(x) = 2x + 3 &amp; \implies u'(x) = 2 \\
+v'(x) = e^{-x} &amp; \implies v(x) = -e^{-x}
+\end{cases}\]</span></p>
+<p><strong>Step 2: Apply <span class="math inline">\(\displaystyle \int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx\)</span>:</strong> <span class="math display">\[\begin{aligned}
+\int (2x + 3)e^{-x}\,dx &amp;= (2x + 3)(-e^{-x}) - \int 2(-e^{-x})\,dx \\
+&amp;= -(2x + 3)e^{-x} + 2\int e^{-x}\,dx
+\end{aligned}\]</span></p>
+<p><strong>Step 3: Evaluate the remaining elementary integral and factor:</strong> Since <span class="math inline">\(\int e^{-x}\,dx = -e^{-x}\)</span>: <span class="math display">\[\begin{aligned}
+\int (2x + 3)e^{-x}\,dx &amp;= -(2x + 3)e^{-x} - 2e^{-x} + C \\
+&amp;= (-2x - 3 - 2)e^{-x} + C \\
+&amp;= \mathbf{-(2x + 5)e^{-x} + C}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="logarithmic-integrals-definite-ibp-repeated-ibp" class="level3">
+<h3 class="anchored" data-anchor-id="logarithmic-integrals-definite-ibp-repeated-ibp">Logarithmic Integrals, Definite IBP &amp; Repeated IBP</h3>
+<p>Two important situations appear regularly on S7M5 exams: 1. <strong>Logarithmic products (<span class="math inline">\(x^n \ln x\)</span> or <span class="math inline">\(\ln x\)</span> alone):</strong> Because <span class="math inline">\(\ln x\)</span> sits at the very top of <strong>LIATE</strong>, we <em>always</em> differentiate <span class="math inline">\(\ln x\)</span> (<span class="math inline">\(u = \ln x\)</span>) and integrate the polynomial power (<span class="math inline">\(v' = x^n\)</span>). 2. <strong>Quadratic polynomials (<span class="math inline">\(x^2 e^x\)</span> or <span class="math inline">\(x^2 \sin x\)</span>):</strong> Differentiating <span class="math inline">\(u = x^2\)</span> once reduces the degree to <span class="math inline">\(2x\)</span>, so you simply apply integration by parts a <strong>second time</strong> to reduce the degree to a constant.</p>
+<div class="block-example">
+<p><strong>Example 2: Definite Integration by Parts with a Logarithm</strong></p>
+<p>Compute the exact value of <span class="math inline">\(\displaystyle \int_1^e x^2 \ln x\,dx\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Assign <span class="math inline">\(u(x)\)</span> and <span class="math inline">\(v'(x)\)</span> using LIATE:</strong> Since <strong>L</strong> (Logarithmic) comes before <strong>A</strong> (Algebraic), choose: <span class="math display">\[\begin{cases}
+u(x) = \ln x &amp; \implies u'(x) = \dfrac{1}{x} \\
+v'(x) = x^2 &amp; \implies v(x) = \dfrac{x^3}{3}
+\end{cases}\]</span></p>
+<p><strong>Step 2: Apply the definite IBP formula <span class="math inline">\(\displaystyle \int_1^e u(x)v'(x)\,dx = \Bigl[u(x)v(x)\Bigr]_1^e - \int_1^e u'(x)v(x)\,dx\)</span>:</strong> <span class="math display">\[\begin{aligned}
+\int_1^e x^2 \ln x\,dx &amp;= \left[\frac{x^3}{3}\ln x\right]_1^e - \int_1^e \frac{1}{x} \cdot \frac{x^3}{3}\,dx \\
+&amp;= \left(\frac{e^3}{3}\ln e - \frac{1^3}{3}\ln 1\right) - \frac{1}{3}\int_1^e x^2\,dx
+\end{aligned}\]</span></p>
+<p><strong>Step 3: Simplify and evaluate the remaining integral:</strong> Using <span class="math inline">\(\ln e = 1\)</span> and <span class="math inline">\(\ln 1 = 0\)</span>: <span class="math display">\[\begin{aligned}
+\int_1^e x^2 \ln x\,dx &amp;= \frac{e^3}{3} - \frac{1}{3}\left[\frac{x^3}{3}\right]_1^e \\
+&amp;= \frac{e^3}{3} - \frac{1}{9}(e^3 - 1) \\
+&amp;= \frac{3e^3 - e^3 + 1}{9} = \mathbf{\frac{2e^3 + 1}{9}}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Applying Integration by Parts Twice</strong></p>
+<p>Find the indefinite integral <span class="math inline">\(\displaystyle \int x^2 \cos x\,dx\)</span> on <span class="math inline">\(\mathbb{R}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: First IBP with <span class="math inline">\(u(x) = x^2\)</span> and <span class="math inline">\(v'(x) = \cos x\)</span>:</strong></p>
+<p><span class="math display">\[\begin{cases}
+u(x) = x^2 &amp; \implies u'(x) = 2x \\
+v'(x) = \cos x &amp; \implies v(x) = \sin x
+\end{cases}\]</span> Applying IBP reduces the power of <span class="math inline">\(x\)</span> from <span class="math inline">\(2\)</span> to <span class="math inline">\(1\)</span>: <span class="math display">\[\int x^2 \cos x\,dx = x^2\sin x - \int 2x\sin x\,dx\]</span></p>
+<p><strong>Step 2: Second IBP on <span class="math inline">\(\displaystyle \int 2x\sin x\,dx\)</span> with <span class="math inline">\(u_2(x) = 2x\)</span> and <span class="math inline">\(v_2'(x) = \sin x\)</span>:</strong> <span class="math display">\[\begin{cases}
+u_2(x) = 2x &amp; \implies u_2'(x) = 2 \\
+v_2'(x) = \sin x &amp; \implies v_2(x) = -\cos x
+\end{cases}\]</span> <span class="math display">\[\int 2x\sin x\,dx = 2x(-\cos x) - \int 2(-\cos x)\,dx = -2x\cos x + 2\sin x\]</span></p>
+<p><strong>Step 3: Substitute back into Step 1 (watch the minus sign!) and add <span class="math inline">\(+ C\)</span>:</strong> <span class="math display">\[\begin{aligned}
+\int x^2 \cos x\,dx &amp;= x^2\sin x - \bigl(-2x\cos x + 2\sin x\bigr) + C \\
+&amp;= \mathbf{(x^2 - 2)\sin x + 2x\cos x + C}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Elementary Integration by Parts</strong></p>
+<p>Use integration by parts to find each indefinite integral:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int x e^{3x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int (3x - 2)\sin x\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int \ln x\,dx \quad (x &gt; 0)\)</span></li>
+<li><span class="math inline">\(\displaystyle \int x \ln(2x)\,dx \quad (x &gt; 0)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{1}{9}(3x - 1)e^{3x} + C\)</span></li>
+<li><span class="math inline">\(-(3x - 2)\cos x + 3\sin x + C\)</span></li>
+<li><span class="math inline">\(x\ln x - x + C\)</span></li>
+<li><span class="math inline">\(\dfrac{1}{2}x^2\ln(2x) - \dfrac{1}{4}x^2 + C\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Definite Integrals by Parts</strong></p>
+<p>Compute the exact value of each definite integral:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_0^1 x e^{-x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^{\pi/2} x \cos(2x)\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_1^e \frac{\ln x}{x^2}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_1^2 (2x + 1)\ln x\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(1 - \dfrac{2}{e}\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{2}\)</span></li>
+<li><span class="math inline">\(1 - \dfrac{2}{e}\)</span> <em>(set <span class="math inline">\(u = \ln x\)</span>, <span class="math inline">\(v' = x^{-2}\)</span>)</em></li>
+<li><span class="math inline">\(6\ln 2 - \dfrac{5}{2}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Repeated Integration by Parts</strong></p>
+<p>Find each indefinite integral by applying integration by parts twice:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int x^2 e^{2x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int (x^2 + 1)\sin x\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\dfrac{1}{4}(2x^2 - 2x + 1)e^{2x} + C\)</span></li>
+<li><span class="math inline">\(-(x^2 - 1)\cos x + 2x\sin x + C\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Looping Integration by Parts (<span class="math inline">\(e^x \sin x\)</span>)</strong></p>
+<p>Consider the indefinite integral <span class="math inline">\(I = \displaystyle \int e^x \sin x\,dx\)</span>:</p>
+<ol type="a">
+<li>Apply integration by parts twice (keeping <span class="math inline">\(u = e^x\)</span> both times) to show that <span class="math inline">\(I = e^x(\sin x - \cos x) - I\)</span>.</li>
+<li>Solve this algebraic equation for <span class="math inline">\(I\)</span> to deduce the exact antiderivative of <span class="math inline">\(e^x \sin x\)</span> (don’t forget <span class="math inline">\(+ C\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>First IBP (<span class="math inline">\(u = e^x, v' = \sin x\)</span>): <span class="math inline">\(I = -e^x\cos x + \int e^x\cos x\,dx\)</span>. Second IBP (<span class="math inline">\(u = e^x, v' = \cos x\)</span>): <span class="math inline">\(\int e^x\cos x\,dx = e^x\sin x - \int e^x\sin x\,dx = e^x\sin x - I\)</span>. Combining gives <span class="math inline">\(I = e^x(\sin x - \cos x) - I\)</span>.</li>
+<li>Adding <span class="math inline">\(I\)</span> to both sides gives <span class="math inline">\(2I = e^x(\sin x - \cos x) \implies I = \dfrac{1}{2}e^x(\sin x - \cos x) + C\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Geometric Interpretation of <span class="math inline">\(\int_1^e \ln x\,dx = 1\)</span></strong></p>
+<p>The diagram below shows the curve <span class="math inline">\(y = \ln x\)</span> on <span class="math inline">\([1, e]\)</span> inside the rectangle <span class="math inline">\([0, e] \times [0, 1]\)</span> of total area <span class="math inline">\(e\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 240" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes: Origin at (70, 190), x-scale: 120px = 1 unit (e = 2.718 -> 326.2px -> x=396.2), y-scale: 130px = 1 unit (y=1 -> 60) -->
+  <line x1="50" y1="190" x2="430" y2="190" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="70" y1="215" x2="70" y2="25" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="418" y="206" fill="#94a3b8" font-size="11">x</text>
+  <text x="52" y="34" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Rectangle [0, e] x [0, 1] -->
+  <rect x="70" y="60" width="326.2" height="130" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"></rect>
+
+  <!-- Shaded Region A1 under y = ln(x) for x in [1, e] -> px in [190, 396.2] -->
+  <path d="M 190 190 C 245 125, 315 82, 396.2 60 L 396.2 190 Z" fill="rgba(6, 182, 212, 0.28)"></path>
+  <text x="295" y="150" fill="#06b6d4" font-size="12" font-weight="bold">Area = ∫₁ᵉ ln(x) dx</text>
+
+  <!-- Shaded Region A2 above y = ln(x) inside rectangle -->
+  <path d="M 70 60 L 396.2 60 C 315 82, 245 125, 190 190 L 70 190 Z" fill="rgba(16, 185, 129, 0.16)"></path>
+  <text x="115" y="115" fill="#10b981" font-size="11" font-weight="bold">Region B</text>
+
+  <!-- Curve y = ln(x) -->
+  <path d="M 190 190 C 245 125, 315 82, 396.2 60" fill="none" stroke="#06b6d4" stroke-width="2.6"></path>
+
+  <!-- Labels -->
+  <text x="66" y="205" fill="#94a3b8" font-size="10">0</text>
+  <text x="186" y="205" fill="#94a3b8" font-size="10">1</text>
+  <text x="392" y="205" fill="#f59e0b" font-size="11" font-weight="bold">e</text>
+  <text x="54" y="64" fill="#f59e0b" font-size="11" font-weight="bold">1</text>
+  <circle cx="396.2" cy="60" r="4" fill="#f59e0b"></circle>
+</svg>
+</div>
+<ol type="a">
+<li>Use integration by parts to show that the cyan shaded area <span class="math inline">\(\displaystyle \int_1^e \ln x\,dx = 1\)</span>.</li>
+<li>Deduce the exact area of the green <strong>Region B</strong> inside the rectangle <span class="math inline">\([0, e] \times [0, 1]\)</span> without integrating with respect to <span class="math inline">\(y\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\displaystyle \int_1^e \ln x\,dx = \Bigl[x\ln x - x\Bigr]_1^e = (e\ln e - e) - (1\ln 1 - 1) = (e - e) - (0 - 1) = 1\)</span>.</li>
+<li>The full rectangle <span class="math inline">\([0, e] \times [0, 1]\)</span> has area <span class="math inline">\(e \times 1 = e\)</span>, so <span class="math inline">\(\text{Area}(B) = e - 1\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-analysis-improper-integrals" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-improper-integrals">5. Improper Integrals on Unbounded Intervals</h2>
+<p>In Section 2, we evaluated definite integrals <span class="math inline">\(\int_a^b f(x)\,dx\)</span> on <strong>closed, bounded intervals</strong> <span class="math inline">\([a, b]\)</span> where both endpoints <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> were finite numbers. In probability theory (such as continuous normal and exponential distributions in Part IV), physics, and economics, we regularly need to find the total area under a curve stretching all the way to <span class="math inline">\(+\infty\)</span> or <span class="math inline">\(-\infty\)</span>.</p>
+<p>In this section, we define <strong>improper integrals</strong> on unbounded intervals <span class="math inline">\([a, +\infty[\)</span>, <span class="math inline">\(]-\infty, b]\)</span>, and <span class="math inline">\(]-\infty, +\infty[\)</span> as limits of proper definite integrals, distinguish <strong>convergent</strong> from <strong>divergent</strong> integrals, and establish the fundamental benchmark rules for <span class="math inline">\(p\)</span>-integrals and exponential decay.</p>
+<hr>
+<section id="definition-convergence-on-unbounded-intervals" class="level3">
+<h3 class="anchored" data-anchor-id="definition-convergence-on-unbounded-intervals">Definition &amp; Convergence on Unbounded Intervals</h3>
+<p>We cannot plug <span class="math inline">\(+\infty\)</span> directly into an antiderivative <span class="math inline">\(F(x)\)</span>, because <span class="math inline">\(\infty\)</span> is not a real number. Instead, we replace the infinite bound by a finite variable <span class="math inline">\(t\)</span>, compute the standard definite integral on <span class="math inline">\([a, t]\)</span>, and take the limit as <span class="math inline">\(t \to +\infty\)</span>.</p>
+<div class="block-definition">
+<p><strong>Improper Integrals on Unbounded Intervals:</strong></p>
+<ol type="1">
+<li><p><strong>Interval <span class="math inline">\([a, +\infty[\)</span>:</strong> For a function <span class="math inline">\(f\)</span> continuous on <span class="math inline">\([a, +\infty[\)</span>, we define: <span class="math display">\[\int_a^{+\infty} f(x)\,dx = \lim_{t \to +\infty} \int_a^t f(x)\,dx\]</span></p>
+<ul>
+<li>If this limit exists and is a <strong>finite real number</strong> <span class="math inline">\(L \in \mathbb{R}\)</span>, the improper integral <strong>converges</strong> to <span class="math inline">\(L\)</span>.</li>
+<li>If the limit is <span class="math inline">\(+\infty\)</span>, <span class="math inline">\(-\infty\)</span>, or does not exist, the improper integral <strong>diverges</strong>.</li>
+</ul></li>
+<li><p><strong>Interval <span class="math inline">\(]-\infty, b]\)</span>:</strong> For a function <span class="math inline">\(f\)</span> continuous on <span class="math inline">\(]-\infty, b]\)</span>, we define: <span class="math display">\[\int_{-\infty}^b f(x)\,dx = \lim_{t \to -\infty} \int_t^b f(x)\,dx\]</span></p></li>
+<li><p><strong>Whole Real Line <span class="math inline">\(]-\infty, +\infty[\)</span>:</strong> Split at any convenient real number <span class="math inline">\(c \in \mathbb{R}\)</span> (typically <span class="math inline">\(c = 0\)</span>): <span class="math display">\[\int_{-\infty}^{+\infty} f(x)\,dx = \int_{-\infty}^c f(x)\,dx + \int_c^{+\infty} f(x)\,dx\]</span> The doubly infinite integral converges <strong>if and only if both</strong> separate improper integrals converge independently.</p></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Always Write the Limit <span class="math inline">\(\lim_{t \to +\infty} \int_a^t\)</span> Explicitly!</strong></p>
+<p>On European Baccalaureate exams, writing <span class="math inline">\(\Bigl[-\frac{1}{x}\Bigr]_1^{+\infty} = -\frac{1}{+\infty} + 1 = 1\)</span> without introducing a dummy upper bound <span class="math inline">\(t\)</span> and writing <span class="math inline">\(\lim_{t \to +\infty}\)</span> loses method marks. Always write: <span class="math display">\[\int_a^{+\infty} f(x)\,dx = \lim_{t \to +\infty} \int_a^t f(x)\,dx = \lim_{t \to +\infty} \Bigl[F(x)\Bigr]_a^t\]</span></p>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Improper Integral Explorer: Finite vs. Infinite Tail Area for 1 / x<sup>p</sup></div>
+  <svg id="imp-svg" viewbox="0 0 500 260" width="100%" style="max-width:480px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="55" y1="40" x2="465" y2="40"></line><line x1="55" y1="85" x2="465" y2="85"></line>
+      <line x1="55" y1="130" x2="465" y2="130"></line><line x1="55" y1="175" x2="465" y2="175"></line>
+    </g>
+
+    <!-- Axes: Origin at (55, 220), x-scale: 50px = 1 unit (0 to 8 -> 400px), y-scale: 150px = 1 unit -->
+    <line x1="40" y1="220" x2="475" y2="220" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="55" y1="240" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="464" y="236" fill="#94a3b8" font-size="11">x</text>
+    <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- X ticks (1 to 8) -->
+    <text x="102" y="236" fill="#f59e0b" font-size="10" font-weight="bold">1</text>
+    <text x="152" y="236" fill="#64748b" font-size="10">2</text>
+    <text x="202" y="236" fill="#64748b" font-size="10">3</text>
+    <text x="252" y="236" fill="#64748b" font-size="10">4</text>
+    <text x="302" y="236" fill="#64748b" font-size="10">5</text>
+    <text x="352" y="236" fill="#64748b" font-size="10">6</text>
+    <text x="402" y="236" fill="#64748b" font-size="10">7</text>
+    <text x="452" y="236" fill="#64748b" font-size="10">8</text>
+    <text x="38" y="74" fill="#64748b" font-size="10">1</text>
+
+    <!-- Shaded Area from x=1 to x=t -->
+    <path id="imp-area" d="" fill="rgba(16, 185, 129, 0.25)"></path>
+
+    <!-- Lower limit x=1 vertical guide -->
+    <line x1="105" y1="70" x2="105" y2="220" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"></line>
+
+    <!-- Upper limit x=t vertical guide -->
+    <line id="imp-tline" x1="355" y1="150" x2="355" y2="220" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <text id="imp-tlbl" x="351" y="205" fill="#a855f7" font-size="11" font-weight="bold">t</text>
 
 
+    <!-- Curve y = 1 / x^p -->
+    <path id="imp-curve" d="" fill="none" stroke="#06b6d4" stroke-width="2.6"></path>
+  </svg>
 
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:460px; margin:12px auto 0; color:#e2e8f0; font-size:0.88rem;">
+    <div>
+      <label for="p-imp-slider">Exponent <em>p</em>: <strong id="p-imp-val" style="color:#06b6d4;">2.0</strong></label>
+      <input id="p-imp-slider" type="range" min="0.5" max="3.0" step="0.5" value="2.0" style="width:100%;">
+    </div>
+    <div>
+      <label for="t-imp-slider">Upper bound <em>t</em>: <strong id="t-imp-val" style="color:#a855f7;">6.0</strong></label>
+      <input id="t-imp-slider" type="range" min="2" max="8" step="0.5" value="6" style="width:100%;">
+    </div>
+  </div>
+  <div id="imp-readout" style="max-width:460px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#e2e8f0; font-size:0.88rem;">
+    ∫<sub>1</sub><sup>6.0</sup> <em>x</em><sup>−2.0</sup> <em>dx</em> = <strong>0.833</strong> &nbsp;|&nbsp; As <em>t</em> → +∞: <span style="color:#10b981;"><strong>Converges to 1.000</strong></span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const pSl = document.getElementById('p-imp-slider');
+  const tSl = document.getElementById('t-imp-slider');
+  const pVal = document.getElementById('p-imp-val');
+  const tVal = document.getElementById('t-imp-val');
+  const areaPath = document.getElementById('imp-area');
+  const tLine = document.getElementById('imp-tline');
+  const tLbl = document.getElementById('imp-tlbl');
+  const curvePath = document.getElementById('imp-curve');
+  const readout = document.getElementById('imp-readout');
+
+  function update() {
+    const p = parseFloat(pSl.value);
+    const t = parseFloat(tSl.value);
+    pVal.textContent = p.toFixed(1);
+    tVal.textContent = t.toFixed(1);
+
+    const x0 = 55, y0 = 220, xScale = 50, yScale = 150;
+
+    let dCurve = '';
+    const xStart = Math.pow(1.33, -1 / p);
+    for (let x = xStart; x <= 8.1; x += 0.08) {
+      const y = Math.pow(x, -p);
+      const px = x0 + x * xScale;
+      const py = y0 - y * yScale;
+      dCurve += (dCurve === '' ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+    }
+    curvePath.setAttribute('d', dCurve);
+
+
+    let dArea = `M ${x0 + 1 * xScale} ${y0}`;
+    for (let x = 1.0; x <= t + 0.01; x += 0.1) {
+      const xc = Math.min(x, t);
+      const y = Math.pow(xc, -p);
+      const px = x0 + xc * xScale;
+      const py = y0 - y * yScale;
+      dArea += ` L ${px.toFixed(1)} ${py.toFixed(1)}`;
+    }
+    const xtPx = x0 + t * xScale;
+    const ytPx = y0 - Math.pow(t, -p) * yScale;
+    dArea += ` L ${xtPx.toFixed(1)} ${y0} Z`;
+    areaPath.setAttribute('d', dArea);
+
+    tLine.setAttribute('x1', xtPx.toFixed(1));
+    tLine.setAttribute('x2', xtPx.toFixed(1));
+    tLine.setAttribute('y1', ytPx.toFixed(1));
+    tLbl.setAttribute('x', (xtPx - 4).toFixed(1));
+
+    let partialVal = 0;
+    if (Math.abs(p - 1.0) < 0.01) {
+      partialVal = Math.log(t);
+    } else {
+      partialVal = (Math.pow(t, 1 - p) - 1) / (1 - p);
+    }
+
+    if (p > 1.0) {
+      const limVal = 1 / (p - 1);
+      readout.innerHTML = `∫<sub>1</sub><sup>${t.toFixed(1)}</sup> <em>x</em><sup>−${p.toFixed(1)}</sup> <em>dx</em> = <strong>${partialVal.toFixed(3)}</strong> &nbsp;|&nbsp; As <em>t</em> → +∞: <span style="color:#10b981;"><strong>Converges to ${limVal.toFixed(3)}</strong></span>`;
+    } else {
+      readout.innerHTML = `∫<sub>1</sub><sup>${t.toFixed(1)}</sup> <em>x</em><sup>−${p.toFixed(1)}</sup> <em>dx</em> = <strong>${partialVal.toFixed(3)}</strong> &nbsp;|&nbsp; As <em>t</em> → +∞: <span style="color:#f59e0b;"><strong>Diverges (+∞)</strong></span>`;
+    }
+  }
+  pSl.addEventListener('input', update);
+  tSl.addEventListener('input', update);
+  update();
+})();
+</script>
+<div class="block-example">
+<p><strong>Example 1: Evaluating an Improper Integral with Exponential Decay</strong></p>
+<p>Determine whether the improper integral <span class="math inline">\(\displaystyle \int_0^{+\infty} 6e^{-2x}\,dx\)</span> converges or diverges, and find its value if it converges.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Replace <span class="math inline">\(+\infty\)</span> with a finite upper bound <span class="math inline">\(t &gt; 0\)</span> and write the limit:</strong> <span class="math display">\[\int_0^{+\infty} 6e^{-2x}\,dx = \lim_{t \to +\infty} \int_0^t 6e^{-2x}\,dx\]</span></p>
+<p><strong>Step 2: Find an antiderivative and evaluate from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span>:</strong> Since <span class="math inline">\(\int 6e^{-2x}\,dx = 6 \cdot \left(-\dfrac{1}{2}e^{-2x}\right) = -3e^{-2x}\)</span>: <span class="math display">\[\int_0^t 6e^{-2x}\,dx = \Bigl[-3e^{-2x}\Bigr]_0^t = -3e^{-2t} - \bigl(-3e^0\bigr) = 3 - 3e^{-2t}\]</span></p>
+<p><strong>Step 3: Take the limit as <span class="math inline">\(t \to +\infty\)</span>:</strong> As <span class="math inline">\(t \to +\infty\)</span>, <span class="math inline">\(-2t \to -\infty\)</span>, so <span class="math inline">\(\lim_{t \to +\infty} e^{-2t} = 0\)</span>: <span class="math display">\[\lim_{t \to +\infty} (3 - 3e^{-2t}) = 3 - 3(0) = \mathbf{3}\]</span> Since the limit is finite, the improper integral <strong>converges</strong> to <span class="math inline">\(\mathbf{3}\)</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="reference-power-exponential-improper-integrals" class="level3">
+<h3 class="anchored" data-anchor-id="reference-power-exponential-improper-integrals">Reference Power &amp; Exponential Improper Integrals</h3>
+<p>As you saw in the interactive explorer above, the curve <span class="math inline">\(y = \dfrac{1}{x^p}\)</span> behaves completely differently depending on whether the exponent <span class="math inline">\(p\)</span> is strictly greater than <span class="math inline">\(1\)</span> or less than or equal to <span class="math inline">\(1\)</span>. Memorizing the benchmark rules below lets you predict convergence immediately.</p>
+<div class="block-theorem">
+<p><strong>Benchmark Improper Integrals on <span class="math inline">\([a, +\infty[\)</span> (<span class="math inline">\(a &gt; 0\)</span>):</strong></p>
+<ol type="1">
+<li><p><strong>Power Integrals (<span class="math inline">\(p\)</span>-integrals):</strong></p>
+<p><span class="math display">\[\int_a^{+\infty} \frac{1}{x^p}\,dx \quad \begin{cases} \textbf{converges} \text{ to } \dfrac{a^{1-p}}{p - 1} &amp; \text{if } p &gt; 1 \\[8pt] \textbf{diverges} \text{ to } +\infty &amp; \text{if } p \leq 1 \end{cases}\]</span> <em>(In particular, <span class="math inline">\(\int_1^{+\infty} \frac{1}{x^2}\,dx = 1\)</span> converges, whereas the harmonic boundary case <span class="math inline">\(\int_1^{+\infty} \frac{1}{x}\,dx = \lim_{t \to +\infty} \ln t = +\infty\)</span> diverges!)</em></p></li>
+<li><p><strong>Exponential Decay Integrals (<span class="math inline">\(k &gt; 0\)</span>):</strong></p>
+<p><span class="math display">\[\int_0^{+\infty} e^{-kx}\,dx = \frac{1}{k} \qquad \text{and} \qquad \int_{-\infty}^0 e^{kx}\,dx = \frac{1}{k}\]</span> More generally, for every polynomial <span class="math inline">\(P(x)\)</span> and <span class="math inline">\(k &gt; 0\)</span>, <span class="math inline">\(\displaystyle \int_0^{+\infty} P(x)e^{-kx}\,dx\)</span> <strong>always converges</strong> because exponential decay dominates any polynomial growth (<span class="math inline">\(\lim_{t \to +\infty} t^n e^{-kt} = 0\)</span>).</p></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Testing Convergence of a Power Improper Integral (<span class="math inline">\(p \leq 1\)</span> vs.&nbsp;<span class="math inline">\(p &gt; 1\)</span>)</strong></p>
+<p>Determine whether the improper integral <span class="math inline">\(\displaystyle \int_1^{+\infty} \frac{3}{\sqrt{x}}\,dx\)</span> converges or diverges.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Replace <span class="math inline">\(+\infty\)</span> with <span class="math inline">\(t &gt; 1\)</span> and rewrite in exponent form:</strong> Using <span class="math inline">\(\dfrac{3}{\sqrt{x}} = 3x^{-1/2}\)</span>: <span class="math display">\[\int_1^{+\infty} \frac{3}{\sqrt{x}}\,dx = \lim_{t \to +\infty} \int_1^t 3x^{-1/2}\,dx\]</span></p>
+<p><strong>Step 2: Find an antiderivative and evaluate from <span class="math inline">\(1\)</span> to <span class="math inline">\(t\)</span>:</strong> <span class="math display">\[\int_1^t 3x^{-1/2}\,dx = \Bigl[6\sqrt{x}\Bigr]_1^t = 6\sqrt{t} - 6\sqrt{1} = 6\sqrt{t} - 6\]</span></p>
+<p><strong>Step 3: Take the limit as <span class="math inline">\(t \to +\infty\)</span>:</strong> Since <span class="math inline">\(\lim_{t \to +\infty} \sqrt{t} = +\infty\)</span>:</p>
+<p><span class="math display">\[\lim_{t \to +\infty} (6\sqrt{t} - 6) = \mathbf{+\infty}\]</span> Because the limit is infinite (here <span class="math inline">\(p = \frac{1}{2} \leq 1\)</span>), the improper integral <strong>diverges</strong>.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Improper Integral Using Integration by Parts</strong></p>
+<p>Show that the improper integral <span class="math inline">\(\displaystyle \int_0^{+\infty} x e^{-x}\,dx\)</span> converges and find its exact value.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Replace <span class="math inline">\(+\infty\)</span> with <span class="math inline">\(t &gt; 0\)</span> and integrate by parts on <span class="math inline">\([0, t]\)</span>:</strong> Set <span class="math inline">\(u(x) = x\)</span> (<span class="math inline">\(u'(x) = 1\)</span>) and <span class="math inline">\(v'(x) = e^{-x}\)</span> (<span class="math inline">\(v(x) = -e^{-x}\)</span>): <span class="math display">\[\begin{aligned}
+\int_0^t x e^{-x}\,dx &amp;= \Bigl[-x e^{-x}\Bigr]_0^t - \int_0^t (-e^{-x})\,dx \\
+&amp;= \bigl(-t e^{-t} - 0\bigr) + \Bigl[-e^{-x}\Bigr]_0^t \\
+&amp;= -t e^{-t} - e^{-t} + 1 = 1 - (t + 1)e^{-t}
+\end{aligned}\]</span></p>
+<p><strong>Step 2: Take the limit as <span class="math inline">\(t \to +\infty\)</span> using the growth hierarchy:</strong> Rewriting <span class="math inline">\((t + 1)e^{-t} = \dfrac{t}{e^t} + \dfrac{1}{e^t}\)</span> and using <span class="math inline">\(\lim_{t \to +\infty} \dfrac{t}{e^t} = 0\)</span>:</p>
+<p><span class="math display">\[\lim_{t \to +\infty} \Bigl[1 - (t + 1)e^{-t}\Bigr] = 1 - (0 + 0) = \mathbf{1}\]</span> Thus, the improper integral <strong>converges</strong> to <span class="math inline">\(\mathbf{1}\)</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-4" class="level3">
+<h3 class="anchored" data-anchor-id="practice-4">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Testing Convergence &amp; Evaluating Improper Integrals</strong></p>
+<p>Determine whether each improper integral converges or diverges, and compute its exact value if it converges:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_1^{+\infty} \frac{4}{x^3}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_2^{+\infty} \frac{5}{x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^{+\infty} 3e^{-0.5x}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_{-\infty}^0 4e^{2x}\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Converges to <span class="math inline">\(2\)</span></li>
+<li>Diverges (<span class="math inline">\(+\infty\)</span>)</li>
+<li>Converges to <span class="math inline">\(6\)</span></li>
+<li>Converges to <span class="math inline">\(2\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Improper Integrals via Substitution</strong></p>
+<p>Evaluate each convergent improper integral using <span class="math inline">\(u\)</span>-substitution:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_1^{+\infty} \frac{6}{(2x + 1)^2}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_0^{+\infty} x e^{-x^2}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_e^{+\infty} \frac{1}{x(\ln x)^2}\,dx\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_{-\infty}^{+\infty} \frac{2x}{(x^2 + 1)^2}\,dx\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\lim_{t \to +\infty} \left[-\dfrac{3}{2x + 1}\right]_1^t = 1\)</span></li>
+<li><span class="math inline">\(\lim_{t \to +\infty} \left[-\dfrac{1}{2}e^{-x^2}\right]_0^t = \dfrac{1}{2}\)</span></li>
+<li><span class="math inline">\(\lim_{t \to +\infty} \left[-\dfrac{1}{\ln x}\right]_e^t = 1\)</span></li>
+<li><span class="math inline">\(-\dfrac{1}{1} + \dfrac{1}{1} = 0\)</span> <em>(split at <span class="math inline">\(c = 0\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Normalizing a Probability Density Function</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> on <span class="math inline">\([0, +\infty[\)</span> has probability density function <span class="math inline">\(f(x) = k e^{-3x}\)</span> (<span class="math inline">\(k &gt; 0\)</span>):</p>
+<ol type="a">
+<li>Find the exact value of the constant <span class="math inline">\(k\)</span> so that <span class="math inline">\(\displaystyle \int_0^{+\infty} f(x)\,dx = 1\)</span>.</li>
+<li>Using your value of <span class="math inline">\(k\)</span>, compute the probability <span class="math inline">\(P(X \geq 2) = \displaystyle \int_2^{+\infty} f(x)\,dx\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\displaystyle \int_0^{+\infty} k e^{-3x}\,dx = \lim_{t \to +\infty} \left[-\dfrac{k}{3}e^{-3x}\right]_0^t = \dfrac{k}{3}\)</span>. Setting <span class="math inline">\(\dfrac{k}{3} = 1\)</span> gives <span class="math inline">\(k = 3\)</span>.</li>
+<li><span class="math inline">\(P(X \geq 2) = \displaystyle \int_2^{+\infty} 3e^{-3x}\,dx = \lim_{t \to +\infty} \Bigl[-e^{-3x}\Bigr]_2^t = e^{-6} \approx 0.00248\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Improper Integral by Parts</strong></p>
+<p>Consider the improper integral <span class="math inline">\(I = \displaystyle \int_0^{+\infty} (2x + 1)e^{-2x}\,dx\)</span>:</p>
+<ol type="a">
+<li>Using integration by parts, show that for every <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(\displaystyle \int_0^t (2x + 1)e^{-2x}\,dx = 1 - (t + 1)e^{-2t}\)</span>.</li>
+<li>Deduce that <span class="math inline">\(I\)</span> converges and state its exact value.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Set <span class="math inline">\(u = 2x + 1\)</span> (<span class="math inline">\(u' = 2\)</span>) and <span class="math inline">\(v' = e^{-2x}\)</span> (<span class="math inline">\(v = -\frac{1}{2}e^{-2x}\)</span>): <span class="math inline">\(\left[-\frac{2x+1}{2}e^{-2x}\right]_0^t + \int_0^t e^{-2x}\,dx = -\frac{2t+1}{2}e^{-2t} + \frac{1}{2} - \frac{1}{2}e^{-2t} + \frac{1}{2} = 1 - (t + 1)e^{-2t}\)</span>.</li>
+<li>Since <span class="math inline">\(\lim_{t \to +\infty} t e^{-2t} = 0\)</span> and <span class="math inline">\(\lim_{t \to +\infty} e^{-2t} = 0\)</span>, <span class="math inline">\(I = 1 - 0 = 1\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading Tail Areas Under an Unbounded Curve</strong></p>
+<p>The graph below shows the curve <span class="math inline">\(f(x) = \dfrac{2}{(x + 1)^2}\)</span> for <span class="math inline">\(x \geq 0\)</span>, divided at <span class="math inline">\(x = 1\)</span> into a bounded cyan region <span class="math inline">\(A_1\)</span> on <span class="math inline">\([0, 1]\)</span> and an unbounded emerald tail region <span class="math inline">\(A_2\)</span> on <span class="math inline">\([1, +\infty[\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 480 240" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Axes: Origin at (55, 200), x-scale: 75px = 1 unit (0 to 5 -> 375px), y-scale: 80px = 1 unit (y=2 -> 40) -->
+  <line x1="40" y1="200" x2="450" y2="200" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="55" y1="220" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="438" y="216" fill="#94a3b8" font-size="11">x</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="51" y="216" fill="#64748b" font-size="10">0</text>
+  <text x="126" y="216" fill="#f59e0b" font-size="10" font-weight="bold">1</text>
+  <text x="201" y="216" fill="#64748b" font-size="10">2</text>
+  <text x="276" y="216" fill="#64748b" font-size="10">3</text>
+  <text x="351" y="216" fill="#64748b" font-size="10">4</text>
+  <text x="38" y="44" fill="#64748b" font-size="10">2</text>
+  <text x="38" y="124" fill="#64748b" font-size="10">1</text>
+
+  <!-- Shaded Region A1 on: x=0 -> (55, 40), x=1 -> (130, 160) -->
+  <path d="M 55 200 L 55 40 C 80 105, 105 142, 130 160 L 130 200 Z" fill="rgba(6, 182, 212, 0.28)"></path>
+  <text x="78" y="165" fill="#06b6d4" font-size="12" font-weight="bold">A₁</text>
+
+  <!-- Shaded Tail Region A2 on [1, 5+]: x=1 -> (130, 160), x=2 -> (205, 182.2), x=3 -> (280, 190), x=5 -> (430, 195.6) -->
+  <path d="M 130 200 L 130 160 C 175 178, 250 190, 430 195.6 L 430 200 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+  <text x="210" y="172" fill="#10b981" font-size="12" font-weight="bold">A₂ → +∞</text>
+
+  <!-- Divider at x = 1 -->
+  <line x1="130" y1="160" x2="130" y2="200" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"></line>
+
+  <!-- Full Curve f(x) = 2/(x+1)^2 -->
+  <path d="M 55 40 C 80 105, 105 142, 130 160 C 175 178, 250 190, 430 195.6" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+  <text x="155" y="95" fill="#06b6d4" font-size="11" font-weight="bold">f(x) = 2 / (x + 1)²</text>
+</svg>
+</div>
+<ol type="a">
+<li>Compute the exact area <span class="math inline">\(A_1 = \displaystyle \int_0^1 \frac{2}{(x + 1)^2}\,dx\)</span>.</li>
+<li>Compute the exact improper integral <span class="math inline">\(A_2 = \displaystyle \int_1^{+\infty} \frac{2}{(x + 1)^2}\,dx\)</span>, and verify that <span class="math inline">\(A_1 + A_2 = 2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(A_1 = \left[-\dfrac{2}{x + 1}\right]_0^1 = -1 - (-2) = 1\)</span>.</li>
+<li><span class="math inline">\(A_2 = \lim_{t \to +\infty} \left[-\dfrac{2}{x + 1}\right]_1^t = 0 - (-1) = 1\)</span>; thus <span class="math inline">\(A_1 + A_2 = 1 + 1 = 2\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-analysis-areas-in-plane" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-areas-in-plane">6. Areas in the Plane</h2>
+<p>In Section 2, we saw that a definite integral <span class="math inline">\(\int_a^b f(x)\,dx\)</span> computes <strong>signed area</strong>—counting regions above the <span class="math inline">\(x\)</span>-axis as positive and regions below the <span class="math inline">\(x\)</span>-axis as negative. In real-world geometry, architecture, and physics, however, <strong>geometric area is always positive</strong> (<span class="math inline">\(\mathcal{A} \geq 0\)</span>), regardless of whether a region sits above or below the <span class="math inline">\(x\)</span>-axis or lies trapped between two intersecting curves.</p>
+<p>In this section, we establish exact formulas for computing the <strong>total geometric area</strong> bounded by a curve and the <span class="math inline">\(x\)</span>-axis (even when the curve crosses the axis) and the <strong>area enclosed between two curves</strong> <span class="math inline">\(\mathcal{C}_f\)</span> and <span class="math inline">\(\mathcal{C}_g\)</span>.</p>
+<hr>
+<section id="area-between-a-curve-and-the-x-axis" class="level3">
+<h3 class="anchored" data-anchor-id="area-between-a-curve-and-the-x-axis">Area Between a Curve and the <em>x</em>-Axis</h3>
+<p>Suppose <span class="math inline">\(f\)</span> is continuous on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>). To find the true geometric area <span class="math inline">\(\mathcal{A}\)</span> of the region bounded by <span class="math inline">\(\mathcal{C}_f\)</span>, the <span class="math inline">\(x\)</span>-axis, and the vertical lines <span class="math inline">\(x = a\)</span> and <span class="math inline">\(x = b\)</span>, we integrate the <strong>absolute value</strong> <span class="math inline">\(|f(x)|\)</span>.</p>
+<div class="block-definition">
+<p><strong>Geometric Area Between a Curve and the <em>x</em>-Axis:</strong></p>
+<p>Let <span class="math inline">\(f\)</span> be continuous on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>). The <strong>geometric area</strong> <span class="math inline">\(\mathcal{A}\)</span> (in <strong>area units</strong>, <span class="math inline">\(\text{u.a.}\)</span>) bounded by <span class="math inline">\(\mathcal{C}_f\)</span>, the <span class="math inline">\(x\)</span>-axis, and the lines <span class="math inline">\(x = a\)</span> and <span class="math inline">\(x = b\)</span> is: <span class="math display">\[\mathcal{A} = \int_a^b |f(x)|\,dx\]</span></p>
+<ul>
+<li>If <span class="math inline">\(f(x) \geq 0\)</span> on <span class="math inline">\([a, b]\)</span>, then <span class="math inline">\(\mathcal{A} = \displaystyle \int_a^b f(x)\,dx\)</span>.</li>
+<li>If <span class="math inline">\(f(x) \leq 0\)</span> on <span class="math inline">\([a, b]\)</span>, then <span class="math inline">\(\mathcal{A} = \displaystyle \int_a^b \bigl(-f(x)\bigr)\,dx = -\int_a^b f(x)\,dx\)</span>.</li>
+<li>If <span class="math inline">\(f\)</span> changes sign at roots inside <span class="math inline">\(]a, b[\)</span>, split <span class="math inline">\([a, b]\)</span> at those roots and sum the positive areas of each piece.</li>
+</ul>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Total Geometric Area = ∫<sub>a</sub><sup>c</sup> (−f(x)) dx + ∫<sub>c</sub><sup>b</sup> f(x) dx</div>
+  <svg viewbox="0 0 480 240" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Axes: x=0 at 55, y=0 at 125 -->
+    <line x1="40" y1="125" x2="445" y2="125" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="55" y1="220" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="434" y="141" fill="#94a3b8" font-size="11">x</text>
+    <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Negative region A1 on [a, c]: a=110, c=250 (below axis) -->
+    <path d="M 110 125 L 110 185 C 155 185, 210 160, 250 125 Z" fill="rgba(245, 158, 11, 0.25)"></path>
+    <text x="120" y="150" fill="#f59e0b" font-size="11" font-weight="bold">A₁ = −∫ₐᶜ f(x) dx</text>
+
+    <!-- Positive region A2 on [c, b]: c=250, b=395 (above axis) -->
+    <path d="M 250 125 C 295 85, 345 45, 395 40 L 395 125 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+    <text x="300" y="98" fill="#10b981" font-size="11" font-weight="bold">A₂ = +∫꜀ᵇ f(x) dx</text>
+
+    <!-- Vertical boundary lines at x=a and x=b -->
+    <line x1="110" y1="125" x2="110" y2="185" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"></line>
+    <line x1="395" y1="40" x2="395" y2="125" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"></line>
+
+    <!-- Curve y = f(x) -->
+    <path d="M 90 183 C 145 190, 205 164, 250 125 C 295 85, 345 45, 415 39" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+    <text x="355" y="30" fill="#06b6d4" font-size="11" font-weight="bold">y = f(x)</text>
+
+    <!-- Root & Endpoint markers -->
+    <circle cx="250" cy="125" r="4" fill="#a855f7"></circle>
+    <text x="106" y="114" fill="#f59e0b" font-size="11" font-weight="bold">a</text>
+    <text x="246" y="142" fill="#a855f7" font-size="11" font-weight="bold">c</text>
+    <text x="391" y="142" fill="#10b981" font-size="11" font-weight="bold">b</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>Signed Integral <span class="math inline">\(\neq\)</span> Geometric Area When <span class="math inline">\(f\)</span> Changes Sign!</strong></p>
+<p>If you compute <span class="math inline">\(\int_0^{2\pi} \sin x\,dx\)</span> directly without splitting at <span class="math inline">\(x = \pi\)</span>, you get <span class="math inline">\(0\)</span> because the positive arch on <span class="math inline">\([0, \pi]\)</span> (<span class="math inline">\(+2\)</span>) cancels the negative arch on <span class="math inline">\([\pi, 2\pi]\)</span> (<span class="math inline">\(-2\)</span>). Always solve <span class="math inline">\(f(x) = 0\)</span> on <span class="math inline">\(]a, b[\)</span> <strong>first</strong> to locate every sign change before integrating!</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Area Bounded by a Curve Crossing the <em>x</em>-Axis</strong></p>
+<p>Compute the exact geometric area <span class="math inline">\(\mathcal{A}\)</span> bounded by the curve <span class="math inline">\(f(x) = x^2 - 4\)</span>, the <span class="math inline">\(x\)</span>-axis, and the vertical lines <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 3\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the roots of <span class="math inline">\(f(x) = 0\)</span> inside <span class="math inline">\(]0, 3[\)</span> and determine the sign of <span class="math inline">\(f(x)\)</span>:</strong> Solve <span class="math inline">\(x^2 - 4 = 0 \iff x = -2\)</span> or <span class="math inline">\(x = 2\)</span>. Only <span class="math inline">\(x = 2\)</span> lies inside <span class="math inline">\(]0, 3[\)</span>:</p>
+<ul>
+<li>On <span class="math inline">\([0, 2]\)</span>, <span class="math inline">\(x^2 - 4 \leq 0\)</span>, so <span class="math inline">\(|f(x)| = -(x^2 - 4) = 4 - x^2\)</span>.</li>
+<li>On <span class="math inline">\([2, 3]\)</span>, <span class="math inline">\(x^2 - 4 \geq 0\)</span>, so <span class="math inline">\(|f(x)| = x^2 - 4\)</span>.</li>
+</ul>
+<p><strong>Step 2: Split the area integral at <span class="math inline">\(x = 2\)</span>:</strong> <span class="math display">\[\mathcal{A} = \int_0^3 |x^2 - 4|\,dx = \int_0^2 (4 - x^2)\,dx + \int_2^3 (x^2 - 4)\,dx\]</span></p>
+<p><strong>Step 3: Evaluate each integral and sum the positive areas:</strong></p>
+<p><span class="math display">\[\int_0^2 (4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_0^2 = \left(8 - \frac{8}{3}\right) - 0 = \frac{16}{3}\]</span> <span class="math display">\[\int_2^3 (x^2 - 4)\,dx = \left[\frac{x^3}{3} - 4x\right]_2^3 = (9 - 12) - \left(\frac{8}{3} - 8\right) = -3 - \left(-\frac{16}{3}\right) = \frac{7}{3}\]</span> Adding both positive regions gives: <span class="math display">\[\mathcal{A} = \frac{16}{3} + \frac{7}{3} = \mathbf{\frac{23}{3}\text{ u.a.}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="area-enclosed-between-two-curves" class="level3">
+<h3 class="anchored" data-anchor-id="area-enclosed-between-two-curves">Area Enclosed Between Two Curves</h3>
+<p>When a region is bounded above by a curve <span class="math inline">\(y = f(x)\)</span> and below by a curve <span class="math inline">\(y = g(x)\)</span> on <span class="math inline">\([a, b]\)</span>, its vertical slice at <span class="math inline">\(x\)</span> has height <span class="math inline">\(f(x) - g(x)\)</span>—regardless of whether the curves lie above, below, or straddle the <span class="math inline">\(x\)</span>-axis!</p>
+<div class="block-theorem">
+<p><strong>Area Enclosed Between Two Curves:</strong></p>
+<p>Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be continuous functions on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>). The geometric area <span class="math inline">\(\mathcal{A}\)</span> of the region bounded by <span class="math inline">\(\mathcal{C}_f\)</span>, <span class="math inline">\(\mathcal{C}_g\)</span>, and the vertical lines <span class="math inline">\(x = a\)</span> and <span class="math inline">\(x = b\)</span> is: <span class="math display">\[\mathcal{A} = \int_a^b |f(x) - g(x)|\,dx\]</span></p>
+<ul>
+<li>If <span class="math inline">\(f(x) \geq g(x)\)</span> on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(\mathcal{C}_f\)</span> lies <strong>above</strong> <span class="math inline">\(\mathcal{C}_g\)</span>), then: <span class="math display">\[\mathcal{A} = \int_a^b \bigl[f(x) - g(x)\bigr]\,dx = \int_a^b (\text{Top curve} - \text{Bottom curve})\,dx\]</span></li>
+<li>If the two curves <strong>cross</strong> at intersection points inside <span class="math inline">\(]a, b[\)</span>, solve <span class="math inline">\(f(x) = g(x)\)</span> to find all intersection <span class="math inline">\(x\)</span>-coordinates and split the integral so that <span class="math inline">\((\text{Top} - \text{Bottom})\)</span> is integrated on each subinterval.</li>
+</ul>
+</div>
+<div class="block-preview">
+<p><strong>Protocol: Finding the Area Enclosed by Two Intersecting Curves</strong></p>
+<ol type="1">
+<li><strong>Find the intersection points:</strong> Solve <span class="math inline">\(f(x) = g(x)\)</span> to obtain the endpoints <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> (and any interior crossing points <span class="math inline">\(c \in ]a, b[\)</span>).</li>
+<li><strong>Determine which curve is on top:</strong> Test a sample point (or study the sign of <span class="math inline">\(f(x) - g(x)\)</span>) on each subinterval to identify <span class="math inline">\(\text{Top}(x)\)</span> and <span class="math inline">\(\text{Bottom}(x)\)</span>.</li>
+<li><strong>Simplify the integrand first:</strong> Combine <span class="math inline">\(f(x) - g(x)\)</span> into a single simplified polynomial/expression <em>before</em> integrating.</li>
+<li><strong>Integrate and evaluate:</strong> Compute <span class="math inline">\(\displaystyle \int_a^b \bigl[\text{Top}(x) - \text{Bottom}(x)\bigr]\,dx\)</span> and state the positive result in area units (<span class="math inline">\(\text{u.a.}\)</span>).</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Area Enclosed Between a Line and a Parabola</strong></p>
+<p>Find the exact geometric area <span class="math inline">\(\mathcal{A}\)</span> of the region enclosed between the parabola <span class="math inline">\(f(x) = x^2 - 2x\)</span> and the straight line <span class="math inline">\(g(x) = x + 4\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Solve <span class="math inline">\(f(x) = g(x)\)</span> to find the intersection limits <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</strong></p>
+<p><span class="math display">\[x^2 - 2x = x + 4 \iff x^2 - 3x - 4 = 0 \iff (x + 1)(x - 4) = 0\]</span> The curves intersect at <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(x = 4\)</span>, so the region spans <span class="math inline">\([-1, 4]\)</span>.</p>
+<p><strong>Step 2: Determine which curve is on top on <span class="math inline">\([-1, 4]\)</span>:</strong> Testing <span class="math inline">\(x = 0 \in ]-1, 4[\)</span> gives <span class="math inline">\(g(0) = 4 &gt; f(0) = 0\)</span>, so the line <span class="math inline">\(g(x)\)</span> is on top and the parabola <span class="math inline">\(f(x)\)</span> is on the bottom: <span class="math display">\[\text{Top}(x) - \text{Bottom}(x) = g(x) - f(x) = (x + 4) - (x^2 - 2x) = -x^2 + 3x + 4\]</span></p>
+<p><strong>Step 3: Integrate <span class="math inline">\(-x^2 + 3x + 4\)</span> from <span class="math inline">\(-1\)</span> to <span class="math inline">\(4\)</span>:</strong> <span class="math display">\[\begin{aligned}
+\mathcal{A} &amp;= \int_{-1}^4 (-x^2 + 3x + 4)\,dx = \left[-\frac{x^3}{3} + \frac{3}{2}x^2 + 4x\right]_{-1}^4 \\
+&amp;= \left(-\frac{64}{3} + 24 + 16\right) - \left(\frac{1}{3} + \frac{3}{2} - 4\right) \\
+&amp;= \left(40 - \frac{64}{3}\right) - \left(\frac{11}{6} - 4\right) = \frac{56}{3} - \left(-\frac{13}{6}\right) = \frac{112 + 13}{6} = \mathbf{\frac{125}{6}\text{ u.a.}}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Area Between Two Curves That Cross Inside the Interval</strong></p>
+<p>Compute the exact geometric area <span class="math inline">\(\mathcal{A}\)</span> bounded by <span class="math inline">\(f(x) = x^3\)</span> and <span class="math inline">\(g(x) = x\)</span> on <span class="math inline">\([-1, 1]\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find all intersection points on <span class="math inline">\([-1, 1]\)</span>:</strong></p>
+<p><span class="math display">\[x^3 = x \iff x^3 - x = 0 \iff x(x - 1)(x + 1) = 0 \iff x \in \{-1, 0, 1\}\]</span> The two curves cross at <span class="math inline">\(x = 0\)</span> inside <span class="math inline">\(]-1, 1[\)</span>.</p>
+<p><strong>Step 2: Identify the top and bottom curves on each subinterval:</strong></p>
+<ul>
+<li>On <span class="math inline">\([-1, 0]\)</span> (test <span class="math inline">\(x = -\frac{1}{2}\)</span>): <span class="math inline">\(\left(-\frac{1}{2}\right)^3 = -\frac{1}{8} &gt; -\frac{1}{2}\)</span>, so <span class="math inline">\(f(x) = x^3\)</span> is on top (<span class="math inline">\(x^3 - x \geq 0\)</span>).</li>
+<li>On <span class="math inline">\([0, 1]\)</span> (test <span class="math inline">\(x = \frac{1}{2}\)</span>): <span class="math inline">\(\frac{1}{2} &gt; \left(\frac{1}{2}\right)^3 = \frac{1}{8}\)</span>, so <span class="math inline">\(g(x) = x\)</span> is on top (<span class="math inline">\(x - x^3 \geq 0\)</span>).</li>
+</ul>
+<p><strong>Step 3: Split the integral at <span class="math inline">\(x = 0\)</span> and sum the two areas:</strong> <span class="math display">\[\begin{aligned}
+\mathcal{A} &amp;= \int_{-1}^0 (x^3 - x)\,dx + \int_0^1 (x - x^3)\,dx \\
+&amp;= \left[\frac{x^4}{4} - \frac{x^2}{2}\right]_{-1}^0 + \left[\frac{x^2}{2} - \frac{x^4}{4}\right]_0^1 \\
+&amp;= \left(0 - \left(\frac{1}{4} - \frac{1}{2}\right)\right) + \left(\left(\frac{1}{2} - \frac{1}{4}\right) - 0\right) = \frac{1}{4} + \frac{1}{4} = \mathbf{\frac{1}{2}\text{ u.a.}}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-5" class="level3">
+<h3 class="anchored" data-anchor-id="practice-5">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Area Between a Curve and the <em>x</em>-Axis</strong></p>
+<p>Compute the exact geometric area <span class="math inline">\(\mathcal{A}\)</span> (in <span class="math inline">\(\text{u.a.}\)</span>) bounded by the curve <span class="math inline">\(y = f(x)\)</span>, the <span class="math inline">\(x\)</span>-axis, and the given vertical lines:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(f(x) = 4 - x^2\)</span> on <span class="math inline">\([-1, 3]\)</span></li>
+<li><span class="math inline">\(f(x) = e^x - 1\)</span> on <span class="math inline">\([-1, \ln 3]\)</span></li>
+<li><span class="math inline">\(f(x) = \cos x\)</span> on <span class="math inline">\([0, \pi]\)</span></li>
+<li><span class="math inline">\(f(x) = x^3 - 3x^2 + 2x\)</span> on <span class="math inline">\([0, 2]\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(9 + \dfrac{7}{3} = \dfrac{34}{3}\text{ u.a.}\)</span> <em>(splits at <span class="math inline">\(x = 2\)</span>)</em></li>
+<li><span class="math inline">\(\left(1 - \dfrac{1}{e}\right) + (2 - \ln 3) = 3 - \dfrac{1}{e} - \ln 3\text{ u.a.}\)</span> <em>(splits at <span class="math inline">\(x = 0\)</span>)</em></li>
+<li><span class="math inline">\(1 + 1 = 2\text{ u.a.}\)</span> <em>(splits at <span class="math inline">\(x = \dfrac{\pi}{2}\)</span>)</em></li>
+<li><span class="math inline">\(\dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}\text{ u.a.}\)</span> <em>(splits at <span class="math inline">\(x = 1\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Area Enclosed Between Two Curves</strong></p>
+<p>Find the exact geometric area <span class="math inline">\(\mathcal{A}\)</span> enclosed between the two given curves:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(f(x) = x^2\)</span> and <span class="math inline">\(g(x) = 2x + 3\)</span></li>
+<li><span class="math inline">\(f(x) = 4 - x^2\)</span> and <span class="math inline">\(g(x) = x^2 - 4\)</span></li>
+<li><span class="math inline">\(f(x) = \dfrac{4}{x}\)</span> and <span class="math inline">\(g(x) = 5 - x\)</span> on <span class="math inline">\([1, 4]\)</span></li>
+<li><span class="math inline">\(f(x) = e^x\)</span> and <span class="math inline">\(g(x) = e^{-x}\)</span> on <span class="math inline">\([-1, 1]\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\displaystyle \int_{-1}^3 (2x + 3 - x^2)\,dx = \dfrac{32}{3}\text{ u.a.}\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_{-2}^2 (8 - 2x^2)\,dx = \dfrac{64}{3}\text{ u.a.}\)</span></li>
+<li><span class="math inline">\(\displaystyle \int_1^4 \left(5 - x - \frac{4}{x}\right)dx = \dfrac{15}{2} - 8\ln 2\text{ u.a.}\)</span></li>
+<li><span class="math inline">\(2\displaystyle \int_0^1 (e^x - e^{-x})\,dx = 2\left(e + \dfrac{1}{e} - 2\right)\text{ u.a.}\)</span> <em>(crosses at <span class="math inline">\(x = 0\)</span>)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Area Bounded by a Curve, Its Asymptote, and Vertical Lines</strong></p>
+<p>Consider the function <span class="math inline">\(f(x) = x - 1 + \dfrac{4}{x + 1}\)</span> on <span class="math inline">\(]-1, +\infty[\)</span> and its oblique asymptote <span class="math inline">\(\mathcal{D}: y = x - 1\)</span>:</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(\mathcal{C}_f\)</span> lies strictly above <span class="math inline">\(\mathcal{D}\)</span> on <span class="math inline">\([0, 3]\)</span>.</li>
+<li>Compute the exact geometric area <span class="math inline">\(\mathcal{A}\)</span> of the region bounded by <span class="math inline">\(\mathcal{C}_f\)</span>, the asymptote <span class="math inline">\(\mathcal{D}\)</span>, and the vertical lines <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 3\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(f(x) - (x - 1) = \dfrac{4}{x + 1} &gt; 0\)</span> for all <span class="math inline">\(x \in [0, 3]\)</span>, so <span class="math inline">\(\mathcal{C}_f\)</span> lies strictly above <span class="math inline">\(\mathcal{D}\)</span>.</li>
+<li><span class="math inline">\(\mathcal{A} = \displaystyle \int_0^3 \frac{4}{x + 1}\,dx = \Bigl[4\ln(x + 1)\Bigr]_0^3 = 4\ln 4 - 4\ln 1 = 8\ln 2\text{ u.a.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Bisecting an Area with a Parameter</strong></p>
+<p>Consider the region <span class="math inline">\(\mathcal{R}\)</span> bounded by the parabola <span class="math inline">\(y = 4 - x^2\)</span> and the <span class="math inline">\(x\)</span>-axis on <span class="math inline">\([-2, 2]\)</span>:</p>
+<ol type="a">
+<li>Compute the total area of <span class="math inline">\(\mathcal{R}\)</span>.</li>
+<li>Find the exact value of the constant <span class="math inline">\(k \in ]0, 4[\)</span> such that the horizontal line <span class="math inline">\(y = k\)</span> divides <span class="math inline">\(\mathcal{R}\)</span> into two regions of <strong>equal area</strong>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\mathcal{A}_{\text{total}} = \displaystyle \int_{-2}^2 (4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_{-2}^2 = \frac{32}{3}\text{ u.a.}\)</span></li>
+<li>The top cap above <span class="math inline">\(y = k\)</span> spans <span class="math inline">\([-\sqrt{4 - k},\, \sqrt{4 - k}]\)</span> with area <span class="math inline">\(2\displaystyle \int_0^{\sqrt{4-k}} (4 - k - x^2)\,dx = \frac{4}{3}(4 - k)^{3/2}\)</span>. Setting <span class="math inline">\(\dfrac{4}{3}(4 - k)^{3/2} = \dfrac{16}{3}\)</span> gives <span class="math inline">\((4 - k)^{3/2} = 4 \implies 4 - k = 4^{2/3} \implies k = 4 - 2\sqrt[3]{2}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading Enclosed Area Between Two Intersecting Curves</strong></p>
+<p>The graph below shows the downward-opening parabola <span class="math inline">\(f(x) = 4 - x^2\)</span> (in cyan) and the upward-opening parabola <span class="math inline">\(g(x) = x^2 - 2x\)</span> (in emerald), shading the enclosed region between them:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 280" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 75px = 1 unit, y: 24px = 1 unit, origin at (180, 145)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="45" y1="49" x2="415" y2="49"></line><line x1="45" y1="97" x2="415" y2="97"></line>
+    <line x1="45" y1="193" x2="415" y2="193"></line><line x1="45" y1="241" x2="415" y2="241"></line>
+    <line x1="105" y1="20" x2="105" y2="265"></line><line x1="255" y1="20" x2="255" y2="265"></line>
+    <line x1="330" y1="20" x2="330" y2="265"></line>
+  </g>
+
+  <!-- Axes: Origin (180, 145) -->
+  <line x1="35" y1="145" x2="425" y2="145" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="180" y1="270" x2="180" y2="15" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="414" y="161" fill="#94a3b8" font-size="11">x</text>
+  <text x="188" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="98" y="160" fill="#f59e0b" font-size="10" font-weight="bold">−1</text>
+  <text x="252" y="160" fill="#64748b" font-size="10">1</text>
+  <text x="327" y="160" fill="#f59e0b" font-size="10" font-weight="bold">2</text>
+  <text x="166" y="53" fill="#64748b" font-size="10">4</text>
+  <text x="166" y="101" fill="#64748b" font-size="10">2</text>
+  <text x="160" y="197" fill="#64748b" font-size="10">−2</text>
+
+  <!-- Exact shaded region between f(x)=4-x^2 and g(x)=x^2-2x on [-1, 2] -->
+  <path d="M 105 73 Q 217.5 1 330 145 Q 217.5 217 105 73 Z" fill="rgba(6, 182, 212, 0.24)"></path>
+
+  <!-- Exact parabola f(x) = 4 - x^2 on [-1.5, 2.4] -->
+  <path d="M 67.5 103 Q 213.75 -37.4 360 187.2" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+  <text x="215" y="34" fill="#06b6d4" font-size="11" font-weight="bold">f(x) = 4 − x²</text>
+
+  <!-- Exact parabola g(x) = x^2 - 2x on [-1.4, 3.2] -->
+  <path d="M 75 30.8 Q 247.5 295.7 420 52.8" fill="none" stroke="#10b981" stroke-width="2.5"></path>
+  <text x="315" y="76" fill="#10b981" font-size="11" font-weight="bold">g(x) = x² − 2x</text>
+
+  <!-- Intersection dots at (-1, 3) and (2, 0) -->
+  <circle cx="105" cy="73" r="4.5" fill="#f59e0b"></circle>
+  <circle cx="330" cy="145" r="4.5" fill="#f59e0b"></circle>
+</svg>
+</div>
+
+<ol type="a">
+<li>Read the coordinates of the two intersection points from the graph and verify them algebraically by solving <span class="math inline">\(f(x) = g(x)\)</span>.</li>
+<li>Set up and evaluate the definite integral giving the exact shaded area <span class="math inline">\(\mathcal{A}\)</span> (in <span class="math inline">\(\text{u.a.}\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Intersection points are <span class="math inline">\((-1, 3)\)</span> and <span class="math inline">\((2, 0)\)</span>; algebraically, <span class="math inline">\(4 - x^2 = x^2 - 2x \iff 2x^2 - 2x - 4 = 0 \iff 2(x + 1)(x - 2) = 0\)</span>.</li>
+<li><span class="math inline">\(\mathcal{A} = \displaystyle \int_{-1}^2 \bigl[(4 - x^2) - (x^2 - 2x)\bigr]\,dx = \int_{-1}^2 (-2x^2 + 2x + 4)\,dx = \left[-\frac{2}{3}x^3 + x^2 + 4x\right]_{-1}^2 = \frac{20}{3} - \left(-\frac{7}{3}\right) = 9\text{ u.a.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-analysis-volumes-of-revolution" class="level2">
+<h2 class="anchored" data-anchor-id="sec-analysis-volumes-of-revolution">7. Volumes of Solids of Revolution</h2>
+<p>In Section 6, we sliced a flat region into thin vertical rectangles of width <span class="math inline">\(dx\)</span> and summed their areas to find the total area in the plane. If we take that same planar region and <strong>revolve it <span class="math inline">\(360^\circ\)</span> (<span class="math inline">\(2\pi\)</span> radians) around the <span class="math inline">\(x\)</span>-axis</strong>, it sweeps out a three-dimensional <strong>solid of revolution</strong>—such as a cone, a sphere, a paraboloid, or a vase.</p>
+<p>In this section, we slice solids of revolution into thin circular <strong>disks</strong> and <strong>washers</strong> perpendicular to the <span class="math inline">\(x\)</span>-axis, derive the exact volume integral formulas, and compute volumes of classic geometric and curved solids.</p>
+<hr>
+<section id="disk-method-revolution-around-the-x-axis" class="level3">
+<h3 class="anchored" data-anchor-id="disk-method-revolution-around-the-x-axis">Disk Method: Revolution Around the <em>x</em>-Axis</h3>
+<p>Consider a continuous curve <span class="math inline">\(y = f(x)\)</span> on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>). When a thin vertical strip at position <span class="math inline">\(x\)</span> of height <span class="math inline">\(R(x) = |f(x)|\)</span> and infinitesimal thickness <span class="math inline">\(dx\)</span> rotates <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis, it traces a thin circular cylinder (<strong>disk</strong>) of radius <span class="math inline">\(R(x)\)</span> and cross-sectional area:</p>
+<p><span class="math display">\[A(x) = \pi \bigl[R(x)\bigr]^2 = \pi \bigl[f(x)\bigr]^2\]</span> Integrating these circular cross-sections from <span class="math inline">\(x = a\)</span> to <span class="math inline">\(x = b\)</span> yields the exact volume of the solid.</p>
+<div class="block-theorem">
+<p><strong>Volume of a Solid of Revolution Around the <em>x</em>-Axis (Disk Method):</strong></p>
+<p>Let <span class="math inline">\(f\)</span> be a continuous function on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>). When the region bounded by <span class="math inline">\(\mathcal{C}_f\)</span>, the <span class="math inline">\(x\)</span>-axis, and the vertical lines <span class="math inline">\(x = a\)</span> and <span class="math inline">\(x = b\)</span> is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis, the resulting solid has exact volume <span class="math inline">\(V\)</span> (in <strong>volume units</strong>, <span class="math inline">\(\text{u.v.}\)</span>): <span class="math display">\[V = \pi \int_a^b \bigl[f(x)\bigr]^2\,dx\]</span></p>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Solid of Revolution Explorer: Revolving y = √x on [0, b] Around the x-Axis</div>
+  <svg id="rev-svg" viewbox="0 0 500 260" width="100%" style="max-width:480px; display:block; margin:auto;">
+    <!-- Axes: Origin at (65, 130), x-scale: 85px = 1 unit (0 to 4 -> 340px), y-scale: 50px = 1 unit (-2 to 2) -->
+    <line x1="40" y1="130" x2="455" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,3"></line>
+    <line x1="65" y1="245" x2="65" y2="15" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="444" y="146" fill="#94a3b8" font-size="11">x (axis)</text>
+    <text x="48" y="25" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- X ticks (0 to 4) -->
+    <text x="53" y="146" fill="#64748b" font-size="10">0</text>
+    <text x="147" y="146" fill="#64748b" font-size="10">1</text>
+    <text x="232" y="146" fill="#64748b" font-size="10">2</text>
+    <text x="317" y="146" fill="#64748b" font-size="10">3</text>
+    <text x="402" y="146" fill="#64748b" font-size="10">4</text>
+
+    <!-- Shaded 3D silhouette (top + reflected bottom) -->
+    <path id="rev-body" d="" fill="rgba(6, 182, 212, 0.20)"></path>
+
+    <!-- Reflected bottom profile -->
+    <path id="rev-bot" d="" fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.75"></path>
+
+    <!-- Top generating curve y = sqrt(x) -->
+    <path id="rev-top" d="" fill="none" stroke="#06b6d4" stroke-width="2.6"></path>
+
+    <!-- Sample vertical disk slice at midpoint -->
+    <ellipse id="rev-slice" cx="235" cy="130" rx="11" ry="70.7" fill="rgba(16, 185, 129, 0.28)" stroke="#10b981" stroke-width="1.8"></ellipse>
+    <line id="rev-rad" x1="235" y1="130" x2="235" y2="59.3" stroke="#10b981" stroke-width="2"></line>
+    <text id="rev-rlbl" x="242" y="96" fill="#10b981" font-size="11" font-weight="bold">R = f(x)</text>
+
+    <!-- Right end-cap ellipse at x = b -->
+    <ellipse id="rev-cap" cx="405" cy="130" rx="16" ry="100" fill="rgba(245, 158, 11, 0.16)" stroke="#f59e0b" stroke-width="2"></ellipse>
+  </svg>
+
+  <div style="max-width:440px; margin:12px auto 0; color:#e2e8f0; font-size:0.9rem;">
+    <label for="b-rev-slider">Upper limit <em>b</em>: <strong id="b-rev-val" style="color:#f59e0b;">4.0</strong></label>
+    <input id="b-rev-slider" type="range" min="1" max="4" step="0.5" value="4" style="width:100%;">
+  </div>
+  <div id="rev-readout" style="max-width:440px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#e2e8f0; font-size:0.88rem;">
+    <em>V</em> = π ∫<sub>0</sub><sup>4.0</sup> (√<em>x</em>)<sup>2</sup> <em>dx</em> = π [<em>x</em><sup>2</sup> / 2]<sub>0</sub><sup>4.0</sup> = <strong style="color:#10b981;">8.00π u.v.</strong>
+  </div>
+</div>
+
+<script>
+(function() {
+  const bSl = document.getElementById('b-rev-slider');
+  const bVal = document.getElementById('b-rev-val');
+  const bodyPath = document.getElementById('rev-body');
+  const topPath = document.getElementById('rev-top');
+  const botPath = document.getElementById('rev-bot');
+  const sliceEl = document.getElementById('rev-slice');
+  const radLine = document.getElementById('rev-rad');
+  const radLbl = document.getElementById('rev-rlbl');
+  const capEl = document.getElementById('rev-cap');
+  const readout = document.getElementById('rev-readout');
+
+  function update() {
+    const b = parseFloat(bSl.value);
+    bVal.textContent = b.toFixed(1);
+
+    const x0 = 65, y0 = 130, xScale = 85, yScale = 50;
+
+    let dTop = '', dBot = '', dBody = `M ${x0} ${y0}`;
+    for (let x = 0; x <= b + 0.01; x += 0.05) {
+      const xc = Math.min(x, b);
+      const y = Math.sqrt(xc);
+      const px = x0 + xc * xScale;
+      const pyTop = y0 - y * yScale;
+      dTop += (x === 0 ? `M ${px.toFixed(1)} ${pyTop.toFixed(1)}` : ` L ${px.toFixed(1)} ${pyTop.toFixed(1)}`);
+      dBody += ` L ${px.toFixed(1)} ${pyTop.toFixed(1)}`;
+    }
+    for (let x = b; x >= -0.01; x -= 0.05) {
+      const xc = Math.max(x, 0);
+      const y = Math.sqrt(xc);
+      const px = x0 + xc * xScale;
+      const pyBot = y0 + y * yScale;
+      dBot += (x === b ? `M ${px.toFixed(1)} ${pyBot.toFixed(1)}` : ` L ${px.toFixed(1)} ${pyBot.toFixed(1)}`);
+      dBody += ` L ${px.toFixed(1)} ${pyBot.toFixed(1)}`;
+    }
+    dBody += ' Z';
+
+    topPath.setAttribute('d', dTop);
+    botPath.setAttribute('d', dBot);
+    bodyPath.setAttribute('d', dBody);
+
+    // End cap at x = b
+    const bx = x0 + b * xScale;
+    const byR = Math.sqrt(b) * yScale;
+    capEl.setAttribute('cx', bx.toFixed(1));
+    capEl.setAttribute('rx', Math.max(7, byR * 0.16).toFixed(1));
+    capEl.setAttribute('ry', byR.toFixed(1));
+
+    // Midpoint slice at x = b/2
+    const mx = b / 2;
+    const mpx = x0 + mx * xScale;
+    const mpyR = Math.sqrt(mx) * yScale;
+    sliceEl.setAttribute('cx', mpx.toFixed(1));
+    sliceEl.setAttribute('rx', Math.max(5, mpyR * 0.16).toFixed(1));
+    sliceEl.setAttribute('ry', mpyR.toFixed(1));
+    radLine.setAttribute('x1', mpx.toFixed(1));
+    radLine.setAttribute('x2', mpx.toFixed(1));
+    radLine.setAttribute('y2', (y0 - mpyR).toFixed(1));
+    radLbl.setAttribute('x', (mpx + 6).toFixed(1));
+    radLbl.setAttribute('y', (y0 - mpyR * 0.5).toFixed(1));
+
+    const volCoeff = (b * b) / 2;
+    readout.innerHTML = `<em>V</em> = π ∫<sub>0</sub><sup>${b.toFixed(1)}</sup> (√<em>x</em>)<sup>2</sup> <em>dx</em> = π [<em>x</em><sup>2</sup> / 2]<sub>0</sub><sup>${b.toFixed(1)}</sup> = <strong style="color:#10b981;">${volCoeff.toFixed(2)}π u.v.</strong>`;
+  }
+  bSl.addEventListener('input', update);
+  update();
+})();
+</script>
+<div class="block-attention">
+<p><strong>Square the Function <em>First</em>, Integrate <em>Second</em>—and Keep <span class="math inline">\(\pi\)</span> Outside!</strong></p>
+<p>Two classic exam mistakes happen in volume questions: 1. <strong>Forgetting the factor <span class="math inline">\(\pi\)</span></strong> in front of the integral. 2. <strong>Integrating first and squaring afterward:</strong> <span class="math inline">\(\displaystyle \int_a^b [f(x)]^2\,dx \neq \left(\int_a^b f(x)\,dx\right)^2\)</span>. Always expand or simplify <span class="math inline">\([f(x)]^2\)</span> <em>inside</em> the integral before finding an antiderivative!</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Volume of a Solid Generated by a Linear Function (Cone)</strong></p>
+<p>Consider the line segment <span class="math inline">\(f(x) = \dfrac{1}{2}x + 1\)</span> on the interval <span class="math inline">\([0, 4]\)</span>. Compute the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) of the frustum of a cone formed when this region is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the disk volume formula <span class="math inline">\(V = \pi \displaystyle \int_a^b [f(x)]^2\,dx\)</span>:</strong> <span class="math display">\[V = \pi \int_0^4 \left(\frac{1}{2}x + 1\right)^2 dx\]</span></p>
+<p><strong>Step 2: Expand the integrand <span class="math inline">\(\left(\dfrac{1}{2}x + 1\right)^2\)</span> before integrating:</strong> <span class="math display">\[\left(\frac{1}{2}x + 1\right)^2 = \frac{1}{4}x^2 + x + 1\]</span></p>
+<p><strong>Step 3: Integrate term-by-term and evaluate from <span class="math inline">\(0\)</span> to <span class="math inline">\(4\)</span>:</strong> <span class="math display">\[\begin{aligned}
+V &amp;= \pi \int_0^4 \left(\frac{1}{4}x^2 + x + 1\right)dx = \pi \left[\frac{x^3}{12} + \frac{x^2}{2} + x\right]_0^4 \\
+&amp;= \pi \left[\left(\frac{64}{12} + \frac{16}{2} + 4\right) - 0\right] \\
+&amp;= \pi \left(\frac{16}{3} + 8 + 4\right) = \pi \left(\frac{16 + 36}{3}\right) = \mathbf{\frac{52\pi}{3}\text{ u.v.}}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="washer-method-hollow-solids-between-two-curves" class="level3">
+<h3 class="anchored" data-anchor-id="washer-method-hollow-solids-between-two-curves">Washer Method: Hollow Solids Between Two Curves</h3>
+<p>When a region bounded above by an outer curve <span class="math inline">\(y = f(x)\)</span> and below by an inner curve <span class="math inline">\(y = g(x)\)</span> (with <span class="math inline">\(0 \leq g(x) \leq f(x)\)</span> on <span class="math inline">\([a, b]\)</span>) is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis, the resulting solid has a hollow tunnel along the axis. Each vertical slice at <span class="math inline">\(x\)</span> traces an <strong>annular ring (washer)</strong> with outer radius <span class="math inline">\(R(x) = f(x)\)</span> and inner radius <span class="math inline">\(r(x) = g(x)\)</span>, whose cross-sectional area is: <span class="math display">\[A(x) = \pi \bigl[R(x)\bigr]^2 - \pi \bigl[r(x)\bigr]^2 = \pi \Bigl(\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\Bigr)\]</span></p>
+<div class="block-theorem">
+<p><strong>Volume Between Two Curves Around the <em>x</em>-Axis (Washer Method):</strong></p>
+<p>Let <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> be continuous functions satisfying <span class="math inline">\(0 \leq g(x) \leq f(x)\)</span> on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>). When the region enclosed between <span class="math inline">\(\mathcal{C}_f\)</span> and <span class="math inline">\(\mathcal{C}_g\)</span> on <span class="math inline">\([a, b]\)</span> is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis, the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) is: <span class="math display">\[V = \pi \int_a^b \Bigl(\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\Bigr)\,dx\]</span></p>
+</div>
+<div class="block-attention">
+<p><strong>Subtract the Squares <span class="math inline">\(\bigl([f(x)]^2 - [g(x)]^2\bigr)\)</span>—Never Square the Difference!</strong></p>
+<p>A common exam trap is confusing area with volume and writing <span class="math inline">\(\pi \int_a^b [f(x) - g(x)]^2\,dx\)</span>. Because the area of a ring is <span class="math inline">\(\pi R^2 - \pi r^2\)</span>, you <strong>must</strong> square each function separately first and then subtract: <span class="math display">\[[f(x)]^2 - [g(x)]^2 \neq \bigl[f(x) - g(x)\bigr]^2\]</span></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Washer Volume Enclosed Between Two Curves</strong></p>
+<p>Find the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) of the solid formed when the region enclosed between <span class="math inline">\(f(x) = 4 - x^2\)</span> and <span class="math inline">\(g(x) = 3\)</span> is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find the intersection points of <span class="math inline">\(f(x)\)</span> and <span class="math inline">\(g(x)\)</span>:</strong></p>
+<p><span class="math display">\[4 - x^2 = 3 \iff x^2 = 1 \iff x = -1 \quad \text{or} \quad x = 1\]</span> On <span class="math inline">\([-1, 1]\)</span>, we have <span class="math inline">\(0 \leq 3 \leq 4 - x^2\)</span>, so the outer radius is <span class="math inline">\(R(x) = 4 - x^2\)</span> and the inner radius is <span class="math inline">\(r(x) = 3\)</span>.</p>
+<p><strong>Step 2: Set up the washer integral and simplify <span class="math inline">\([R(x)]^2 - [r(x)]^2\)</span>:</strong> <span class="math display">\[\begin{aligned}
+V &amp;= \pi \int_{-1}^1 \Bigl[(4 - x^2)^2 - 3^2\Bigr]\,dx \\
+&amp;= \pi \int_{-1}^1 \bigl[(16 - 8x^2 + x^4) - 9\bigr]\,dx \\
+&amp;= \pi \int_{-1}^1 (x^4 - 8x^2 + 7)\,dx
+\end{aligned}\]</span></p>
+<p><strong>Step 3: Use even-function symmetry on <span class="math inline">\([-1, 1]\)</span> and evaluate:</strong> Since <span class="math inline">\(x^4 - 8x^2 + 7\)</span> is even on <span class="math inline">\([-1, 1]\)</span>: <span class="math display">\[\begin{aligned}
+V &amp;= 2\pi \int_0^1 (x^4 - 8x^2 + 7)\,dx = 2\pi \left[\frac{x^5}{5} - \frac{8}{3}x^3 + 7x\right]_0^1 \\
+&amp;= 2\pi \left(\frac{1}{5} - \frac{8}{3} + 7\right) = 2\pi \left(\frac{3 - 40 + 105}{15}\right) = 2\pi \left(\frac{68}{15}\right) = \mathbf{\frac{136\pi}{15}\text{ u.v.}}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Volume of a Solid Generated by an Exponential Curve</strong></p>
+<p>Compute the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) obtained by revolving the region bounded by <span class="math inline">\(f(x) = e^{-x}\)</span>, the <span class="math inline">\(x\)</span>-axis, <span class="math inline">\(x = 0\)</span>, and <span class="math inline">\(x = 2\)</span> around the <span class="math inline">\(x\)</span>-axis.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the disk integral and simplify <span class="math inline">\([e^{-x}]^2\)</span>:</strong> Using <span class="math inline">\((e^{-x})^2 = e^{-2x}\)</span>: <span class="math display">\[V = \pi \int_0^2 (e^{-x})^2\,dx = \pi \int_0^2 e^{-2x}\,dx\]</span></p>
+<p><strong>Step 2: Integrate <span class="math inline">\(e^{-2x}\)</span> and apply the Newton–Leibniz formula:</strong> Since <span class="math inline">\(\int e^{-2x}\,dx = -\dfrac{1}{2}e^{-2x}\)</span>: <span class="math display">\[V = \pi \left[-\frac{1}{2}e^{-2x}\right]_0^2 = \pi \left(-\frac{1}{2}e^{-4} - \left(-\frac{1}{2}e^0\right)\right) = \mathbf{\frac{\pi}{2}(1 - e^{-4})\text{ u.v.}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-6" class="level3">
+<h3 class="anchored" data-anchor-id="practice-6">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Disk Method Around the <em>x</em>-Axis</strong></p>
+<p>Compute the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) of the solid generated when the region bounded by <span class="math inline">\(y = f(x)\)</span>, the <span class="math inline">\(x\)</span>-axis, and the given vertical lines is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(f(x) = x^2\)</span> on <span class="math inline">\([0, 2]\)</span></li>
+<li><span class="math inline">\(f(x) = \sqrt{4 - x}\)</span> on <span class="math inline">\([0, 4]\)</span></li>
+<li><span class="math inline">\(f(x) = \dfrac{2}{x}\)</span> on <span class="math inline">\([1, 4]\)</span></li>
+<li><span class="math inline">\(f(x) = e^{2x}\)</span> on <span class="math inline">\([0, 1]\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\pi \displaystyle \int_0^2 x^4\,dx = \dfrac{32\pi}{5}\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(\pi \displaystyle \int_0^4 (4 - x)\,dx = 8\pi\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(\pi \displaystyle \int_1^4 \frac{4}{x^2}\,dx = 3\pi\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(\pi \displaystyle \int_0^1 e^{4x}\,dx = \dfrac{\pi}{4}(e^4 - 1)\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Washer Method Between Two Curves</strong></p>
+<p>Find the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) of the solid formed when the region enclosed between the two given curves is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(f(x) = 2x\)</span> and <span class="math inline">\(g(x) = x^2\)</span> on <span class="math inline">\([0, 2]\)</span></li>
+<li><span class="math inline">\(f(x) = \sqrt{x}\)</span> and <span class="math inline">\(g(x) = x^2\)</span> on <span class="math inline">\([0, 1]\)</span></li>
+<li><span class="math inline">\(f(x) = 3\)</span> and <span class="math inline">\(g(x) = x^2 + 2\)</span> on <span class="math inline">\([-1, 1]\)</span></li>
+<li><span class="math inline">\(f(x) = e^x\)</span> and <span class="math inline">\(g(x) = 1\)</span> on <span class="math inline">\([0, 1]\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\pi \displaystyle \int_0^2 (4x^2 - x^4)\,dx = \dfrac{64\pi}{15}\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(\pi \displaystyle \int_0^1 (x - x^4)\,dx = \dfrac{3\pi}{10}\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(2\pi \displaystyle \int_0^1 \bigl[9 - (x^2 + 2)^2\bigr]\,dx = \dfrac{104\pi}{15}\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(\pi \displaystyle \int_0^1 (e^{2x} - 1)\,dx = \dfrac{\pi}{2}(e^2 - 3)\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Proving Classical Geometry Volume Formulas</strong></p>
+<p>Use the disk method <span class="math inline">\(V = \pi \displaystyle \int_a^b [f(x)]^2\,dx\)</span> to prove both classical volume formulas:</p>
+<ol type="a">
+<li><strong>Right Circular Cone:</strong> Revolve the line <span class="math inline">\(f(x) = \dfrac{R}{h}x\)</span> on <span class="math inline">\([0, h]\)</span> around the <span class="math inline">\(x\)</span>-axis to show that <span class="math inline">\(V_{\text{cone}} = \dfrac{1}{3}\pi R^2 h\)</span>.</li>
+<li><strong>Sphere of Radius <span class="math inline">\(R\)</span>:</strong> Revolve the upper semicircle <span class="math inline">\(f(x) = \sqrt{R^2 - x^2}\)</span> on <span class="math inline">\([-R, R]\)</span> around the <span class="math inline">\(x\)</span>-axis to show that <span class="math inline">\(V_{\text{sphere}} = \dfrac{4}{3}\pi R^3\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(V = \pi \displaystyle \int_0^h \frac{R^2}{h^2}x^2\,dx = \frac{\pi R^2}{h^2}\left[\frac{x^3}{3}\right]_0^h = \frac{\pi R^2}{h^2} \cdot \frac{h^3}{3} = \frac{1}{3}\pi R^2 h\)</span>.</li>
+<li><span class="math inline">\(V = 2\pi \displaystyle \int_0^R (R^2 - x^2)\,dx = 2\pi \left[R^2 x - \frac{x^3}{3}\right]_0^R = 2\pi \left(R^3 - \frac{R^3}{3}\right) = \frac{4}{3}\pi R^3\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Gabriel’s Horn (Improper Volume vs.&nbsp;Improper Area)</strong></p>
+<p>Consider the unbounded curve <span class="math inline">\(f(x) = \dfrac{1}{x}\)</span> on <span class="math inline">\([1, +\infty[\)</span>:</p>
+<ol type="a">
+<li>Show that the improper area <span class="math inline">\(\mathcal{A} = \displaystyle \int_1^{+\infty} \frac{1}{x}\,dx\)</span> <strong>diverges</strong> to <span class="math inline">\(+\infty\)</span>.</li>
+<li>Revolve the curve <span class="math inline">\(y = \dfrac{1}{x}\)</span> on <span class="math inline">\([1, +\infty[\)</span> around the <span class="math inline">\(x\)</span>-axis to form an infinite funnel (“Gabriel’s Horn”), and show that its improper volume <span class="math inline">\(V = \pi \displaystyle \int_1^{+\infty} \left(\frac{1}{x}\right)^2 dx\)</span> <strong>converges</strong> to a finite volume of <span class="math inline">\(\pi\text{ u.v.}\)</span>!</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\mathcal{A} = \lim_{t \to +\infty} \Bigl[\ln x\Bigr]_1^t = \lim_{t \to +\infty} \ln t = +\infty\)</span> (diverges).</li>
+<li><span class="math inline">\(V = \pi \lim_{t \to +\infty} \displaystyle \int_1^t x^{-2}\,dx = \pi \lim_{t \to +\infty} \left[-\frac{1}{x}\right]_1^t = \pi \lim_{t \to +\infty} \left(1 - \frac{1}{t}\right) = \pi\text{ u.v.}\)</span> (converges).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading a Washer Solid from Its Cross-Section</strong></p>
+<p>The diagram below shows the region on <span class="math inline">\([1, 3]\)</span> bounded above by the line <span class="math inline">\(f(x) = x + 1\)</span> (cyan) and below by the horizontal line <span class="math inline">\(g(x) = 1\)</span> (emerald), which is revolved <span class="math inline">\(360^\circ\)</span> around the <span class="math inline">\(x\)</span>-axis:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 260" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 85px = 1 unit, y: 42px = 1 unit, origin at (65, 215)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="50" y1="47" x2="415" y2="47"></line><line x1="50" y1="89" x2="415" y2="89"></line>
+    <line x1="50" y1="131" x2="415" y2="131"></line><line x1="50" y1="173" x2="415" y2="173"></line>
+    <line x1="150" y1="20" x2="150" y2="235"></line><line x1="235" y1="20" x2="235" y2="235"></line>
+    <line x1="320" y1="20" x2="320" y2="235"></line>
+  </g>
+
+  <!-- Axes: Origin (65, 215) -->
+  <line x1="40" y1="215" x2="425" y2="215" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="65" y1="240" x2="65" y2="15" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="414" y="231" fill="#94a3b8" font-size="11">x (axis)</text>
+  <text x="48" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="146" y="231" fill="#f59e0b" font-size="10" font-weight="bold">1</text>
+  <text x="231" y="231" fill="#64748b" font-size="10">2</text>
+  <text x="316" y="231" fill="#f59e0b" font-size="10" font-weight="bold">3</text>
+  <text x="48" y="177" fill="#64748b" font-size="10">1</text>
+  <text x="48" y="135" fill="#64748b" font-size="10">2</text>
+  <text x="48" y="93" fill="#64748b" font-size="10">3</text>
+  <text x="48" y="51" fill="#64748b" font-size="10">4</text>
+
+  <!-- Shaded Trapezoid on: (1,1)->(150,173), (1,2)->(150,131), (3,4)->(320,47), (3,1)->(320,173) -->
+  <polygon points="150,173 150,131 320,47 320,173" fill="rgba(6, 182, 212, 0.24)"></polygon>
+
+  <!-- Inner radius line g(x) = 1 -->
+  <line x1="65" y1="173" x2="365" y2="173" stroke="#10b981" stroke-width="2.4"></line>
+  <text x="332" y="165" fill="#10b981" font-size="11" font-weight="bold">g(x) = 1 (inner r)</text>
+
+  <!-- Outer radius line f(x) = x + 1: (0,1)->(65,173) to (3.5, 4.5)->(362.5, 26) -->
+  <line x1="65" y1="173" x2="362.5" y2="26" stroke="#06b6d4" stroke-width="2.5"></line>
+  <text x="185" y="50" fill="#06b6d4" font-size="11" font-weight="bold">f(x) = x + 1 (outer R)</text>
+
+  <!-- Vertical boundary guides at x = 1 and x = 3 -->
+  <line x1="150" y1="131" x2="150" y2="215" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="320" y1="47" x2="320" y2="215" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+</svg>
+</div>
+<ol type="a">
+<li>Identify the outer radius <span class="math inline">\(R(x)\)</span> and inner radius <span class="math inline">\(r(x)\)</span> of a vertical washer slice at position <span class="math inline">\(x \in [1, 3]\)</span>.</li>
+<li>Set up and evaluate the washer integral to find the exact volume <span class="math inline">\(V\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>) of the hollowed-out frustum.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Outer radius <span class="math inline">\(R(x) = x + 1\)</span> and inner radius <span class="math inline">\(r(x) = 1\)</span>.</li>
+<li><span class="math inline">\(V = \pi \displaystyle \int_1^3 \bigl[(x + 1)^2 - 1^2\bigr]\,dx = \pi \int_1^3 (x^2 + 2x)\,dx = \pi \left[\frac{x^3}{3} + x^2\right]_1^3 = \pi \left[(9 + 9) - \left(\frac{1}{3} + 1\right)\right] = \frac{50\pi}{3}\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+
+
+</section>
+</section>
 
 </main> <!-- /main -->
 <aside id="active-section-nav"></aside>

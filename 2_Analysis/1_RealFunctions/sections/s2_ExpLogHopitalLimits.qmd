@@ -1,0 +1,287 @@
+## 2. Exponential & Logarithmic Limits and L'Hôpital's Rule {#sec-analysis-exp-log-limits}
+
+In Section 1, we resolved polynomial, rational, and square-root indeterminate forms by factoring or multiplying by conjugates. Those algebraic shortcuts no longer work when exponential functions ($e^x$) and logarithmic functions ($\ln x$) appear in a limit.
+
+In this section, we use **growth hierarchies** ($e^x \gg x^n \gg \ln x$), **standard rate-of-change limits at $0$**, and **L'Hôpital's Rule** to evaluate indeterminate forms ($\frac{0}{0}$, $\frac{\infty}{\infty}$, and $0 \cdot \infty$) cleanly.
+
+---
+
+### Exponential & Logarithmic Growth Hierarchies
+
+As $x \to +\infty$, exponentials grow faster than any positive power of $x$, and any positive power of $x$ grows faster than $\ln x$. Remembering this hierarchy immediately resolves $\frac{\infty}{\infty}$ and $0 \cdot \infty$ indeterminate forms.
+
+::: {.block-theorem}
+**Fundamental Exponential & Logarithmic Limits:**
+
+For every integer $n \geq 1$ (and any real exponent $\alpha > 0$):
+
+1. **Behavior as $x \to +\infty$ ($\frac{\infty}{\infty}$):**
+   $$\lim_{x \to +\infty} \frac{e^x}{x^n} = +\infty \qquad \text{and} \qquad \lim_{x \to +\infty} \frac{x^n}{e^x} = 0$$
+   $$\lim_{x \to +\infty} \frac{\ln x}{x^{\alpha}} = 0 \qquad \text{and} \qquad \lim_{x \to +\infty} \frac{x^{\alpha}}{\ln x} = +\infty$$
+
+2. **Behavior as $x \to -\infty$ or $x \to 0^+$ ($0 \cdot \infty$):**
+   $$\lim_{x \to -\infty} x^n e^x = 0 \qquad \text{and} \qquad \lim_{x \to 0^+} x^{\alpha} \ln x = 0$$
+
+3. **Standard Rate-of-Change Limits at $x \to 0$ ($\frac{0}{0}$):**
+   $$\lim_{x \to 0} \frac{e^x - 1}{x} = 1 \qquad \text{and} \qquad \lim_{x \to 0} \frac{\ln(1 + x)}{x} = 1$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Growth Hierarchy as x → +∞ : ln(x) ≪ x ≪ eˣ</div>
+  <svg viewBox="0 0 540 260" width="100%" style="max-width:520px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="60" y1="35" x2="500" y2="35"/><line x1="60" y1="80" x2="500" y2="80"/>
+      <line x1="60" y1="125" x2="500" y2="125"/><line x1="60" y1="170" x2="500" y2="170"/>
+    </g>
+    <!-- Axes (Origin at (60, 215), x-scale: 70px = 1 unit, y-scale: 15px = 1 unit) -->
+    <line x1="45" y1="215" x2="510" y2="215" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="60" y1="245" x2="60" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="498" y="232" fill="#94a3b8" font-size="11">x</text>
+    <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- X-axis ticks (1 to 6) -->
+    <text x="127" y="230" fill="#64748b" font-size="10">1</text>
+    <text x="197" y="230" fill="#64748b" font-size="10">2</text>
+    <text x="267" y="230" fill="#64748b" font-size="10">3</text>
+    <text x="337" y="230" fill="#64748b" font-size="10">4</text>
+    <text x="407" y="230" fill="#64748b" font-size="10">5</text>
+    <text x="477" y="230" fill="#64748b" font-size="10">6</text>
+
+    <!-- y = e^x (cyan): smooth cubic curve -->
+    <path d="M 60 200 C 125 190, 175 150, 239 20" fill="none" stroke="#06b6d4" stroke-width="2.6"/>
+    <text x="247" y="34" fill="#06b6d4" font-size="12" font-weight="bold">y = eˣ (dominates)</text>
+
+    <!-- y = x (emerald) -->
+    <line x1="60" y1="215" x2="480" y2="125" stroke="#10b981" stroke-width="2.4"/>
+    <text x="435" y="116" fill="#10b981" font-size="12" font-weight="bold">y = x</text>
+
+    <!-- y = ln(x) (purple): smooth cubic curve -->
+    <path d="M 88 235 C 102 220, 118 216, 130 215 C 215 204, 340 194, 480 188" fill="none" stroke="#a855f7" stroke-width="2.4"/>
+    <text x="422" y="180" fill="#a855f7" font-size="12" font-weight="bold">y = ln(x)</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Applying the Exponential Growth Hierarchy**
+
+Evaluate $\lim_{x \to +\infty} \dfrac{2e^x - 5x^2}{e^x + 3x}$ algebraically.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Factor out the dominant term $e^x$ from numerator and denominator:**
+As $x \to +\infty$, both numerator and denominator tend to $+\infty$ ($\text{IF } \frac{\infty}{\infty}$). Factoring out $e^x$ gives:
+$$\frac{2e^x - 5x^2}{e^x + 3x} = \frac{e^x\left(2 - 5 \cdot \dfrac{x^2}{e^x}\right)}{e^x\left(1 + 3 \cdot \dfrac{x}{e^x}\right)} = \frac{2 - 5 \cdot \dfrac{x^2}{e^x}}{1 + 3 \cdot \dfrac{x}{e^x}}$$
+
+**Step 2: Apply the growth hierarchy $\lim_{x \to +\infty} \dfrac{x^n}{e^x} = 0$:**
+Since $\lim_{x \to +\infty} \dfrac{x^2}{e^x} = 0$ and $\lim_{x \to +\infty} \dfrac{x}{e^x} = 0$:
+$$\lim_{x \to +\infty} \frac{2 - 5 \cdot \dfrac{x^2}{e^x}}{1 + 3 \cdot \dfrac{x}{e^x}} = \frac{2 - 5(0)}{1 + 3(0)} = \mathbf{2}$$
+:::
+:::
+
+---
+
+
+### L'Hôpital's Rule (Derivative Shortcut for 0/0 and ∞/∞)
+
+When an indeterminate form $\frac{0}{0}$ or $\frac{\infty}{\infty}$ involves differentiable functions, **L'Hôpital's Rule** offers a fast alternative to algebraic manipulation by comparing the rates of change of the numerator and denominator.
+
+::: {.block-theorem}
+**L'Hôpital's Rule:**
+
+Let $f$ and $g$ be differentiable near $a$ (where $a \in \mathbb{R} \cup \{-\infty, +\infty\}$) with $g'(x) \neq 0$ near $a$. If $\lim_{x \to a} \dfrac{f(x)}{g(x)}$ yields an indeterminate form $\dfrac{0}{0}$ or $\dfrac{\infty}{\infty}$, then:
+
+$$\lim_{x \to a} \frac{f(x)}{g(x)} = \lim_{x \to a} \frac{f'(x)}{g'(x)}$$
+provided the limit on the right exists (as a finite number or $\pm\infty$).
+:::
+
+::: {.block-attention}
+**Two Strict Rules for L'Hôpital's Rule:**
+
+1. **Verify $\frac{0}{0}$ or $\frac{\infty}{\infty}$ first:** Never apply L'Hôpital's Rule to a fraction that is not $\frac{0}{0}$ or $\frac{\infty}{\infty}$ (for example, $\lim_{x \to 0} \frac{x + 1}{x + 2} = \frac{1}{2}$, whereas differentiating gives $\frac{1}{1} = 1$—completely wrong!).
+2. **Differentiate top and bottom *separately* ($\frac{f'(x)}{g'(x)}$):** Do **not** use the quotient rule $\left(\frac{f}{g}\right)'$!
+:::
+
+::: {.block-example}
+**Example 4: Applying L'Hôpital's Rule to a $\frac{0}{0}$ Limit**
+
+Evaluate $\lim_{x \to 0} \dfrac{e^{3x} - 1 - 3x}{x^2}$ using L'Hôpital's Rule.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Verify the indeterminate form $\frac{0}{0}$ at $x = 0$:**
+As $x \to 0$, $e^{3(0)} - 1 - 3(0) = 1 - 1 - 0 = 0$ and $0^2 = 0$, giving $\text{IF } \frac{0}{0}$.
+
+**Step 2: Differentiate numerator and denominator separately:**
+$$\lim_{x \to 0} \frac{e^{3x} - 1 - 3x}{x^2} \stackrel{\text{L'H}}{=} \lim_{x \to 0} \frac{3e^{3x} - 3}{2x}$$
+
+**Step 3: Check the new limit and apply L'Hôpital's Rule a second time:**
+At $x = 0$, $3e^0 - 3 = 0$ and $2(0) = 0$, which is still $\text{IF } \frac{0}{0}$. Differentiating top and bottom separately once more gives:
+$$\lim_{x \to 0} \frac{3e^{3x} - 3}{2x} \stackrel{\text{L'H}}{=} \lim_{x \to 0} \frac{9e^{3x}}{2} = \frac{9e^0}{2} = \mathbf{\frac{9}{2}}$$
+:::
+:::
+
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Exponential & Logarithmic Growth Hierarchies**
+
+Evaluate each limit using growth hierarchies:
+
+::: {.grid-2}
+1. $\lim_{x \to +\infty} \dfrac{e^{2x} - 3e^x}{2e^{2x} + x^4}$
+2. $\lim_{x \to +\infty} \dfrac{4\ln x + 5}{2\ln x - 1}$
+3. $\lim_{x \to -\infty} (x^2 + 3x)e^x$
+4. $\lim_{x \to 0^+} \bigl(x\ln(x^3)\bigr)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{2}$
+2. $2$
+3. $0$
+4. $0$ *(since $x\ln(x^3) = 3x\ln x \to 0$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Standard Rate-of-Change Limits at $x \to 0$**
+
+Evaluate each limit by matching the denominator to the inner expression:
+
+::: {.grid-2}
+1. $\lim_{x \to 0} \dfrac{e^{3x} - 1}{x}$
+2. $\lim_{x \to 0} \dfrac{\ln(1 + 4x)}{2x}$
+3. $\lim_{x \to 0} \dfrac{e^x - e^{-x}}{x}$
+4. $\lim_{x \to 0} \dfrac{\ln(1 - x)}{x}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $3$ *(rewrite as $3 \cdot \dfrac{e^{3x} - 1}{3x}$)*
+2. $2$ *(rewrite as $2 \cdot \dfrac{\ln(1 + 4x)}{4x}$)*
+3. $2$ *(split as $\dfrac{e^x - 1}{x} + \dfrac{e^{-x} - 1}{-x} \to 1 + 1$)*
+4. $-1$ *(rewrite as $-\dfrac{\ln(1 + (-x))}{-x}$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Practice with L'Hôpital's Rule**
+
+Verify the indeterminate form first, then evaluate each limit using L'Hôpital's Rule:
+
+::: {.grid-2}
+1. $\lim_{x \to 1} \dfrac{\ln x}{x^2 - 1}$
+2. $\lim_{x \to 0} \dfrac{e^{2x} - 1 - 2x}{x^2}$
+3. $\lim_{x \to +\infty} \dfrac{x^2}{e^{3x}}$
+4. $\lim_{x \to 2} \dfrac{x^3 - 8}{x - 2}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{2}$
+2. $2$
+3. $0$ *(apply L'Hôpital twice: $\frac{2x}{3e^{3x}} \to \frac{2}{9e^{3x}} \to 0$)*
+4. $12$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Rewriting $0 \cdot \infty$ for L'Hôpital's Rule**
+
+To apply L'Hôpital's Rule to a $0 \cdot \infty$ product $f(x) \cdot g(x)$, rewrite it as a quotient $\dfrac{f(x)}{1 / g(x)}$:
+
+a. Rewrite $x \ln x$ as $\dfrac{\ln x}{1 / x}$ and use L'Hôpital's Rule to prove $\lim_{x \to 0^+} (x \ln x) = 0$.
+b. Use a similar rewrite to evaluate $\lim_{x \to +\infty} x\left(e^{\frac{3}{x}} - 1\right)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\lim_{x \to 0^+} \dfrac{\ln x}{1/x} \stackrel{\text{L'H}}{=} \lim_{x \to 0^+} \dfrac{1/x}{-1/x^2} = \lim_{x \to 0^+} (-x) = 0$.
+b. $\lim_{x \to +\infty} \dfrac{e^{3/x} - 1}{1/x} \stackrel{\text{L'H}}{=} \lim_{x \to +\infty} \dfrac{(-3/x^2)e^{3/x}}{-1/x^2} = \lim_{x \to +\infty} 3e^{3/x} = 3e^0 = 3$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Limits & Asymptotes from $f(x) = x e^{-x}$**
+
+The graph below shows the curve $f(x) = x e^{-x}$ (in cyan) on $\mathbb{R}$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 65px = 1 unit, y: 120px = 1 unit, origin at (120, 120)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="40" y1="60" x2="450" y2="60"/><line x1="40" y1="180" x2="450" y2="180"/>
+    <line x1="55" y1="20" x2="55" y2="235"/><line x1="185" y1="20" x2="185" y2="235"/>
+    <line x1="250" y1="20" x2="250" y2="235"/><line x1="315" y1="20" x2="315" y2="235"/>
+    <line x1="380" y1="20" x2="380" y2="235"/>
+  </g>
+
+  <!-- Axes: Origin (120, 120) -->
+  <line x1="35" y1="120" x2="455" y2="120" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="120" y1="240" x2="120" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="444" y="136" fill="#94a3b8" font-size="11">x</text>
+  <text x="128" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="48" y="135" fill="#64748b" font-size="10">−1</text>
+  <text x="182" y="135" fill="#64748b" font-size="10">1</text>
+  <text x="247" y="135" fill="#64748b" font-size="10">2</text>
+  <text x="312" y="135" fill="#64748b" font-size="10">3</text>
+  <text x="377" y="135" fill="#64748b" font-size="10">4</text>
+  <text x="98" y="64" fill="#64748b" font-size="10">0.5</text>
+  <text x="92" y="184" fill="#64748b" font-size="10">−0.5</text>
+
+  <!-- Horizontal asymptote y = 0 highlight on right -->
+  <line x1="280" y1="120" x2="450" y2="120" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="360" y="108" fill="#f59e0b" font-size="11" font-weight="bold">HA: y = 0</text>
+
+  <!-- Curve f(x) = x e^(-x) -->
+  <path d="M 86 235 C 98 182, 108 145, 120 120 C 142 75, 165 75.8, 185 75.8 C 225 75.8, 285 110, 445 116" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+  <circle cx="185" cy="75.8" r="4" fill="#10b981"/>
+  <text x="192" y="68" fill="#10b981" font-size="11" font-weight="bold">Max (1, 1/e)</text>
+</svg>
+</div>
+```
+
+a. Read $\lim_{x \to -\infty} f(x)$ and $\lim_{x \to +\infty} f(x)$ directly from the graph.
+b. Explain why $\lim_{x \to -\infty} x e^{-x}$ is **not** an indeterminate form, whereas $\lim_{x \to +\infty} x e^{-x}$ **is** an indeterminate form ($\infty \cdot 0$) resolved by the growth hierarchy.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\lim_{x \to -\infty} f(x) = -\infty$ and $\lim_{x \to +\infty} f(x) = 0$.
+b. As $x \to -\infty$, $x \to -\infty$ and $e^{-x} \to +\infty$, so $(-\infty)(+\infty) = -\infty$ directly; as $x \to +\infty$, $x \to +\infty$ while $e^{-x} \to 0$, giving $\text{IF } \infty \cdot 0$, which equals $\lim_{x \to +\infty} \dfrac{x}{e^x} = 0$.
+</div>
+</details>
+:::

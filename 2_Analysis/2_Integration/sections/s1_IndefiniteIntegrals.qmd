@@ -1,0 +1,349 @@
+## 1. Indefinite Integrals & Antiderivatives {#sec-analysis-indefinite-integrals}
+
+Throughout differential calculus, we started with a known function $F(x)$ and differentiated it to find its rate of change $f(x) = F'(x)$. In science, economics, and geometry, we very often face the **reverse problem**: we know the rate of change $f(x)$—such as velocity, marginal cost, or the slope of a curve—and want to recover the original function $F(x)$.
+
+In this section, we define **antiderivatives** (also called **primitives**) and **indefinite integrals**, understand why an arbitrary constant $+C$ always appears, and learn how to verify any antiderivative by differentiating.
+
+---
+
+### Antiderivatives & The Constant of Integration
+
+Reversing differentiation leads directly to the concept of an antiderivative on a given interval $I$.
+
+::: {.block-definition}
+**Antiderivative (Primitive) & Indefinite Integral:**
+
+Let $f$ be a function defined on an interval $I$:
+
+1. A differentiable function $F$ is called an **antiderivative** (or **primitive**) of $f$ on $I$ if for every $x \in I$:
+   $$F'(x) = f(x)$$
+
+2. Because adding any constant $C \in \mathbb{R}$ does not change the derivative—since $\bigl(F(x) + C\bigr)' = F'(x) + 0 = f(x)$—the set of **all** antiderivatives of $f$ on $I$ is called the **indefinite integral** of $f$ and is denoted:
+
+   $$\int f(x)\,dx = F(x) + C \qquad (C \in \mathbb{R})$$
+   Here $\int$ is the **integral sign**, $f(x)$ is the **integrand**, $dx$ identifies the **variable of integration**, and $C$ is the **constant of integration**.
+:::
+
+Geometrically, changing the constant $C$ shifts the graph of $y = F(x) + C$ vertically without altering its slope at any $x$-coordinate.
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Family of Antiderivatives: F(x) = x² + C Share Identical Slopes f(x) = 2x</div>
+  <svg viewBox="0 0 480 260" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="60" y1="40" x2="420" y2="40"/><line x1="60" y1="85" x2="420" y2="85"/>
+      <line x1="60" y1="130" x2="420" y2="130"/><line x1="60" y1="220" x2="420" y2="220"/>
+      <line x1="120" y1="15" x2="120" y2="245"/><line x1="180" y1="15" x2="180" y2="245"/>
+      <line x1="300" y1="15" x2="300" y2="245"/><line x1="360" y1="15" x2="360" y2="245"/>
+    </g>
+
+    <!-- Axes: Origin at (240, 175), x-scale: 60px = 1 unit (-3 to 3), y-scale: 22.5px = 1 unit (-3 to 7) -->
+    <line x1="50" y1="175" x2="430" y2="175" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="240" y1="248" x2="240" y2="15" stroke="#64748b" stroke-width="1.5"/>
+    <text x="418" y="191" fill="#94a3b8" font-size="11">x</text>
+    <text x="248" y="25" fill="#94a3b8" font-size="11">y</text>
+    <text x="297" y="190" fill="#64748b" font-size="10">1</text>
+    <text x="357" y="190" fill="#64748b" font-size="10">2</text>
+
+    <!-- Parabola C = +2: vertex (0,2)->(240, 130), at x=+-2 -> y=6 -> (120/360, 40) -->
+    <path d="M 120 40 Q 240 220 360 40" fill="none" stroke="#a855f7" stroke-width="2.2"/>
+    <text x="366" y="46" fill="#a855f7" font-size="11" font-weight="bold">C = +2</text>
+
+    <!-- Parabola C = 0: vertex (0,0)->(240, 175), at x=+-2 -> y=4 -> (120/360, 85) -->
+    <path d="M 120 85 Q 240 265 360 85" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="366" y="90" fill="#06b6d4" font-size="11" font-weight="bold">C = 0</text>
+
+    <!-- Parabola C = -2: vertex (0,-2)->(240, 220), at x=+-2 -> y=2 -> (120/360, 130) -->
+    <path d="M 120 130 Q 240 310 360 130" fill="none" stroke="#10b981" stroke-width="2.2"/>
+    <text x="366" y="135" fill="#10b981" font-size="11" font-weight="bold">C = −2</text>
+
+    <!-- Parallel tangent segments at x = 1 (px = 300), slope = 2 -->
+    <line x1="276" y1="125.5" x2="324" y2="89.5" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="300" cy="107.5" r="3.5" fill="#f59e0b"/>
+
+    <line x1="276" y1="170.5" x2="324" y2="134.5" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="300" cy="152.5" r="3.5" fill="#f59e0b"/>
+
+    <line x1="276" y1="215.5" x2="324" y2="179.5" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="300" cy="197.5" r="3.5" fill="#f59e0b"/>
+
+    <text x="112" y="232" fill="#f59e0b" font-size="11" font-weight="bold">Parallel tangents at x = 1 (slope f(1) = 2)</text>
+  </svg>
+</div>
+```
+
+::: {.block-theorem}
+**Uniqueness & Linearity of Antiderivatives:**
+
+1. **Uniqueness up to a Constant:** Two differentiable functions $F_1$ and $F_2$ have the same derivative on an interval $I$ if and only if they differ by a constant ($F_2(x) - F_1(x) = C$). Specifying one initial condition $F(x_0) = y_0$ pins down $C$ uniquely.
+2. **Linearity of Integration:** For any integrable functions $f, g$ and constants $a, b \in \mathbb{R}$:
+   $$\int \bigl[a f(x) + b g(x)\bigr]\,dx = a \int f(x)\,dx + b \int g(x)\,dx$$
+:::
+
+::: {.block-attention}
+**Always Write $+ C$ and Verify by Differentiating!**
+
+- Omitting $+ C$ in an indefinite integral loses points on every European Baccalaureate paper because $\int f(x)\,dx$ represents the entire family of primitives, not a single function.
+- **Built-in self-check:** Whenever you finish computing $\int f(x)\,dx = F(x) + C$, mentally differentiate $F(x)$—if $F'(x)$ does not match the original integrand $f(x)$ identically, check your coefficients or signs!
+:::
+
+::: {.block-example}
+**Example 1: Verifying an Antiderivative by Differentiation**
+
+Show that the function $F(x) = (2x - 1)e^{3x}$ is an antiderivative of $f(x) = (6x - 1)e^{3x}$ on $\mathbb{R}$, and deduce all antiderivatives of $f$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Differentiate $F(x) = (2x - 1)e^{3x}$ using the product rule:**
+Set $u(x) = 2x - 1$ (so $u'(x) = 2$) and $v(x) = e^{3x}$ (so $v'(x) = 3e^{3x}$):
+$$F'(x) = u'(x)v(x) + u(x)v'(x) = 2e^{3x} + (2x - 1)\bigl(3e^{3x}\bigr)$$
+
+**Step 2: Factor out $e^{3x}$ and simplify:**
+$$F'(x) = e^{3x}\bigl[2 + 3(2x - 1)\bigr] = e^{3x}(2 + 6x - 3) = (6x - 1)e^{3x} = f(x)$$
+
+**Step 3: State the general indefinite integral:**
+Since $F'(x) = f(x)$ for all $x \in \mathbb{R}$, $F$ is an antiderivative of $f$, and all antiderivatives of $f$ are given by:
+$$\int (6x - 1)e^{3x}\,dx = \mathbf{(2x - 1)e^{3x} + C} \qquad (C \in \mathbb{R})$$
+:::
+:::
+---
+
+### Table of Basic Antiderivative Rules
+
+Every differentiation formula from Year 6 reads backward as an antiderivative rule. Before integrating powers, roots, or reciprocals, rewrite them in exponent form ($x^n$) first.
+
+::: {.block-theorem}
+**Reference Table of Elementary Indefinite Integrals:**
+
+| **Function $f(x)$** | **Indefinite Integral $\int f(x)\,dx$** | **Valid Domain** |
+|---|---|---|
+| $k$ (constant) | $kx + C$ | $\mathbb{R}$ |
+| $x^n \quad (n \neq -1)$ | $\dfrac{x^{n+1}}{n + 1} + C$ | $\mathbb{R}$ (or $]0, +\infty[$ for $n \notin \mathbb{Z}$) |
+| $\dfrac{1}{x} = x^{-1}$ | $\ln|x| + C$ | $]-\infty, 0[$ or $]0, +\infty[$ |
+| $e^x$ | $e^x + C$ | $\mathbb{R}$ |
+| $e^{kx} \quad (k \neq 0)$ | $\dfrac{1}{k}e^{kx} + C$ | $\mathbb{R}$ |
+| $\cos x$ | $\sin x + C$ | $\mathbb{R}$ |
+| $\sin x$ | $-\cos x + C$ | $\mathbb{R}$ |
+| $\cos(kx) \quad (k \neq 0)$ | $\dfrac{1}{k}\sin(kx) + C$ | $\mathbb{R}$ |
+| $\sin(kx) \quad (k \neq 0)$ | $-\dfrac{1}{k}\cos(kx) + C$ | $\mathbb{R}$ |
+| $\dfrac{1}{\cos^2 x} = 1 + \tan^2 x$ | $\tan x + C$ | $\left]-\dfrac{\pi}{2} + m\pi,\, \dfrac{\pi}{2} + m\pi\right[$ |
+:::
+
+::: {.block-attention}
+**Common Integration Traps to Avoid:**
+
+- **Absolute value in $\ln|x|$:** Because $\frac{d}{dx}\bigl(\ln(-x)\bigr) = \frac{-1}{-x} = \frac{1}{x}$ for $x < 0$, the antiderivative of $\frac{1}{x}$ is $\ln|x| + C$ (you may drop the absolute value bars only when the problem restricts $x > 0$).
+- **Sign of $\int \sin x\,dx$:** Differentiating $\cos x$ gives $-\sin x$, so integrating $\sin x$ requires a minus sign: $\int \sin x\,dx = -\cos x + C$.
+- **Never integrate products or quotients term-by-term:** $\int f(x)g(x)\,dx \neq \left(\int f(x)\,dx\right)\!\left(\int g(x)\,dx\right)$. Always expand products or split numerators over a single-term denominator first!
+:::
+
+::: {.block-example}
+**Example 2: Integrating Powers, Roots, and Rational Sums**
+
+Find the indefinite integral $\int \left(4x^3 - \frac{3}{x^2} + \sqrt{x} - \frac{5}{x}\right)dx$ on $]0, +\infty[$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Rewrite every term in power form $x^n$ (except $\dfrac{1}{x}$):**
+Using $\dfrac{1}{x^2} = x^{-2}$ and $\sqrt{x} = x^{1/2}$:
+$$\int \left(4x^3 - 3x^{-2} + x^{1/2} - \frac{5}{x}\right)dx$$
+
+**Step 2: Apply linearity and the power/logarithm rules term-by-term:**
+
+- $\int 4x^3\,dx = 4 \cdot \dfrac{x^{3+1}}{3+1} = 4 \cdot \dfrac{x^4}{4} = x^4$
+- $\int (-3x^{-2})\,dx = -3 \cdot \dfrac{x^{-2+1}}{-2+1} = -3 \cdot \dfrac{x^{-1}}{-1} = 3x^{-1} = \dfrac{3}{x}$
+- $\int x^{1/2}\,dx = \dfrac{x^{1/2 + 1}}{1/2 + 1} = \dfrac{x^{3/2}}{3/2} = \dfrac{2}{3}x^{3/2} = \dfrac{2}{3}x\sqrt{x}$
+- $\int \left(-\dfrac{5}{x}\right)dx = -5\ln|x| = -5\ln x$ *(since $x > 0$ on $]0, +\infty[$)*
+
+**Step 3: Combine all terms and add the constant of integration $+ C$:**
+$$\int \left(4x^3 - \frac{3}{x^2} + \sqrt{x} - \frac{5}{x}\right)dx = \mathbf{x^4 + \frac{3}{x} + \frac{2}{3}x\sqrt{x} - 5\ln x + C}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Finding a Particular Antiderivative Using an Initial Condition**
+
+Find the unique antiderivative $F(x)$ of $f(x) = 3e^{2x} - 4\sin(2x)$ on $\mathbb{R}$ that satisfies $F(0) = 5$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the general antiderivative $F(x) = \int \bigl(3e^{2x} - 4\sin(2x)\bigr)\,dx$:**
+Using $\int e^{kx}\,dx = \dfrac{1}{k}e^{kx}$ and $\int \sin(kx)\,dx = -\dfrac{1}{k}\cos(kx)$ with $k = 2$:
+$$F(x) = 3 \cdot \frac{1}{2}e^{2x} - 4 \cdot \left(-\frac{1}{2}\cos(2x)\right) + C = \frac{3}{2}e^{2x} + 2\cos(2x) + C$$
+
+**Step 2: Use the initial condition $F(0) = 5$ to solve for $C$:**
+Substitute $x = 0$ into $F(x)$:
+$$F(0) = \frac{3}{2}e^0 + 2\cos(0) + C = \frac{3}{2}(1) + 2(1) + C = \frac{7}{2} + C$$
+Setting $\dfrac{7}{2} + C = 5$ gives:
+$$C = 5 - \frac{7}{2} = \frac{3}{2}$$
+
+**Step 3: Write the unique particular antiderivative $F(x)$:**
+$$F(x) = \mathbf{\frac{3}{2}e^{2x} + 2\cos(2x) + \frac{3}{2}}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Elementary Power, Exponential & Trigonometric Integrals**
+
+Find the general indefinite integral of each function (state $+ C$):
+
+::: {.grid-2}
+1. $\int (6x^2 - 4x + 7)\,dx$
+2. $\int \left(\frac{2}{x^3} - \frac{3}{\sqrt{x}}\right)dx \quad (x > 0)$
+3. $\int \bigl(5e^{-x} + 3\cos(3x)\bigr)\,dx$
+4. $\int \left(\frac{4}{x} - 2\sin(4x)\right)dx \quad (x < 0)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $2x^3 - 2x^2 + 7x + C$
+2. $-\dfrac{1}{x^2} - 6\sqrt{x} + C$
+3. $-5e^{-x} + \sin(3x) + C$
+4. $4\ln(-x) + \dfrac{1}{2}\cos(4x) + C$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Algebraic Simplification Before Integrating**
+
+Expand or split each expression first, then find its indefinite integral on $]0, +\infty[$:
+
+::: {.grid-2}
+1. $\int (2x - 3)^2\,dx$
+2. $\int \dfrac{x^3 - 4x + 5}{x^2}\,dx$
+3. $\int \sqrt{x}\,(x^2 - 1)\,dx$
+4. $\int \dfrac{(x + 1)^2}{\sqrt{x}}\,dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{4}{3}x^3 - 6x^2 + 9x + C$
+2. $\dfrac{1}{2}x^2 - 4\ln x - \dfrac{5}{x} + C$
+3. $\dfrac{2}{7}x^{7/2} - \dfrac{2}{3}x^{3/2} + C$
+4. $\dfrac{2}{5}x^{5/2} + \dfrac{4}{3}x^{3/2} + 2x^{1/2} + C$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Particular Antiderivatives & Initial Value Problems**
+
+Find the unique function $F(x)$ satisfying both conditions:
+
+a. $F'(x) = 3x^2 - \dfrac{2}{x^2}$ on $]0, +\infty[$ and $F(1) = 4$.
+b. $F'(x) = 4e^{2x} - \cos x$ on $\mathbb{R}$ and $F(0) = 3$.
+c. A particle moves along a straight line with velocity $v(t) = 6t - 2\sin(2t)$ (in $\text{m/s}$). Find its position function $s(t)$ given that $s(0) = 5\,\text{m}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+a. $F(x) = x^3 + \dfrac{2}{x} + C$; $F(1) = 1 + 2 + C = 4 \implies C = 1$, so $F(x) = x^3 + \dfrac{2}{x} + 1$.
+b. $F(x) = 2e^{2x} - \sin x + C$; $F(0) = 2 - 0 + C = 3 \implies C = 1$, so $F(x) = 2e^{2x} - \sin x + 1$.
+c. $s(t) = 3t^2 + \cos(2t) + C$; $s(0) = 0 + 1 + C = 5 \implies C = 4$, so $s(t) = 3t^2 + \cos(2t) + 4$.
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Undetermined Coefficients for $P(x)e^{kx}$**
+
+Consider the function $f(x) = (4x + 5)e^{-2x}$ defined on $\mathbb{R}$:
+
+a. Let $F(x) = (ax + b)e^{-2x}$ where $a, b \in \mathbb{R}$. Compute $F'(x)$ in terms of $a$ and $b$.
+b. By equating $F'(x)$ with $f(x)$, find the exact values of $a$ and $b$ so that $F$ is an antiderivative of $f$.
+c. Deduce the unique antiderivative of $f$ whose graph passes through the point $(0, 1)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+a. $F'(x) = ae^{-2x} - 2(ax + b)e^{-2x} = \bigl(-2ax + (a - 2b)\bigr)e^{-2x}$.
+b. Matching coefficients with $(4x + 5)e^{-2x}$ gives $-2a = 4 \implies a = -2$, and $-2 - 2b = 5 \implies b = -\dfrac{7}{2}$. Thus, $F(x) = \left(-2x - \dfrac{7}{2}\right)e^{-2x}$.
+c. Setting $F(0) + C = 1$ gives $-\dfrac{7}{2} + C = 1 \implies C = \dfrac{9}{2}$, so $F_1(x) = \left(-2x - \dfrac{7}{2}\right)e^{-2x} + \dfrac{9}{2}$.
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Identifying a Particular Antiderivative from a Graph**
+
+The diagram below displays three antiderivatives $F_1, F_2, F_3$ of the function $f(x) = 3x^2 - 3$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 270" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 75px = 1 unit, y: 22px = 1 unit, origin at (230, 145)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="60" y1="35" x2="400" y2="35"/><line x1="60" y1="79" x2="400" y2="79"/>
+    <line x1="60" y1="101" x2="400" y2="101"/><line x1="60" y1="189" x2="400" y2="189"/>
+    <line x1="60" y1="233" x2="400" y2="233"/>
+    <line x1="80" y1="15" x2="80" y2="255"/><line x1="155" y1="15" x2="155" y2="255"/>
+    <line x1="305" y1="15" x2="305" y2="255"/><line x1="380" y1="15" x2="380" y2="255"/>
+  </g>
+
+  <!-- Axes: Origin (230, 145) -->
+  <line x1="50" y1="145" x2="415" y2="145" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="230" y1="260" x2="230" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="404" y="160" fill="#94a3b8" font-size="11">x</text>
+  <text x="238" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="148" y="160" fill="#64748b" font-size="10">−1</text>
+  <text x="302" y="160" fill="#64748b" font-size="10">1</text>
+  <text x="216" y="105" fill="#64748b" font-size="10">2</text>
+  <text x="210" y="193" fill="#64748b" font-size="10">−2</text>
+
+  <!-- F1(x) = x^3 - 3x + 3: (-1,5)->(155,35), (0,3)->(230,79), (1,1)->(305,123), (1.7, 2.81)->(357.5, 83) -->
+  <path d="M 95 162 C 122 50, 142 35, 155 35 C 185 35, 275 123, 305 123 C 322 123, 344 92, 368 25" fill="none" stroke="#a855f7" stroke-width="2.2"/>
+  <text x="372" y="34" fill="#a855f7" font-size="11" font-weight="bold">F₁</text>
+
+  <!-- F2(x) = x^3 - 3x + 1: (-1,3)->(155,79), (0,1)->(230,123), (1,-1)->(305,167), (1.8, 0.43)->(365, 135) -->
+  <path d="M 95 206 C 122 94, 142 79, 155 79 C 185 79, 275 167, 305 167 C 322 167, 348 130, 376 52" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+  <text x="380" y="60" fill="#06b6d4" font-size="11" font-weight="bold">F₂</text>
+
+  <!-- F3(x) = x^3 - 3x - 2: (-1,0)->(155,145), (0,-2)->(230,189), (1,-4)->(305,233), (1.9, -0.84)->(372.5, 163) -->
+  <path d="M 102 252 C 126 156, 142 145, 155 145 C 185 145, 275 233, 305 233 C 324 233, 355 186, 386 96" fill="none" stroke="#10b981" stroke-width="2.2"/>
+  <text x="390" y="104" fill="#10b981" font-size="11" font-weight="bold">F₃</text>
+
+  <!-- Highlighted points: (0, 3) on F1, (0, 1) on F2, (0, -2) on F3 -->
+  <circle cx="230" cy="79" r="4" fill="#a855f7"/>
+  <circle cx="230" cy="123" r="4" fill="#06b6d4"/>
+  <circle cx="230" cy="189" r="4" fill="#10b981"/>
+</svg>
+</div>
+```
+
+a. Find the general antiderivative $F(x) = \int (3x^2 - 3)\,dx$.
+b. Read the $y$-intercept of each curve $F_1$, $F_2$, and $F_3$ from the graph and write the explicit formula for each function.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+a. $F(x) = x^3 - 3x + C$.
+b. $F_1(0) = 3 \implies F_1(x) = x^3 - 3x + 3$; $F_2(0) = 1 \implies F_2(x) = x^3 - 3x + 1$; $F_3(0) = -2 \implies F_3(x) = x^3 - 3x - 2$.
+
+</details>
+:::

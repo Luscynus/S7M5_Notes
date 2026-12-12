@@ -1,0 +1,301 @@
+## 4. Integration by Parts {#sec-analysis-integration-by-parts}
+
+In Section 3, we reversed the **chain rule** using substitution whenever an integrand contained a composite function $f(u(x)) \cdot u'(x)$. However, many products of unrelated functions—such as $x e^x$, $x \cos x$, or $x^2 \ln x$—cannot be solved by substitution because neither factor is the derivative of the other.
+
+In this section, we reverse the **product rule** of differentiation to obtain **integration by parts**, use the **LIATE** priority rule to choose the right factors every time, and apply the method to both indefinite and definite integrals.
+
+---
+
+### Integration by Parts & The LIATE Choice Rule
+
+Recall the product rule for two differentiable functions $u(x)$ and $v(x)$:
+
+$$\bigl(u(x)v(x)\bigr)' = u'(x)v(x) + u(x)v'(x)$$
+Integrating both sides and rearranging isolates $\int u(x)v'(x)\,dx$:
+
+::: {.block-theorem}
+**Integration by Parts (IBP) Formula:**
+
+Let $u$ and $v$ be two functions with continuous derivatives on an interval $I$:
+
+- **Indefinite Integral Form:**
+  $$\int u(x)\,v'(x)\,dx = u(x)v(x) - \int u'(x)\,v(x)\,dx$$
+
+- **Definite Integral Form (on $[a, b] \subset I$):**
+  $$\int_a^b u(x)\,v'(x)\,dx = \Bigl[u(x)v(x)\Bigr]_a^b - \int_a^b u'(x)\,v(x)\,dx$$
+:::
+
+The entire success of integration by parts comes down to choosing which factor to differentiate ($u$) and which factor to integrate ($v'$). We want $u'(x)$ to become **simpler** than $u(x)$, while $v'(x)$ must be **easy to integrate**.
+
+::: {.block-preview}
+**Protocol: Choosing $u(x)$ and $v'(x)$ with the LIATE Rule**
+
+To pick $u(x)$ (the factor to **differentiate**), scan the product from top to bottom in the **LIATE** order—the first function type that appears becomes **$u(x)$**, and the remaining factor becomes **$v'(x)$**:
+
+1. **L — Logarithmic** ($\ln x$, $\ln(2x + 1)$) $\leftarrow$ *Always differentiate $\ln$!*
+2. **I — Inverse Trigonometric** ($\arctan x$, $\arcsin x$)
+3. **A — Algebraic / Polynomial** ($x$, $x^2$, $3x - 1$)
+4. **T — Trigonometric** ($\sin x$, $\cos(2x)$)
+5. **E — Exponential** ($e^x$, $e^{-3x}$) $\leftarrow$ *Easiest to integrate!*
+:::
+
+::: {.block-attention}
+**Classic Integration by Parts Traps:**
+
+- **Integrating $\ln x$ alone:** Write $\ln x = \ln x \cdot 1$, set $u(x) = \ln x$ (so $u'(x) = \frac{1}{x}$) and $v'(x) = 1$ (so $v(x) = x$).
+- **Don't forget $+ C$ on $v(x)$ is not needed:** When finding $v(x) = \int v'(x)\,dx$, always choose the simplest antiderivative with constant $0$ (and add $+ C$ only once at the very end of an indefinite integral).
+- **Double negatives:** Because the formula subtracts $\int u'(x)v(x)\,dx$, watch signs carefully when $u'(x)$ or $v(x)$ is negative!
+:::
+
+::: {.block-example}
+**Example 1: Integrating a Polynomial Times an Exponential**
+
+Find the indefinite integral $\displaystyle \int (2x + 3)e^{-x}\,dx$ on $\mathbb{R}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Assign $u(x)$ and $v'(x)$ using LIATE:**
+Here we have an **Algebraic** factor $(2x + 3)$ and an **Exponential** factor $e^{-x}$. Since **A** comes before **E**, choose:
+$$\begin{cases}
+u(x) = 2x + 3 & \implies u'(x) = 2 \\
+v'(x) = e^{-x} & \implies v(x) = -e^{-x}
+\end{cases}$$
+
+**Step 2: Apply $\displaystyle \int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx$:**
+$$\begin{aligned}
+\int (2x + 3)e^{-x}\,dx &= (2x + 3)(-e^{-x}) - \int 2(-e^{-x})\,dx \\
+&= -(2x + 3)e^{-x} + 2\int e^{-x}\,dx
+\end{aligned}$$
+
+**Step 3: Evaluate the remaining elementary integral and factor:**
+Since $\int e^{-x}\,dx = -e^{-x}$:
+$$\begin{aligned}
+\int (2x + 3)e^{-x}\,dx &= -(2x + 3)e^{-x} - 2e^{-x} + C \\
+&= (-2x - 3 - 2)e^{-x} + C \\
+&= \mathbf{-(2x + 5)e^{-x} + C}
+\end{aligned}$$
+:::
+:::
+
+---
+
+### Logarithmic Integrals, Definite IBP & Repeated IBP
+
+Two important situations appear regularly on S7M5 exams:
+1. **Logarithmic products ($x^n \ln x$ or $\ln x$ alone):** Because $\ln x$ sits at the very top of **LIATE**, we *always* differentiate $\ln x$ ($u = \ln x$) and integrate the polynomial power ($v' = x^n$).
+2. **Quadratic polynomials ($x^2 e^x$ or $x^2 \sin x$):** Differentiating $u = x^2$ once reduces the degree to $2x$, so you simply apply integration by parts a **second time** to reduce the degree to a constant.
+
+::: {.block-example}
+**Example 2: Definite Integration by Parts with a Logarithm**
+
+Compute the exact value of $\displaystyle \int_1^e x^2 \ln x\,dx$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Assign $u(x)$ and $v'(x)$ using LIATE:**
+Since **L** (Logarithmic) comes before **A** (Algebraic), choose:
+$$\begin{cases}
+u(x) = \ln x & \implies u'(x) = \dfrac{1}{x} \\
+v'(x) = x^2 & \implies v(x) = \dfrac{x^3}{3}
+\end{cases}$$
+
+**Step 2: Apply the definite IBP formula $\displaystyle \int_1^e u(x)v'(x)\,dx = \Bigl[u(x)v(x)\Bigr]_1^e - \int_1^e u'(x)v(x)\,dx$:**
+$$\begin{aligned}
+\int_1^e x^2 \ln x\,dx &= \left[\frac{x^3}{3}\ln x\right]_1^e - \int_1^e \frac{1}{x} \cdot \frac{x^3}{3}\,dx \\
+&= \left(\frac{e^3}{3}\ln e - \frac{1^3}{3}\ln 1\right) - \frac{1}{3}\int_1^e x^2\,dx
+\end{aligned}$$
+
+**Step 3: Simplify and evaluate the remaining integral:**
+Using $\ln e = 1$ and $\ln 1 = 0$:
+$$\begin{aligned}
+\int_1^e x^2 \ln x\,dx &= \frac{e^3}{3} - \frac{1}{3}\left[\frac{x^3}{3}\right]_1^e \\
+&= \frac{e^3}{3} - \frac{1}{9}(e^3 - 1) \\
+&= \frac{3e^3 - e^3 + 1}{9} = \mathbf{\frac{2e^3 + 1}{9}}
+\end{aligned}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Applying Integration by Parts Twice**
+
+Find the indefinite integral $\displaystyle \int x^2 \cos x\,dx$ on $\mathbb{R}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: First IBP with $u(x) = x^2$ and $v'(x) = \cos x$:**
+
+$$\begin{cases}
+u(x) = x^2 & \implies u'(x) = 2x \\
+v'(x) = \cos x & \implies v(x) = \sin x
+\end{cases}$$
+Applying IBP reduces the power of $x$ from $2$ to $1$:
+$$\int x^2 \cos x\,dx = x^2\sin x - \int 2x\sin x\,dx$$
+
+**Step 2: Second IBP on $\displaystyle \int 2x\sin x\,dx$ with $u_2(x) = 2x$ and $v_2'(x) = \sin x$:**
+$$\begin{cases}
+u_2(x) = 2x & \implies u_2'(x) = 2 \\
+v_2'(x) = \sin x & \implies v_2(x) = -\cos x
+\end{cases}$$
+$$\int 2x\sin x\,dx = 2x(-\cos x) - \int 2(-\cos x)\,dx = -2x\cos x + 2\sin x$$
+
+**Step 3: Substitute back into Step 1 (watch the minus sign!) and add $+ C$:**
+$$\begin{aligned}
+\int x^2 \cos x\,dx &= x^2\sin x - \bigl(-2x\cos x + 2\sin x\bigr) + C \\
+&= \mathbf{(x^2 - 2)\sin x + 2x\cos x + C}
+\end{aligned}$$
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Elementary Integration by Parts**
+
+Use integration by parts to find each indefinite integral:
+
+::: {.grid-2}
+1. $\displaystyle \int x e^{3x}\,dx$
+2. $\displaystyle \int (3x - 2)\sin x\,dx$
+3. $\displaystyle \int \ln x\,dx \quad (x > 0)$
+4. $\displaystyle \int x \ln(2x)\,dx \quad (x > 0)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{9}(3x - 1)e^{3x} + C$
+2. $-(3x - 2)\cos x + 3\sin x + C$
+3. $x\ln x - x + C$
+4. $\dfrac{1}{2}x^2\ln(2x) - \dfrac{1}{4}x^2 + C$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Definite Integrals by Parts**
+
+Compute the exact value of each definite integral:
+
+::: {.grid-2}
+1. $\displaystyle \int_0^1 x e^{-x}\,dx$
+2. $\displaystyle \int_0^{\pi/2} x \cos(2x)\,dx$
+3. $\displaystyle \int_1^e \frac{\ln x}{x^2}\,dx$
+4. $\displaystyle \int_1^2 (2x + 1)\ln x\,dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $1 - \dfrac{2}{e}$
+2. $-\dfrac{1}{2}$
+3. $1 - \dfrac{2}{e}$ *(set $u = \ln x$, $v' = x^{-2}$)*
+4. $6\ln 2 - \dfrac{5}{2}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Repeated Integration by Parts**
+
+Find each indefinite integral by applying integration by parts twice:
+
+::: {.grid-2}
+1. $\displaystyle \int x^2 e^{2x}\,dx$
+2. $\displaystyle \int (x^2 + 1)\sin x\,dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{4}(2x^2 - 2x + 1)e^{2x} + C$
+2. $-(x^2 - 1)\cos x + 2x\sin x + C$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Looping Integration by Parts ($e^x \sin x$)**
+
+Consider the indefinite integral $I = \displaystyle \int e^x \sin x\,dx$:
+
+a. Apply integration by parts twice (keeping $u = e^x$ both times) to show that $I = e^x(\sin x - \cos x) - I$.
+b. Solve this algebraic equation for $I$ to deduce the exact antiderivative of $e^x \sin x$ (don't forget $+ C$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. First IBP ($u = e^x, v' = \sin x$): $I = -e^x\cos x + \int e^x\cos x\,dx$. Second IBP ($u = e^x, v' = \cos x$): $\int e^x\cos x\,dx = e^x\sin x - \int e^x\sin x\,dx = e^x\sin x - I$. Combining gives $I = e^x(\sin x - \cos x) - I$.
+b. Adding $I$ to both sides gives $2I = e^x(\sin x - \cos x) \implies I = \dfrac{1}{2}e^x(\sin x - \cos x) + C$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Geometric Interpretation of $\int_1^e \ln x\,dx = 1$**
+
+The diagram below shows the curve $y = \ln x$ on $[1, e]$ inside the rectangle $[0, e] \times [0, 1]$ of total area $e$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 240" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes: Origin at (70, 190), x-scale: 120px = 1 unit (e = 2.718 -> 326.2px -> x=396.2), y-scale: 130px = 1 unit (y=1 -> 60) -->
+  <line x1="50" y1="190" x2="430" y2="190" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="70" y1="215" x2="70" y2="25" stroke="#64748b" stroke-width="1.5"/>
+  <text x="418" y="206" fill="#94a3b8" font-size="11">x</text>
+  <text x="52" y="34" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Rectangle [0, e] x [0, 1] -->
+  <rect x="70" y="60" width="326.2" height="130" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+  <!-- Shaded Region A1 under y = ln(x) for x in [1, e] -> px in [190, 396.2] -->
+  <path d="M 190 190 C 245 125, 315 82, 396.2 60 L 396.2 190 Z" fill="rgba(6, 182, 212, 0.28)"/>
+  <text x="295" y="150" fill="#06b6d4" font-size="12" font-weight="bold">Area = ∫₁ᵉ ln(x) dx</text>
+
+  <!-- Shaded Region A2 above y = ln(x) inside rectangle -->
+  <path d="M 70 60 L 396.2 60 C 315 82, 245 125, 190 190 L 70 190 Z" fill="rgba(16, 185, 129, 0.16)"/>
+  <text x="115" y="115" fill="#10b981" font-size="11" font-weight="bold">Region B</text>
+
+  <!-- Curve y = ln(x) -->
+  <path d="M 190 190 C 245 125, 315 82, 396.2 60" fill="none" stroke="#06b6d4" stroke-width="2.6"/>
+
+  <!-- Labels -->
+  <text x="66" y="205" fill="#94a3b8" font-size="10">0</text>
+  <text x="186" y="205" fill="#94a3b8" font-size="10">1</text>
+  <text x="392" y="205" fill="#f59e0b" font-size="11" font-weight="bold">e</text>
+  <text x="54" y="64" fill="#f59e0b" font-size="11" font-weight="bold">1</text>
+  <circle cx="396.2" cy="60" r="4" fill="#f59e0b"/>
+</svg>
+</div>
+```
+
+a. Use integration by parts to show that the cyan shaded area $\displaystyle \int_1^e \ln x\,dx = 1$.
+b. Deduce the exact area of the green **Region B** inside the rectangle $[0, e] \times [0, 1]$ without integrating with respect to $y$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\displaystyle \int_1^e \ln x\,dx = \Bigl[x\ln x - x\Bigr]_1^e = (e\ln e - e) - (1\ln 1 - 1) = (e - e) - (0 - 1) = 1$.
+b. The full rectangle $[0, e] \times [0, 1]$ has area $e \times 1 = e$, so $\text{Area}(B) = e - 1$.
+</div>
+</details>
+:::

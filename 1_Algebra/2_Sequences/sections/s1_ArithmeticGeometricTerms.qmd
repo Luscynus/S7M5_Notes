@@ -28,12 +28,9 @@ To jump directly to any term without computing every step in between, we count h
 
 Let $(u_n)$ be an arithmetic sequence with common difference $d$:
 
-- **Starting from $u_1$ ($n \geq 1$):**
-  $$u_n = u_1 + (n - 1)d$$
-- **Starting from $u_0$ ($n \geq 0$):**
-  $$u_n = u_0 + nd$$
-- **Between any two terms $u_n$ and $u_p$:**
-  $$u_n = u_p + (n - p)d$$
+- **Starting from $u_1$ ($n \geq 1$):** $u_n = u_1 + (n - 1)d$
+- **Starting from $u_0$ ($n \geq 0$):** $u_n = u_0 + nd$
+- **Between any two terms $u_n$ and $u_p$:** $u_n = u_p + (n - p)d$
 :::
 
 ```{=html}
@@ -92,42 +89,21 @@ Let $(u_n)$ be an arithmetic sequence with common difference $d$:
 ```
 
 ::: {.block-example}
-**Example 1: Working with Arithmetic Sequences**
+**Example 1: Finding the Common Difference and First Term of an Arithmetic Sequence**
 
-Solve each problem for an arithmetic sequence $(u_n)$ ($n \geq 1$):
-
-
-1. Given $u_1 = 7$ and $d = -3$, find $u_{20}$ and determine which term equals $-68$.
-2. Given $u_4 = 11$ and $u_{10} = 29$, find the common difference $d$ and the first term $u_1$.
-
+An arithmetic sequence $(u_n)$ ($n \geq 1$) satisfies $u_4 = 11$ and $u_{10} = 29$. Find the common difference $d$, the first term $u_1$, and an explicit formula for $u_n$.
 
 ::: {.block-solution}
 **Solution Steps:**
-
-**1. Given $u_1 = 7$ and $d = -3$:**
-
-**Step 1: Write the explicit $n^{\text{th}}$-term formula:**
-
-$$u_n = u_1 + (n - 1)d = 7 + (n - 1)(-3) = 10 - 3n$$
-
-**Step 2: Compute $u_{20}$:**
-
-$$u_{20} = 10 - 3(20) = 10 - 60 = \mathbf{-50}$$
-
-**Step 3: Solve $u_n = -68$ for $n$:**
-
-$$10 - 3n = -68 \implies -3n = -78 \implies n = \mathbf{26}$$
-Thus, the $26^{\text{th}}$ term equals $-68$.
-
----
-
-**2. Given $u_4 = 11$ and $u_{10} = 29$:**
 
 **Step 1: Use $u_n = u_p + (n - p)d$ to find $d$:**
 $$u_{10} = u_4 + (10 - 4)d \implies 29 = 11 + 6d \implies 6d = 18 \implies d = \mathbf{3}$$
 
 **Step 2: Substitute $d = 3$ back to find $u_1$:**
 $$u_4 = u_1 + 3d \implies 11 = u_1 + 3(3) \implies u_1 = 11 - 9 = \mathbf{2}$$
+
+**Step 3: Write the explicit $n^{\text{th}}$-term formula:**
+$$u_n = u_1 + (n - 1)d = 2 + (n - 1)(3) = \mathbf{3n - 1}$$
 :::
 :::
 
@@ -280,40 +256,21 @@ When solving $r^k = c$ for an unknown common ratio $r$:
 ```
 
 ::: {.block-example}
-**Example 2: Working with Geometric Sequences**
+**Example 2: Finding the Common Ratio and First Term of a Geometric Sequence**
 
-Solve each problem for a geometric sequence $(v_n)$ ($n \geq 1$):
-
-
-1. Given $v_1 = 5$ and $r = 2$, find $v_8$ and determine which term equals $1280$.
-2. Given $v_2 = 12$ and $v_5 = \dfrac{3}{2}$, find the common ratio $r$ and the first term $v_1$.
-
+A geometric sequence $(v_n)$ ($n \geq 1$) satisfies $v_2 = 12$ and $v_5 = \dfrac{3}{2}$. Find the common ratio $r$, the first term $v_1$, and an explicit formula for $v_n$.
 
 ::: {.block-solution}
 **Solution Steps:**
-
-**1. Given $v_1 = 5$ and $r = 2$:**
-
-**Step 1: Write the explicit $n^{\text{th}}$-term formula:**
-$$v_n = v_1 \cdot r^{n-1} = 5 \cdot 2^{n-1}$$
-
-**Step 2: Compute $v_8$:**
-$$v_8 = 5 \cdot 2^{8-1} = 5 \cdot 2^7 = 5 \cdot 128 = \mathbf{640}$$
-
-**Step 3: Solve $v_n = 1280$ for $n$:**
-
-$$5 \cdot 2^{n-1} = 1280 \implies 2^{n-1} = 256 = 2^8 \implies n - 1 = 8 \implies n = \mathbf{9}$$
-Thus, the $9^{\text{th}}$ term equals $1280$.
-
----
-
-**2. Given $v_2 = 12$ and $v_5 = \dfrac{3}{2}$:**
 
 **Step 1: Use $v_n = v_p \cdot r^{n - p}$ to solve for $r$:**
 $$v_5 = v_2 \cdot r^{5 - 2} \implies \frac{3}{2} = 12 r^3 \implies r^3 = \frac{3}{24} = \frac{1}{8} \implies r = \sqrt[3]{\frac{1}{8}} = \mathbf{\frac{1}{2}}$$
 
 **Step 2: Substitute $r = \dfrac{1}{2}$ back to find $v_1$:**
 $$v_2 = v_1 \cdot r \implies 12 = v_1 \cdot \frac{1}{2} \implies v_1 = \mathbf{24}$$
+
+**Step 3: Write the explicit $n^{\text{th}}$-term formula:**
+$$v_n = v_1 \cdot r^{n - 1} = \mathbf{24 \cdot \left(\frac{1}{2}\right)^{n - 1}}$$
 :::
 :::
 

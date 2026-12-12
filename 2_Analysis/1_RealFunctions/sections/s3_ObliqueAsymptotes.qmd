@@ -1,0 +1,360 @@
+## 3. Oblique Asymptotes {#sec-analysis-oblique-asymptotes}
+
+In Year 6, we studied **vertical asymptotes** ($x = c$, where $\lim_{x \to c^{\pm}} f(x) = \pm\infty$) and **horizontal asymptotes** ($y = L$, where $\lim_{x \to \pm\infty} f(x) = L$). However, when a curve approaches infinity without leveling off horizontally—for instance, when the numerator of a rational function has degree **exactly one higher** than its denominator—the curve often hugs a slanted straight line $y = ax + b$ ($a \neq 0$).
+
+In this section, we define **oblique asymptotes**, derive the general limit method to find $a$ and $b$, learn the fast polynomial-division shortcut for rational functions, and determine whether the curve lies above or below its asymptote.
+
+---
+
+### Definition & Limit Method for Oblique Asymptotes
+
+Geometrically, a non-vertical line $\mathcal{D}: y = ax + b$ ($a \neq 0$) is an oblique asymptote to the curve $\mathcal{C}_f$ if the vertical gap $f(x) - (ax + b)$ shrinks to $0$ as $x \to +\infty$ (or $x \to -\infty$).
+
+::: {.block-definition}
+**Oblique Asymptote:**
+
+Let $f$ be a function defined on an unbounded interval of the form $]c, +\infty[$ (respectively $]-\infty, c[$). The straight line $\mathcal{D}$ with equation
+$$y = ax + b \qquad (a \in \mathbb{R} \setminus \{0\}, \; b \in \mathbb{R})$$
+is an **oblique asymptote** to the curve $\mathcal{C}_f$ as $x \to +\infty$ (respectively $x \to -\infty$) if and only if:
+$$\lim_{x \to +\infty} \bigl[f(x) - (ax + b)\bigr] = 0 \qquad \left(\text{respectively } \lim_{x \to -\infty} \bigl[f(x) - (ax + b)\bigr] = 0\right)$$
+:::
+
+When the equation $y = ax + b$ is not given in advance, we recover the slope $a$ and the $y$-intercept $b$ sequentially using two limits:
+
+::: {.block-theorem}
+**General Limit Formulas for Finding $a$ and $b$:**
+
+A curve $\mathcal{C}_f$ admits an oblique asymptote $y = ax + b$ ($a \neq 0$) as $x \to +\infty$ (or $x \to -\infty$) if and only if:
+
+1. **Slope $a$:**
+   $$\lim_{x \to \pm\infty} \frac{f(x)}{x} = a \qquad \text{with } a \in \mathbb{R} \setminus \{0\}$$
+2. **$y$-Intercept $b$:**
+   $$\lim_{x \to \pm\infty} \bigl[f(x) - ax\bigr] = b \qquad \text{with } b \in \mathbb{R}$$
+
+*(Note: If $\lim_{x \to \pm\infty} \frac{f(x)}{x} = \pm\infty$, the curve has a **parabolic branch** in the $y$-direction and no oblique asymptote. If $a = 0$, the asymptote is horizontal rather than oblique.)*
+:::
+
+::: {.block-example}
+**Example 1: Finding an Oblique Asymptote Using the Limit Method**
+
+Consider the function $f(x) = \sqrt{x^2 + 4x + 1}$ defined on $[0, +\infty[$. Show that the line $\mathcal{D}: y = x + 2$ is an oblique asymptote to $\mathcal{C}_f$ as $x \to +\infty$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the slope $a = \lim_{x \to +\infty} \dfrac{f(x)}{x}$:**
+For $x > 0$, $\sqrt{x^2} = x$, so:
+
+$$\frac{f(x)}{x} = \frac{\sqrt{x^2\left(1 + \dfrac{4}{x} + \dfrac{1}{x^2}\right)}}{x} = \frac{x\sqrt{1 + \dfrac{4}{x} + \dfrac{1}{x^2}}}{x} = \sqrt{1 + \frac{4}{x} + \frac{1}{x^2}}$$
+Taking the limit as $x \to +\infty$ gives:
+$$a = \lim_{x \to +\infty} \sqrt{1 + \frac{4}{x} + \frac{1}{x^2}} = \sqrt{1 + 0 + 0} = \mathbf{1}$$
+
+**Step 2: Compute the $y$-intercept $b = \lim_{x \to +\infty} \bigl[f(x) - ax\bigr]$:**
+Using $a = 1$, multiply by the conjugate $\sqrt{x^2 + 4x + 1} + x$:
+$$f(x) - x = \sqrt{x^2 + 4x + 1} - x = \frac{(x^2 + 4x + 1) - x^2}{\sqrt{x^2 + 4x + 1} + x} = \frac{4x + 1}{x\sqrt{1 + \dfrac{4}{x} + \dfrac{1}{x^2}} + x}$$
+Dividing numerator and denominator by $x$ ($x > 0$):
+$$b = \lim_{x \to +\infty} \frac{4 + \dfrac{1}{x}}{\sqrt{1 + \dfrac{4}{x} + \dfrac{1}{x^2}} + 1} = \frac{4 + 0}{\sqrt{1 + 0 + 0} + 1} = \frac{4}{2} = \mathbf{2}$$
+
+**Step 3: State the conclusion:**
+Since $a = 1 \neq 0$ and $b = 2$, the line $\mathcal{D}: \mathbf{y = x + 2}$ is an oblique asymptote to $\mathcal{C}_f$ as $x \to +\infty$.
+:::
+:::
+---
+
+### Rational Functions, Polynomial Division & Relative Position
+
+When $f(x) = \dfrac{P(x)}{Q(x)}$ is a rational function where $\deg(P) = \deg(Q) + 1$, you do **not** need to compute two separate limits to find $y = ax + b$. Performing **polynomial (Euclidean) division** rewrites $f(x)$ directly in the form:
+$$f(x) = ax + b + \frac{R(x)}{Q(x)}$$
+where $\deg(R) < \deg(Q)$, so $\lim_{x \to \pm\infty} \dfrac{R(x)}{Q(x)} = 0$ automatically!
+
+::: {.block-preview}
+**Protocol: Polynomial Division & Relative Curve Position**
+
+1. **Recognize the degree condition:** Check that $\deg(\text{Numerator}) = \deg(\text{Denominator}) + 1$.
+2. **Divide $P(x)$ by $Q(x)$:** Obtain the linear quotient $ax + b$ and remainder $R(x)$ so that:
+   $$f(x) = ax + b + \frac{R(x)}{Q(x)}$$
+3. **Conclude the oblique asymptote:** Since $\deg(R) < \deg(Q)$, $\lim_{x \to \pm\infty} \frac{R(x)}{Q(x)} = 0$, proving that $y = ax + b$ is the oblique asymptote at **both** $+\infty$ and $-\infty$.
+4. **Determine relative position:** Study the sign of the difference $d(x) = f(x) - (ax + b) = \dfrac{R(x)}{Q(x)}$:
+   - Where $d(x) > 0$, the curve $\mathcal{C}_f$ lies **above** the asymptote $\mathcal{D}$.
+   - Where $d(x) < 0$, the curve $\mathcal{C}_f$ lies **below** the asymptote $\mathcal{D}$.
+   - Where $d(x) = 0$, the curve $\mathcal{C}_f$ **crosses** the asymptote $\mathcal{D}$.
+:::
+
+::: {.block-attention}
+**Can a Curve Cross Its Oblique Asymptote?**
+
+**Yes!** Unlike a vertical asymptote (which a curve can never cross), an oblique or horizontal asymptote only describes behavior as $x \to \pm\infty$. At finite values of $x$, the remainder $R(x)$ can equal $0$—meaning $\mathcal{C}_f$ can intersect $\mathcal{D}$ before hugging it at infinity.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Oblique Asymptote Explorer: f(x) = 0.5x + 1 + k / (x − 1)</div>
+  <svg id="oa-svg" viewBox="0 0 480 280" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Grid -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="40" y1="40" x2="440" y2="40"/><line x1="40" y1="90" x2="440" y2="90"/>
+      <line x1="40" y1="190" x2="440" y2="190"/><line x1="40" y1="240" x2="440" y2="240"/>
+    </g>
+    <!-- Axes: Origin at (200, 150), x-scale: 40px = 1 unit (-4 to 6), y-scale: 25px = 1 unit (-4 to 5) -->
+    <line x1="30" y1="150" x2="450" y2="150" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="200" y1="265" x2="200" y2="15" stroke="#64748b" stroke-width="1.5"/>
+    <text x="438" y="166" fill="#94a3b8" font-size="11">x</text>
+    <text x="208" y="25" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Vertical asymptote x = 1 -> x = 240 -->
+    <line x1="240" y1="15" x2="240" y2="265" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <text x="246" y="28" fill="#a855f7" font-size="10" font-weight="bold">x = 1</text>
+
+    <!-- Oblique asymptote y = 0.5x + 1 -->
+    <line x1="40" y1="175" x2="440" y2="50" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text x="50" y="191" fill="#f59e0b" font-size="10" font-weight="bold">y = 0.5x + 1</text>
+
+    <!-- Curve branches -->
+    <path id="oa-left" d="" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+    <path id="oa-right" d="" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+  </svg>
+
+  <div style="max-width:440px; margin:12px auto 0; color:#e2e8f0; font-size:0.9rem;">
+    <label for="k-oa-slider">Remainder numerator <em>k</em>: <strong id="k-oa-val" style="color:#06b6d4;">2.0</strong></label>
+    <input id="k-oa-slider" type="range" min="-3" max="3" step="0.5" value="2" style="width:100%;">
+  </div>
+  <div id="oa-readout" style="max-width:440px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#10b981; font-size:0.88rem;">
+    For <em>k</em> &gt; 0: Curve is <strong>below</strong> OA on (−∞, 1) and <strong>above</strong> OA on (1, +∞).
+  </div>
+</div>
+
+<script>
+(function() {
+  const kSl = document.getElementById('k-oa-slider');
+  const kVal = document.getElementById('k-oa-val');
+  const leftPath = document.getElementById('oa-left');
+  const rightPath = document.getElementById('oa-right');
+  const readout = document.getElementById('oa-readout');
+
+  function update() {
+    const k = parseFloat(kSl.value);
+    kVal.textContent = k.toFixed(1);
+
+    const x0 = 200, y0 = 150, xScale = 40, yScale = 25;
+
+    let dLeft = '';
+    for (let x = -4; x <= 0.85; x += 0.05) {
+      const y = 0.5 * x + 1 + k / (x - 1);
+      const px = x0 + x * xScale;
+      const py = y0 - y * yScale;
+      if (py >= 10 && py <= 270) {
+        dLeft += (dLeft === '' ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      }
+    }
+    leftPath.setAttribute('d', dLeft);
+
+    let dRight = '';
+    for (let x = 1.15; x <= 6; x += 0.05) {
+      const y = 0.5 * x + 1 + k / (x - 1);
+      const px = x0 + x * xScale;
+      const py = y0 - y * yScale;
+      if (py >= 10 && py <= 270) {
+        dRight += (dRight === '' ? `M ${px.toFixed(1)} ${py.toFixed(1)}` : ` L ${px.toFixed(1)} ${py.toFixed(1)}`);
+      }
+    }
+    rightPath.setAttribute('d', dRight);
+
+    if (k > 0) {
+      readout.innerHTML = `For <em>k</em> = ${k.toFixed(1)} &gt; 0: Curve is <strong>below</strong> OA on (−∞, 1) and <strong>above</strong> OA on (1, +∞).`;
+    } else if (k < 0) {
+      readout.innerHTML = `For <em>k</em> = ${k.toFixed(1)} &lt; 0: Curve is <strong>above</strong> OA on (−∞, 1) and <strong>below</strong> OA on (1, +∞).`;
+    } else {
+      readout.innerHTML = `For <em>k</em> = 0: The remainder vanishes and <em>f</em>(<em>x</em>) coincides with the line <em>y</em> = 0.5<em>x</em> + 1.`;
+    }
+  }
+  kSl.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-example}
+**Example 2: Polynomial Division & Relative Position**
+
+Consider the rational function $f(x) = \dfrac{2x^2 - 3x + 5}{x - 2}$ defined on $\mathbb{R} \setminus \{2\}$.
+
+a. Find real constants $a, b, c$ such that $f(x) = ax + b + \dfrac{c}{x - 2}$.
+b. Deduce the equation of the oblique asymptote $\mathcal{D}$ to $\mathcal{C}_f$ as $x \to \pm\infty$, and determine the relative position of $\mathcal{C}_f$ and $\mathcal{D}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Perform polynomial division (or match coefficients) to find $a, b, c$:**
+Putting $ax + b + \dfrac{c}{x - 2}$ over the common denominator $(x - 2)$ gives:
+
+$$\frac{(ax + b)(x - 2) + c}{x - 2} = \frac{ax^2 + (b - 2a)x + (c - 2b)}{x - 2}$$
+Equating coefficients with $2x^2 - 3x + 5$:
+
+- $a = \mathbf{2}$
+- $b - 2(2) = -3 \implies b - 4 = -3 \implies b = \mathbf{1}$
+- $c - 2(1) = 5 \implies c - 2 = 5 \implies c = \mathbf{7}$
+
+Thus, $f(x) = \mathbf{2x + 1 + \dfrac{7}{x - 2}}$.
+
+**Step 2: Deduce the oblique asymptote $\mathcal{D}$:**
+Since $\lim_{x \to \pm\infty} \bigl[f(x) - (2x + 1)\bigr] = \lim_{x \to \pm\infty} \dfrac{7}{x - 2} = 0$, the line $\mathcal{D}: \mathbf{y = 2x + 1}$ is an oblique asymptote to $\mathcal{C}_f$ as $x \to +\infty$ and as $x \to -\infty$.
+
+**Step 3: Study the sign of $d(x) = f(x) - (2x + 1) = \dfrac{7}{x - 2}$ for relative position:**
+
+Since the numerator $7 > 0$, the sign of $d(x)$ depends solely on $(x - 2)$:
+- For $x \in ]-\infty, 2[$, $x - 2 < 0 \implies d(x) < 0$, so $\mathcal{C}_f$ lies **below** $\mathcal{D}$.
+- For $x \in ]2, +\infty[$, $x - 2 > 0 \implies d(x) > 0$, so $\mathcal{C}_f$ lies **above** $\mathcal{D}$.
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Polynomial Division & Oblique Asymptotes**
+
+Rewrite each rational function in the form $f(x) = ax + b + \dfrac{R(x)}{Q(x)}$ and state the equation of its oblique asymptote as $x \to \pm\infty$:
+
+::: {.grid-2}
+1. $f(x) = \dfrac{x^2 + 3x - 1}{x + 1}$
+2. $g(x) = \dfrac{3x^2 - 5x + 4}{x - 2}$
+3. $h(x) = \dfrac{-2x^2 + x + 7}{2x + 1}$
+4. $p(x) = \dfrac{x^3 + 2x^2 - 1}{x^2 + 1}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $x + 2 - \dfrac{3}{x + 1} \implies y = x + 2$
+2. $3x + 1 + \dfrac{6}{x - 2} \implies y = 3x + 1$
+3. $-x + 1 + \dfrac{6}{2x + 1} \implies y = -x + 1$
+4. $x + 2 - \dfrac{x + 3}{x^2 + 1} \implies y = x + 2$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Verifying a Given Oblique Asymptote & Relative Position**
+
+Consider $f(x) = 2x - 3 + \dfrac{x - 1}{x^2 + 1}$ defined on $\mathbb{R}$:
+
+a. Prove that the line $\mathcal{D}: y = 2x - 3$ is an oblique asymptote to $\mathcal{C}_f$ as $x \to +\infty$ and as $x \to -\infty$.
+b. Find the coordinates of the point where $\mathcal{C}_f$ intersects its oblique asymptote $\mathcal{D}$.
+c. Determine on which intervals $\mathcal{C}_f$ lies above $\mathcal{D}$ and below $\mathcal{D}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\lim_{x \to \pm\infty} \bigl[f(x) - (2x - 3)\bigr] = \lim_{x \to \pm\infty} \dfrac{x - 1}{x^2 + 1} = \lim_{x \to \pm\infty} \dfrac{1}{x} = 0$.
+b. Setting $d(x) = \dfrac{x - 1}{x^2 + 1} = 0$ gives $x = 1$, and $y = 2(1) - 3 = -1$, so intersection point is $(1, -1)$.
+c. Since $x^2 + 1 > 0$ for all $x \in \mathbb{R}$, $d(x) < 0$ ($\mathcal{C}_f$ **below** $\mathcal{D}$) on $]-\infty, 1[$ and $d(x) > 0$ ($\mathcal{C}_f$ **above** $\mathcal{D}$) on $]1, +\infty[$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Finding an Unknown Oblique Asymptote via Limits**
+
+Consider $f(x) = \dfrac{x^2 + 3}{x - 1}$ ($x \neq 1$). Without performing polynomial division, use the two-step limit method ($a = \lim_{x \to +\infty} \frac{f(x)}{x}$ and $b = \lim_{x \to +\infty} [f(x) - ax]$) to find the equation of its oblique asymptote.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+$a = \lim_{x \to +\infty} \dfrac{x^2 + 3}{x^2 - x} = 1$; $b = \lim_{x \to +\infty} \left(\dfrac{x^2 + 3}{x - 1} - x\right) = \lim_{x \to +\infty} \dfrac{x + 3}{x - 1} = 1$. Equation: $y = x + 1$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Two Different Oblique Asymptotes ($+\infty$ vs. $-\infty$)**
+
+Consider $f(x) = \sqrt{x^2 - 2x + 5}$ defined on $\mathbb{R}$:
+
+a. Find the oblique asymptote $\mathcal{D}_1$ to $\mathcal{C}_f$ as $x \to +\infty$.
+b. Find the oblique asymptote $\mathcal{D}_2$ to $\mathcal{C}_f$ as $x \to -\infty$. *(Careful: $\sqrt{x^2} = |x| = -x$ when $x < 0$!)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. As $x \to +\infty$: $a = 1$ and $b = \lim_{x \to +\infty} \dfrac{-2x + 5}{\sqrt{x^2 - 2x + 5} + x} = -1 \implies \mathcal{D}_1: y = x - 1$.
+b. As $x \to -\infty$: $a = -1$ and $b = \lim_{x \to -\infty} \bigl(\sqrt{x^2 - 2x + 5} + x\bigr) = \lim_{x \to -\infty} \dfrac{-2x + 5}{\sqrt{x^2 - 2x + 5} - x} = \dfrac{-2}{-1 - 1} = 1 \implies \mathcal{D}_2: y = -x + 1$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Asymptotes & Relative Position from a Graph**
+
+The graph below shows a rational function $f(x) = ax + b + \dfrac{c}{x - d}$ (in cyan) along with its vertical asymptote (purple) and oblique asymptote (amber):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 280" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: 40px = 1 unit, origin at (180, 160)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="60" y1="40" x2="420" y2="40"/><line x1="60" y1="80" x2="420" y2="80"/>
+    <line x1="60" y1="120" x2="420" y2="120"/><line x1="60" y1="200" x2="420" y2="200"/>
+    <line x1="60" y1="240" x2="420" y2="240"/>
+    <line x1="100" y1="20" x2="100" y2="260"/><line x1="140" y1="20" x2="140" y2="260"/>
+    <line x1="220" y1="20" x2="220" y2="260"/><line x1="260" y1="20" x2="260" y2="260"/>
+    <line x1="300" y1="20" x2="300" y2="260"/><line x1="340" y1="20" x2="340" y2="260"/>
+    <line x1="380" y1="20" x2="380" y2="260"/>
+  </g>
+  <!-- Axes: Origin (180, 160) -->
+  <line x1="40" y1="160" x2="435" y2="160" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="265" x2="180" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="424" y="175" fill="#94a3b8" font-size="11">x</text>
+  <text x="188" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="216" y="175" fill="#64748b" font-size="10">1</text>
+  <text x="264" y="175" fill="#a855f7" font-size="10" font-weight="bold">2</text>
+  <text x="296" y="175" fill="#64748b" font-size="10">3</text>
+  <text x="166" y="124" fill="#64748b" font-size="10">1</text>
+  <text x="166" y="84" fill="#64748b" font-size="10">2</text>
+  <text x="160" y="204" fill="#64748b" font-size="10">−1</text>
+
+  <!-- Vertical asymptote x = 2 -> x = 260 -->
+  <line x1="260" y1="15" x2="260" y2="265" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="266" y="30" fill="#a855f7" font-size="11" font-weight="bold">x = 2</text>
+
+  <!-- Oblique asymptote y = x - 1: passes through (0,-1)->(180,200), (1,0)->(220,160), (2,1)->(260,120), (4,3)->(340,40) -->
+  <line x1="100" y1="280" x2="360" y2="20" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4"/>
+  <text x="342" y="54" fill="#f59e0b" font-size="11" font-weight="bold">OA</text>
+
+  <!-- Left branch: f(x) = x - 1 - 1/(x - 2) for x < 2: passes through (0, -0.5)->(180,180), (1, 1)->(220,120), (1.5, 2.5)->(240,60) -->
+  <path d="M 105 262 C 155 215, 202 155, 220 120 C 234 92, 243 58, 249 20" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+
+  <!-- Right branch: f(x) = x - 1 - 1/(x - 2) for x > 2: passes through (2.5, -0.5)->(280,180), (3, 1)->(300,120), (4, 2.5)->(340,60), (5, 3.67)->(380,13.3) -->
+  <path d="M 268 260 C 274 210, 284 165, 300 120 C 318 72, 345 45, 378 16" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+</svg>
+</div>
+```
+
+a. Read the equations of the vertical asymptote and the oblique asymptote directly from the grid.
+b. Using the point $(1, 1)$ on the curve (or $(3, 1)$), determine the constant $c$ and write the full expression of $f(x)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Vertical asymptote: $x = 2$ ($d = 2$); Oblique asymptote passes through $(1, 0)$ and $(2, 1)$, so $y = x - 1$ ($a = 1, b = -1$).
+b. Substituting $(1, 1)$ into $f(x) = x - 1 + \dfrac{c}{x - 2}$ gives $1 = 1 - 1 + \dfrac{c}{1 - 2} \implies 1 = -c \implies c = -1$. Thus, $f(x) = x - 1 - \dfrac{1}{x - 2} = \dfrac{x^2 - 3x + 1}{x - 2}$.
+</div>
+</details>
+:::
+

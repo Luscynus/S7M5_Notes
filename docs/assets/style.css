@@ -52,6 +52,21 @@ body {
     overflow: hidden; /* Header and stats remain securely fixed at the top */
 }
 
+/* Add a divider line and extra spacing below Course Overview */
+.sidebar-menu-container > ul > li:first-child {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Divider line above Revision & Practice in the sidebar */
+.sidebar-menu-container > ul > li:nth-child(6) {
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+
 /* 🚨 FORCED SCROLL Viewport Layer - Resolves Layout Collisions */
 .map-scroll-viewport {
     flex: 1;
@@ -550,23 +565,24 @@ strong {
   color: var(--neon-amber) !important;
 }
 
-/* Numbered Lists Sizing */
-.block-example ol,
-.block-example ol li,
-.block-solution ol,
-.block-solution ol li,
-.block-exercise ol,
-.block-exercise ol li,
-.block-theorem ol,
-.block-theorem ol li,
-.block-definition ol,
-.block-definition ol li,
-.block-attention ol,
-.block-attention ol li,
-.block-preview ol,
-.block-preview ol li {
+/* Numbered & Bulleted Lists Sizing */
+.block-example ol, .block-example ol li,
+.block-example ul, .block-example ul li,
+.block-solution ol, .block-solution ol li,
+.block-solution ul, .block-solution ul li,
+.block-exercise ol, .block-exercise ol li,
+.block-exercise ul, .block-exercise ul li,
+.block-theorem ol, .block-theorem ol li,
+.block-theorem ul, .block-theorem ul li,
+.block-definition ol, .block-definition ol li,
+.block-definition ul, .block-definition ul li,
+.block-attention ol, .block-attention ol li,
+.block-attention ul, .block-attention ul li,
+.block-preview ol, .block-preview ol li,
+.block-preview ul, .block-preview ul li {
   font-size: 0.88rem !important;
 }
+
 
 
 

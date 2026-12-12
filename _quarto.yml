@@ -30,6 +30,10 @@ book:
       chapters:
         - 4_Stochastics/1_BivariateStatistics/ch1_BivariateStatistics.qmd
         - 4_Stochastics/2_ContinuousDistributions/ch2_ContinuousDistributions.qmd
+    - part: "Appendices"
+      chapters:
+        - 5_Appendices/1_Revision/ch1_Revision.qmd
+        - 5_Appendices/2_MockTests/ch2_MockTests.qmd
 
 format:
   html:

@@ -1,0 +1,393 @@
+## 7. Volumes of Solids of Revolution {#sec-analysis-volumes-of-revolution}
+
+In Section 6, we sliced a flat region into thin vertical rectangles of width $dx$ and summed their areas to find the total area in the plane. If we take that same planar region and **revolve it $360^\circ$ ($2\pi$ radians) around the $x$-axis**, it sweeps out a three-dimensional **solid of revolution**—such as a cone, a sphere, a paraboloid, or a vase.
+
+In this section, we slice solids of revolution into thin circular **disks** and **washers** perpendicular to the $x$-axis, derive the exact volume integral formulas, and compute volumes of classic geometric and curved solids.
+
+---
+
+### Disk Method: Revolution Around the *x*-Axis
+
+Consider a continuous curve $y = f(x)$ on $[a, b]$ ($a < b$). When a thin vertical strip at position $x$ of height $R(x) = |f(x)|$ and infinitesimal thickness $dx$ rotates $360^\circ$ around the $x$-axis, it traces a thin circular cylinder (**disk**) of radius $R(x)$ and cross-sectional area:
+
+$$A(x) = \pi \bigl[R(x)\bigr]^2 = \pi \bigl[f(x)\bigr]^2$$
+Integrating these circular cross-sections from $x = a$ to $x = b$ yields the exact volume of the solid.
+
+::: {.block-theorem}
+**Volume of a Solid of Revolution Around the *x*-Axis (Disk Method):**
+
+Let $f$ be a continuous function on $[a, b]$ ($a < b$). When the region bounded by $\mathcal{C}_f$, the $x$-axis, and the vertical lines $x = a$ and $x = b$ is revolved $360^\circ$ around the $x$-axis, the resulting solid has exact volume $V$ (in **volume units**, $\text{u.v.}$):
+$$V = \pi \int_a^b \bigl[f(x)\bigr]^2\,dx$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interactive Solid of Revolution Explorer: Revolving y = √x on [0, b] Around the x-Axis</div>
+  <svg id="rev-svg" viewBox="0 0 500 260" width="100%" style="max-width:480px; display:block; margin:auto;">
+    <!-- Axes: Origin at (65, 130), x-scale: 85px = 1 unit (0 to 4 -> 340px), y-scale: 50px = 1 unit (-2 to 2) -->
+    <line x1="40" y1="130" x2="455" y2="130" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6,3"/>
+    <line x1="65" y1="245" x2="65" y2="15" stroke="#64748b" stroke-width="1.5"/>
+    <text x="444" y="146" fill="#94a3b8" font-size="11">x (axis)</text>
+    <text x="48" y="25" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- X ticks (0 to 4) -->
+    <text x="53" y="146" fill="#64748b" font-size="10">0</text>
+    <text x="147" y="146" fill="#64748b" font-size="10">1</text>
+    <text x="232" y="146" fill="#64748b" font-size="10">2</text>
+    <text x="317" y="146" fill="#64748b" font-size="10">3</text>
+    <text x="402" y="146" fill="#64748b" font-size="10">4</text>
+
+    <!-- Shaded 3D silhouette (top + reflected bottom) -->
+    <path id="rev-body" d="" fill="rgba(6, 182, 212, 0.20)"/>
+
+    <!-- Reflected bottom profile -->
+    <path id="rev-bot" d="" fill="none" stroke="#06b6d4" stroke-width="1.6" stroke-dasharray="4,3" opacity="0.75"/>
+
+    <!-- Top generating curve y = sqrt(x) -->
+    <path id="rev-top" d="" fill="none" stroke="#06b6d4" stroke-width="2.6"/>
+
+    <!-- Sample vertical disk slice at midpoint -->
+    <ellipse id="rev-slice" cx="235" cy="130" rx="11" ry="70.7" fill="rgba(16, 185, 129, 0.28)" stroke="#10b981" stroke-width="1.8"/>
+    <line id="rev-rad" x1="235" y1="130" x2="235" y2="59.3" stroke="#10b981" stroke-width="2"/>
+    <text id="rev-rlbl" x="242" y="96" fill="#10b981" font-size="11" font-weight="bold">R = f(x)</text>
+
+    <!-- Right end-cap ellipse at x = b -->
+    <ellipse id="rev-cap" cx="405" cy="130" rx="16" ry="100" fill="rgba(245, 158, 11, 0.16)" stroke="#f59e0b" stroke-width="2"/>
+  </svg>
+
+  <div style="max-width:440px; margin:12px auto 0; color:#e2e8f0; font-size:0.9rem;">
+    <label for="b-rev-slider">Upper limit <em>b</em>: <strong id="b-rev-val" style="color:#f59e0b;">4.0</strong></label>
+    <input id="b-rev-slider" type="range" min="1" max="4" step="0.5" value="4" style="width:100%;">
+  </div>
+  <div id="rev-readout" style="max-width:440px; margin:10px auto 0; padding:8px; background:#0b132b; border:1px solid #1e293b; border-radius:6px; text-align:center; color:#e2e8f0; font-size:0.88rem;">
+    <em>V</em> = π ∫<sub>0</sub><sup>4.0</sup> (√<em>x</em>)<sup>2</sup> <em>dx</em> = π [<em>x</em><sup>2</sup> / 2]<sub>0</sub><sup>4.0</sup> = <strong style="color:#10b981;">8.00π u.v.</strong>
+  </div>
+</div>
+
+<script>
+(function() {
+  const bSl = document.getElementById('b-rev-slider');
+  const bVal = document.getElementById('b-rev-val');
+  const bodyPath = document.getElementById('rev-body');
+  const topPath = document.getElementById('rev-top');
+  const botPath = document.getElementById('rev-bot');
+  const sliceEl = document.getElementById('rev-slice');
+  const radLine = document.getElementById('rev-rad');
+  const radLbl = document.getElementById('rev-rlbl');
+  const capEl = document.getElementById('rev-cap');
+  const readout = document.getElementById('rev-readout');
+
+  function update() {
+    const b = parseFloat(bSl.value);
+    bVal.textContent = b.toFixed(1);
+
+    const x0 = 65, y0 = 130, xScale = 85, yScale = 50;
+
+    let dTop = '', dBot = '', dBody = `M ${x0} ${y0}`;
+    for (let x = 0; x <= b + 0.01; x += 0.05) {
+      const xc = Math.min(x, b);
+      const y = Math.sqrt(xc);
+      const px = x0 + xc * xScale;
+      const pyTop = y0 - y * yScale;
+      dTop += (x === 0 ? `M ${px.toFixed(1)} ${pyTop.toFixed(1)}` : ` L ${px.toFixed(1)} ${pyTop.toFixed(1)}`);
+      dBody += ` L ${px.toFixed(1)} ${pyTop.toFixed(1)}`;
+    }
+    for (let x = b; x >= -0.01; x -= 0.05) {
+      const xc = Math.max(x, 0);
+      const y = Math.sqrt(xc);
+      const px = x0 + xc * xScale;
+      const pyBot = y0 + y * yScale;
+      dBot += (x === b ? `M ${px.toFixed(1)} ${pyBot.toFixed(1)}` : ` L ${px.toFixed(1)} ${pyBot.toFixed(1)}`);
+      dBody += ` L ${px.toFixed(1)} ${pyBot.toFixed(1)}`;
+    }
+    dBody += ' Z';
+
+    topPath.setAttribute('d', dTop);
+    botPath.setAttribute('d', dBot);
+    bodyPath.setAttribute('d', dBody);
+
+    // End cap at x = b
+    const bx = x0 + b * xScale;
+    const byR = Math.sqrt(b) * yScale;
+    capEl.setAttribute('cx', bx.toFixed(1));
+    capEl.setAttribute('rx', Math.max(7, byR * 0.16).toFixed(1));
+    capEl.setAttribute('ry', byR.toFixed(1));
+
+    // Midpoint slice at x = b/2
+    const mx = b / 2;
+    const mpx = x0 + mx * xScale;
+    const mpyR = Math.sqrt(mx) * yScale;
+    sliceEl.setAttribute('cx', mpx.toFixed(1));
+    sliceEl.setAttribute('rx', Math.max(5, mpyR * 0.16).toFixed(1));
+    sliceEl.setAttribute('ry', mpyR.toFixed(1));
+    radLine.setAttribute('x1', mpx.toFixed(1));
+    radLine.setAttribute('x2', mpx.toFixed(1));
+    radLine.setAttribute('y2', (y0 - mpyR).toFixed(1));
+    radLbl.setAttribute('x', (mpx + 6).toFixed(1));
+    radLbl.setAttribute('y', (y0 - mpyR * 0.5).toFixed(1));
+
+    const volCoeff = (b * b) / 2;
+    readout.innerHTML = `<em>V</em> = π ∫<sub>0</sub><sup>${b.toFixed(1)}</sup> (√<em>x</em>)<sup>2</sup> <em>dx</em> = π [<em>x</em><sup>2</sup> / 2]<sub>0</sub><sup>${b.toFixed(1)}</sup> = <strong style="color:#10b981;">${volCoeff.toFixed(2)}π u.v.</strong>`;
+  }
+  bSl.addEventListener('input', update);
+  update();
+})();
+</script>
+```
+
+::: {.block-attention}
+**Square the Function *First*, Integrate *Second*—and Keep $\pi$ Outside!**
+
+Two classic exam mistakes happen in volume questions:
+1. **Forgetting the factor $\pi$** in front of the integral.
+2. **Integrating first and squaring afterward:** $\displaystyle \int_a^b [f(x)]^2\,dx \neq \left(\int_a^b f(x)\,dx\right)^2$. Always expand or simplify $[f(x)]^2$ *inside* the integral before finding an antiderivative!
+:::
+
+::: {.block-example}
+**Example 1: Volume of a Solid Generated by a Linear Function (Cone)**
+
+Consider the line segment $f(x) = \dfrac{1}{2}x + 1$ on the interval $[0, 4]$. Compute the exact volume $V$ (in $\text{u.v.}$) of the frustum of a cone formed when this region is revolved $360^\circ$ around the $x$-axis.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the disk volume formula $V = \pi \displaystyle \int_a^b [f(x)]^2\,dx$:**
+$$V = \pi \int_0^4 \left(\frac{1}{2}x + 1\right)^2 dx$$
+
+**Step 2: Expand the integrand $\left(\dfrac{1}{2}x + 1\right)^2$ before integrating:**
+$$\left(\frac{1}{2}x + 1\right)^2 = \frac{1}{4}x^2 + x + 1$$
+
+**Step 3: Integrate term-by-term and evaluate from $0$ to $4$:**
+$$\begin{aligned}
+V &= \pi \int_0^4 \left(\frac{1}{4}x^2 + x + 1\right)dx = \pi \left[\frac{x^3}{12} + \frac{x^2}{2} + x\right]_0^4 \\
+&= \pi \left[\left(\frac{64}{12} + \frac{16}{2} + 4\right) - 0\right] \\
+&= \pi \left(\frac{16}{3} + 8 + 4\right) = \pi \left(\frac{16 + 36}{3}\right) = \mathbf{\frac{52\pi}{3}\text{ u.v.}}
+\end{aligned}$$
+:::
+:::
+---
+
+### Washer Method: Hollow Solids Between Two Curves
+
+When a region bounded above by an outer curve $y = f(x)$ and below by an inner curve $y = g(x)$ (with $0 \leq g(x) \leq f(x)$ on $[a, b]$) is revolved $360^\circ$ around the $x$-axis, the resulting solid has a hollow tunnel along the axis. Each vertical slice at $x$ traces an **annular ring (washer)** with outer radius $R(x) = f(x)$ and inner radius $r(x) = g(x)$, whose cross-sectional area is:
+$$A(x) = \pi \bigl[R(x)\bigr]^2 - \pi \bigl[r(x)\bigr]^2 = \pi \Bigl(\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\Bigr)$$
+
+::: {.block-theorem}
+**Volume Between Two Curves Around the *x*-Axis (Washer Method):**
+
+Let $f$ and $g$ be continuous functions satisfying $0 \leq g(x) \leq f(x)$ on $[a, b]$ ($a < b$). When the region enclosed between $\mathcal{C}_f$ and $\mathcal{C}_g$ on $[a, b]$ is revolved $360^\circ$ around the $x$-axis, the exact volume $V$ (in $\text{u.v.}$) is:
+$$V = \pi \int_a^b \Bigl(\bigl[f(x)\bigr]^2 - \bigl[g(x)\bigr]^2\Bigr)\,dx$$
+:::
+
+::: {.block-attention}
+**Subtract the Squares $\bigl([f(x)]^2 - [g(x)]^2\bigr)$—Never Square the Difference!**
+
+A common exam trap is confusing area with volume and writing $\pi \int_a^b [f(x) - g(x)]^2\,dx$. Because the area of a ring is $\pi R^2 - \pi r^2$, you **must** square each function separately first and then subtract:
+$$[f(x)]^2 - [g(x)]^2 \neq \bigl[f(x) - g(x)\bigr]^2$$
+:::
+
+::: {.block-example}
+**Example 2: Washer Volume Enclosed Between Two Curves**
+
+Find the exact volume $V$ (in $\text{u.v.}$) of the solid formed when the region enclosed between $f(x) = 4 - x^2$ and $g(x) = 3$ is revolved $360^\circ$ around the $x$-axis.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the intersection points of $f(x)$ and $g(x)$:**
+
+$$4 - x^2 = 3 \iff x^2 = 1 \iff x = -1 \quad \text{or} \quad x = 1$$
+On $[-1, 1]$, we have $0 \leq 3 \leq 4 - x^2$, so the outer radius is $R(x) = 4 - x^2$ and the inner radius is $r(x) = 3$.
+
+**Step 2: Set up the washer integral and simplify $[R(x)]^2 - [r(x)]^2$:**
+$$\begin{aligned}
+V &= \pi \int_{-1}^1 \Bigl[(4 - x^2)^2 - 3^2\Bigr]\,dx \\
+&= \pi \int_{-1}^1 \bigl[(16 - 8x^2 + x^4) - 9\bigr]\,dx \\
+&= \pi \int_{-1}^1 (x^4 - 8x^2 + 7)\,dx
+\end{aligned}$$
+
+**Step 3: Use even-function symmetry on $[-1, 1]$ and evaluate:**
+Since $x^4 - 8x^2 + 7$ is even on $[-1, 1]$:
+$$\begin{aligned}
+V &= 2\pi \int_0^1 (x^4 - 8x^2 + 7)\,dx = 2\pi \left[\frac{x^5}{5} - \frac{8}{3}x^3 + 7x\right]_0^1 \\
+&= 2\pi \left(\frac{1}{5} - \frac{8}{3} + 7\right) = 2\pi \left(\frac{3 - 40 + 105}{15}\right) = 2\pi \left(\frac{68}{15}\right) = \mathbf{\frac{136\pi}{15}\text{ u.v.}}
+\end{aligned}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Volume of a Solid Generated by an Exponential Curve**
+
+Compute the exact volume $V$ (in $\text{u.v.}$) obtained by revolving the region bounded by $f(x) = e^{-x}$, the $x$-axis, $x = 0$, and $x = 2$ around the $x$-axis.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the disk integral and simplify $[e^{-x}]^2$:**
+Using $(e^{-x})^2 = e^{-2x}$:
+$$V = \pi \int_0^2 (e^{-x})^2\,dx = \pi \int_0^2 e^{-2x}\,dx$$
+
+**Step 2: Integrate $e^{-2x}$ and apply the Newton–Leibniz formula:**
+Since $\int e^{-2x}\,dx = -\dfrac{1}{2}e^{-2x}$:
+$$V = \pi \left[-\frac{1}{2}e^{-2x}\right]_0^2 = \pi \left(-\frac{1}{2}e^{-4} - \left(-\frac{1}{2}e^0\right)\right) = \mathbf{\frac{\pi}{2}(1 - e^{-4})\text{ u.v.}}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Disk Method Around the *x*-Axis**
+
+Compute the exact volume $V$ (in $\text{u.v.}$) of the solid generated when the region bounded by $y = f(x)$, the $x$-axis, and the given vertical lines is revolved $360^\circ$ around the $x$-axis:
+
+::: {.grid-2}
+1. $f(x) = x^2$ on $[0, 2]$
+2. $f(x) = \sqrt{4 - x}$ on $[0, 4]$
+3. $f(x) = \dfrac{2}{x}$ on $[1, 4]$
+4. $f(x) = e^{2x}$ on $[0, 1]$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\pi \displaystyle \int_0^2 x^4\,dx = \dfrac{32\pi}{5}\text{ u.v.}$
+2. $\pi \displaystyle \int_0^4 (4 - x)\,dx = 8\pi\text{ u.v.}$
+3. $\pi \displaystyle \int_1^4 \frac{4}{x^2}\,dx = 3\pi\text{ u.v.}$
+4. $\pi \displaystyle \int_0^1 e^{4x}\,dx = \dfrac{\pi}{4}(e^4 - 1)\text{ u.v.}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Washer Method Between Two Curves**
+
+Find the exact volume $V$ (in $\text{u.v.}$) of the solid formed when the region enclosed between the two given curves is revolved $360^\circ$ around the $x$-axis:
+
+::: {.grid-2}
+1. $f(x) = 2x$ and $g(x) = x^2$ on $[0, 2]$
+2. $f(x) = \sqrt{x}$ and $g(x) = x^2$ on $[0, 1]$
+3. $f(x) = 3$ and $g(x) = x^2 + 2$ on $[-1, 1]$
+4. $f(x) = e^x$ and $g(x) = 1$ on $[0, 1]$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\pi \displaystyle \int_0^2 (4x^2 - x^4)\,dx = \dfrac{64\pi}{15}\text{ u.v.}$
+2. $\pi \displaystyle \int_0^1 (x - x^4)\,dx = \dfrac{3\pi}{10}\text{ u.v.}$
+3. $2\pi \displaystyle \int_0^1 \bigl[9 - (x^2 + 2)^2\bigr]\,dx = \dfrac{104\pi}{15}\text{ u.v.}$
+4. $\pi \displaystyle \int_0^1 (e^{2x} - 1)\,dx = \dfrac{\pi}{2}(e^2 - 3)\text{ u.v.}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Proving Classical Geometry Volume Formulas**
+
+Use the disk method $V = \pi \displaystyle \int_a^b [f(x)]^2\,dx$ to prove both classical volume formulas:
+
+a. **Right Circular Cone:** Revolve the line $f(x) = \dfrac{R}{h}x$ on $[0, h]$ around the $x$-axis to show that $V_{\text{cone}} = \dfrac{1}{3}\pi R^2 h$.
+b. **Sphere of Radius $R$:** Revolve the upper semicircle $f(x) = \sqrt{R^2 - x^2}$ on $[-R, R]$ around the $x$-axis to show that $V_{\text{sphere}} = \dfrac{4}{3}\pi R^3$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $V = \pi \displaystyle \int_0^h \frac{R^2}{h^2}x^2\,dx = \frac{\pi R^2}{h^2}\left[\frac{x^3}{3}\right]_0^h = \frac{\pi R^2}{h^2} \cdot \frac{h^3}{3} = \frac{1}{3}\pi R^2 h$.
+b. $V = 2\pi \displaystyle \int_0^R (R^2 - x^2)\,dx = 2\pi \left[R^2 x - \frac{x^3}{3}\right]_0^R = 2\pi \left(R^3 - \frac{R^3}{3}\right) = \frac{4}{3}\pi R^3$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Gabriel's Horn (Improper Volume vs. Improper Area)**
+
+Consider the unbounded curve $f(x) = \dfrac{1}{x}$ on $[1, +\infty[$:
+
+a. Show that the improper area $\mathcal{A} = \displaystyle \int_1^{+\infty} \frac{1}{x}\,dx$ **diverges** to $+\infty$.
+b. Revolve the curve $y = \dfrac{1}{x}$ on $[1, +\infty[$ around the $x$-axis to form an infinite funnel ("Gabriel's Horn"), and show that its improper volume $V = \pi \displaystyle \int_1^{+\infty} \left(\frac{1}{x}\right)^2 dx$ **converges** to a finite volume of $\pi\text{ u.v.}$!
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\mathcal{A} = \lim_{t \to +\infty} \Bigl[\ln x\Bigr]_1^t = \lim_{t \to +\infty} \ln t = +\infty$ (diverges).
+b. $V = \pi \lim_{t \to +\infty} \displaystyle \int_1^t x^{-2}\,dx = \pi \lim_{t \to +\infty} \left[-\frac{1}{x}\right]_1^t = \pi \lim_{t \to +\infty} \left(1 - \frac{1}{t}\right) = \pi\text{ u.v.}$ (converges).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading a Washer Solid from Its Cross-Section**
+
+The diagram below shows the region on $[1, 3]$ bounded above by the line $f(x) = x + 1$ (cyan) and below by the horizontal line $g(x) = 1$ (emerald), which is revolved $360^\circ$ around the $x$-axis:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 260" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 85px = 1 unit, y: 42px = 1 unit, origin at (65, 215)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="50" y1="47" x2="415" y2="47"/><line x1="50" y1="89" x2="415" y2="89"/>
+    <line x1="50" y1="131" x2="415" y2="131"/><line x1="50" y1="173" x2="415" y2="173"/>
+    <line x1="150" y1="20" x2="150" y2="235"/><line x1="235" y1="20" x2="235" y2="235"/>
+    <line x1="320" y1="20" x2="320" y2="235"/>
+  </g>
+
+  <!-- Axes: Origin (65, 215) -->
+  <line x1="40" y1="215" x2="425" y2="215" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="65" y1="240" x2="65" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="414" y="231" fill="#94a3b8" font-size="11">x (axis)</text>
+  <text x="48" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="146" y="231" fill="#f59e0b" font-size="10" font-weight="bold">1</text>
+  <text x="231" y="231" fill="#64748b" font-size="10">2</text>
+  <text x="316" y="231" fill="#f59e0b" font-size="10" font-weight="bold">3</text>
+  <text x="48" y="177" fill="#64748b" font-size="10">1</text>
+  <text x="48" y="135" fill="#64748b" font-size="10">2</text>
+  <text x="48" y="93" fill="#64748b" font-size="10">3</text>
+  <text x="48" y="51" fill="#64748b" font-size="10">4</text>
+
+  <!-- Shaded Trapezoid on: (1,1)->(150,173), (1,2)->(150,131), (3,4)->(320,47), (3,1)->(320,173) -->
+  <polygon points="150,173 150,131 320,47 320,173" fill="rgba(6, 182, 212, 0.24)"/>
+
+  <!-- Inner radius line g(x) = 1 -->
+  <line x1="65" y1="173" x2="365" y2="173" stroke="#10b981" stroke-width="2.4"/>
+  <text x="332" y="165" fill="#10b981" font-size="11" font-weight="bold">g(x) = 1 (inner r)</text>
+
+  <!-- Outer radius line f(x) = x + 1: (0,1)->(65,173) to (3.5, 4.5)->(362.5, 26) -->
+  <line x1="65" y1="173" x2="362.5" y2="26" stroke="#06b6d4" stroke-width="2.5"/>
+  <text x="185" y="50" fill="#06b6d4" font-size="11" font-weight="bold">f(x) = x + 1 (outer R)</text>
+
+  <!-- Vertical boundary guides at x = 1 and x = 3 -->
+  <line x1="150" y1="131" x2="150" y2="215" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="320" y1="47" x2="320" y2="215" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+</svg>
+</div>
+```
+
+a. Identify the outer radius $R(x)$ and inner radius $r(x)$ of a vertical washer slice at position $x \in [1, 3]$.
+b. Set up and evaluate the washer integral to find the exact volume $V$ (in $\text{u.v.}$) of the hollowed-out frustum.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Outer radius $R(x) = x + 1$ and inner radius $r(x) = 1$.
+b. $V = \pi \displaystyle \int_1^3 \bigl[(x + 1)^2 - 1^2\bigr]\,dx = \pi \int_1^3 (x^2 + 2x)\,dx = \pi \left[\frac{x^3}{3} + x^2\right]_1^3 = \pi \left[(9 + 9) - \left(\frac{1}{3} + 1\right)\right] = \frac{50\pi}{3}\text{ u.v.}$
+</div>
+</details>
+:::

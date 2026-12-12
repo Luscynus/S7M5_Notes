@@ -1,0 +1,303 @@
+## 3. Integration by Substitution {#sec-analysis-substitution}
+
+In Sections 1 and 2, we integrated basic powers, exponentials, and trigonometric functions directly. However, when a function is a **composition**—such as $2x e^{x^2}$, $\dfrac{3x^2}{x^3 + 1}$, or $\sin(x)\cos^4(x)$—the basic table rules do not apply immediately.
+
+In this section, we reverse the **chain rule** of differentiation: first by recognizing direct $u' \cdot f'(u)$ patterns at a glance, and then by using formal **$u$-substitution** to transform complex indefinite and definite integrals into simple standard integrals.
+
+---
+
+### Reverse Chain Rule Recognition Patterns
+
+Recall the chain rule for differentiating a composite function $F(u(x))$:
+
+$$\frac{d}{dx}\Bigl[F\bigl(u(x)\bigr)\Bigr] = u'(x) \cdot F'\bigl(u(x)\bigr)$$
+Reading this equation from right to left gives our first major integration tool: whenever an integrand contains a function $u(x)$ multiplied by its own derivative $u'(x)$ (up to a constant factor), we can write down the antiderivative immediately.
+
+::: {.block-theorem}
+**Table of Reverse Chain Rule Antiderivatives:**
+
+Let $u$ be a differentiable function on an interval $I$:
+
+| **Integrand Form** | **Indefinite Integral** | **Condition on $u(x)$** |
+|---|---|---|
+| $u'(x) \cdot \bigl[u(x)\bigr]^n$ | $\dfrac{\bigl[u(x)\bigr]^{n+1}}{n + 1} + C$ | $n \neq -1$ |
+| $\dfrac{u'(x)}{u(x)}$ | $\ln\bigl|u(x)\bigr| + C$ | $u(x) \neq 0$ on $I$ |
+| $\dfrac{u'(x)}{\sqrt{u(x)}}$ | $2\sqrt{u(x)} + C$ | $u(x) > 0$ on $I$ |
+| $u'(x) \cdot e^{u(x)}$ | $e^{u(x)} + C$ | None |
+| $u'(x) \cdot \cos\bigl(u(x)\bigr)$ | $\sin\bigl(u(x)\bigr) + C$ | None |
+| $u'(x) \cdot \sin\bigl(u(x)\bigr)$ | $-\cos\bigl(u(x)\bigr) + C$ | None |
+:::
+
+::: {.block-attention}
+**Adjusting Missing Constants (Never Missing Variables!):**
+
+- If $u'(x)$ is missing a **constant factor** $k \neq 0$, you can insert $k$ inside the integral and balance it with $\dfrac{1}{k}$ outside:
+  $$\int x e^{x^2}\,dx = \frac{1}{2} \int \underbrace{2x}_{u'(x)} e^{\overbrace{x^2}^{u(x)}}\,dx = \frac{1}{2}e^{x^2} + C$$
+- **Never** pull a variable $x$ outside the integral sign ($\int x f(x)\,dx \neq x \int f(x)\,dx$). Only constants may cross the $\int$ symbol!
+:::
+
+::: {.block-example}
+**Example 1: Recognizing $\dfrac{u'(x)}{u(x)}$ and $u'(x)e^{u(x)}$ Patterns**
+
+Find the indefinite integral $\displaystyle \int \frac{x + 1}{x^2 + 2x + 5}\,dx$ on $\mathbb{R}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the inner function $u(x)$ and compute its derivative $u'(x)$:**
+Set $u(x) = x^2 + 2x + 5$. Differentiating gives:
+$$u'(x) = 2x + 2 = 2(x + 1)$$
+
+**Step 2: Adjust the constant factor in the numerator to match $u'(x)$:**
+Multiply the numerator by $2$ and place $\dfrac{1}{2}$ in front of the integral:
+$$\int \frac{x + 1}{x^2 + 2x + 5}\,dx = \frac{1}{2} \int \frac{2(x + 1)}{x^2 + 2x + 5}\,dx = \frac{1}{2} \int \frac{u'(x)}{u(x)}\,dx$$
+
+**Step 3: Apply $\displaystyle \int \frac{u'(x)}{u(x)}\,dx = \ln|u(x)| + C$:**
+Since $x^2 + 2x + 5 = (x + 1)^2 + 4 > 0$ for all $x \in \mathbb{R}$, we can drop the absolute value bars:
+$$\int \frac{x + 1}{x^2 + 2x + 5}\,dx = \mathbf{\frac{1}{2}\ln(x^2 + 2x + 5) + C}$$
+:::
+:::
+
+---
+
+### Formal *u*-Substitution & Changing Limits in Definite Integrals
+
+
+When an integrand involves a linear or algebraic substitution such as $\int x\sqrt{2x + 1}\,dx$—where the outside factor $x$ is *not* immediately the derivative of $2x + 1$—formal **$u$-substitution** replaces both $x$ and $dx$ cleanly with a new variable $u$.
+
+::: {.block-preview}
+**Protocol: Integration by $u$-Substitution (Indefinite & Definite)**
+
+1. **Choose $u = g(x)$:** Pick the "inside" expression (under a root, inside a power, in an exponent, or in a denominator) whose derivative simplifies the remaining factors.
+2. **Compute $du = g'(x)\,dx$:** Differentiate $u$ with respect to $x$ and solve for $dx$ (or isolate $g'(x)\,dx$).
+3. **Rewrite the entire integral in terms of $u$:** Every $x$ and $dx$ must disappear—if any $x$ remains, express it in terms of $u$ using $u = g(x)$.
+4. **Integrate with respect to $u$, then finish:**
+
+   - **Indefinite integral:** Back-substitute $u = g(x)$ at the end so the final answer is in terms of $x$ (plus $+ C$).
+   - **Definite integral ($\int_a^b$):** Convert the limits $x = a \to u(a)$ and $x = b \to u(b)$ directly, and evaluate $\Bigl[F(u)\Bigr]_{u(a)}^{u(b)}$ **without** back-substituting!
+:::
+
+::: {.block-attention}
+**Never Mix Old $x$-Limits with the New Variable $u$!**
+
+When evaluating a definite integral $\int_a^b f(x)\,dx$ by substitution, either:
+
+- **Recommended:** Change the bounds immediately to $u(a)$ and $u(b)$ when you switch from $dx$ to $du$, **or**
+- Leave the bounds off while finding the antiderivative in $u$, substitute $u = g(x)$ back, and only then evaluate from $x = a$ to $x = b$.
+
+Writing $\int_0^4 \sqrt{u}\,du$ when $0$ and $4$ are still $x$-values is a classic exam error!
+:::
+
+::: {.block-example}
+**Example 2: Indefinite Integral Using Algebraic $u$-Substitution**
+
+Evaluate $\displaystyle \int x\sqrt{2x + 1}\,dx$ on $\left[-\dfrac{1}{2}, +\infty\right[$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Choose $u = 2x + 1$ and compute $du$ and $x$ in terms of $u$:**
+
+- Differentiating $u = 2x + 1$ gives $du = 2\,dx \implies dx = \dfrac{1}{2}\,du$.
+- Solving $u = 2x + 1$ for $x$ gives $x = \dfrac{u - 1}{2}$.
+
+**Step 2: Substitute $x$, $\sqrt{2x + 1}$, and $dx$ into the integral:**
+$$\int x\sqrt{2x + 1}\,dx = \int \left(\frac{u - 1}{2}\right) u^{1/2} \left(\frac{1}{2}\,du\right) = \frac{1}{4} \int (u - 1)u^{1/2}\,du = \frac{1}{4} \int \left(u^{3/2} - u^{1/2}\right)du$$
+
+**Step 3: Integrate with respect to $u$ using the power rule:**
+$$\frac{1}{4}\left(\frac{u^{5/2}}{5/2} - \frac{u^{3/2}}{3/2}\right) + C = \frac{1}{4}\left(\frac{2}{5}u^{5/2} - \frac{2}{3}u^{3/2}\right) + C = \frac{1}{10}u^{5/2} - \frac{1}{6}u^{3/2} + C$$
+
+**Step 4: Back-substitute $u = 2x + 1$:**
+$$\int x\sqrt{2x + 1}\,dx = \mathbf{\frac{1}{10}(2x + 1)^{5/2} - \frac{1}{6}(2x + 1)^{3/2} + C}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Definite Integral with Change of Limits**
+
+Compute the exact value of $\displaystyle \int_0^{\pi/2} \sin(x)\cos^3(x)\,dx$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Choose $u = \cos x$ and compute $du$:**
+Let $u = \cos x$. Then $du = -\sin x\,dx \implies \sin x\,dx = -du$.
+
+**Step 2: Convert the integration limits from $x$ to $u$:**
+
+- When $x = 0$: $u = \cos(0) = 1$.
+- When $x = \dfrac{\pi}{2}$: $u = \cos\!\left(\dfrac{\pi}{2}\right) = 0$.
+
+**Step 3: Rewrite the integral in $u$ and evaluate:**
+
+$$\int_0^{\pi/2} \sin(x)\cos^3(x)\,dx = \int_1^0 u^3(-du) = \int_0^1 u^3\,du$$
+Applying the Newton–Leibniz formula directly in $u$:
+$$\int_0^1 u^3\,du = \left[\frac{u^4}{4}\right]_0^1 = \frac{1^4}{4} - \frac{0^4}{4} = \mathbf{\frac{1}{4}}$$
+:::
+:::
+
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Direct Reverse Chain Rule Recognition**
+
+Find each indefinite integral by identifying $u(x)$ and $u'(x)$:
+
+::: {.grid-2}
+1. $\displaystyle \int 3x^2 (x^3 + 4)^5\,dx$
+2. $\displaystyle \int \frac{4x}{2x^2 + 1}\,dx$
+3. $\displaystyle \int x^2 e^{-x^3}\,dx$
+4. $\displaystyle \int \frac{e^x}{e^x + 3}\,dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{6}(x^3 + 4)^6 + C$
+2. $\ln(2x^2 + 1) + C$
+3. $-\dfrac{1}{3}e^{-x^3} + C$
+4. $\ln(e^x + 3) + C$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Trigonometric & Logarithmic Substitutions**
+
+Evaluate each indefinite integral on its valid domain:
+
+::: {.grid-2}
+1. $\displaystyle \int \cos(x)\sin^4(x)\,dx$
+2. $\displaystyle \int \frac{\ln x}{x}\,dx \quad (x > 0)$
+3. $\displaystyle \int \tan x\,dx \quad \left(x \in \left]-\frac{\pi}{2}, \frac{\pi}{2}\right[\right)$
+4. $\displaystyle \int \frac{e^{\sqrt{x}}}{\sqrt{x}}\,dx \quad (x > 0)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{5}\sin^5(x) + C$
+2. $\dfrac{1}{2}(\ln x)^2 + C$
+3. $-\ln(\cos x) + C$ *(write $\tan x = \dfrac{\sin x}{\cos x}$ with $u = \cos x$)*
+4. $2e^{\sqrt{x}} + C$ *(use $u = \sqrt{x} \implies du = \dfrac{1}{2\sqrt{x}}\,dx$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Definite Integrals with Change of Limits**
+
+Compute the exact value of each definite integral using $u$-substitution and changing the limits:
+
+::: {.grid-2}
+1. $\displaystyle \int_0^2 x\sqrt{x^2 + 5}\,dx$
+2. $\displaystyle \int_1^e \frac{(\ln x)^2}{x}\,dx$
+3. $\displaystyle \int_0^4 \frac{x}{\sqrt{2x + 1}}\,dx$
+4. $\displaystyle \int_0^{\pi/4} \frac{\sin x}{\cos^2 x}\,dx$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{2}\int_5^9 u^{1/2}\,du = \dfrac{1}{3}(27 - 5\sqrt{5})$
+2. $\int_0^1 u^2\,du = \dfrac{1}{3}$
+3. $\dfrac{1}{4}\int_1^9 (u^{1/2} - u^{-1/2})\,du = \dfrac{10}{3}$
+4. $\int_{\sqrt{2}/2}^1 u^{-2}\,du = \sqrt{2} - 1$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Rational & Exponential Substitutions**
+
+Evaluate each integral using the suggested substitution:
+
+a. $\displaystyle \int_0^{\ln 3} \frac{e^x}{e^{2x} + 1}\,dx$ *(Hint: Notice $e^{2x} = (e^x)^2$, and recall $\dfrac{d}{du}(\arctan u) = \dfrac{1}{u^2 + 1}$, or evaluate numerically/symbolically after setting $u = e^x$.)*
+b. $\displaystyle \int \frac{1}{x\ln x}\,dx$ on $]1, +\infty[$ *(Set $u = \ln x$.)*
+c. $\displaystyle \int_0^1 \frac{x^3}{\sqrt{1 + x^2}}\,dx$ *(Set $u = 1 + x^2$, noting $x^3\,dx = x^2 \cdot x\,dx$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Setting $u = e^x$ transforms the integral into $\displaystyle \int_1^3 \frac{1}{u^2 + 1}\,du = \Bigl[\arctan u\Bigr]_1^3 = \arctan(3) - \frac{\pi}{4}$.
+b. Setting $u = \ln x$ gives $\displaystyle \int \frac{1}{u}\,du = \ln|u| + C = \ln(\ln x) + C$.
+c. Setting $u = 1 + x^2$ gives $\dfrac{1}{2}\displaystyle \int_1^2 (u - 1)u^{-1/2}\,du = \dfrac{1}{2}\left[\frac{2}{3}u^{3/2} - 2u^{1/2}\right]_1^2 = \dfrac{2 - \sqrt{2}}{3}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Geometric Meaning of Change of Variables**
+
+The two panels below illustrate how the substitution $u = x^2$ transforms the integral $\displaystyle \int_0^2 2x\sqrt{x^2 + 1}\,dx$ (left, in the $x$-plane) into $\displaystyle \int_0^4 \sqrt{u + 1}\,du$ (right, in the $u$-plane):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 540 220" width="100%" style="max-width:520px; display:block; margin:auto;">
+  <!-- Left Panel: x-plane [0, 2] -->
+  <line x1="35" y1="185" x2="235" y2="185" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="50" y1="200" x2="50" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="225" y="200" fill="#94a3b8" font-size="11">x</text>
+  <text x="34" y="28" fill="#94a3b8" font-size="11">y</text>
+  <text x="46" y="200" fill="#64748b" font-size="10">0</text>
+  <text x="122" y="200" fill="#64748b" font-size="10">1</text>
+  <text x="197" y="200" fill="#64748b" font-size="10">2</text>
+
+  <!-- Shaded area in x-plane: y = 2x sqrt(x^2+1), x in [0,2] -> px in, y(0)=0->185, y(1)=2.83->136, y(2)=8.94->32 -->
+  <path d="M 50 185 Q 115 155 200 32 L 200 185 Z" fill="rgba(6, 182, 212, 0.25)"/>
+  <path d="M 50 185 Q 115 155 200 32" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+  <text x="72" y="45" fill="#06b6d4" font-size="11" font-weight="bold">y = 2x√(x² + 1)</text>
+  <text x="115" y="165" fill="#06b6d4" font-size="11" font-weight="bold">Area = A</text>
+
+  <!-- Arrow between panels -->
+  <text x="246" y="102" fill="#f59e0b" font-size="11" font-weight="bold">u = x²</text>
+  <line x1="244" y1="112" x2="286" y2="112" stroke="#f59e0b" stroke-width="2"/>
+  <polygon points="286,108 294,112 286,116" fill="#f59e0b"/>
+
+  <!-- Right Panel: u-plane [0, 4] -->
+  <line x1="305" y1="185" x2="510" y2="185" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="320" y1="200" x2="320" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="500" y="200" fill="#94a3b8" font-size="11">u</text>
+  <text x="304" y="28" fill="#94a3b8" font-size="11">y</text>
+  <text x="316" y="200" fill="#64748b" font-size="10">0</text>
+  <text x="401" y="200" fill="#64748b" font-size="10">2</text>
+  <text x="486" y="200" fill="#64748b" font-size="10">4</text>
+
+  <!-- Shaded area in u-plane: y = sqrt(u+1), u in [0,4] -> px in, y(0)=1->145, y(4)=2.24->95 -->
+  <path d="M 320 185 L 320 145 Q 405 114 490 95 L 490 185 Z" fill="rgba(16, 185, 129, 0.25)"/>
+  <path d="M 320 145 Q 405 114 490 95" fill="none" stroke="#10b981" stroke-width="2.5"/>
+  <text x="348" y="82" fill="#10b981" font-size="11" font-weight="bold">y = √(u + 1)</text>
+  <text x="380" y="155" fill="#10b981" font-size="11" font-weight="bold">Area = A</text>
+</svg>
+</div>
+```
+
+a. Explain why the upper limit $x = 2$ becomes $u = 4$ and why the factor $2x$ disappears in the right-hand integral.
+b. Compute the exact common area $A$ using the right-hand integral $\displaystyle \int_0^4 \sqrt{u + 1}\,du$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Substituting $x = 2$ into $u = x^2$ gives $u = 2^2 = 4$, and differentiating gives $du = 2x\,dx$, which absorbs the $2x\,dx$ factor cleanly.
+b. $A = \displaystyle \int_0^4 (u + 1)^{1/2}\,du = \left[\frac{2}{3}(u + 1)^{3/2}\right]_0^4 = \frac{2}{3}\bigl(5^{3/2} - 1^{3/2}\bigr) = \frac{2(5\sqrt{5} - 1)}{3}$.
+</div>
+</details>
+:::

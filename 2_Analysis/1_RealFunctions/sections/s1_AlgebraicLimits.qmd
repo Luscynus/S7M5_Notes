@@ -1,0 +1,284 @@
+## 1. Algebraic Indeterminate Forms of Limits {#sec-analysis-algebraic-limits}
+
+In Year 6, we learned how to evaluate limits by direct substitution and classify vertical and horizontal asymptotes. However, when taking limits of rational and radical functions, direct substitution frequently yields expressions whose value cannot be determined immediately.
+
+In this section, we classify the **four indeterminate forms** on the S7M5 syllabus and master the algebraic strategies needed to resolve polynomial, rational, and square-root limits without a calculator.
+
+---
+
+### Indeterminate Forms & Rational Limit Strategies
+
+When evaluating $\lim_{x \to a} f(x)$ (where $a \in \mathbb{R} \cup \{-\infty, +\infty\}$), direct substitution fails whenever numerator and denominator—or competing terms—pull in opposite directions.
+
+::: {.block-definition}
+**The Four Indeterminate Forms (IF):**
+
+An expression is called an **indeterminate form** if knowing the individual limits of its parts does not immediately determine the overall limit:
+
+$$\frac{0}{0}, \qquad \frac{\infty}{\infty}, \qquad 0 \cdot \infty, \qquad \infty - \infty$$
+
+*(Note: Expressions such as $\frac{k}{0^{\pm}} = \pm\infty$ for $k \neq 0$, $\frac{0}{\infty} = 0$, or $(+\infty) + (+\infty) = +\infty$ are **not** indeterminate—their behavior is completely determined!)*
+:::
+
+::: {.block-theorem}
+**Polynomial & Rational Limit Rules:**
+
+1. **Behavior at Infinity ($\frac{\infty}{\infty}$ or $\infty - \infty$):**
+   As $x \to \pm\infty$, a polynomial behaves like its **highest-degree (dominant) term**, and a rational function behaves like the **ratio of its highest-degree terms**:
+   $$\lim_{x \to \pm\infty} \frac{a_n x^n + \dots + a_0}{b_m x^m + \dots + b_0} = \lim_{x \to \pm\infty} \frac{a_n x^n}{b_m x^m}$$
+
+2. **Indeterminate Form $\frac{0}{0}$ at a Finite Point $x \to a$:**
+   If $P(a) = 0$ and $Q(a) = 0$ for polynomials $P$ and $Q$, then $(x - a)$ is a common factor of both. Factor numerator and denominator (using identities, quadratic roots, or polynomial division) and cancel $(x - a)$ before substituting $x = a$.
+:::
+
+::: {.block-attention}
+**Never Write Arithmetic with $\infty$ or $\frac{0}{0}$ Inside an Equation Chain!**
+
+Writing $\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = \frac{0}{0} = 4$ is mathematically incorrect because $\frac{0}{0}$ is not a number. Check numerator and denominator limits separately (or note $\text{IF } \frac{0}{0}$ in the margin), simplify algebraically *inside* the limit, and only substitute once the indeterminacy has been removed.
+:::
+
+::: {.block-example}
+**Example 1: Factoring a Rational $\frac{0}{0}$ Indeterminate Form**
+
+Evaluate $\lim_{x \to 3} \dfrac{x^2 - 5x + 6}{x^2 - 9}$ algebraically.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Check direct substitution:**
+As $x \to 3$, $x^2 - 5x + 6 \to 0$ and $x^2 - 9 \to 0$, giving an indeterminate form $\frac{0}{0}$.
+
+**Step 2: Factor numerator and denominator to cancel $(x - 3)$:**
+$$\frac{x^2 - 5x + 6}{x^2 - 9} = \frac{(x - 3)(x - 2)}{(x - 3)(x + 3)} = \frac{x - 2}{x + 3} \qquad (x \neq 3)$$
+
+**Step 3: Evaluate the simplified limit:**
+$$\lim_{x \to 3} \frac{x - 2}{x + 3} = \frac{3 - 2}{3 + 3} = \mathbf{\frac{1}{6}}$$
+:::
+:::
+
+---
+
+### Square Roots & Multiplying by the Conjugate
+
+When a limit involves square roots—such as $\frac{\sqrt{x} - 2}{x - 4}$ ($\frac{0}{0}$) or $\sqrt{x^2 + 4x} - x$ ($\infty - \infty$)—standard polynomial factoring does not work directly. Instead, we use the difference-of-squares identity $(A - B)(A + B) = A^2 - B^2$ to clear the square root.
+
+::: {.block-preview}
+**Protocol: Multiplying by the Conjugate**
+
+1. **Identify the conjugate:** Swap the sign between the two terms:
+   $$\sqrt{A} - B \quad \longleftrightarrow \quad \sqrt{A} + B$$
+2. **Multiply top and bottom by the conjugate:** Even if there is no fraction initially, write the expression over $1$ and multiply both numerator and denominator by the conjugate so the value stays unchanged.
+3. **Expand only the conjugate pair:** Use $(A - B)(A + B) = A^2 - B^2$ to remove the square root, while keeping the other part factored.
+4. **Simplify and take the limit:** Cancel the common factor (for $\frac{0}{0}$) or factor out the highest power of $x$ (for $\infty - \infty$).
+:::
+
+::: {.block-attention}
+**Watch Out for $\sqrt{x^2} = |x|$ When $x \to -\infty$!**
+
+When factoring $x^2$ out of a square root, remember that $\sqrt{x^2} = |x|$, **not** $x$:
+- If $x \to +\infty$ ($x > 0$), then $\sqrt{x^2} = \mathbf{+x}$.
+- If $x \to -\infty$ ($x < 0$), then $\sqrt{x^2} = \mathbf{-x}$.
+
+Forgetting this minus sign is the number-one mistake on limits as $x \to -\infty$!
+:::
+
+::: {.block-example}
+**Example 2: Multiplying by the Conjugate ($\frac{0}{0}$)**
+
+Evaluate $\lim_{x \to 4} \dfrac{\sqrt{x} - 2}{x - 4}$ algebraically.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Check direct substitution:**
+As $x \to 4$, $\sqrt{4} - 2 = 0$ and $4 - 4 = 0$, giving an indeterminate form $\frac{0}{0}$.
+
+**Step 2: Multiply numerator and denominator by the conjugate $\sqrt{x} + 2$:**
+$$\frac{\sqrt{x} - 2}{x - 4} = \frac{(\sqrt{x} - 2)(\sqrt{x} + 2)}{(x - 4)(\sqrt{x} + 2)} = \frac{x - 4}{(x - 4)(\sqrt{x} + 2)}$$
+
+**Step 3: Cancel $(x - 4)$ and evaluate at $x = 4$:**
+$$\lim_{x \to 4} \frac{1}{\sqrt{x} + 2} = \frac{1}{\sqrt{4} + 2} = \mathbf{\frac{1}{4}}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Careful with $\sqrt{x^2} = -x$ as $x \to -\infty$**
+
+Evaluate $\lim_{x \to -\infty} \dfrac{\sqrt{4x^2 + 3}}{5x - 1}$ algebraically.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Factor $x^2$ inside the square root in the numerator:**
+$$\sqrt{4x^2 + 3} = \sqrt{x^2\left(4 + \frac{3}{x^2}\right)} = |x|\sqrt{4 + \frac{3}{x^2}}$$
+
+**Step 2: Replace $|x|$ with $-x$ because $x \to -\infty$ ($x < 0$):**
+$$\frac{-x\sqrt{4 + \dfrac{3}{x^2}}}{x\left(5 - \dfrac{1}{x}\right)} = \frac{-\sqrt{4 + \dfrac{3}{x^2}}}{5 - \dfrac{1}{x}}$$
+
+**Step 3: Evaluate the limit as $x \to -\infty$:**
+$$\lim_{x \to -\infty} \frac{-\sqrt{4 + \dfrac{3}{x^2}}}{5 - \dfrac{1}{x}} = \frac{-\sqrt{4 + 0}}{5 - 0} = \mathbf{-\frac{2}{5}}$$
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Rational Indeterminate Forms ($\frac{0}{0}$)**
+
+Evaluate each limit by factoring numerator and denominator:
+
+::: {.grid-2}
+1. $\lim_{x \to -2} \dfrac{x^2 + 5x + 6}{x^2 - 4}$
+2. $\lim_{x \to 1} \dfrac{x^3 - 1}{x^2 - 1}$
+3. $\lim_{x \to 5} \dfrac{2x^2 - 9x - 5}{x^2 - 25}$
+4. $\lim_{x \to 0} \dfrac{(2 + x)^2 - 4}{x}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $-\dfrac{1}{4}$
+2. $\dfrac{3}{2}$
+3. $\dfrac{11}{10}$
+4. $4$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Limits at Infinity ($\frac{\infty}{\infty}$ and $\infty - \infty$)**
+
+Evaluate each limit as $x \to +\infty$ or $x \to -\infty$:
+
+::: {.grid-2}
+1. $\lim_{x \to +\infty} \dfrac{4x^3 - 2x + 1}{2x^3 + 7x^2 - 5}$
+2. $\lim_{x \to -\infty} \dfrac{5x^2 + 3x}{2x^3 - 1}$
+3. $\lim_{x \to -\infty} (-2x^3 + 9x^2 - 4)$
+4. $\lim_{x \to +\infty} \left(\dfrac{2x^2 + 1}{x + 1} - 2x\right)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $2$
+2. $0$
+3. $+\infty$
+4. $-2$ *(combine over common denominator: $\dfrac{2x^2 + 1 - 2x(x + 1)}{x + 1} = \dfrac{-2x + 1}{x + 1} \to -2$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Square-Root Expressions & Conjugates**
+
+Evaluate each limit using conjugate multiplication or dominant-term factoring:
+
+::: {.grid-2}
+1. $\lim_{x \to 9} \dfrac{\sqrt{x} - 3}{x - 9}$
+2. $\lim_{x \to 0} \dfrac{\sqrt{x + 1} - 1}{x}$
+3. $\lim_{x \to +\infty} \left(\sqrt{x^2 - 6x} - x\right)$
+4. $\lim_{x \to -\infty} \dfrac{\sqrt{9x^2 + 2x}}{2x + 5}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\dfrac{1}{6}$
+2. $\dfrac{1}{2}$
+3. $-3$
+4. $-\dfrac{3}{2}$ *(since $\sqrt{9x^2} = 3|x| = -3x$ as $x \to -\infty$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Double Conjugates & Parameter Matching**
+
+a. Evaluate $\lim_{x \to 2} \dfrac{\sqrt{x + 2} - 2}{\sqrt{x + 7} - 3}$ by multiplying by the conjugates of *both* the numerator and the denominator.
+b. Determine the real parameter $a \in \mathbb{R}$ such that $\lim_{x \to +\infty} \left(\sqrt{4x^2 + ax + 1} - 2x\right) = 3$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\dfrac{(x - 2)(\sqrt{x + 7} + 3)}{(x - 2)(\sqrt{x + 2} + 2)} \to \dfrac{3 + 3}{2 + 2} = \dfrac{6}{4} = \dfrac{3}{2}$.
+b. Multiplying by conjugate gives $\dfrac{ax + 1}{\sqrt{4x^2 + ax + 1} + 2x} \to \dfrac{a}{2 + 2} = \dfrac{a}{4}$. Setting $\dfrac{a}{4} = 3$ yields $a = 12$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Removable Discontinuity ("Hole") vs. Vertical Asymptote**
+
+The graph below displays the rational function $f(x) = \dfrac{x^2 - 1}{x^2 - 3x + 2}$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 280" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="60" y1="30" x2="420" y2="30"/><line x1="60" y1="85" x2="420" y2="85"/>
+    <line x1="60" y1="195" x2="420" y2="195"/><line x1="60" y1="250" x2="420" y2="250"/>
+  </g>
+  <!-- Axes: Origin at (140, 140), x-scale: 55px = 1 unit (-1.5 to 5), y-scale: 27.5px = 1 unit (-4 to 4) -->
+  <line x1="50" y1="140" x2="430" y2="140" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="140" y1="265" x2="140" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="418" y="156" fill="#94a3b8" font-size="11">x</text>
+  <text x="148" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="192" y="155" fill="#64748b" font-size="10">1</text>
+  <text x="255" y="155" fill="#f59e0b" font-size="10" font-weight="bold">2</text>
+  <text x="302" y="155" fill="#64748b" font-size="10">3</text>
+  <text x="122" y="89" fill="#64748b" font-size="10">2</text>
+  <text x="116" y="199" fill="#64748b" font-size="10">−2</text>
+
+  <!-- Horizontal asymptote y = 1 (y = 140 - 27.5 = 112.5) -->
+  <line x1="50" y1="112.5" x2="430" y2="112.5" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="375" y="127" fill="#10b981" font-size="11" font-weight="bold">y = 1</text>
+
+  <!-- Vertical asymptote x = 2 (x = 140 + 110 = 250) -->
+  <line x1="250" y1="15" x2="250" y2="265" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="256" y="32" fill="#f59e0b" font-size="11" font-weight="bold">x = 2</text>
+
+  <!-- Left branch: f(x) = (x+1)/(x-2) for x < 2, exact points: (-1.45, 136), (0, 153.75), (1, 195)[HOLE], (1.4, 250) -->
+  <path d="M 60 136 C 110 144, 155 162, 191.5 191.5" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+  <path d="M 198 199 C 210 215, 217 234, 222 260" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+
+  <!-- Open circle (hole) at (1, -2) -> (195, 195) -->
+  <circle cx="195" cy="195" r="4.5" fill="#090d16" stroke="#06b6d4" stroke-width="2.2"/>
+  <text x="132" y="213" fill="#06b6d4" font-size="11" font-weight="bold">Hole (1, −2)</text>
+
+  <!-- Right branch: f(x) = (x+1)/(x-2) for x > 2, exact points: (2.67, 16.25), (3, 30), (3.5, 57.5), (4, 71.25), (5, 85), (5.2, 86.7) -->
+  <path d="M 286 16 C 296 42, 315 62, 355 76 C 380 84, 405 87, 426 89" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+</svg>
+</div>
+```
+
+a. Explain algebraically why $x = 1$ produces a **removable hole** at $(1, -2)$ while $x = 2$ produces a **vertical asymptote**.
+b. State $\lim_{x \to 1} f(x)$, $\lim_{x \to 2^-} f(x)$, $\lim_{x \to 2^+} f(x)$, and $\lim_{x \to +\infty} f(x)$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Factoring gives $f(x) = \dfrac{(x - 1)(x + 1)}{(x - 1)(x - 2)} = \dfrac{x + 1}{x - 2}$ for $x \neq 1, 2$. Because $(x - 1)$ cancels out ($\text{IF } \frac{0}{0}$), $x = 1$ is a removable hole at $\left(1, \frac{1+1}{1-2}\right) = (1, -2)$, whereas $(x - 2)$ remains in the denominator ($\frac{3}{0^{\pm}}$), creating a vertical asymptote at $x = 2$.
+b. $\lim_{x \to 1} f(x) = -2$; $\lim_{x \to 2^-} f(x) = -\infty$; $\lim_{x \to 2^+} f(x) = +\infty$; $\lim_{x \to +\infty} f(x) = 1$.
+</div>
+</details>
+:::

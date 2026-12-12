@@ -1,0 +1,326 @@
+## 6. Areas in the Plane {#sec-analysis-areas-in-plane}
+
+In Section 2, we saw that a definite integral $\int_a^b f(x)\,dx$ computes **signed area**—counting regions above the $x$-axis as positive and regions below the $x$-axis as negative. In real-world geometry, architecture, and physics, however, **geometric area is always positive** ($\mathcal{A} \geq 0$), regardless of whether a region sits above or below the $x$-axis or lies trapped between two intersecting curves.
+
+In this section, we establish exact formulas for computing the **total geometric area** bounded by a curve and the $x$-axis (even when the curve crosses the axis) and the **area enclosed between two curves** $\mathcal{C}_f$ and $\mathcal{C}_g$.
+
+---
+
+### Area Between a Curve and the *x*-Axis
+
+Suppose $f$ is continuous on $[a, b]$ ($a < b$). To find the true geometric area $\mathcal{A}$ of the region bounded by $\mathcal{C}_f$, the $x$-axis, and the vertical lines $x = a$ and $x = b$, we integrate the **absolute value** $|f(x)|$.
+
+::: {.block-definition}
+**Geometric Area Between a Curve and the *x*-Axis:**
+
+Let $f$ be continuous on $[a, b]$ ($a < b$). The **geometric area** $\mathcal{A}$ (in **area units**, $\text{u.a.}$) bounded by $\mathcal{C}_f$, the $x$-axis, and the lines $x = a$ and $x = b$ is:
+$$\mathcal{A} = \int_a^b |f(x)|\,dx$$
+
+- If $f(x) \geq 0$ on $[a, b]$, then $\mathcal{A} = \displaystyle \int_a^b f(x)\,dx$.
+- If $f(x) \leq 0$ on $[a, b]$, then $\mathcal{A} = \displaystyle \int_a^b \bigl(-f(x)\bigr)\,dx = -\int_a^b f(x)\,dx$.
+- If $f$ changes sign at roots inside $]a, b[$, split $[a, b]$ at those roots and sum the positive areas of each piece.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Total Geometric Area = ∫<sub>a</sub><sup>c</sup> (−f(x)) dx + ∫<sub>c</sub><sup>b</sup> f(x) dx</div>
+  <svg viewBox="0 0 480 240" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Axes: x=0 at 55, y=0 at 125 -->
+    <line x1="40" y1="125" x2="445" y2="125" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="55" y1="220" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="434" y="141" fill="#94a3b8" font-size="11">x</text>
+    <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Negative region A1 on [a, c]: a=110, c=250 (below axis) -->
+    <path d="M 110 125 L 110 185 C 155 185, 210 160, 250 125 Z" fill="rgba(245, 158, 11, 0.25)"/>
+    <text x="120" y="150" fill="#f59e0b" font-size="11" font-weight="bold">A₁ = −∫ₐᶜ f(x) dx</text>
+
+    <!-- Positive region A2 on [c, b]: c=250, b=395 (above axis) -->
+    <path d="M 250 125 C 295 85, 345 45, 395 40 L 395 125 Z" fill="rgba(16, 185, 129, 0.25)"/>
+    <text x="300" y="98" fill="#10b981" font-size="11" font-weight="bold">A₂ = +∫꜀ᵇ f(x) dx</text>
+
+    <!-- Vertical boundary lines at x=a and x=b -->
+    <line x1="110" y1="125" x2="110" y2="185" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="395" y1="40" x2="395" y2="125" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+    <!-- Curve y = f(x) -->
+    <path d="M 90 183 C 145 190, 205 164, 250 125 C 295 85, 345 45, 415 39" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="355" y="30" fill="#06b6d4" font-size="11" font-weight="bold">y = f(x)</text>
+
+    <!-- Root & Endpoint markers -->
+    <circle cx="250" cy="125" r="4" fill="#a855f7"/>
+    <text x="106" y="114" fill="#f59e0b" font-size="11" font-weight="bold">a</text>
+    <text x="246" y="142" fill="#a855f7" font-size="11" font-weight="bold">c</text>
+    <text x="391" y="142" fill="#10b981" font-size="11" font-weight="bold">b</text>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**Signed Integral $\neq$ Geometric Area When $f$ Changes Sign!**
+
+If you compute $\int_0^{2\pi} \sin x\,dx$ directly without splitting at $x = \pi$, you get $0$ because the positive arch on $[0, \pi]$ ($+2$) cancels the negative arch on $[\pi, 2\pi]$ ($-2$). Always solve $f(x) = 0$ on $]a, b[$ **first** to locate every sign change before integrating!
+:::
+
+::: {.block-example}
+**Example 1: Area Bounded by a Curve Crossing the *x*-Axis**
+
+Compute the exact geometric area $\mathcal{A}$ bounded by the curve $f(x) = x^2 - 4$, the $x$-axis, and the vertical lines $x = 0$ and $x = 3$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find the roots of $f(x) = 0$ inside $]0, 3[$ and determine the sign of $f(x)$:**
+Solve $x^2 - 4 = 0 \iff x = -2$ or $x = 2$. Only $x = 2$ lies inside $]0, 3[$:
+
+- On $[0, 2]$, $x^2 - 4 \leq 0$, so $|f(x)| = -(x^2 - 4) = 4 - x^2$.
+- On $[2, 3]$, $x^2 - 4 \geq 0$, so $|f(x)| = x^2 - 4$.
+
+**Step 2: Split the area integral at $x = 2$:**
+$$\mathcal{A} = \int_0^3 |x^2 - 4|\,dx = \int_0^2 (4 - x^2)\,dx + \int_2^3 (x^2 - 4)\,dx$$
+
+**Step 3: Evaluate each integral and sum the positive areas:**
+
+$$\int_0^2 (4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_0^2 = \left(8 - \frac{8}{3}\right) - 0 = \frac{16}{3}$$
+$$\int_2^3 (x^2 - 4)\,dx = \left[\frac{x^3}{3} - 4x\right]_2^3 = (9 - 12) - \left(\frac{8}{3} - 8\right) = -3 - \left(-\frac{16}{3}\right) = \frac{7}{3}$$
+Adding both positive regions gives:
+$$\mathcal{A} = \frac{16}{3} + \frac{7}{3} = \mathbf{\frac{23}{3}\text{ u.a.}}$$
+:::
+:::
+---
+
+### Area Enclosed Between Two Curves
+
+When a region is bounded above by a curve $y = f(x)$ and below by a curve $y = g(x)$ on $[a, b]$, its vertical slice at $x$ has height $f(x) - g(x)$—regardless of whether the curves lie above, below, or straddle the $x$-axis!
+
+::: {.block-theorem}
+**Area Enclosed Between Two Curves:**
+
+Let $f$ and $g$ be continuous functions on $[a, b]$ ($a < b$). The geometric area $\mathcal{A}$ of the region bounded by $\mathcal{C}_f$, $\mathcal{C}_g$, and the vertical lines $x = a$ and $x = b$ is:
+$$\mathcal{A} = \int_a^b |f(x) - g(x)|\,dx$$
+
+- If $f(x) \geq g(x)$ on $[a, b]$ ($\mathcal{C}_f$ lies **above** $\mathcal{C}_g$), then:
+  $$\mathcal{A} = \int_a^b \bigl[f(x) - g(x)\bigr]\,dx = \int_a^b (\text{Top curve} - \text{Bottom curve})\,dx$$
+- If the two curves **cross** at intersection points inside $]a, b[$, solve $f(x) = g(x)$ to find all intersection $x$-coordinates and split the integral so that $(\text{Top} - \text{Bottom})$ is integrated on each subinterval.
+:::
+
+::: {.block-preview}
+**Protocol: Finding the Area Enclosed by Two Intersecting Curves**
+
+1. **Find the intersection points:** Solve $f(x) = g(x)$ to obtain the endpoints $a$ and $b$ (and any interior crossing points $c \in ]a, b[$).
+2. **Determine which curve is on top:** Test a sample point (or study the sign of $f(x) - g(x)$) on each subinterval to identify $\text{Top}(x)$ and $\text{Bottom}(x)$.
+3. **Simplify the integrand first:** Combine $f(x) - g(x)$ into a single simplified polynomial/expression *before* integrating.
+4. **Integrate and evaluate:** Compute $\displaystyle \int_a^b \bigl[\text{Top}(x) - \text{Bottom}(x)\bigr]\,dx$ and state the positive result in area units ($\text{u.a.}$).
+:::
+
+::: {.block-example}
+**Example 2: Area Enclosed Between a Line and a Parabola**
+
+Find the exact geometric area $\mathcal{A}$ of the region enclosed between the parabola $f(x) = x^2 - 2x$ and the straight line $g(x) = x + 4$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Solve $f(x) = g(x)$ to find the intersection limits $a$ and $b$:**
+
+$$x^2 - 2x = x + 4 \iff x^2 - 3x - 4 = 0 \iff (x + 1)(x - 4) = 0$$
+The curves intersect at $x = -1$ and $x = 4$, so the region spans $[-1, 4]$.
+
+**Step 2: Determine which curve is on top on $[-1, 4]$:**
+Testing $x = 0 \in ]-1, 4[$ gives $g(0) = 4 > f(0) = 0$, so the line $g(x)$ is on top and the parabola $f(x)$ is on the bottom:
+$$\text{Top}(x) - \text{Bottom}(x) = g(x) - f(x) = (x + 4) - (x^2 - 2x) = -x^2 + 3x + 4$$
+
+**Step 3: Integrate $-x^2 + 3x + 4$ from $-1$ to $4$:**
+$$\begin{aligned}
+\mathcal{A} &= \int_{-1}^4 (-x^2 + 3x + 4)\,dx = \left[-\frac{x^3}{3} + \frac{3}{2}x^2 + 4x\right]_{-1}^4 \\
+&= \left(-\frac{64}{3} + 24 + 16\right) - \left(\frac{1}{3} + \frac{3}{2} - 4\right) \\
+&= \left(40 - \frac{64}{3}\right) - \left(\frac{11}{6} - 4\right) = \frac{56}{3} - \left(-\frac{13}{6}\right) = \frac{112 + 13}{6} = \mathbf{\frac{125}{6}\text{ u.a.}}
+\end{aligned}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Area Between Two Curves That Cross Inside the Interval**
+
+Compute the exact geometric area $\mathcal{A}$ bounded by $f(x) = x^3$ and $g(x) = x$ on $[-1, 1]$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find all intersection points on $[-1, 1]$:**
+
+$$x^3 = x \iff x^3 - x = 0 \iff x(x - 1)(x + 1) = 0 \iff x \in \{-1, 0, 1\}$$
+The two curves cross at $x = 0$ inside $]-1, 1[$.
+
+**Step 2: Identify the top and bottom curves on each subinterval:**
+
+- On $[-1, 0]$ (test $x = -\frac{1}{2}$): $\left(-\frac{1}{2}\right)^3 = -\frac{1}{8} > -\frac{1}{2}$, so $f(x) = x^3$ is on top ($x^3 - x \geq 0$).
+- On $[0, 1]$ (test $x = \frac{1}{2}$): $\frac{1}{2} > \left(\frac{1}{2}\right)^3 = \frac{1}{8}$, so $g(x) = x$ is on top ($x - x^3 \geq 0$).
+
+**Step 3: Split the integral at $x = 0$ and sum the two areas:**
+$$\begin{aligned}
+\mathcal{A} &= \int_{-1}^0 (x^3 - x)\,dx + \int_0^1 (x - x^3)\,dx \\
+&= \left[\frac{x^4}{4} - \frac{x^2}{2}\right]_{-1}^0 + \left[\frac{x^2}{2} - \frac{x^4}{4}\right]_0^1 \\
+&= \left(0 - \left(\frac{1}{4} - \frac{1}{2}\right)\right) + \left(\left(\frac{1}{2} - \frac{1}{4}\right) - 0\right) = \frac{1}{4} + \frac{1}{4} = \mathbf{\frac{1}{2}\text{ u.a.}}
+\end{aligned}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Area Between a Curve and the *x*-Axis**
+
+Compute the exact geometric area $\mathcal{A}$ (in $\text{u.a.}$) bounded by the curve $y = f(x)$, the $x$-axis, and the given vertical lines:
+
+::: {.grid-2}
+1. $f(x) = 4 - x^2$ on $[-1, 3]$
+2. $f(x) = e^x - 1$ on $[-1, \ln 3]$
+3. $f(x) = \cos x$ on $[0, \pi]$
+4. $f(x) = x^3 - 3x^2 + 2x$ on $[0, 2]$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $9 + \dfrac{7}{3} = \dfrac{34}{3}\text{ u.a.}$ *(splits at $x = 2$)*
+2. $\left(1 - \dfrac{1}{e}\right) + (2 - \ln 3) = 3 - \dfrac{1}{e} - \ln 3\text{ u.a.}$ *(splits at $x = 0$)*
+3. $1 + 1 = 2\text{ u.a.}$ *(splits at $x = \dfrac{\pi}{2}$)*
+4. $\dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}\text{ u.a.}$ *(splits at $x = 1$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Area Enclosed Between Two Curves**
+
+Find the exact geometric area $\mathcal{A}$ enclosed between the two given curves:
+
+::: {.grid-2}
+1. $f(x) = x^2$ and $g(x) = 2x + 3$
+2. $f(x) = 4 - x^2$ and $g(x) = x^2 - 4$
+3. $f(x) = \dfrac{4}{x}$ and $g(x) = 5 - x$ on $[1, 4]$
+4. $f(x) = e^x$ and $g(x) = e^{-x}$ on $[-1, 1]$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $\displaystyle \int_{-1}^3 (2x + 3 - x^2)\,dx = \dfrac{32}{3}\text{ u.a.}$
+2. $\displaystyle \int_{-2}^2 (8 - 2x^2)\,dx = \dfrac{64}{3}\text{ u.a.}$
+3. $\displaystyle \int_1^4 \left(5 - x - \frac{4}{x}\right)dx = \dfrac{15}{2} - 8\ln 2\text{ u.a.}$
+4. $2\displaystyle \int_0^1 (e^x - e^{-x})\,dx = 2\left(e + \dfrac{1}{e} - 2\right)\text{ u.a.}$ *(crosses at $x = 0$)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Area Bounded by a Curve, Its Asymptote, and Vertical Lines**
+
+Consider the function $f(x) = x - 1 + \dfrac{4}{x + 1}$ on $]-1, +\infty[$ and its oblique asymptote $\mathcal{D}: y = x - 1$:
+
+a. Verify that $\mathcal{C}_f$ lies strictly above $\mathcal{D}$ on $[0, 3]$.
+b. Compute the exact geometric area $\mathcal{A}$ of the region bounded by $\mathcal{C}_f$, the asymptote $\mathcal{D}$, and the vertical lines $x = 0$ and $x = 3$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $f(x) - (x - 1) = \dfrac{4}{x + 1} > 0$ for all $x \in [0, 3]$, so $\mathcal{C}_f$ lies strictly above $\mathcal{D}$.
+b. $\mathcal{A} = \displaystyle \int_0^3 \frac{4}{x + 1}\,dx = \Bigl[4\ln(x + 1)\Bigr]_0^3 = 4\ln 4 - 4\ln 1 = 8\ln 2\text{ u.a.}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Bisecting an Area with a Parameter**
+
+Consider the region $\mathcal{R}$ bounded by the parabola $y = 4 - x^2$ and the $x$-axis on $[-2, 2]$:
+
+a. Compute the total area of $\mathcal{R}$.
+b. Find the exact value of the constant $k \in ]0, 4[$ such that the horizontal line $y = k$ divides $\mathcal{R}$ into two regions of **equal area**.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\mathcal{A}_{\text{total}} = \displaystyle \int_{-2}^2 (4 - x^2)\,dx = \left[4x - \frac{x^3}{3}\right]_{-2}^2 = \frac{32}{3}\text{ u.a.}$
+b. The top cap above $y = k$ spans $[-\sqrt{4 - k},\, \sqrt{4 - k}]$ with area $2\displaystyle \int_0^{\sqrt{4-k}} (4 - k - x^2)\,dx = \frac{4}{3}(4 - k)^{3/2}$. Setting $\dfrac{4}{3}(4 - k)^{3/2} = \dfrac{16}{3}$ gives $(4 - k)^{3/2} = 4 \implies 4 - k = 4^{2/3} \implies k = 4 - 2\sqrt[3]{2}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Enclosed Area Between Two Intersecting Curves**
+
+The graph below shows the downward-opening parabola $f(x) = 4 - x^2$ (in cyan) and the upward-opening parabola $g(x) = x^2 - 2x$ (in emerald), shading the enclosed region between them:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 280" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Grid (scale: x: 75px = 1 unit, y: 24px = 1 unit, origin at (180, 145)) -->
+  <g stroke="#1e293b" stroke-width="1">
+    <line x1="45" y1="49" x2="415" y2="49"/><line x1="45" y1="97" x2="415" y2="97"/>
+    <line x1="45" y1="193" x2="415" y2="193"/><line x1="45" y1="241" x2="415" y2="241"/>
+    <line x1="105" y1="20" x2="105" y2="265"/><line x1="255" y1="20" x2="255" y2="265"/>
+    <line x1="330" y1="20" x2="330" y2="265"/>
+  </g>
+
+  <!-- Axes: Origin (180, 145) -->
+  <line x1="35" y1="145" x2="425" y2="145" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="180" y1="270" x2="180" y2="15" stroke="#64748b" stroke-width="1.5"/>
+  <text x="414" y="161" fill="#94a3b8" font-size="11">x</text>
+  <text x="188" y="25" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Ticks -->
+  <text x="98" y="160" fill="#f59e0b" font-size="10" font-weight="bold">−1</text>
+  <text x="252" y="160" fill="#64748b" font-size="10">1</text>
+  <text x="327" y="160" fill="#f59e0b" font-size="10" font-weight="bold">2</text>
+  <text x="166" y="53" fill="#64748b" font-size="10">4</text>
+  <text x="166" y="101" fill="#64748b" font-size="10">2</text>
+  <text x="160" y="197" fill="#64748b" font-size="10">−2</text>
+
+  <!-- Exact shaded region between f(x)=4-x^2 and g(x)=x^2-2x on [-1, 2] -->
+  <path d="M 105 73 Q 217.5 1 330 145 Q 217.5 217 105 73 Z" fill="rgba(6, 182, 212, 0.24)"/>
+
+  <!-- Exact parabola f(x) = 4 - x^2 on [-1.5, 2.4] -->
+  <path d="M 67.5 103 Q 213.75 -37.4 360 187.2" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+  <text x="215" y="34" fill="#06b6d4" font-size="11" font-weight="bold">f(x) = 4 − x²</text>
+
+  <!-- Exact parabola g(x) = x^2 - 2x on [-1.4, 3.2] -->
+  <path d="M 75 30.8 Q 247.5 295.7 420 52.8" fill="none" stroke="#10b981" stroke-width="2.5"/>
+  <text x="315" y="76" fill="#10b981" font-size="11" font-weight="bold">g(x) = x² − 2x</text>
+
+  <!-- Intersection dots at (-1, 3) and (2, 0) -->
+  <circle cx="105" cy="73" r="4.5" fill="#f59e0b"/>
+  <circle cx="330" cy="145" r="4.5" fill="#f59e0b"/>
+</svg>
+</div>
+
+```
+
+a. Read the coordinates of the two intersection points from the graph and verify them algebraically by solving $f(x) = g(x)$.
+b. Set up and evaluate the definite integral giving the exact shaded area $\mathcal{A}$ (in $\text{u.a.}$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Intersection points are $(-1, 3)$ and $(2, 0)$; algebraically, $4 - x^2 = x^2 - 2x \iff 2x^2 - 2x - 4 = 0 \iff 2(x + 1)(x - 2) = 0$.
+b. $\mathcal{A} = \displaystyle \int_{-1}^2 \bigl[(4 - x^2) - (x^2 - 2x)\bigr]\,dx = \int_{-1}^2 (-2x^2 + 2x + 4)\,dx = \left[-\frac{2}{3}x^3 + x^2 + 4x\right]_{-1}^2 = \frac{20}{3} - \left(-\frac{7}{3}\right) = 9\text{ u.a.}$
+</div>
+</details>
+:::

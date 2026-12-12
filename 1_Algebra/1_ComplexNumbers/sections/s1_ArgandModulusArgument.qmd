@@ -225,41 +225,21 @@ Always determine the quadrant of $(a, b)$ first—or use $\cos\theta = \frac{a}{
 ::: {.block-example}
 **Example 1: Finding Exact Modulus and Principal Argument**
 
-Determine the exact modulus and principal argument $\theta \in ]-\pi, \pi]$ for each complex number:
-
-::: {.grid-2}
-1. $z_1 = 1 - i\sqrt{3}$
-2. $z_2 = -2 - 2i$
-:::
+Determine the exact modulus and principal argument $\theta \in ]-\pi, \pi]$ of $z = -2 - 2i$.
 
 ::: {.block-solution}
 **Solution Steps:**
 
-**1. For $z_1 = 1 - i\sqrt{3}$:**
+**Step 1: Compute the modulus $r = |z|$:**
+$$r = |z| = \sqrt{(-2)^2 + (-2)^2} = \sqrt{8} = \mathbf{2\sqrt{2}}$$
 
-**Step 1: Compute the modulus:**
-   $$r_1 = |z_1| = \sqrt{1^2 + (-\sqrt{3})^2} = \sqrt{1 + 3} = \mathbf{2}$$
-
-**Step 2: Identify the quadrant and evaluate $\cos\theta_1$ and $\sin\theta_1$:**
-   Since $a = 1 > 0$ and $b = -\sqrt{3} < 0$, $z_1$ lies in **Quadrant IV**, so $\theta_1 \in ]-\frac{\pi}{2}, 0[$:
-   $$\cos\theta_1 = \frac{1}{2} \qquad \text{and} \qquad \sin\theta_1 = -\frac{\sqrt{3}}{2}$$
+**Step 2: Identify the quadrant and evaluate $\cos\theta$ and $\sin\theta$:**
+Since $a = -2 < 0$ and $b = -2 < 0$, $z$ lies in **Quadrant III**, so $\theta \in \left]-\pi, -\dfrac{\pi}{2}\right[$:
+$$\cos\theta = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2} \qquad \text{and} \qquad \sin\theta = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2}$$
 
 **Step 3: State the principal argument:**
-   From the unit circle, the unique angle in $]-\pi, \pi]$ is $\theta_1 = \mathbf{-\dfrac{\pi}{3}}$.
-
----
-
-**2. For $z_2 = -2 - 2i$:**
-
-**Step 1: Compute the modulus:**
-   $$r_2 = |z_2| = \sqrt{(-2)^2 + (-2)^2} = \sqrt{8} = \mathbf{2\sqrt{2}}$$
-
-**Step 2: Identify the quadrant and evaluate $\cos\theta_2$ and $\sin\theta_2$:**
-   Since $a = -2 < 0$ and $b = -2 < 0$, $z_2$ lies in **Quadrant III**, so $\theta_2 \in ]-\pi, -\frac{\pi}{2}[$:
-   $$\cos\theta_2 = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2} \qquad \text{and} \qquad \sin\theta_2 = \frac{-2}{2\sqrt{2}} = -\frac{\sqrt{2}}{2}$$
-
-**Step 3: State the principal argument:**
-   Moving clockwise from $0$ into Quadrant III gives $\theta_2 = \mathbf{-\dfrac{3\pi}{4}}$.
+Moving clockwise from $0$ into Quadrant III gives the unique angle in $]-\pi, \pi]$:
+$$\theta = \mathbf{-\frac{3\pi}{4}}$$
 :::
 :::
 
@@ -291,41 +271,21 @@ Multiplying any complex number $z_1$ by $z_2$ scales its distance from the origi
 :::
 
 ::: {.block-example}
-**Example 2: Inverse, Product, and Quotient Without Expanding**
+**Example 2: Quotient Without Expanding**
 
-Using $z_1 = 1 - i\sqrt{3}$ ($|z_1| = 2$, $\operatorname{Arg}(z_1) = -\dfrac{\pi}{3}$) and $z_2 = -2 - 2i$ ($|z_2| = 2\sqrt{2}$, $\operatorname{Arg}(z_2) = -\dfrac{3\pi}{4}$) from Example 1, find the modulus and **principal argument** of:
-
-::: {.grid-2}
-1. $\dfrac{1}{z_1}$
-2. $\dfrac{z_1}{z_2}$
-:::
+Using $z_1 = 1 - i\sqrt{3}$ ($|z_1| = 2$, $\operatorname{Arg}(z_1) = -\dfrac{\pi}{3}$) and $z_2 = -2 - 2i$ ($|z_2| = 2\sqrt{2}$, $\operatorname{Arg}(z_2) = -\dfrac{3\pi}{4}$ from Example 1), find the modulus and **principal argument** of $\dfrac{z_1}{z_2}$.
 
 ::: {.block-solution}
 **Solution Steps:**
 
-**1. For $\dfrac{1}{z_1}$:**
-
-**Step 1: Apply the inverse modulus rule:**
-   $$\left|\frac{1}{z_1}\right| = \frac{1}{|z_1|} = \mathbf{\frac{1}{2}}$$
-
-**Step 2: Apply the inverse argument rule:**
-   $$\arg\!\left(\frac{1}{z_1}\right) \equiv -\arg(z_1) = -\left(-\frac{\pi}{3}\right) = \frac{\pi}{3}$$
-
-**Step 3: Verify the principal interval:**
-   Since $\dfrac{\pi}{3} \in ]-\pi, \pi]$, we conclude $\operatorname{Arg}\!\left(\dfrac{1}{z_1}\right) = \mathbf{\dfrac{\pi}{3}}$.
-
----
-
-**2. For $\dfrac{z_1}{z_2}$:**
-
 **Step 1: Apply the quotient modulus rule:**
-   $$\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|} = \frac{2}{2\sqrt{2}} = \frac{1}{\sqrt{2}} = \mathbf{\frac{\sqrt{2}}{2}}$$
+$$\left|\frac{z_1}{z_2}\right| = \frac{|z_1|}{|z_2|} = \frac{2}{2\sqrt{2}} = \frac{1}{\sqrt{2}} = \mathbf{\frac{\sqrt{2}}{2}}$$
 
 **Step 2: Apply the quotient argument rule:**
-   $$\arg\!\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2) = -\frac{\pi}{3} - \left(-\frac{3\pi}{4}\right) = -\frac{4\pi}{12} + \frac{9\pi}{12} = \frac{5\pi}{12}$$
+$$\arg\!\left(\frac{z_1}{z_2}\right) \equiv \arg(z_1) - \arg(z_2) = -\frac{\pi}{3} - \left(-\frac{3\pi}{4}\right) = -\frac{4\pi}{12} + \frac{9\pi}{12} = \frac{5\pi}{12}$$
 
 **Step 3: Verify the principal interval:**
-   Since $\dfrac{5\pi}{12} \in ]-\pi, \pi]$, we conclude $\operatorname{Arg}\!\left(\dfrac{z_1}{z_2}\right) = \mathbf{\dfrac{5\pi}{12}}$.
+Since $\dfrac{5\pi}{12} \in ]-\pi, \pi]$, we conclude $\operatorname{Arg}\!\left(\dfrac{z_1}{z_2}\right) = \mathbf{\dfrac{5\pi}{12}}$.
 :::
 :::
 

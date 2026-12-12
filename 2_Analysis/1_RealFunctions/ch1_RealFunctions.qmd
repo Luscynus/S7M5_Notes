@@ -1,7 +1,11 @@
 # Real Functions
 
-{{< include sections/s1_IndeterminateLimits.qmd >}}
+{{< include sections/s1_AlgebraicLimits.qmd >}}
 
-{{< include sections/s2_ObliqueAsymptotes.qmd >}}
+{{< include sections/s2_ExpLogHopitalLimits.qmd >}}
 
-{{< include sections/s3_FunctionStudySynthesis.qmd >}}
+{{< include sections/s3_ObliqueAsymptotes.qmd >}}
+
+{{< include sections/s4_FunctionStudySynthesis.qmd >}}
+
+

@@ -1,0 +1,333 @@
+## 3. The Normal Distribution {#sec-stochastics-normal-distribution}
+
+In Sections 1 and 2, we studied continuous distributions defined on bounded intervals ($\mathcal{U}([a, b])$) or one-sided intervals ($\mathcal{E}(\lambda)$). In nature, medicine, industrial manufacturing, and exam grading, measurements clustered around a central average—such as adult heights, blood pressure, or bolt diameters—almost always follow a symmetric **bell-shaped curve**.
+
+In this section, we define the **normal (Gaussian) distribution** $\mathcal{N}(\mu, \sigma^2)$, exploit its **symmetry** around the mean $\mu$ to compute tail and interval probabilities, and apply the **68–95–99.7 empirical rule**.
+
+---
+
+### The Normal Distribution & Bell-Curve Symmetry
+
+A normal distribution is completely determined by two parameters: its **mean** $\mu \in \mathbb{R}$, which locates the center of symmetry of the bell curve, and its **standard deviation** $\sigma > 0$, which controls how wide or narrow the bell is.
+
+::: {.block-definition}
+**Normal (Gaussian) Distribution $\mathcal{N}(\mu, \sigma^2)$:**
+
+A continuous random variable $X$ follows a **normal distribution** with mean $\mu \in \mathbb{R}$ and variance $\sigma^2 > 0$ ($\sigma > 0$), denoted $X \sim \mathcal{N}(\mu, \sigma^2)$, if its probability density function on $\mathbb{R}$ is:
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2\right) \qquad (x \in \mathbb{R})$$
+
+**Key Geometric Properties of the Gaussian Bell Curve:**
+
+1. **Expected Value, Median, Mode & Variance:** $E(X) = \text{Median}(X) = \text{Mode}(X) = \mu$, $V(X) = \sigma^2$, and $\sigma(X) = \sigma$.
+2. **Line of Symmetry ($x = \mu$):** The curve $y = f(x)$ is symmetric about the vertical line $x = \mu$, so:
+
+   $$P(X \leq \mu) = P(X \geq \mu) = 0.5 \qquad \text{and} \qquad P(X \leq \mu - h) = P(X \geq \mu + h) \quad (\forall h > 0)$$
+3. **Inflection Points:** The curve changes concavity at $x = \mu - \sigma$ and $x = \mu + \sigma$ (one standard deviation on either side of $\mu$).
+4. **No Elementary Antiderivative:** Because \(e^{-x^2/2}\) has no closed-form elementary primitive, normal probabilities are evaluated via **symmetry**, **NumWorks (`Probability` \(\to\) `Normal`)**, or **standardization** (Section 4).
+
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">The 68–95–99.7 Empirical Rule for X ~ N(μ, σ²)</div>
+  <svg viewBox="0 0 500 245" width="100%" style="max-width:480px; display:block; margin:auto;">
+    <!-- Base axis: mu at x=250, 1 sigma = 65px -> mu-3s=55, mu-2s=120, mu-s=185, mu+s=315, mu+2s=380, mu+3s=445; baseline y=185, peak y=45 -->
+    <line x1="35" y1="185" x2="465" y2="185" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- Shaded central ±1σ band [185, 315] -->
+    <path d="M 185 185 L 185 100 C 208 65, 228 45, 250 45 C 272 45, 292 65, 315 100 L 315 185 Z" fill="rgba(16, 185, 129, 0.25)"/>
+
+    <!-- Shaded ±2σ wings [120, 185] and [315, 380] -->
+    <path d="M 120 185 L 120 166 C 145 156, 165 130, 185 100 L 185 185 Z" fill="rgba(6, 182, 212, 0.22)"/>
+    <path d="M 315 185 L 315 100 C 335 130, 355 156, 380 166 L 380 185 Z" fill="rgba(6, 182, 212, 0.22)"/>
+
+    <!-- Vertical dashed dividers at μ, μ±σ, μ±2σ -->
+    <line x1="250" y1="45" x2="250" y2="185" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <line x1="185" y1="100" x2="185" y2="185" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,3"/>
+    <line x1="315" y1="100" x2="315" y2="185" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,3"/>
+    <line x1="120" y1="166" x2="120" y2="185" stroke="#06b6d4" stroke-width="1.3" stroke-dasharray="3,3"/>
+    <line x1="380" y1="166" x2="380" y2="185" stroke="#06b6d4" stroke-width="1.3" stroke-dasharray="3,3"/>
+
+    <!-- Bell curve outline -->
+    <path d="M 45 184 C 75 183, 98 176, 120 166 C 145 156, 165 130, 185 100 C 208 65, 228 45, 250 45 C 272 45, 292 65, 315 100 C 335 130, 355 156, 380 166 C 402 176, 425 183, 455 184" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+
+    <!-- X-axis tick labels -->
+    <text x="55" y="201" fill="#64748b" font-size="10" text-anchor="middle">μ−3σ</text>
+    <text x="120" y="201" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">μ−2σ</text>
+    <text x="185" y="201" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">μ−σ</text>
+    <text x="250" y="201" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">μ</text>
+    <text x="315" y="201" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">μ+σ</text>
+    <text x="380" y="201" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">μ+2σ</text>
+    <text x="445" y="201" fill="#64748b" font-size="10" text-anchor="middle">μ+3σ</text>
+
+    <!-- Empirical Rule bracket labels -->
+    <text x="250" y="138" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">≈ 68.3%</text>
+    <text x="250" y="220" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">←────── ≈ 95.4% within μ ± 2σ ──────→</text>
+    <text x="250" y="236" fill="#a855f7" font-size="10" text-anchor="middle">←──────────── ≈ 99.7% within μ ± 3σ ────────────→</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Using Bell-Curve Symmetry Without a Calculator**
+
+Suppose the systolic blood pressure $X$ (in $\text{mmHg}$) of healthy adults follows $X \sim \mathcal{N}(120, 10^2)$ ($\mu = 120$, $\sigma = 10$). Given that $P(X \leq 135) \approx 0.9332$, compute each probability using **only** bell-curve symmetry:
+
+a. $P(X > 135)$
+b. $P(X \leq 105)$
+c. $P(105 \leq X \leq 135)$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Use the complement rule for $P(X > 135)$:**
+
+$$P(X > 135) = 1 - P(X \leq 135) = 1 - 0.9332 = \mathbf{0.0668}$$
+
+**Step 2: Use symmetry around $\mu = 120$ for $P(X \leq 105)$:**
+
+Notice that $135 = 120 + 15$ and $105 = 120 - 15$ lie at the exact same distance ($h = 15$) on opposite sides of $\mu = 120$:
+
+$$P(X \leq 105) = P(X \leq \mu - 15) = P(X \geq \mu + 15) = P(X > 135) = \mathbf{0.0668}$$
+
+**Step 3: Subtract both symmetric outer tails from $1$ to find $P(105 \leq X \leq 135)$:**
+
+$$P(105 \leq X \leq 135) = 1 - P(X < 105) - P(X > 135) = 1 - 0.0668 - 0.0668 = \mathbf{0.8664}$$
+:::
+:::
+
+---
+
+### The 68–95–99.7 Empirical Rule & NumWorks Quantiles
+
+Even without evaluating a normal integral, three benchmark intervals centered at $\mu$ capture almost all of the probability mass of any normal distribution $\mathcal{N}(\mu, \sigma^2)$. On European Baccalaureate Paper 2 exams, you will also solve **inverse normal** problems: given a target tail or central probability $p$, find the cutoff value $x_0$ using NumWorks (`Probability` $\to$ `Normal`).
+
+::: {.block-theorem}
+**The 68–95–99.7 Empirical Rule:**
+
+For any normal random variable $X \sim \mathcal{N}(\mu, \sigma^2)$:
+
+1. **Within $1$ standard deviation ($\mu \pm \sigma$):**
+
+   $$P(\mu - \sigma \leq X \leq \mu + \sigma) \approx 0.6827 \quad (\approx 68\%)$$
+2. **Within $2$ standard deviations ($\mu \pm 2\sigma$):**
+
+   $$P(\mu - 2\sigma \leq X \leq \mu + 2\sigma) \approx 0.9545 \quad (\approx 95\%)$$
+3. **Within $3$ standard deviations ($\mu \pm 3\sigma$):**
+
+   $$P(\mu - 3\sigma \leq X \leq \mu + 3\sigma) \approx 0.9973 \quad (\approx 99.7\%)$$
+:::
+
+::: {.block-preview}
+**NumWorks Calculator Tip (`Probability` App $\to$ `Normal`):**
+
+On NumWorks, select **Normal**, enter $\mu$ and $\sigma$, and pick the matching icon at the top-left of the curve:
+
+- **Left tail** ($P(X \leq x_0) = p$), **Right tail** ($P(X \geq x_0) = p$), or **Interval** ($P(a \leq X \leq b) = p$).
+- Enter the boundary value(s) to compute $p$, or enter the target probability $p$ directly in the probability box to solve for the cutoff $x_0$!
+:::
+
+
+::: {.block-example}
+**Example 2: Applying the 68–95–99.7 Rule to Industrial Quality Control**
+
+A bottling machine fills juice cartons with volumes $X$ (in $\text{mL}$) modeled by $X \sim \mathcal{N}(500, 4^2)$ ($\mu = 500\text{ mL}$, $\sigma = 4\text{ mL}$). Using the 68–95–99.7 rule ($0.6827$, $0.9545$, $0.9973$), estimate the percentage of cartons containing:
+
+a. Between $496\text{ mL}$ and $504\text{ mL}$.
+b. Less than $492\text{ mL}$.
+c. Between $492\text{ mL}$ and $504\text{ mL}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Express each boundary in terms of $\mu = 500$ and $\sigma = 4$:** 
+
+$496 = 500 - 1(4) = \mu - \sigma$ and $504 = 500 + 1(4) = \mu + \sigma$, so:
+
+$$P(496 \leq X \leq 504) = P(\mu - \sigma \leq X \leq \mu + \sigma) \approx \mathbf{68.27\%}$$
+
+**Step 2: Use symmetry for the left tail $P(X < 492)$:**  
+
+$492 = 500 - 2(4) = \mu - 2\sigma$. Since $P(\mu - 2\sigma \leq X \leq \mu + 2\sigma) \approx 0.9545$, the two outer tails share $1 - 0.9545 = 0.0455$ equally:
+
+$$P(X < 492) = \frac{1 - 0.9545}{2} = \frac{0.0455}{2} = \mathbf{0.02275} \quad (\mathbf{2.28\%})$$
+
+
+**Step 3: Combine half-intervals for $P(492 \leq X \leq 504)$:**  
+
+Split $[492, 504]$ at the mean $\mu = 500$:
+
+$$\begin{aligned}
+P(492 \leq X \leq 504) &= P(\mu - 2\sigma \leq X \leq \mu) + P(\mu \leq X \leq \mu + \sigma) \\
+&\approx \frac{0.9545}{2} + \frac{0.6827}{2} = 0.47725 + 0.34135 = \mathbf{0.8186} \quad (\mathbf{81.86\%})
+\end{aligned}$$
+
+:::
+:::
+
+::: {.block-example}
+**Example 3: Finding Normal Cutoff Thresholds via NumWorks (Paper 2)**
+
+Scores $X$ on an international aptitude test follow $X \sim \mathcal{N}(100, 15^2)$ ($\mu = 100$, $\sigma = 15$):
+
+a. What minimum score $x_0$ places a candidate in the **top $5\%$** of all test-takers ($P(X \geq x_0) = 0.05$)?
+b. Find the symmetric interval $[100 - h,\, 100 + h]$ centered at the mean that contains the **middle $90\%$** of all scores.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Convert $P(X \geq x_0) = 0.05$ to a left-tail probability:**
+
+$$P(X \geq x_0) = 0.05 \iff P(X \leq x_0) = 1 - 0.05 = 0.95$$
+Using **NumWorks `Normal(100, 15)`** (right tail $P(X \geq x_0) = 0.05$, or left tail $P(X \leq x_0) = 0.95$) gives:
+
+
+$$x_0 \approx \mathbf{124.7}$$
+
+**Step 2: Convert the central $90\%$ interval to a left-tail probability for the upper bound $100 + h$:**
+
+The remaining $10\%$ splits into $5\%$ below $100 - h$ and $5\%$ above $100 + h$, so $P(X \leq 100 + h) = 0.95$:
+
+$$100 + h \approx 124.67 \implies h \approx 24.67 \implies 100 - h \approx 75.33$$
+Thus, the middle $90\%$ of scores lie in **$[\mathbf{75.3},\; \mathbf{124.7}]$**.
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Bell-Curve Symmetry Without a Calculator (Paper 1)**
+
+The daily commuting time $X$ (in minutes) of employees at a company is modeled by $X \sim \mathcal{N}(35, 6^2)$ ($\mu = 35$, $\sigma = 6$). Given that $P(X \leq 44) \approx 0.9332$, determine each probability **without a calculator**:
+
+::: {.grid-2}
+1. $P(X > 44)$
+2. $P(X \leq 26)$
+3. $P(26 \leq X \leq 44)$
+4. $P(35 \leq X \leq 44)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $1 - 0.9332 = 0.0668$
+2. $0.0668$ *(since $26 = 35 - 9$ and $44 = 35 + 9$)*
+3. $1 - 2(0.0668) = 0.8664$
+4. $0.9332 - 0.5000 = 0.4332$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Applying the 68–95–99.7 Empirical Rule**
+
+Adult female heights in a population follow $X \sim \mathcal{N}(166, 6.5^2)$ ($\mu = 166\text{ cm}$, $\sigma = 6.5\text{ cm}$). Using the 68–95–99.7 rule ($0.6827$, $0.9545$, $0.9973$), estimate the proportion of women whose height is:
+
+a. Between $153\text{ cm}$ and $179\text{ cm}$.
+b. Taller than $172.5\text{ cm}$.
+c. Between $159.5\text{ cm}$ and $185.5\text{ cm}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $[153, 179] = [\mu - 2\sigma, \mu + 2\sigma] \implies \approx 0.9545$ ($95.45\%$). <br>
+b. $172.5 = \mu + \sigma \implies P(X > \mu + \sigma) \approx \dfrac{1 - 0.6827}{2} = 0.15865$ ($15.87\%$). <br>
+c. $[159.5, 185.5] = [\mu - \sigma, \mu + 3\sigma] \implies \approx \dfrac{0.6827}{2} + \dfrac{0.9973}{2} = 0.34135 + 0.49865 = 0.8400$ ($84.00\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Normal Probabilities & Inverse Cutoffs (Paper 2)**
+
+The mass $M$ (in grams) of loaves of bread baked at a bakery follows $M \sim \mathcal{N}(800, 12^2)$:
+
+a. Compute $P(785 \leq M \leq 820)$ and $P(M < 775)$ (rounded to four decimal places).
+b. The bakery rejects the lightest $2\%$ of all loaves ($P(M < m_0) = 0.02$). Find the minimum acceptable mass $m_0$ (to one decimal place).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Using NumWorks <code>Normal(800, 12)</code>: $P(785 \leq M \leq 820) \approx 0.8465$ (interval mode) and $P(M < 775) \approx 0.0186$ (left-tail mode). <br>
+b. Using NumWorks <code>Normal(800, 12)</code> (left tail $P(M < m_0) = 0.02$): $m_0 \approx 775.4\text{ g}$.
+</div>
+
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Proving the Inflection Points of the Gaussian Bell Curve**
+
+Consider the standard normal density function $\varphi(x) = \dfrac{1}{\sqrt{2\pi}}e^{-x^2/2}$ ($\mu = 0$, $\sigma = 1$):
+
+a. Compute the first derivative $\varphi'(x)$ and the second derivative $\varphi''(x)$ using the Chain Rule and Product Rule.
+b. Solve $\varphi''(x) = 0$ and verify that $\varphi''(x)$ changes sign at $x = -1$ and $x = 1$ (confirming that the inflection points of $\mathcal{N}(\mu, \sigma^2)$ always lie at $x = \mu \pm \sigma$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\varphi'(x) = -\dfrac{x}{\sqrt{2\pi}}e^{-x^2/2}$ and $\varphi''(x) = \dfrac{x^2 - 1}{\sqrt{2\pi}}e^{-x^2/2}$. <br>
+b. Since $\dfrac{1}{\sqrt{2\pi}}e^{-x^2/2} > 0$ for all $x \in \mathbb{R}$, $\varphi''(x) = 0 \iff x^2 - 1 = 0 \iff x = \pm 1$; $\varphi''(x) < 0$ (concave down) on $]-1, 1[$ and $\varphi''(x) > 0$ (concave up) outside $[-1, 1]$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Comparing Two Normal Distributions Visually**
+
+The diagram below displays the density curves of two normal random variables $X_1 \sim \mathcal{N}(\mu_1, \sigma_1^2)$ (cyan) and $X_2 \sim \mathcal{N}(\mu_2, \sigma_2^2)$ (amber):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 480 230" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Base axis -->
+  <line x1="35" y1="185" x2="450" y2="185" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Axis ticks -->
+  <line x1="165" y1="35" x2="165" y2="185" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="165" y="202" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">40</text>
+
+  <line x1="295" y1="95" x2="295" y2="185" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="295" y="202" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">55</text>
+
+  <!-- Curve X1 (tall, narrow, centered at 165) -->
+  <path d="M 65 184 C 100 183, 120 155, 138 100 C 150 62, 157 35, 165 35 C 173 35, 180 62, 192 100 C 210 155, 230 183, 265 184" fill="none" stroke="#06b6d4" stroke-width="2.6"/>
+  <text x="112" y="54" fill="#06b6d4" font-size="12" font-weight="bold">Curve X₁</text>
+
+  <!-- Curve X2 (shorter, wider, centered at 295) -->
+  <path d="M 135 184 C 185 183, 215 162, 245 130 C 268 106, 281 95, 295 95 C 309 95, 322 106, 345 130 C 375 162, 405 183, 445 184" fill="none" stroke="#f59e0b" stroke-width="2.6"/>
+  <text x="362" y="96" fill="#f59e0b" font-size="12" font-weight="bold">Curve X₂</text>
+</svg>
+</div>
+```
+
+a. Read the means $\mu_1$ and $\mu_2$ directly from the lines of symmetry of the two curves.
+b. Explain why $\sigma_1 < \sigma_2$, and explain why the peak of Curve $X_1$ *must* be higher than the peak of Curve $X_2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\mu_1 = 40$ and $\mu_2 = 55$. <br>
+b. Curve $X_1$ is more tightly concentrated around its mean than Curve $X_2$, so $\sigma_1 < \sigma_2$; because the total area under every probability density curve equals $1$, a narrower bell curve must rise taller (specifically, peak height is $\dfrac{1}{\sigma\sqrt{2\pi}}$).
+</div>
+</details>
+:::
+

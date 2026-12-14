@@ -83,6 +83,35 @@ $$
 $$
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/style.css">
 
@@ -250,9 +279,913 @@ $$
 
 </header>
 
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-geometry-3d-dot-product" id="toc-sec-geometry-3d-dot-product">1. 3D Coordinates &amp; The Dot Product</a></li>
+  <li><a href="#sec-geometry-cross-product" id="toc-sec-geometry-cross-product">2. The Vector (Cross) Product</a></li>
+  <li><a href="#sec-geometry-scalar-triple-product" id="toc-sec-geometry-scalar-triple-product">3. The Scalar Triple Product</a></li>
+  </ul>
+</nav>
+<section id="sec-geometry-3d-dot-product" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-3d-dot-product">1. 3D Coordinates &amp; The Dot Product</h2>
+<p>In Year 5 and Year 6, we studied vectors in the two-dimensional plane <span class="math inline">\(\mathbb{R}^2\)</span>, learning how to compute distances, test collinearity, and measure angles with the scalar (dot) product. Real-world geometry, physics, and engineering, however, take place in <strong>three-dimensional space</strong> <span class="math inline">\(\mathbb{R}^3\)</span>, where every position and direction requires a third vertical coordinate <span class="math inline">\(z\)</span>.</p>
+<p>In this section, we extend Cartesian coordinates and vector algebra from <span class="math inline">\(\mathbb{R}^2\)</span> to <span class="math inline">\(\mathbb{R}^3\)</span>, review <strong>collinearity</strong> and <strong>coplanarity</strong> in space, and use the <strong>3D dot product</strong> to calculate lengths, angles, and perpendicularity.</p>
+<hr>
+<section id="d-coordinate-systems-points-vectors-in-space" class="level3">
+<h3 class="anchored" data-anchor-id="d-coordinate-systems-points-vectors-in-space">3D Coordinate Systems, Points &amp; Vectors in Space</h3>
+<p>To locate points in space, we fix an origin <span class="math inline">\(O(0, 0, 0)\)</span> and three mutually perpendicular unit vectors <span class="math inline">\(\vec{i}, \vec{j}, \vec{k}\)</span> forming an <strong>orthonormal basis</strong> <span class="math inline">\((\vec{i}, \vec{j}, \vec{k})\)</span> of <span class="math inline">\(\mathbb{R}^3\)</span>. Every point <span class="math inline">\(M\)</span> and every vector <span class="math inline">\(\vec{u}\)</span> is uniquely identified by an ordered triple of real coordinates <span class="math inline">\((x, y, z)\)</span>.</p>
+<div class="block-definition">
+<p><strong>3D Coordinates, Position Vectors &amp; Distance Formula:</strong></p>
+<p>Let <span class="math inline">\(A(x_A, y_A, z_A)\)</span> and <span class="math inline">\(B(x_B, y_B, z_B)\)</span> be two points in space equipped with an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>:</p>
+<ol type="1">
+<li><p><strong>Components of <span class="math inline">\(\overrightarrow{AB}\)</span>:</strong> <span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} x_B - x_A \\ y_B - y_A \\ z_B - z_A \end{pmatrix} = (x_B - x_A)\vec{i} + (y_B - y_A)\vec{j} + (z_B - z_A)\vec{k}\]</span></p></li>
+<li><p><strong>Midpoint <span class="math inline">\(M\)</span> of Segment <span class="math inline">\([AB]\)</span>:</strong> <span class="math display">\[M\left(\frac{x_A + x_B}{2},\; \frac{y_A + y_B}{2},\; \frac{z_A + z_B}{2}\right)\]</span></p></li>
+<li><p><strong>Norm (Magnitude) of <span class="math inline">\(\vec{u}\begin{pmatrix} x \\ y \\ z \end{pmatrix}\)</span> and Distance <span class="math inline">\(AB\)</span>:</strong> <span class="math display">\[\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2} \qquad \text{and} \qquad AB = \|\overrightarrow{AB}\| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}\]</span></p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">3D Orthonormal Coordinate System (O; i, j, k) &amp; Position Vector OM</div>
+  <svg viewbox="0 0 480 270" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-3d-axis" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"></path>
+      </marker>
+      <marker id="arr-3d-vec" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+    </defs>
+
+    <!-- Origin O at (210, 175) -->
+    <!-- z-axis (vertical up) -->
+    <line x1="210" y1="200" x2="210" y2="25" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-3d-axis)"></line>
+    <text x="218" y="34" fill="#94a3b8" font-size="11" font-weight="bold">z</text>
+
+    <!-- y-axis (horizontal right) -->
+    <line x1="185" y1="175" x2="430" y2="175" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-3d-axis)"></line>
+    <text x="424" y="191" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+    <!-- x-axis (oblique front-left) -->
+    <line x1="230" y1="158" x2="95" y2="255" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-3d-axis)"></line>
+    <text x="80" y="255" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+
+    <!-- Basis vectors i, j, k -->
+    <line x1="210" y1="175" x2="180" y2="196" stroke="#10b981" stroke-width="2.2"></line>
+    <text x="172" y="188" fill="#10b981" font-size="11" font-weight="bold">i</text>
+
+    <line x1="210" y1="175" x2="252" y2="175" stroke="#10b981" stroke-width="2.2"></line>
+    <text x="232" y="189" fill="#10b981" font-size="11" font-weight="bold">j</text>
+
+    <line x1="210" y1="175" x2="210" y2="135" stroke="#10b981" stroke-width="2.2"></line>
+    <text x="196" y="152" fill="#10b981" font-size="11" font-weight="bold">k</text>
+
+    <!-- Dashed 3D coordinate box for M(x, y, z): x_shift=(-55, +40), y_shift=(+130, 0), z_shift=(0, -95) -->
+    <!-- Corners: O(210,175), X(155,215), Y(340,175), Z(210,80), XY(285,215), XZ(155,120), YZ(340,80), M(285,120) -->
+    <g stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.85">
+      <line x1="155" y1="215" x2="285" y2="215"></line>
+      <line x1="340" y1="175" x2="285" y2="215"></line>
+      <line x1="285" y1="215" x2="285" y2="120"></line>
+      <line x1="210" y1="80" x2="155" y2="120"></line>
+      <line x1="210" y1="80" x2="340" y2="80"></line>
+      <line x1="155" y1="120" x2="285" y2="120"></line>
+      <line x1="340" y1="80" x2="285" y2="120"></line>
+      <line x1="155" y1="215" x2="155" y2="120"></line>
+      <line x1="340" y1="175" x2="340" y2="80"></line>
+    </g>
+
+    <!-- Coordinate labels on axes -->
+    <text x="142" y="218" fill="#a855f7" font-size="10" font-weight="bold">x</text>
+    <text x="336" y="190" fill="#a855f7" font-size="10" font-weight="bold">y</text>
+    <text x="197" y="84" fill="#a855f7" font-size="10" font-weight="bold">z</text>
+
+    <!-- Vector OM -->
+    <line x1="210" y1="175" x2="282" y2="122" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#arr-3d-vec)"></line>
+    <circle cx="285" cy="120" r="4.5" fill="#f59e0b"></circle>
+    <text x="294" y="118" fill="#f59e0b" font-size="11" font-weight="bold">M(x, y, z)</text>
+    <text x="196" y="172" fill="#94a3b8" font-size="10">O</text>
+  </svg>
+</div>
+<div class="block-theorem">
+<p><strong>Collinearity &amp; Coplanarity in <span class="math inline">\(\mathbb{R}^3\)</span>:</strong></p>
+<ol type="1">
+<li><p><strong>Collinear Vectors (<span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> parallel):</strong> Two non-zero vectors <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are <strong>collinear</strong> if and only if there exists a real scalar <span class="math inline">\(k \in \mathbb{R}\)</span> such that <span class="math inline">\(\vec{v} = k\vec{u}\)</span> (their coordinates are proportional). Three points <span class="math inline">\(A, B, C\)</span> are <strong>collinear</strong> if and only if <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span> are collinear.</p></li>
+<li><p><strong>Coplanar Vectors &amp; Points:</strong> Three vectors <span class="math inline">\(\vec{u}, \vec{v}, \vec{w}\)</span> are <strong>coplanar</strong> (lie parallel to the same plane) if one can be written as a linear combination of the other two—for example, if <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are non-collinear, there exist <span class="math inline">\(\alpha, \beta \in \mathbb{R}\)</span> such that: <span class="math display">\[\vec{w} = \alpha\vec{u} + \beta\vec{v}\]</span> Four points <span class="math inline">\(A, B, C, D\)</span> are <strong>coplanar</strong> if and only if the three vectors <span class="math inline">\(\overrightarrow{AB}\)</span>, <span class="math inline">\(\overrightarrow{AC}\)</span>, and <span class="math inline">\(\overrightarrow{AD}\)</span> are coplanar.</p></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Testing Coplanarity of Four Points in Space</strong></p>
+<p>Consider the four points <span class="math inline">\(A(1, 0, 2)\)</span>, <span class="math inline">\(B(3, 1, 1)\)</span>, <span class="math inline">\(C(2, -1, 4)\)</span>, and <span class="math inline">\(D(5, 0, 3)\)</span> in space. Determine whether <span class="math inline">\(A, B, C, D\)</span> are coplanar.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the components of <span class="math inline">\(\overrightarrow{AB}\)</span>, <span class="math inline">\(\overrightarrow{AC}\)</span>, and <span class="math inline">\(\overrightarrow{AD}\)</span>:</strong> <span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 1 - 0 \\ 1 - 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 2 - 1 \\ -1 - 0 \\ 4 - 2 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AD} = \begin{pmatrix} 5 - 1 \\ 0 - 0 \\ 3 - 2 \end{pmatrix} = \begin{pmatrix} 4 \\ 0 \\ 1 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Check that <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span> are not collinear:</strong></p>
+<p>Comparing the first two coordinates: <span class="math inline">\(\dfrac{2}{1} = 2 \neq \dfrac{1}{-1} = -1\)</span>, so <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span> are non-collinear.</p>
+<p><strong>Step 3: Solve <span class="math inline">\(\overrightarrow{AD} = \alpha\overrightarrow{AB} + \beta\overrightarrow{AC}\)</span> for <span class="math inline">\(\alpha, \beta \in \mathbb{R}\)</span>:</strong></p>
+<p><span class="math display">\[\begin{cases}
+2\alpha + \beta = 4 &amp; (1) \\
+\alpha - \beta = 0 &amp; (2) \\
+-\alpha + 2\beta = 1 &amp; (3)
+\end{cases}\]</span> From <span class="math inline">\((2)\)</span>, <span class="math inline">\(\alpha = \beta\)</span>. Substituting into <span class="math inline">\((1)\)</span> gives <span class="math inline">\(3\alpha = 4 \implies \alpha = \dfrac{4}{3}\)</span> and <span class="math inline">\(\beta = \dfrac{4}{3}\)</span>.</p>
+<p>Check equation <span class="math inline">\((3)\)</span>: <span class="math display">\[-\frac{4}{3} + 2\left(\frac{4}{3}\right) = \frac{4}{3} \neq 1\]</span> Because the system is inconsistent, no such scalars <span class="math inline">\(\alpha, \beta\)</span> exist—hence the points <span class="math inline">\(A, B, C, D\)</span> are <strong>not coplanar</strong>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="the-3d-dot-product-geometric-analytic-definitions" class="level3">
+<h3 class="anchored" data-anchor-id="the-3d-dot-product-geometric-analytic-definitions">The 3D Dot Product: Geometric &amp; Analytic Definitions</h3>
+<p>Just as in the 2D plane, the <strong>scalar (dot) product</strong> takes two 3D vectors and produces a <strong>single real number</strong> that measures how much one vector points in the direction of the other—allowing us to test perpendicularity and calculate exact angles in space.</p>
+<div class="block-definition">
+<p><strong>Geometric &amp; Analytic Definitions of the 3D Dot Product:</strong></p>
+<p>Let <span class="math inline">\(\vec{u}\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}\)</span> be two vectors in an orthonormal coordinate system of <span class="math inline">\(\mathbb{R}^3\)</span>:</p>
+<ol type="1">
+<li><p><strong>Geometric Definition:</strong> If <span class="math inline">\(\vec{u} \neq \vec{0}\)</span> and <span class="math inline">\(\vec{v} \neq \vec{0}\)</span> form an angle <span class="math inline">\(\theta = (\vec{u}, \vec{v}) \in [0, \pi]\)</span>, then:</p>
+<p><span class="math display">\[\vec{u} \cdot \vec{v} = \|\vec{u}\| \cdot \|\vec{v}\| \cdot \cos\theta\]</span> <em>(If <span class="math inline">\(\vec{u} = \vec{0}\)</span> or <span class="math inline">\(\vec{v} = \vec{0}\)</span>, then <span class="math inline">\(\vec{u} \cdot \vec{v} = 0\)</span>.)</em></p></li>
+<li><p><strong>Analytic (Coordinate) Formula:</strong> <span class="math display">\[\vec{u} \cdot \vec{v} = x_1 x_2 + y_1 y_2 + z_1 z_2\]</span></p></li>
+</ol>
+</div>
+<div class="block-theorem">
+<p><strong>Orthogonality Test, Angle Formula &amp; Algebraic Properties:</strong></p>
+<ol type="1">
+<li><p><strong>Orthogonality (Perpendicularity) Criterion:</strong> <span class="math display">\[\vec{u} \perp \vec{v} \qquad \Longleftrightarrow \qquad \vec{u} \cdot \vec{v} = 0 \qquad \Longleftrightarrow \qquad x_1 x_2 + y_1 y_2 + z_1 z_2 = 0\]</span></p></li>
+<li><p><strong>Angle <span class="math inline">\(\theta \in [0, \pi]\)</span> Between Two Non-Zero Vectors:</strong> <span class="math display">\[\cos\theta = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|} = \frac{x_1 x_2 + y_1 y_2 + z_1 z_2}{\sqrt{x_1^2 + y_1^2 + z_1^2}\sqrt{x_2^2 + y_2^2 + z_2^2}}\]</span></p></li>
+<li><p><strong>Algebraic Properties:</strong></p>
+<ul>
+<li><strong>Commutativity:</strong> <span class="math inline">\(\vec{u} \cdot \vec{v} = \vec{v} \cdot \vec{u}\)</span></li>
+<li><strong>Bilinearity:</strong> <span class="math inline">\(\vec{u} \cdot (a\vec{v} + b\vec{w}) = a(\vec{u} \cdot \vec{v}) + b(\vec{u} \cdot \vec{w})\)</span></li>
+<li><strong>Scalar Square:</strong> <span class="math inline">\(\vec{u} \cdot \vec{u} = \vec{u}^2 = \|\vec{u}\|^2 = x_1^2 + y_1^2 + z_1^2\)</span></li>
+</ul></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>The Analytic Dot Product Requires an Orthonormal Basis!</strong></p>
+<p>The coordinate formula <span class="math inline">\(\vec{u} \cdot \vec{v} = x_1 x_2 + y_1 y_2 + z_1 z_2\)</span> holds <strong>only</strong> when the coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span> is <strong>orthonormal</strong> (the three axes are mutually perpendicular and all unit vectors have length <span class="math inline">\(1\)</span>). On European Baccalaureate papers, always verify that the problem states the coordinate system is orthonormal before using coordinates!</p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Computing an Angle in a 3D Triangle</strong></p>
+<p>In an orthonormal coordinate system, consider the triangle <span class="math inline">\(ABC\)</span> with vertices <span class="math inline">\(A(1, 2, -1)\)</span>, <span class="math inline">\(B(3, 0, 1)\)</span>, and <span class="math inline">\(C(2, 3, 2)\)</span>. Find the exact cosine of the interior angle <span class="math inline">\(\widehat{BAC}\)</span> and its measure in degrees (rounded to one decimal place).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the two edge vectors <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span> emanating from vertex <span class="math inline">\(A\)</span>:</strong> <span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 0 - 2 \\ 1 - (-1) \end{pmatrix} = \begin{pmatrix} 2 \\ -2 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 2 - 1 \\ 3 - 2 \\ 2 - (-1) \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute the dot product <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC}\)</span> and both norms:</strong> <span class="math display">\[\overrightarrow{AB} \cdot \overrightarrow{AC} = (2)(1) + (-2)(1) + (2)(3) = 2 - 2 + 6 = 6\]</span> <span class="math display">\[\|\overrightarrow{AB}\| = \sqrt{2^2 + (-2)^2 + 2^2} = \sqrt{12} = 2\sqrt{3}, \qquad \|\overrightarrow{AC}\| = \sqrt{1^2 + 1^2 + 3^2} = \sqrt{11}\]</span></p>
+<p><strong>Step 3: Apply the cosine angle formula:</strong></p>
+<p><span class="math display">\[\cos(\widehat{BAC}) = \frac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{\|\overrightarrow{AB}\| \cdot \|\overrightarrow{AC}\|} = \frac{6}{2\sqrt{3} \cdot \sqrt{11}} = \frac{3}{\sqrt{33}} = \mathbf{\frac{\sqrt{33}}{11}}\]</span> Using <span class="math inline">\(\arccos\!\left(\dfrac{\sqrt{33}}{11}\right)\)</span>, we obtain <span class="math inline">\(\widehat{BAC} \approx \mathbf{58.5^\circ}\)</span>.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Finding a Vector Orthogonal to Two Given Vectors</strong></p>
+<p>In an orthonormal coordinate system, find a non-zero vector <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span> that is simultaneously orthogonal to <span class="math inline">\(\vec{u}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Translate <span class="math inline">\(\vec{n} \perp \vec{u}\)</span> and <span class="math inline">\(\vec{n} \perp \vec{v}\)</span> into a linear system:</strong> <span class="math display">\[\begin{cases}
+\vec{n} \cdot \vec{u} = 0 \\
+\vec{n} \cdot \vec{v} = 0
+\end{cases} \iff \begin{cases}
+2a - b + 3c = 0 &amp; (1) \\
+a + 2b - c = 0 &amp; (2)
+\end{cases}\]</span></p>
+<p><strong>Step 2: Express <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> in terms of the free parameter <span class="math inline">\(c\)</span>:</strong></p>
+<p>From <span class="math inline">\((2)\)</span>, <span class="math inline">\(a = c - 2b\)</span>. Substituting into <span class="math inline">\((1)\)</span> gives:</p>
+<p><span class="math display">\[2(c - 2b) - b + 3c = 0 \implies 5c - 5b = 0 \implies b = c\]</span> Substituting <span class="math inline">\(b = c\)</span> back into <span class="math inline">\(a = c - 2b\)</span> gives: <span class="math display">\[a = c - 2c = -c\]</span></p>
+<p><strong>Step 3: Choose a convenient non-zero value for <span class="math inline">\(c\)</span> (e.g., <span class="math inline">\(c = 1\)</span>):</strong></p>
+<p>Setting <span class="math inline">\(c = 1\)</span> yields <span class="math inline">\(a = -1\)</span> and <span class="math inline">\(b = 1\)</span>, so one orthogonal vector is:</p>
+<p><span class="math display">\[\vec{n} = \mathbf{\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}}\]</span> <em>(Quick check: <span class="math inline">\(\vec{n} \cdot \vec{u} = -2 - 1 + 3 = 0\)</span> and <span class="math inline">\(\vec{n} \cdot \vec{v} = -1 + 2 - 1 = 0\)</span>.)</em></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: 3D Coordinates, Midpoints, Norms &amp; Collinearity</strong></p>
+<p>In an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>, consider the points <span class="math inline">\(A(2, -1, 4)\)</span>, <span class="math inline">\(B(-2, 3, 2)\)</span>, and <span class="math inline">\(C(6, -5, 6)\)</span>:</p>
+<ol type="a">
+<li>Compute the components of <span class="math inline">\(\overrightarrow{AB}\)</span>, the exact distance <span class="math inline">\(AB\)</span>, and the coordinates of the midpoint <span class="math inline">\(M\)</span> of <span class="math inline">\([AB]\)</span>.</li>
+<li>Show that the points <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> are collinear, and express <span class="math inline">\(\overrightarrow{AC}\)</span> in terms of <span class="math inline">\(\overrightarrow{AB}\)</span>.</li>
+<li>Find the coordinates of the point <span class="math inline">\(D\)</span> such that <span class="math inline">\(ABCD\)</span> (with <span class="math inline">\(C' = (1, 2, 0)\)</span> replacing <span class="math inline">\(C\)</span>) is a parallelogram, i.e., <span class="math inline">\(\overrightarrow{AD} = \overrightarrow{BC'}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} -4 \\ 4 \\ -2 \end{pmatrix}\)</span>, <span class="math inline">\(AB = \sqrt{16 + 16 + 4} = 6\)</span>, and <span class="math inline">\(M(0, 1, 3)\)</span>.</li>
+<li><span class="math inline">\(\overrightarrow{AC} = \begin{pmatrix} 4 \\ -4 \\ 2 \end{pmatrix} = -\overrightarrow{AB}\)</span>, so <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> are collinear.</li>
+<li><span class="math inline">\(\overrightarrow{BC'} = \begin{pmatrix} 3 \\ -1 \\ -2 \end{pmatrix} \implies D(2 + 3,\, -1 - 1,\, 4 - 2) = D(5, -2, 2)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Dot Product, Orthogonality &amp; Angles in <span class="math inline">\(\mathbb{R}^3\)</span></strong></p>
+<p>In an orthonormal coordinate system, consider <span class="math inline">\(\vec{u}\begin{pmatrix} 3 \\ -2 \\ 1 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{v}\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}\)</span>, and <span class="math inline">\(\vec{w}\begin{pmatrix} 2 \\ m \\ -4 \end{pmatrix}\)</span> (<span class="math inline">\(m \in \mathbb{R}\)</span>):</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> and deduce whether <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are orthogonal.</li>
+<li>Determine the real parameter <span class="math inline">\(m\)</span> so that <span class="math inline">\(\vec{u} \perp \vec{w}\)</span>.</li>
+<li>Compute the exact cosine of the angle between <span class="math inline">\(\vec{v}\)</span> and <span class="math inline">\(\vec{w}\)</span> when <span class="math inline">\(m = 3\)</span>, and find its measure in degrees (to <span class="math inline">\(0.1^\circ\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{u} \cdot \vec{v} = 3(1) + (-2)(2) + 1(1) = 3 - 4 + 1 = 0\)</span>, so <span class="math inline">\(\vec{u} \perp \vec{v}\)</span>.</li>
+<li><span class="math inline">\(\vec{u} \cdot \vec{w} = 6 - 2m - 4 = 2 - 2m = 0 \implies m = 1\)</span>.</li>
+<li>For <span class="math inline">\(\vec{w}\begin{pmatrix} 2 \\ 3 \\ -4 \end{pmatrix}\)</span>: <span class="math inline">\(\cos\theta = \dfrac{2 + 6 - 4}{\sqrt{6}\sqrt{29}} = \dfrac{4}{\sqrt{174}} \approx 0.3032 \implies \theta \approx 72.4^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Coplanarity in Space</strong></p>
+<p>Consider the four points <span class="math inline">\(P(1, 1, 0)\)</span>, <span class="math inline">\(Q(2, 0, 2)\)</span>, <span class="math inline">\(R(0, 3, 1)\)</span>, and <span class="math inline">\(S(3, -2, k)\)</span> (<span class="math inline">\(k \in \mathbb{R}\)</span>):</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, and <span class="math inline">\(R\)</span> are not collinear.</li>
+<li>Find the unique real number <span class="math inline">\(k\)</span> for which the four points <span class="math inline">\(P, Q, R, S\)</span> are coplanar.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{PQ} = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{PR} = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}\)</span> are not proportional (<span class="math inline">\(\frac{1}{-1} \neq \frac{-1}{2}\)</span>).</li>
+<li>Solving <span class="math inline">\(\overrightarrow{PS} = \alpha\overrightarrow{PQ} + \beta\overrightarrow{PR}\)</span> gives <span class="math inline">\(\alpha - \beta = 2\)</span> and <span class="math inline">\(-\alpha + 2\beta = -3 \implies \beta = -1, \alpha = 1\)</span>. Then <span class="math inline">\(k = 2\alpha + \beta = 2(1) + (-1) = 1\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Sphere Equation &amp; Orthogonal Diameter (Thales’ Theorem in 3D)</strong></p>
+<p>Let <span class="math inline">\(A(1, -2, 3)\)</span> and <span class="math inline">\(B(5, 4, -1)\)</span> be two points in an orthonormal coordinate system, and let <span class="math inline">\(M(x, y, z)\)</span> be an arbitrary point in space:</p>
+<ol type="a">
+<li>Express the dot product <span class="math inline">\(\overrightarrow{MA} \cdot \overrightarrow{MB}\)</span> in terms of <span class="math inline">\(x, y, z\)</span>.</li>
+<li>Deduce that the set of all points <span class="math inline">\(M\)</span> such that <span class="math inline">\(\overrightarrow{MA} \perp \overrightarrow{MB}\)</span> is the <strong>sphere</strong> with diameter <span class="math inline">\([AB]\)</span>, and state its center <span class="math inline">\(\Omega\)</span> and radius <span class="math inline">\(R\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{MA} \cdot \overrightarrow{MB} = (1 - x)(5 - x) + (-2 - y)(4 - y) + (3 - z)(-1 - z) = x^2 - 6x + y^2 - 2y + z^2 - 2z - 6\)</span>.</li>
+<li>Completing the square gives <span class="math inline">\((x - 3)^2 + (y - 1)^2 + (z - 1)^2 = 17\)</span>, which is the sphere centered at the midpoint <span class="math inline">\(\Omega(3, 1, 1)\)</span> with radius <span class="math inline">\(R = \sqrt{17} = \dfrac{AB}{2}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Angles Inside a Cube Using Coordinates</strong></p>
+<p>The diagram below shows a unit cube <span class="math inline">\(ABCDEFGH\)</span> of edge length <span class="math inline">\(1\)</span> equipped with the orthonormal coordinate system <span class="math inline">\((A;\, \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 440 270" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Back edges (dashed) -->
+  <line x1="150" y1="185" x2="215" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="215" y1="140" x2="345" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="215" y1="140" x2="215" y2="35" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+
+  <!-- Visible cube edges -->
+  <polygon points="150,185 280,185 280,80 150,80" fill="none" stroke="#94a3b8" stroke-width="1.8"></polygon>
+  <polygon points="280,185 345,140 345,35 280,80" fill="none" stroke="#94a3b8" stroke-width="1.8"></polygon>
+  <polygon points="150,80 280,80 345,35 215,35" fill="none" stroke="#94a3b8" stroke-width="1.8"></polygon>
+
+  <!-- Highlighted diagonals AG (cyan) and AC (emerald) -->
+  <line x1="150" y1="185" x2="345" y2="35" stroke="#06b6d4" stroke-width="2.5"></line>
+  <line x1="150" y1="185" x2="345" y2="140" stroke="#10b981" stroke-width="2.3"></line>
+
+  <!-- Angle arc at A between AC and AG -->
+  <path d="M 192 175 A 45 45 0 0 0 185 158" fill="none" stroke="#f59e0b" stroke-width="2"></path>
+  <text x="197" y="167" fill="#f59e0b" font-size="11" font-weight="bold">θ</text>
+
+  <!-- Vertex dots and labels -->
+  <circle cx="150" cy="185" r="4" fill="#f59e0b"></circle>
+  <text x="134" y="192" fill="#f59e0b" font-size="11" font-weight="bold">A</text>
+
+  <circle cx="280" cy="185" r="3.5" fill="#94a3b8"></circle>
+  <text x="283" y="198" fill="#94a3b8" font-size="11">B</text>
+
+  <circle cx="345" cy="140" r="4" fill="#10b981"></circle>
+  <text x="352" y="144" fill="#10b981" font-size="11" font-weight="bold">C</text>
+
+  <circle cx="215" cy="140" r="3.5" fill="#94a3b8"></circle>
+  <text x="200" y="136" fill="#94a3b8" font-size="11">D</text>
+
+  <circle cx="150" cy="80" r="3.5" fill="#94a3b8"></circle>
+  <text x="134" y="82" fill="#94a3b8" font-size="11">E</text>
+
+  <circle cx="280" cy="80" r="3.5" fill="#94a3b8"></circle>
+  <text x="285" y="88" fill="#94a3b8" font-size="11">F</text>
+
+  <circle cx="345" cy="35" r="4" fill="#06b6d4"></circle>
+  <text x="352" y="38" fill="#06b6d4" font-size="11" font-weight="bold">G</text>
+
+  <circle cx="215" cy="35" r="3.5" fill="#94a3b8"></circle>
+  <text x="202" y="32" fill="#94a3b8" font-size="11">H</text>
+</svg>
+</div>
+<ol type="a">
+<li>State the coordinates of the vertices <span class="math inline">\(A\)</span>, <span class="math inline">\(C\)</span>, and <span class="math inline">\(G\)</span> in the orthonormal system <span class="math inline">\((A;\, \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})\)</span>.</li>
+<li>Using the dot product <span class="math inline">\(\overrightarrow{AC} \cdot \overrightarrow{AG}\)</span>, compute the exact value of <span class="math inline">\(\cos\theta\)</span> where <span class="math inline">\(\theta = \widehat{CAG}\)</span>, and find <span class="math inline">\(\theta\)</span> in degrees (to <span class="math inline">\(0.1^\circ\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(A(0, 0, 0)\)</span>, <span class="math inline">\(C(1, 1, 0)\)</span>, and <span class="math inline">\(G(1, 1, 1)\)</span>.</li>
+<li><span class="math inline">\(\overrightarrow{AC} \cdot \overrightarrow{AG} = 1(1) + 1(1) + 0(1) = 2\)</span>, <span class="math inline">\(\|\overrightarrow{AC}\| = \sqrt{2}\)</span>, and <span class="math inline">\(\|\overrightarrow{AG}\| = \sqrt{3}\)</span>, so <span class="math inline">\(\cos\theta = \dfrac{2}{\sqrt{6}} = \dfrac{\sqrt{6}}{3} \implies \theta \approx 35.3^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-cross-product" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-cross-product">2. The Vector (Cross) Product</h2>
+<p>In Section 1, we used the <strong>dot product</strong> <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> to turn two 3D vectors into a scalar number. When we needed a vector perpendicular to two given vectors <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> (Example 3), we had to solve a system of two linear equations by hand.</p>
+<p>In this section, we introduce the <strong>vector (cross) product</strong> <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> (also written <span class="math inline">\(\vec{u} \wedge \vec{v}\)</span> in European notation)—an operation unique to 3D space that takes two vectors and immediately outputs a <strong>new vector</strong> perpendicular to both, whose length equals the area of the parallelogram they span.</p>
+<hr>
+<section id="geometric-definition-right-hand-rule" class="level3">
+<h3 class="anchored" data-anchor-id="geometric-definition-right-hand-rule">Geometric Definition &amp; Right-Hand Rule</h3>
+<p>Unlike the dot product, which produces a scalar, the cross product produces a <strong>vector</strong> specified by its direction, orientation, and magnitude.</p>
+<div class="block-definition">
+<p><strong>Geometric Definition of the Vector (Cross) Product:</strong></p>
+<p>Let <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> be two vectors in oriented 3D space equipped with a right-handed orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>. The <strong>vector (cross) product</strong> of <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span>, denoted <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> (or <span class="math inline">\(\vec{u} \wedge \vec{v}\)</span>), is the unique vector <span class="math inline">\(\vec{w}\)</span> defined by:</p>
+<ol type="1">
+<li><strong>If <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are collinear</strong> (including when <span class="math inline">\(\vec{u} = \vec{0}\)</span> or <span class="math inline">\(\vec{v} = \vec{0}\)</span>): <span class="math display">\[\vec{u} \cdot \vec{v} = \vec{0}\]</span></li>
+<li><strong>If <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are non-collinear</strong> forming an angle <span class="math inline">\(\theta = (\vec{u}, \vec{v}) \in ]0, \pi[\)</span>:
+<ul>
+<li><strong>Direction:</strong> <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> is <strong>orthogonal</strong> to both <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> (<span class="math inline">\(\vec{u} \cdot \vec{v} \perp \vec{u}\)</span> and <span class="math inline">\(\vec{u} \cdot \vec{v} \perp \vec{v}\)</span>).</li>
+<li><strong>Orientation (Right-Hand Rule):</strong> The triple <span class="math inline">\((\vec{u}, \vec{v}, \vec{u} \cdot \vec{v})\)</span> is <strong>right-handed</strong> (if the fingers of your right hand curl from <span class="math inline">\(\vec{u}\)</span> toward <span class="math inline">\(\vec{v}\)</span> through the smaller angle <span class="math inline">\(\theta\)</span>, your thumb points in the direction of <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span>).</li>
+<li><strong>Magnitude (Norm):</strong> <span class="math display">\[\|\vec{u} \cdot \vec{v}\| = \|\vec{u}\| \cdot \|\vec{v}\| \cdot \sin\theta\]</span></li>
+</ul></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Right-Hand Rule &amp; Geometric Area: ||u × v|| = ||u|| · ||v|| · sin(θ)</div>
+  <svg viewbox="0 0 480 260" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-cp-cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+      <marker id="arr-cp-em" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+      </marker>
+      <marker id="arr-cp-purp" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Base Parallelogram spanned by u and v in perspective plane -->
+    <!-- O(150, 185), U(285, 205), V(230, 145), U+V(365, 165) -->
+    <polygon points="150,185 285,205 365,165 230,145" fill="rgba(6, 182, 212, 0.16)" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"></polygon>
+    <text x="236" y="182" fill="#06b6d4" font-size="11" font-weight="bold">Area = ||u × v||</text>
+
+    <!-- Right-angle markers at O between u×v and u, and between u×v and v -->
+    <polyline points="150,171 163,173 163,187" fill="none" stroke="#94a3b8" stroke-width="1.2"></polyline>
+    <polyline points="150,171 160,166 160,180" fill="none" stroke="#94a3b8" stroke-width="1.2"></polyline>
+
+    <!-- Angle arc theta between u and v -->
+    <path d="M 192 191 A 44 44 0 0 0 180 170" fill="none" stroke="#f59e0b" stroke-width="2"></path>
+    <text x="195" y="177" fill="#f59e0b" font-size="11" font-weight="bold">θ</text>
+
+    <!-- Vector u (cyan) -->
+    <line x1="150" y1="185" x2="281" y2="204.4" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#arr-cp-cyan)"></line>
+    <text x="278" y="220" fill="#06b6d4" font-size="12" font-weight="bold">u</text>
+
+    <!-- Vector v (emerald) -->
+    <line x1="150" y1="185" x2="227" y2="146.5" stroke="#10b981" stroke-width="2.6" marker-end="url(#arr-cp-em)"></line>
+    <text x="218" y="138" fill="#10b981" font-size="12" font-weight="bold">v</text>
+
+    <!-- Cross product vector u × v (purple, pointing straight up) -->
+    <line x1="150" y1="185" x2="150" y2="42" stroke="#a855f7" stroke-width="2.8" marker-end="url(#arr-cp-purp)"></line>
+    <text x="160" y="52" fill="#a855f7" font-size="12" font-weight="bold">u × v (⊥ u and ⊥ v)</text>
+
+    <!-- Origin dot -->
+    <circle cx="150" cy="185" r="4" fill="#f59e0b"></circle>
+  </svg>
+</div>
+<div class="block-theorem">
+<p><strong>Algebraic Properties &amp; Collinearity Test:</strong></p>
+<p>For all vectors <span class="math inline">\(\vec{u}, \vec{v}, \vec{w} \in \mathbb{R}^3\)</span> and every scalar <span class="math inline">\(k \in \mathbb{R}\)</span>:</p>
+<ol type="1">
+<li><strong>Anticommutativity (Swapping flips the sign!):</strong> <span class="math display">\[\vec{v} \cdot \vec{u} = -(\vec{u} \cdot \vec{v})\]</span></li>
+<li><strong>Bilinearity:</strong> <span class="math display">\[\vec{u} \cdot (\vec{v} + \vec{w}) = (\vec{u} \cdot \vec{v}) + (\vec{u} \cdot \vec{w}) \qquad \text{and} \qquad (k\vec{u}) \cdot \vec{v} = \vec{u} \cdot (k\vec{v}) = k(\vec{u} \cdot \vec{v})\]</span></li>
+<li><strong>Collinearity Criterion:</strong> <span class="math display">\[\vec{u} \text{ and } \vec{v} \text{ are collinear} \qquad \Longleftrightarrow \qquad \vec{u} \cdot \vec{v} = \vec{0}\]</span> <em>(In particular, <span class="math inline">\(\vec{u} \cdot \vec{u} = \vec{0}\)</span> for every vector <span class="math inline">\(\vec{u}\)</span>.)</em></li>
+<li><strong>Right-Handed Basis Products:</strong> <span class="math display">\[\vec{i} \cdot \vec{j} = \vec{k}, \qquad \vec{j} \cdot \vec{k} = \vec{i}, \qquad \vec{k} \cdot \vec{i} = \vec{j}\]</span></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Cross Product Is <em>Not</em> Commutative and <em>Not</em> Associative!</strong></p>
+<ul>
+<li>Swapping the order of two vectors reverses the right-hand rule: <span class="math inline">\(\vec{v} \cdot \vec{u} = -\vec{u} \cdot \vec{v}\)</span>. Never reorder factors inside a cross product without inserting a minus sign!</li>
+<li>Unlike ordinary multiplication, <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w} \neq \vec{u} \cdot (\vec{v} \cdot \vec{w})\)</span> in general—always keep parentheses in triple cross products.</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Geometric Magnitude &amp; Right-Hand Basis Algebra</strong></p>
+<p>Let <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span> be a right-handed orthonormal basis. Simplify the vector expression <span class="math inline">\(\vec{w} = (2\vec{i} - \vec{j}) \cdot (\vec{i} + 3\vec{k})\)</span> and find its norm <span class="math inline">\(\|\vec{w}\|\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Expand using bilinearity (preserving the exact left-to-right order):</strong> <span class="math display">\[\begin{aligned}
+\vec{w} &amp;= 2(\vec{i} \cdot \vec{i}) + 6(\vec{i} \cdot \vec{k}) - (\vec{j} \cdot \vec{i}) - 3(\vec{j} \cdot \vec{k})
+\end{aligned}\]</span></p>
+<p><strong>Step 2: Apply the basis rules (<span class="math inline">\(\vec{i} \cdot \vec{i} = \vec{0}\)</span>, <span class="math inline">\(\vec{i} \cdot \vec{k} = -\vec{j}\)</span>, <span class="math inline">\(\vec{j} \cdot \vec{i} = -\vec{k}\)</span>, <span class="math inline">\(\vec{j} \cdot \vec{k} = \vec{i}\)</span>):</strong> <span class="math display">\[\begin{aligned}
+\vec{w} &amp;= 2(\vec{0}) + 6(-\vec{j}) - (-\vec{k}) - 3(\vec{i}) \\
+&amp;= -3\vec{i} - 6\vec{j} + \vec{k} = \mathbf{\begin{pmatrix} -3 \\ -6 \\ 1 \end{pmatrix}}
+\end{aligned}\]</span></p>
+<p><strong>Step 3: Compute the norm <span class="math inline">\(\|\vec{w}\|\)</span>:</strong> <span class="math display">\[\|\vec{w}\| = \sqrt{(-3)^2 + (-6)^2 + 1^2} = \sqrt{9 + 36 + 1} = \mathbf{\sqrt{46}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="coordinate-formula-geometric-area-applications" class="level3">
+<h3 class="anchored" data-anchor-id="coordinate-formula-geometric-area-applications">Coordinate Formula &amp; Geometric Area Applications</h3>
+<p>In a right-handed orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>, expanding <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> from its components yields a clean determinant formula.</p>
+<div class="block-theorem">
+<p><strong>Analytic (Coordinate) Formula for the Cross Product:</strong></p>
+<p>Let <span class="math inline">\(\vec{u}\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}\)</span> in a right-handed orthonormal coordinate system. Then: <span class="math display">\[\vec{u} \cdot \vec{v} = \begin{pmatrix} y_1 z_2 - z_1 y_2 \\ z_1 x_2 - x_1 z_2 \\ x_1 y_2 - y_1 x_2 \end{pmatrix} = \begin{vmatrix} y_1 &amp; y_2 \\ z_1 &amp; z_2 \end{vmatrix}\vec{i} - \begin{vmatrix} x_1 &amp; x_2 \\ z_1 &amp; z_2 \end{vmatrix}\vec{j} + \begin{vmatrix} x_1 &amp; x_2 \\ y_1 &amp; y_2 \end{vmatrix}\vec{k}\]</span></p>
+</div>
+<div class="block-preview">
+<p><strong>Protocol: Foolproof “Wrap-Around” Method for <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span></strong></p>
+<p>To avoid sign errors in the middle component (<span class="math inline">\(z_1 x_2 - x_1 z_2\)</span>), write the coordinates vertically <strong>twice</strong> and cross-multiply the three pairs below row <span class="math inline">\(1\)</span>:</p>
+<p><span class="math display">\[\begin{matrix}
+x_1 &amp; &amp; x_2 \\
+y_1 &amp; \searrow\!\!\!\!\swarrow &amp; y_2 \\
+z_1 &amp; \searrow\!\!\!\!\swarrow &amp; z_2 \\
+x_1 &amp; \searrow\!\!\!\!\swarrow &amp; x_2 \\
+y_1 &amp; &amp; y_2
+\end{matrix}
+\qquad \implies \qquad
+\begin{cases}
+\text{1st component:} &amp; y_1 z_2 - z_1 y_2 \\
+\text{2nd component:} &amp; z_1 x_2 - x_1 z_2 \\
+\text{3rd component:} &amp; x_1 y_2 - y_1 x_2
+\end{cases}\]</span> <strong>Quick self-check:</strong> Verify <span class="math inline">\(\vec{u} \cdot (\vec{u} \cdot \vec{v}) = 0\)</span> and <span class="math inline">\(\vec{v} \cdot (\vec{u} \cdot \vec{v}) = 0\)</span> immediately after computing!</p>
+</div>
+<div class="block-theorem">
+<p><strong>Geometric Area Formulas Using the Cross Product:</strong></p>
+<ol type="1">
+<li><strong>Area of a Parallelogram</strong> spanned by <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span>: <span class="math display">\[\mathcal{A}_{\text{parallelogram}} = \|\vec{u} \cdot \vec{v}\|\]</span></li>
+<li><strong>Area of a Triangle <span class="math inline">\(ABC\)</span></strong> in space: <span class="math display">\[\mathcal{A}_{\triangle ABC} = \frac{1}{2}\,\|\overrightarrow{AB} \cdot \overrightarrow{AC}\|\]</span></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Computing a Cross Product &amp; Verifying Orthogonality</strong></p>
+<p>In a right-handed orthonormal coordinate system, compute <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> for <span class="math inline">\(\vec{u}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}\)</span>, and verify that the result is orthogonal to both <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Apply the coordinate formula for <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span>:</strong> <span class="math display">\[\vec{u} \cdot \vec{v} = \begin{pmatrix} (-1)(-1) - (3)(2) \\ (3)(1) - (2)(-1) \\ (2)(2) - (-1)(1) \end{pmatrix} = \begin{pmatrix} 1 - 6 \\ 3 + 2 \\ 4 + 1 \end{pmatrix} = \mathbf{\begin{pmatrix} -5 \\ 5 \\ 5 \end{pmatrix}}\]</span></p>
+<p><strong>Step 2: Verify orthogonality via the dot product:</strong></p>
+<p><span class="math display">\[\vec{u} \cdot (\vec{u} \cdot \vec{v}) = 2(-5) + (-1)(5) + 3(5) = -10 - 5 + 15 = 0\]</span> <span class="math display">\[\vec{v} \cdot (\vec{u} \cdot \vec{v}) = 1(-5) + 2(5) + (-1)(5) = -5 + 10 - 5 = 0\]</span> <em>(Notice that <span class="math inline">\(\begin{pmatrix} -5 \\ 5 \\ 5 \end{pmatrix} = 5\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}\)</span>, matching the normal vector we found by solving a system in Section 1, Example 3—in half the time!)</em></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Exact Area of a Triangle in 3D Space</strong></p>
+<p>Find the exact area of the triangle <span class="math inline">\(ABC\)</span> with vertices <span class="math inline">\(A(1, 0, 2)\)</span>, <span class="math inline">\(B(3, 1, 1)\)</span>, and <span class="math inline">\(C(2, -1, 4)\)</span> in an orthonormal coordinate system.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the two edge vectors <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span>:</strong></p>
+<p><span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 1 - 0 \\ 1 - 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \overrightarrow{AC} = \begin{pmatrix} 2 - 1 \\ -1 - 0 \\ 4 - 2 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute the cross product <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC}\)</span>:</strong></p>
+<p><span class="math display">\[\overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} (1)(2) - (-1)(-1) \\ (-1)(1) - (2)(2) \\ (2)(-1) - (1)(1) \end{pmatrix} = \begin{pmatrix} 2 - 1 \\ -1 - 4 \\ -2 - 1 \end{pmatrix} = \begin{pmatrix} 1 \\ -5 \\ -3 \end{pmatrix}\]</span></p>
+<p><strong>Step 3: Apply <span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\|\overrightarrow{AB} \cdot \overrightarrow{AC}\|\)</span>:</strong></p>
+<p><span class="math display">\[\mathcal{A}_{\triangle ABC} = \frac{1}{2}\sqrt{1^2 + (-5)^2 + (-3)^2} = \frac{1}{2}\sqrt{1 + 25 + 9} = \mathbf{\frac{\sqrt{35}}{2}\text{ u.a.}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Computing Cross Products &amp; Unit Normal Vectors</strong></p>
+<p>In a right-handed orthonormal coordinate system, consider <span class="math inline">\(\vec{u}\begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}\)</span>:</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> and <span class="math inline">\(\vec{v} \cdot \vec{u}\)</span>.</li>
+<li>Verify algebraically that <span class="math inline">\((\vec{u} \cdot \vec{v}) \perp \vec{u}\)</span> and <span class="math inline">\((\vec{u} \cdot \vec{v}) \perp \vec{v}\)</span>.</li>
+<li>Find the two <strong>unit vectors</strong> (norm equal to <span class="math inline">\(1\)</span>) that are simultaneously orthogonal to <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{u} \cdot \vec{v} = \begin{pmatrix} -1 \\ 7 \\ 5 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v} \cdot \vec{u} = \begin{pmatrix} 1 \\ -7 \\ -5 \end{pmatrix}\)</span>.</li>
+<li><span class="math inline">\(1(-1) + (-2)(7) + 3(5) = 0\)</span> and <span class="math inline">\(2(-1) + 1(7) + (-1)(5) = 0\)</span>.</li>
+<li><span class="math inline">\(\|\vec{u} \cdot \vec{v}\| = \sqrt{1 + 49 + 25} = \sqrt{75} = 5\sqrt{3}\)</span>, so the two unit normal vectors are <span class="math inline">\(\pm\dfrac{1}{5\sqrt{3}}\begin{pmatrix} -1 \\ 7 \\ 5 \end{pmatrix} = \pm\dfrac{\sqrt{3}}{15}\begin{pmatrix} -1 \\ 7 \\ 5 \end{pmatrix}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Area of Parallelograms &amp; Triangles in Space</strong></p>
+<p>In an orthonormal coordinate system, consider the points <span class="math inline">\(A(1, 2, 0)\)</span>, <span class="math inline">\(B(3, 0, 2)\)</span>, and <span class="math inline">\(C(0, 3, 1)\)</span>:</p>
+<ol type="a">
+<li>Show that <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> are not collinear by computing <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC}\)</span>.</li>
+<li>Compute the exact area of triangle <span class="math inline">\(ABC\)</span> (in <span class="math inline">\(\text{u.a.}\)</span>).</li>
+<li>Find the coordinates of point <span class="math inline">\(D\)</span> such that <span class="math inline">\(ABDC\)</span> is a parallelogram, and state the area of <span class="math inline">\(ABDC\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} 2 \\ -2 \\ 2 \end{pmatrix}\)</span>, <span class="math inline">\(\overrightarrow{AC} = \begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}\)</span>, so <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} -4 \\ -4 \\ 0 \end{pmatrix} \neq \vec{0}\)</span>.</li>
+<li><span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\sqrt{16 + 16 + 0} = \dfrac{4\sqrt{2}}{2} = 2\sqrt{2}\text{ u.a.}\)</span></li>
+<li><span class="math inline">\(\overrightarrow{AD} = \overrightarrow{AB} + \overrightarrow{AC} = \begin{pmatrix} 1 \\ -1 \\ 3 \end{pmatrix} \implies D(2, 1, 3)\)</span>; <span class="math inline">\(\mathcal{A}_{ABDC} = \|\overrightarrow{AB} \cdot \overrightarrow{AC}\| = 4\sqrt{2}\text{ u.a.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Geometric Cross Product &amp; Angle Recovery</strong></p>
+<p>Two vectors <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> satisfy <span class="math inline">\(\|\vec{u}\| = 4\)</span>, <span class="math inline">\(\|\vec{v}\| = 5\)</span>, and <span class="math inline">\(\|\vec{u} \cdot \vec{v}\| = 12\)</span>:</p>
+<ol type="a">
+<li>Determine the exact value of <span class="math inline">\(\sin\theta\)</span>, where <span class="math inline">\(\theta = (\vec{u}, \vec{v}) \in [0, \pi]\)</span>.</li>
+<li>Deduce the two possible values of <span class="math inline">\(\cos\theta\)</span> and the two possible values of the dot product <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\sin\theta = \dfrac{\|\vec{u} \cdot \vec{v}\|}{\|\vec{u}\| \cdot \|\vec{v}\|} = \dfrac{12}{4 \cdot 5} = \dfrac{3}{5}\)</span>.</li>
+<li><span class="math inline">\(\cos\theta = \pm\sqrt{1 - \left(\dfrac{3}{5}\right)^2} = \pm\dfrac{4}{5}\)</span>, so <span class="math inline">\(\vec{u} \cdot \vec{v} = 4 \cdot 5 \cdot \left(\pm\dfrac{4}{5}\right) = \pm 16\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Lagrange’s Identity</strong></p>
+<p>Using the geometric definitions <span class="math inline">\(\vec{u} \cdot \vec{v} = \|\vec{u}\|\|\vec{v}\|\cos\theta\)</span> and <span class="math inline">\(\|\vec{u} \cdot \vec{v}\| = \|\vec{u}\|\|\vec{v}\|\sin\theta\)</span> (<span class="math inline">\(\theta \in [0, \pi]\)</span>):</p>
+<ol type="a">
+<li>Prove <strong>Lagrange’s Identity</strong>: <span class="math display">\[\|\vec{u} \cdot \vec{v}\|^2 + (\vec{u} \cdot \vec{v})^2 = \|\vec{u}\|^2 \|\vec{v}\|^2\]</span></li>
+<li>Apply Lagrange’s Identity to quickly find <span class="math inline">\(\|\vec{u} \cdot \vec{v}\|\)</span> when <span class="math inline">\(\|\vec{u}\| = 3\)</span>, <span class="math inline">\(\|\vec{v}\| = 6\)</span>, and <span class="math inline">\(\vec{u} \cdot \vec{v} = -9\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\|\vec{u} \cdot \vec{v}\|^2 + (\vec{u} \cdot \vec{v})^2 = \|\vec{u}\|^2\|\vec{v}\|^2\sin^2\theta + \|\vec{u}\|^2\|\vec{v}\|^2\cos^2\theta = \|\vec{u}\|^2\|\vec{v}\|^2(\sin^2\theta + \cos^2\theta) = \|\vec{u}\|^2\|\vec{v}\|^2\)</span>.</li>
+<li><span class="math inline">\(\|\vec{u} \cdot \vec{v}\|^2 = 3^2 \cdot 6^2 - (-9)^2 = 324 - 81 = 243 \implies \|\vec{u} \cdot \vec{v}\| = \sqrt{243} = 9\sqrt{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Finding the Altitude of a 3D Triangle via Cross Product</strong></p>
+<p>The diagram below shows triangle <span class="math inline">\(ABC\)</span> in space with vertices <span class="math inline">\(A(0, 0, 2)\)</span>, <span class="math inline">\(B(2, 2, 0)\)</span>, and <span class="math inline">\(C(1, 3, 2)\)</span>, together with the altitude <span class="math inline">\(h = CH\)</span> dropped from <span class="math inline">\(C\)</span> onto line <span class="math inline">\((AB)\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 440 230" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Triangle ABC -->
+  <polygon points="85,175 355,175 245,45" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="2.4"></polygon>
+
+  <!-- Altitude CH -->
+  <line x1="245" y1="45" x2="245" y2="175" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"></line>
+  <polyline points="245,161 259,161 259,175" fill="none" stroke="#10b981" stroke-width="1.4"></polyline>
+  <text x="253" y="116" fill="#10b981" font-size="11" font-weight="bold">h = CH</text>
+
+  <!-- Base label -->
+  <text x="165" y="195" fill="#94a3b8" font-size="11">Base = ||AB||</text>
+
+  <!-- Vertices -->
+  <circle cx="85" cy="175" r="4" fill="#f59e0b"></circle>
+  <text x="48" y="195" fill="#f59e0b" font-size="10.5" font-weight="bold">A(0, 0, 2)</text>
+
+  <circle cx="355" cy="175" r="4" fill="#f59e0b"></circle>
+  <text x="325" y="195" fill="#f59e0b" font-size="10.5" font-weight="bold">B(2, 2, 0)</text>
+
+  <circle cx="245" cy="45" r="4" fill="#06b6d4"></circle>
+  <text x="253" y="46" fill="#06b6d4" font-size="10.5" font-weight="bold">C(1, 3, 2)</text>
+
+  <circle cx="245" cy="175" r="3.5" fill="#10b981"></circle>
+  <text x="234" y="192" fill="#10b981" font-size="10.5" font-weight="bold">H</text>
+</svg>
+</div>
+<ol type="a">
+<li>Compute <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC}\)</span> and deduce the exact area of <span class="math inline">\(\triangle ABC\)</span>.</li>
+<li>Using <span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2} \cdot AB \cdot h\)</span>, find the exact length of the altitude <span class="math inline">\(h = CH\)</span> (the distance from point <span class="math inline">\(C\)</span> to line <span class="math inline">\((AB)\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} 2 \\ 2 \\ -2 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{AC} = \begin{pmatrix} 1 \\ 3 \\ 0 \end{pmatrix} \implies \overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} 6 \\ -2 \\ 4 \end{pmatrix}\)</span>, so <span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\sqrt{36 + 4 + 16} = \dfrac{\sqrt{56}}{2} = \sqrt{14}\text{ u.a.}\)</span></li>
+<li><span class="math inline">\(AB = \sqrt{4 + 4 + 4} = 2\sqrt{3}\)</span>, so <span class="math inline">\(h = \dfrac{2\,\mathcal{A}_{\triangle ABC}}{AB} = \dfrac{2\sqrt{14}}{2\sqrt{3}} = \sqrt{\dfrac{14}{3}} = \dfrac{\sqrt{42}}{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-scalar-triple-product" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-scalar-triple-product">3. The Scalar Triple Product</h2>
+<p>In Section 1, we combined two vectors into a scalar via the <strong>dot product</strong> <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span>. In Section 2, we combined two vectors into a perpendicular vector via the <strong>cross product</strong> <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span>. What happens when we combine <strong>three</strong> 3D vectors <span class="math inline">\(\vec{u}, \vec{v}, \vec{w}\)</span> by taking the dot product of <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> with <span class="math inline">\(\vec{w}\)</span>?</p>
+<p>In this section, we define the <strong>scalar triple product</strong> <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w}\)</span>, compute it directly using a <span class="math inline">\(3 \cdot 3\)</span> determinant, test whether three vectors or four points are <strong>coplanar</strong> in one single calculation, and find exact volumes of <strong>parallelepipeds</strong> and <strong>tetrahedra</strong>.</p>
+<hr>
+<section id="definition-determinant-formula-properties" class="level3">
+<h3 class="anchored" data-anchor-id="definition-determinant-formula-properties">Definition, Determinant Formula &amp; Properties</h3>
+<p>Because <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> is a vector in <span class="math inline">\(\mathbb{R}^3\)</span>, taking its dot product with a third vector <span class="math inline">\(\vec{w}\)</span> produces a <strong>real number</strong> (a scalar).</p>
+<div class="block-definition">
+<p><strong>The Scalar Triple Product:</strong></p>
+<p>Let <span class="math inline">\(\vec{u}, \vec{v}, \vec{w}\)</span> be three vectors in oriented 3D space equipped with a right-handed orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>. The <strong>scalar triple product</strong> (or <strong>mixed product</strong>) of <span class="math inline">\((\vec{u}, \vec{v}, \vec{w})\)</span>, denoted <span class="math inline">\([\vec{u}, \vec{v}, \vec{w}]\)</span>, is the real number: <span class="math display">\[[\vec{u}, \vec{v}, \vec{w}] = (\vec{u} \cdot \vec{v}) \cdot \vec{w}\]</span></p>
+<p><em>(Note: Parentheses around <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span> are often omitted because <span class="math inline">\(\vec{u} \cdot (\vec{v} \cdot \vec{w})\)</span> is meaningless—you cannot take a cross product with a scalar!)</em></p>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Geometric Meaning: | (u × v) · w | = Base Area × Height = Volume of Parallelepiped</div>
+  <svg viewbox="0 0 480 265" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-stp-cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+      <marker id="arr-stp-em" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+      </marker>
+      <marker id="arr-stp-amb" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"></path>
+      </marker>
+      <marker id="arr-stp-purp" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Parallelepiped vertices:
+         O(130, 210), U(275, 225), V(205, 175), UV(350, 190)
+         W(185, 85), UW(330, 100), VW(260, 50), UVW(405, 65) -->
+    <!-- Back hidden edges -->
+    <line x1="130" y1="210" x2="205" y2="175" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"></line>
+    <line x1="205" y1="175" x2="350" y2="190" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"></line>
+    <line x1="205" y1="175" x2="260" y2="50" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"></line>
+
+    <!-- Shaded base parallelogram -->
+    <polygon points="130,210 275,225 350,190 205,175" fill="rgba(6, 182, 212, 0.16)"></polygon>
+
+    <!-- Visible top and side edges -->
+    <polygon points="185,85 330,100 405,65 260,50" fill="rgba(245, 158, 11, 0.10)" stroke="#94a3b8" stroke-width="1.5"></polygon>
+    <line x1="275" y1="225" x2="350" y2="190" stroke="#94a3b8" stroke-width="1.5"></line>
+    <line x1="275" y1="225" x2="330" y2="100" stroke="#94a3b8" stroke-width="1.5"></line>
+    <line x1="350" y1="190" x2="405" y2="65" stroke="#94a3b8" stroke-width="1.5"></line>
+
+    <!-- Height projection line from W(185,85) down to base plane (185,202) -->
+    <line x1="185" y1="85" x2="185" y2="202" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3"></line>
+    <polyline points="185,190 197,191 197,203" fill="none" stroke="#a855f7" stroke-width="1.2"></polyline>
+    <text x="192" y="148" fill="#a855f7" font-size="11" font-weight="bold">h = ||w||·|cos φ|</text>
+
+    <!-- Normal vector u × v (purple) -->
+    <line x1="130" y1="210" x2="130" y2="42" stroke="#a855f7" stroke-width="2.4" marker-end="url(#arr-stp-purp)"></line>
+    <text x="86" y="46" fill="#a855f7" font-size="11" font-weight="bold">u × v</text>
+
+    <!-- Angle phi between u×v and w -->
+    <path d="M 130 165 A 45 45 0 0 1 148 169" fill="none" stroke="#f59e0b" stroke-width="1.8"></path>
+    <text x="135" y="157" fill="#f59e0b" font-size="11" font-weight="bold">φ</text>
+
+    <!-- Vector u (cyan) -->
+    <line x1="130" y1="210" x2="271" y2="224.6" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#arr-stp-cyan)"></line>
+    <text x="272" y="240" fill="#06b6d4" font-size="12" font-weight="bold">u</text>
+
+    <!-- Vector v (emerald) -->
+    <line x1="130" y1="210" x2="201" y2="176.8" stroke="#10b981" stroke-width="2.4" marker-end="url(#arr-stp-em)"></line>
+    <text x="206" y="173" fill="#10b981" font-size="12" font-weight="bold">v</text>
+
+    <!-- Vector w (amber) -->
+    <line x1="130" y1="210" x2="183.5" y2="88.5" stroke="#f59e0b" stroke-width="2.6" marker-end="url(#arr-stp-amb)"></line>
+    <text x="164" y="82" fill="#f59e0b" font-size="12" font-weight="bold">w</text>
+
+    <circle cx="130" cy="210" r="4" fill="#f59e0b"></circle>
+  </svg>
+</div>
+<div class="block-theorem">
+<p><strong><span class="math inline">\(3 \cdot 3\)</span> Determinant Formula &amp; Cyclic Properties:</strong></p>
+<p>Let <span class="math inline">\(\vec{u}\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{v}\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}\)</span>, and <span class="math inline">\(\vec{w}\begin{pmatrix} x_3 \\ y_3 \\ z_3 \end{pmatrix}\)</span> in a right-handed orthonormal coordinate system:</p>
+<ol type="1">
+<li><p><strong>Determinant Formula (Expanding Along the First Column):</strong> <span class="math display">\[(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \det(\vec{u}, \vec{v}, \vec{w}) = \begin{vmatrix} x_1 &amp; x_2 &amp; x_3 \\ y_1 &amp; y_2 &amp; y_3 \\ z_1 &amp; z_2 &amp; z_3 \end{vmatrix} = x_1 \begin{vmatrix} y_2 &amp; y_3 \\ z_2 &amp; z_3 \end{vmatrix} - y_1 \begin{vmatrix} x_2 &amp; x_3 \\ z_2 &amp; z_3 \end{vmatrix} + z_1 \begin{vmatrix} x_2 &amp; x_3 \\ y_2 &amp; y_3 \end{vmatrix}\]</span></p></li>
+<li><p><strong>Cyclic Invariance &amp; Anticommutativity:</strong></p>
+<ul>
+<li><strong>Cyclic shift keeps the value unchanged:</strong> <span class="math display">\[(\vec{u} \cdot \vec{v}) \cdot \vec{w} = (\vec{v} \cdot \vec{w}) \cdot \vec{u} = (\vec{w} \cdot \vec{u}) \cdot \vec{v}\]</span></li>
+<li><strong>Swapping any two vectors flips the sign:</strong> <span class="math display">\[(\vec{v} \cdot \vec{u}) \cdot \vec{w} = -(\vec{u} \cdot \vec{v}) \cdot \vec{w}\]</span></li>
+</ul></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Evaluating a Scalar Triple Product via Determinant</strong></p>
+<p>In a right-handed orthonormal coordinate system, compute <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w}\)</span> for <span class="math inline">\(\vec{u}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{v}\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}\)</span>, and <span class="math inline">\(\vec{w}\begin{pmatrix} -2 \\ 1 \\ 4 \end{pmatrix}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the <span class="math inline">\(3 \cdot 3\)</span> determinant <span class="math inline">\(\det(\vec{u}, \vec{v}, \vec{w})\)</span>:</strong> <span class="math display">\[(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \begin{vmatrix} 2 &amp; 1 &amp; -2 \\ -1 &amp; 2 &amp; 1 \\ 3 &amp; 0 &amp; 4 \end{vmatrix}\]</span></p>
+<p><strong>Step 2: Expand along the first column (remembering the alternating <span class="math inline">\(+, -, +\)</span> signs):</strong> <span class="math display">\[\begin{aligned}
+(\vec{u} \cdot \vec{v}) \cdot \vec{w} &amp;= 2 \begin{vmatrix} 2 &amp; 1 \\ 0 &amp; 4 \end{vmatrix} - (-1) \begin{vmatrix} 1 &amp; -2 \\ 0 &amp; 4 \end{vmatrix} + 3 \begin{vmatrix} 1 &amp; -2 \\ 2 &amp; 1 \end{vmatrix} \\
+&amp;= 2(8 - 0) + 1(4 - 0) + 3\bigl(1 - (-4)\bigr) \\
+&amp;= 16 + 4 + 15 = \mathbf{35}
+\end{aligned}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="coplanarity-test-volumes-of-parallelepipeds-and-tetrahedra" class="level3">
+<h3 class="anchored" data-anchor-id="coplanarity-test-volumes-of-parallelepipeds-and-tetrahedra">Coplanarity Test &amp; Volumes of Parallelepipeds and Tetrahedra</h3>
+<p>The scalar triple product <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w}\)</span> connects determinant algebra directly to 3D geometry: its sign tells us orientation, zero tells us three vectors lie in the same plane, and its absolute value measures 3D volume.</p>
+<div class="block-theorem">
+<p><strong>Coplanarity Test &amp; 3D Volume Formulas:</strong></p>
+<p>Let <span class="math inline">\(\vec{u}, \vec{v}, \vec{w}\)</span> be three vectors in a right-handed orthonormal coordinate system:</p>
+<ol type="1">
+<li><p><strong>Coplanarity Criterion (Vectors &amp; Four Points):</strong></p>
+<ul>
+<li>Three vectors <span class="math inline">\(\vec{u}, \vec{v}, \vec{w}\)</span> are <strong>coplanar</strong> if and only if: <span class="math display">\[(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \det(\vec{u}, \vec{v}, \vec{w}) = 0\]</span></li>
+<li>Four points <span class="math inline">\(A, B, C, D\)</span> in space are <strong>coplanar</strong> if and only if: <span class="math display">\[(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 0\]</span></li>
+</ul></li>
+<li><p><strong>Volume of a Parallelepiped</strong> spanned by <span class="math inline">\(\vec{u}, \vec{v}, \vec{w}\)</span> (in volume units, <span class="math inline">\(\text{u.v.}\)</span>): <span class="math display">\[V_{\text{parallelepiped}} = \bigl|(\vec{u} \cdot \vec{v}) \cdot \vec{w}\bigr| = \bigl|\det(\vec{u}, \vec{v}, \vec{w})\bigr|\]</span></p></li>
+<li><p><strong>Volume of a Tetrahedron <span class="math inline">\(ABCD\)</span></strong> (one-sixth of the enclosing parallelepiped): <span class="math display">\[V_{\text{tetrahedron}} = \frac{1}{6}\,\bigl|(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}\bigr|\]</span></p></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Always Take the Absolute Value for Volumes &amp; Remember the <span class="math inline">\(\frac{1}{6}\)</span> Factor!</strong></p>
+<ul>
+<li>Depending on whether <span class="math inline">\((\vec{u}, \vec{v}, \vec{w})\)</span> is right-handed or left-handed, <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w}\)</span> can be <strong>negative</strong>. Since volume is always non-negative (<span class="math inline">\(V \geq 0\)</span>), always wrap the scalar triple product in <strong>absolute value bars</strong> <span class="math inline">\(\bigl|\dots\bigr|\)</span>.</li>
+<li>A prism on a triangular base has half the volume of a parallelepiped (<span class="math inline">\(\frac{1}{2}\)</span>), and a pyramid (tetrahedron) has one-third the volume of that prism: <span class="math inline">\(\frac{1}{3} \cdot \frac{1}{2} = \mathbf{\frac{1}{6}}\)</span>.</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Testing Coplanarity of Four Points Using the Scalar Triple Product</strong></p>
+<p>In a right-handed orthonormal coordinate system, determine whether the four points <span class="math inline">\(A(1, 2, -1)\)</span>, <span class="math inline">\(B(3, 1, 2)\)</span>, <span class="math inline">\(C(0, 4, 1)\)</span>, and <span class="math inline">\(D(4, 1, 5)\)</span> are coplanar.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the three vectors <span class="math inline">\(\overrightarrow{AB}\)</span>, <span class="math inline">\(\overrightarrow{AC}\)</span>, and <span class="math inline">\(\overrightarrow{AD}\)</span>:</strong> <span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 1 - 2 \\ 2 - (-1) \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 0 - 1 \\ 4 - 2 \\ 1 - (-1) \end{pmatrix} = \begin{pmatrix} -1 \\ 2 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AD} = \begin{pmatrix} 4 - 1 \\ 1 - 2 \\ 5 - (-1) \end{pmatrix} = \begin{pmatrix} 3 \\ -1 \\ 6 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Evaluate the scalar triple product <span class="math inline">\((\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}\)</span>:</strong> <span class="math display">\[\begin{aligned}
+(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} &amp;= \begin{vmatrix} 2 &amp; -1 &amp; 3 \\ -1 &amp; 2 &amp; -1 \\ 3 &amp; 2 &amp; 6 \end{vmatrix} \\
+&amp;= 2 \begin{vmatrix} 2 &amp; -1 \\ 2 &amp; 6 \end{vmatrix} - (-1) \begin{vmatrix} -1 &amp; 3 \\ 2 &amp; 6 \end{vmatrix} + 3 \begin{vmatrix} -1 &amp; 3 \\ 2 &amp; -1 \end{vmatrix} \\
+&amp;= 2\bigl(12 - (-2)\bigr) + 1(-6 - 6) + 3(1 - 6) \\
+&amp;= 2(14) + 1(-12) + 3(-5) = 28 - 12 - 15 = \mathbf{1}
+\end{aligned}\]</span></p>
+<p><strong>Step 3: State the geometric conclusion:</strong> Since <span class="math inline">\((\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 1 \neq 0\)</span>, the four points <span class="math inline">\(A, B, C, D\)</span> are <strong>not coplanar</strong> (they form a non-degenerate tetrahedron of volume <span class="math inline">\(\frac{1}{6}\text{ u.v.}\)</span>).</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Volume &amp; Height of a Tetrahedron</strong></p>
+<p>Consider the tetrahedron <span class="math inline">\(ABCD\)</span> with vertices <span class="math inline">\(A(1, 0, 1)\)</span>, <span class="math inline">\(B(3, 2, 1)\)</span>, <span class="math inline">\(C(1, 4, 3)\)</span>, and <span class="math inline">\(D(2, 1, 5)\)</span> in a right-handed orthonormal coordinate system. Find the exact volume <span class="math inline">\(V\)</span> of the tetrahedron and the altitude <span class="math inline">\(h\)</span> dropped from vertex <span class="math inline">\(D\)</span> onto the base plane <span class="math inline">\((ABC)\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute <span class="math inline">\(\overrightarrow{AB}\)</span>, <span class="math inline">\(\overrightarrow{AC}\)</span>, and <span class="math inline">\(\overrightarrow{AD}\)</span>:</strong> <span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 0 \\ 4 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AD} = \begin{pmatrix} 1 \\ 1 \\ 4 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC}\)</span> (needed for both the volume and the base area):</strong> <span class="math display">\[\overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} (2)(2) - (0)(4) \\ (0)(0) - (2)(2) \\ (2)(4) - (2)(0) \end{pmatrix} = \begin{pmatrix} 4 \\ -4 \\ 8 \end{pmatrix}\]</span></p>
+<p><strong>Step 3: Compute the scalar triple product and the tetrahedron volume:</strong> <span class="math display">\[(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 4 \cdot 1 + (-4) \cdot 1 + 8 \cdot 4 = 4 - 4 + 32 = 32\]</span> <span class="math display">\[V_{\text{tetrahedron}} = \frac{1}{6}\,|32| = \frac{32}{6} = \mathbf{\frac{16}{3}\text{ u.v.}}\]</span></p>
+<p><strong>Step 4: Deduce the altitude <span class="math inline">\(h\)</span> from <span class="math inline">\(V = \dfrac{1}{3}\,\mathcal{A}_{\triangle ABC} \cdot h\)</span>:</strong></p>
+<p>The base area is <span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\|\overrightarrow{AB} \cdot \overrightarrow{AC}\| = \dfrac{1}{2}\sqrt{4^2 + (-4)^2 + 8^2} = \dfrac{1}{2}\sqrt{96} = 2\sqrt{6}\text{ u.a.}\)</span> Solving <span class="math inline">\(V = \dfrac{1}{3}\,\mathcal{A}_{\triangle ABC} \cdot h\)</span> for <span class="math inline">\(h\)</span> gives: <span class="math display">\[h = \frac{3V}{\mathcal{A}_{\triangle ABC}} = \frac{3 \cdot \frac{16}{3}}{2\sqrt{6}} = \frac{16}{2\sqrt{6}} = \frac{8}{\sqrt{6}} = \mathbf{\frac{4\sqrt{6}}{3}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Evaluating Scalar Triple Products</strong></p>
+<p>In a right-handed orthonormal coordinate system, compute the scalar triple product <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w}\)</span> for each triple of vectors:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(\vec{u}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{v}\begin{pmatrix} 3 \\ 0 \\ 2 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{w}\begin{pmatrix} -1 \\ 4 \\ 1 \end{pmatrix}\)</span></li>
+<li><span class="math inline">\(\vec{u}\begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{v}\begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{w}\begin{pmatrix} 4 \\ 5 \\ 0 \end{pmatrix}\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(-35\)</span></li>
+<li><span class="math inline">\(0\)</span> <em>(the three vectors are coplanar)</em></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Coplanarity of Four Points with a Parameter</strong></p>
+<p>In a right-handed orthonormal coordinate system, consider the four points <span class="math inline">\(A(1, -1, 2)\)</span>, <span class="math inline">\(B(2, 1, 0)\)</span>, <span class="math inline">\(C(0, 2, 3)\)</span>, and <span class="math inline">\(D(3, 0, k)\)</span> (<span class="math inline">\(k \in \mathbb{R}\)</span>):</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(\overrightarrow{AB} \cdot \overrightarrow{AC}\)</span>.</li>
+<li>Express <span class="math inline">\((\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}\)</span> in terms of <span class="math inline">\(k\)</span>, and determine the unique real number <span class="math inline">\(k\)</span> for which the four points <span class="math inline">\(A, B, C, D\)</span> are coplanar.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{AC} = \begin{pmatrix} -1 \\ 3 \\ 1 \end{pmatrix} \implies \overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} 8 \\ 1 \\ 5 \end{pmatrix}\)</span>.</li>
+<li><span class="math inline">\(\overrightarrow{AD} = \begin{pmatrix} 2 \\ 1 \\ k - 2 \end{pmatrix} \implies (\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 8 \cdot 2 + 1 \cdot 1 + 5(k - 2) = 5k + 7\)</span>. Setting <span class="math inline">\(5k + 7 = 0\)</span> yields <span class="math inline">\(k = -\dfrac{7}{5}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Volume of a Parallelepiped &amp; Tetrahedron</strong></p>
+<p>In a right-handed orthonormal coordinate system, consider the points <span class="math inline">\(O(0, 0, 0)\)</span>, <span class="math inline">\(A(2, 1, -1)\)</span>, <span class="math inline">\(B(1, 3, 2)\)</span>, and <span class="math inline">\(C(-1, 2, 4)\)</span>:</p>
+<ol type="a">
+<li>Compute the exact volume of the parallelepiped spanned by <span class="math inline">\(\overrightarrow{OA}\)</span>, <span class="math inline">\(\overrightarrow{OB}\)</span>, and <span class="math inline">\(\overrightarrow{OC}\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>).</li>
+<li>Deduce the exact volume of the tetrahedron <span class="math inline">\(OABC\)</span> (in <span class="math inline">\(\text{u.v.}\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\((\overrightarrow{OA} \times \overrightarrow{OB}) \cdot \overrightarrow{OC} = \begin{vmatrix} 2 &amp; 1 &amp; -1 \\ 1 &amp; 3 &amp; 2 \\ -1 &amp; 2 &amp; 4 \end{vmatrix} = 2(12 - 4) - 1(4 + 2) - 1(2 + 3) = 16 - 6 - 5 = 5\)</span>, so <span class="math inline">\(V_{\text{parallelepiped}} = |5| = 5\text{ u.v.}\)</span></li>
+<li><span class="math inline">\(V_{\text{tetrahedron}} = \dfrac{1}{6}\,V_{\text{parallelepiped}} = \dfrac{5}{6}\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Basis Orientation &amp; Cyclic Properties</strong></p>
+<p>Let <span class="math inline">\((\vec{u}, \vec{v}, \vec{w})\)</span> be three non-coplanar vectors in oriented 3D space such that <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w} = 12\)</span>:</p>
+<ol type="a">
+<li>Without using coordinates, deduce the exact numerical values of:
+<ol type="1">
+<li><span class="math inline">\((\vec{v} \cdot \vec{w}) \cdot \vec{u}\)</span></li>
+<li><span class="math inline">\((\vec{w} \cdot \vec{v}) \cdot \vec{u}\)</span></li>
+<li><span class="math inline">\(\bigl((2\vec{u} - \vec{w}) \cdot \vec{v}\bigr) \cdot \vec{w}\)</span></li>
+</ol></li>
+<li>Explain why the triple <span class="math inline">\((\vec{u}, \vec{v}, \vec{w})\)</span> is positively oriented (right-handed).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><ol type="1">
+<li><span class="math inline">\(12\)</span> (cyclic permutation); (2) <span class="math inline">\(-12\)</span> (swapping <span class="math inline">\(\vec{v}\)</span> and <span class="math inline">\(\vec{w}\)</span> flips the sign); (3) <span class="math inline">\(2(\vec{u} \cdot \vec{v}) \cdot \vec{w} - (\vec{w} \cdot \vec{v}) \cdot \vec{w} = 2(12) - 0 = 24\)</span>.</li>
+</ol></li>
+<li>Since <span class="math inline">\((\vec{u} \cdot \vec{v}) \cdot \vec{w} = \|\vec{u} \cdot \vec{v}\|\|\vec{w}\|\cos\phi = 12 &gt; 0\)</span>, we have <span class="math inline">\(\cos\phi &gt; 0\)</span>, meaning <span class="math inline">\(\vec{w}\)</span> lies on the same side of the <span class="math inline">\((\vec{u}, \vec{v})\)</span> plane as the right-hand normal <span class="math inline">\(\vec{u} \cdot \vec{v}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Volume &amp; Altitude of a Tetrahedron from a 3D Diagram</strong></p>
+<p>The diagram below displays the tetrahedron <span class="math inline">\(ABCD\)</span> with vertices <span class="math inline">\(A(1, 1, 0)\)</span>, <span class="math inline">\(B(4, 1, 0)\)</span>, <span class="math inline">\(C(1, 5, 0)\)</span>, and apex <span class="math inline">\(D(2, 2, 6)\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 440 250" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Base triangle ABC on horizontal plane -->
+  <polygon points="85,190 345,190 230,145" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="2"></polygon>
+  <line x1="85" y1="190" x2="230" y2="145" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"></line>
+
+  <!-- Lateral edges from D(210, 40) to A, B, C -->
+  <line x1="210" y1="40" x2="85" y2="190" stroke="#94a3b8" stroke-width="1.8"></line>
+  <line x1="210" y1="40" x2="345" y2="190" stroke="#94a3b8" stroke-width="1.8"></line>
+  <line x1="210" y1="40" x2="230" y2="145" stroke="#94a3b8" stroke-width="1.8"></line>
+
+  <!-- Altitude DH to base plane (foot H at (210, 172)) -->
+  <line x1="210" y1="40" x2="210" y2="172" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"></line>
+  <polyline points="210,160 222,160 222,172" fill="none" stroke="#10b981" stroke-width="1.3"></polyline>
+  <text x="186" y="112" fill="#10b981" font-size="11" font-weight="bold">h = DH</text>
+
+  <!-- Vertices -->
+  <circle cx="85" cy="190" r="4" fill="#f59e0b"></circle>
+  <text x="46" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">A(1, 1, 0)</text>
+
+  <circle cx="345" cy="190" r="4" fill="#f59e0b"></circle>
+  <text x="316" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">B(4, 1, 0)</text>
+
+  <circle cx="230" cy="145" r="4" fill="#06b6d4"></circle>
+  <text x="238" y="146" fill="#06b6d4" font-size="10.5" font-weight="bold">C(1, 5, 0)</text>
+
+  <circle cx="210" cy="40" r="4.5" fill="#a855f7"></circle>
+  <text x="218" y="42" fill="#a855f7" font-size="11" font-weight="bold">D(2, 2, 6)</text>
+
+  <circle cx="210" cy="172" r="3.5" fill="#10b981"></circle>
+  <text x="197" y="185" fill="#10b981" font-size="10.5" font-weight="bold">H</text>
+</svg>
+</div>
+<ol type="a">
+<li>Compute the scalar triple product <span class="math inline">\((\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}\)</span> and deduce the exact volume of tetrahedron <span class="math inline">\(ABCD\)</span>.</li>
+<li>Verify your volume geometrically by reading the base area <span class="math inline">\(\mathcal{A}_{\triangle ABC}\)</span> (in the plane <span class="math inline">\(z = 0\)</span>) and the vertical height <span class="math inline">\(h = DH\)</span> directly from the <span class="math inline">\(z\)</span>-coordinates.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} 3 \\ 0 \\ 0 \end{pmatrix}\)</span>, <span class="math inline">\(\overrightarrow{AC} = \begin{pmatrix} 0 \\ 4 \\ 0 \end{pmatrix}\)</span>, <span class="math inline">\(\overrightarrow{AD} = \begin{pmatrix} 1 \\ 1 \\ 6 \end{pmatrix} \implies (\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = \begin{pmatrix} 0 \\ 0 \\ 12 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 1 \\ 6 \end{pmatrix} = 72\)</span>, so <span class="math inline">\(V = \dfrac{1}{6} \cdot 72 = 12\text{ u.v.}\)</span></li>
+<li>In the plane <span class="math inline">\(z = 0\)</span>, <span class="math inline">\(\triangle ABC\)</span> is a right triangle at <span class="math inline">\(A\)</span> with legs <span class="math inline">\(AB = 3\)</span> and <span class="math inline">\(AC = 4\)</span>, so <span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2} \cdot 3 \cdot 4 = 6\text{ u.a.}\)</span> With height <span class="math inline">\(h = z_D - 0 = 6\)</span>, <span class="math inline">\(V = \dfrac{1}{3} \cdot 6 \cdot 6 = 12\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
 
 
-
+</section>
+</section>
 
 </main> <!-- /main -->
 <aside id="active-section-nav"></aside>

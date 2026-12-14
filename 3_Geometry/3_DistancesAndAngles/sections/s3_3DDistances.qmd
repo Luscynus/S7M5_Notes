@@ -1,0 +1,331 @@
+## 3. Distances in 3D Space {#sec-geometry-3d-distances}
+
+In Section 2, we found the exact coordinates of the orthogonal projection $H$ of a point $M$ onto a plane $\mathcal{P}$ or a line $\mathcal{D}$ by solving a linear system. When a problem only asks for the **shortest distance** from $M$ to $\mathcal{P}$ or $\mathcal{D}$—without needing the coordinates of the foot $H$ itself—vector projection and cross-product formulas give the exact distance in a single line.
+
+In this section, we derive and apply the closed-form formulas for the **distance from a point to a plane**, the **distance between two parallel planes**, the **distance from a point to a 3D line**, and the **shortest distance between two skew lines**.
+
+---
+
+### Distance from a Point to a Plane & Between Parallel Planes
+
+In an orthonormal coordinate system, the shortest distance from a point $M$ to a plane $\mathcal{P}$ is the length of the perpendicular segment $MH$ dropped onto $\mathcal{P}$. Projecting the vector $\overrightarrow{AM}$ (for any point $A \in \mathcal{P}$) onto the normal vector $\vec{n}$ yields two direct distance formulas:
+
+::: {.block-theorem}
+**Point-to-Plane & Parallel-Plane Distance Formulas:**
+
+In an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$:
+
+1. **Point $M(x_M, y_M, z_M)$ to Plane $\mathcal{P}: ax + by + cz + d = 0$:**
+
+   $$d(M, \mathcal{P}) = \frac{|a x_M + b y_M + c z_M + d|}{\sqrt{a^2 + b^2 + c^2}}$$
+
+2. **Two Parallel Planes $\mathcal{P}_1: ax + by + cz + d_1 = 0$ and $\mathcal{P}_2: ax + by + cz + d_2 = 0$:**
+
+   *(First scale one equation if needed so both share identical coefficients $a, b, c$.)*
+   $$d(\mathcal{P}_1, \mathcal{P}_2) = \frac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}$$
+:::
+
+
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Point-to-Plane Distance: d(M, P) = |AM · n| / ||n|| = |axₘ + byₘ + czₘ + d| / √(a² + b² + c²)</div>
+  <svg viewBox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-dist-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+      <marker id="arr-dist-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,190 340,215 430,130 145,105" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="342" y="142" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Normal vector n at H(275, 162) -->
+    <line x1="275" y1="162" x2="275" y2="32" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-dist-n)"/>
+    <text x="285" y="44" fill="#a855f7" font-size="11.5" font-weight="bold">n(a, b, c)</text>
+
+    <!-- Perpendicular distance segment MH (emerald) from M(275, 72) to H(275, 162) -->
+    <line x1="275" y1="72" x2="275" y2="162" stroke="#10b981" stroke-width="2.8"/>
+    <polyline points="275,149 262,148 262,161" fill="none" stroke="#10b981" stroke-width="1.4"/>
+    <text x="284" y="118" fill="#10b981" font-size="11.5" font-weight="bold">d(M, P) = MH</text>
+
+    <!-- Dashed horizontal projection guide from M(275, 72) to line through A -->
+    <line x1="165" y1="172" x2="275" y2="162" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+    <!-- Slanted vector AM from A(165, 172) to M(275, 72) -->
+    <line x1="165" y1="172" x2="271" y2="75.5" stroke="#06b6d4" stroke-width="2.3" marker-end="url(#arr-dist-am)"/>
+    <text x="192" y="114" fill="#06b6d4" font-size="11.5" font-weight="bold">AM</text>
+
+    <!-- Points A, H, M -->
+    <circle cx="165" cy="172" r="4.5" fill="#94a3b8"/>
+    <text x="135" y="188" fill="#94a3b8" font-size="11" font-weight="bold">A ∈ P</text>
+
+    <circle cx="275" cy="162" r="4.5" fill="#10b981"/>
+    <text x="268" y="178" fill="#10b981" font-size="11" font-weight="bold">H</text>
+
+    <circle cx="275" cy="72" r="4.5" fill="#f59e0b"/>
+    <text x="235" y="66" fill="#f59e0b" font-size="11.5" font-weight="bold">M(xₘ, yₘ, zₘ)</text>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**Match the Coefficients $(a, b, c)$ Before Using $\frac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}$!**
+
+Suppose $\mathcal{P}_1: 2x - y + 2z - 3 = 0$ and $\mathcal{P}_2: 4x - 2y + 4z + 9 = 0$. You **cannot** plug $d_1 = -3$ and $d_2 = 9$ directly into the formula until both equations have identical $(a, b, c)$ coefficients! Divide $\mathcal{P}_2$ by $2$ first ($2x - y + 2z + \frac{9}{2} = 0$), so $d_1 = -3$, $d_2 = \frac{9}{2}$, and $\sqrt{a^2 + b^2 + c^2} = \sqrt{4 + 1 + 4} = 3$.
+:::
+
+::: {.block-example}
+**Example 1: Point-to-Plane Distance & Distance Between Parallel Planes**
+
+In an orthonormal coordinate system, consider the point $M(2, -3, 1)$ and the two planes:
+$$\mathcal{P}_1: 2x - y + 2z - 4 = 0 \qquad \text{and} \qquad \mathcal{P}_2: 4x - 2y + 4z + 10 = 0$$
+
+a. Compute the exact distance $d(M, \mathcal{P}_1)$.
+b. Verify that $\mathcal{P}_1 \parallel \mathcal{P}_2$ and compute the exact distance $d(\mathcal{P}_1, \mathcal{P}_2)$ between the two planes.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Apply the point-to-plane distance formula for $M(2, -3, 1)$ and $\mathcal{P}_1$:**
+
+Here $a = 2, b = -1, c = 2, d = -4$, so $\|\vec{n}_1\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3$:
+
+$$d(M, \mathcal{P}_1) = \frac{|2 \cdot 2 - (-3) + 2 \cdot 1 - 4|}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{|4 + 3 + 2 - 4|}{3} = \mathbf{\frac{5}{3}}$$
+
+**Step 2: Normalize $\mathcal{P}_2$ to share the same coefficients $(2, -1, 2)$ as $\mathcal{P}_1$:**
+
+Dividing the equation of $\mathcal{P}_2$ by $2$ yields:
+
+$$\mathcal{P}_2: \quad 2x - y + 2z + 5 = 0$$
+Since both planes share the normal vector $\vec{n}\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$ while $d_1 = -4 \neq d_2 = 5$, $\mathcal{P}_1$ and $\mathcal{P}_2$ are strictly parallel.
+
+**Step 3: Compute $d(\mathcal{P}_1, \mathcal{P}_2)$ using $\dfrac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}$:**
+
+$$d(\mathcal{P}_1, \mathcal{P}_2) = \frac{|5 - (-4)|}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{9}{3} = \mathbf{3}$$
+:::
+:::
+---
+
+### Distance from a Point to a 3D Line & Shortest Distance Between Skew Lines
+
+When measuring the distance from a point $M$ to a 3D line $\mathcal{D}(A;\, \vec{d})$, remember that the parallelogram spanned by $\overrightarrow{AM}$ and $\vec{d}$ has area $\|\overrightarrow{AM} \times \vec{d}\| = (\text{base}) \times (\text{height}) = \|\vec{d}\| \cdot d(M, \mathcal{D})$. Dividing by $\|\vec{d}\|$ gives the exact distance immediately without needing the foot of the perpendicular!
+
+Similarly, for two **skew lines** $\mathcal{D}_1(A;\, \vec{d}_1)$ and $\mathcal{D}_2(B;\, \vec{d}_2)$, the vector $\vec{n} = \vec{d}_1 \times \vec{d}_2$ is perpendicular to **both** lines, so the shortest gap between them is the scalar projection of $\overrightarrow{AB}$ onto $\vec{d}_1 \times \vec{d}_2$.
+
+::: {.block-theorem}
+**Point-to-Line & Skew-Line Distance Formulas:**
+
+In a right-handed orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$:
+
+1. **Distance from Point $M$ to Line $\mathcal{D}(A;\, \vec{d})$:**
+
+   $$d(M, \mathcal{D}) = \frac{\|\overrightarrow{AM} \times \vec{d}\|}{\|\vec{d}\|}$$
+   *(This formula works identically for the distance between **two parallel lines** $\mathcal{D}_1(A;\, \vec{d})$ and $\mathcal{D}_2(B;\, \vec{d})$: simply compute $d(B, \mathcal{D}_1) = \dfrac{\|\overrightarrow{AB} \times \vec{d}\|}{\|\vec{d}\|}$.)*
+
+2. **Shortest Distance Between Two Skew Lines $\mathcal{D}_1(A;\, \vec{d}_1)$ and $\mathcal{D}_2(B;\, \vec{d}_2)$ ($\vec{d}_1 \times \vec{d}_2 \neq \vec{0}$):**
+
+   $$d(\mathcal{D}_1, \mathcal{D}_2) = \frac{\bigl|(\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB}\bigr|}{\|\vec{d}_1 \times \vec{d}_2\|}$$
+   *(Notice that $d(\mathcal{D}_1, \mathcal{D}_2) = 0 \iff (\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB} = 0 \iff \mathcal{D}_1$ and $\mathcal{D}_2$ intersect!)*
+:::
+
+::: {.block-example}
+**Example 2: Distance from a Point to a 3D Line via Cross Product**
+
+In a right-handed orthonormal coordinate system, compute the exact distance from the point $M(3, 1, -2)$ to the line $\mathcal{D}$ defined by:
+
+$$\mathcal{D}: \begin{cases} x = 1 + 2t \\ y = -1 + t \\ z = 2 - 2t \end{cases} \qquad (t \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Read a base point $A \in \mathcal{D}$ and direction vector $\vec{d}$, and compute $\overrightarrow{AM}$:**
+
+Setting $t = 0$ gives $A(1, -1, 2) \in \mathcal{D}$, and the direction vector is $\vec{d}\begin{pmatrix} 2 \\ 1 \\ -2 \end{pmatrix}$:
+
+$$\overrightarrow{AM} = \begin{pmatrix} 3 - 1 \\ 1 - (-1) \\ -2 - 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 2 \\ -4 \end{pmatrix}$$
+
+**Step 2: Compute $\overrightarrow{AM} \times \vec{d}$ and its norm:**
+
+$$\overrightarrow{AM} \times \vec{d} = \begin{pmatrix} 2 \cdot (-2) - (-4) \cdot 1 \\ (-4) \cdot 2 - 2 \cdot (-2) \\ 2 \cdot 1 - 2 \cdot 2 \end{pmatrix} = \begin{pmatrix} -4 + 4 \\ -8 + 4 \\ 2 - 4 \end{pmatrix} = \begin{pmatrix} 0 \\ -4 \\ -2 \end{pmatrix}$$
+$$\|\overrightarrow{AM} \times \vec{d}\| = \sqrt{0^2 + (-4)^2 + (-2)^2} = \sqrt{20} = 2\sqrt{5}$$
+
+**Step 3: Divide by $\|\vec{d}\|$ to find $d(M, \mathcal{D})$:**
+
+Since $\|\vec{d}\| = \sqrt{2^2 + 1^2 + (-2)^2} = \sqrt{9} = 3$:
+
+$$d(M, \mathcal{D}) = \frac{\|\overrightarrow{AM} \times \vec{d}\|}{\|\vec{d}\|} = \mathbf{\frac{2\sqrt{5}}{3}}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Shortest Distance Between Two Skew Lines**
+
+Find the exact shortest distance between the two skew lines $\mathcal{D}_1$ and $\mathcal{D}_2$ in a right-handed orthonormal coordinate system:
+$$\mathcal{D}_1: \begin{cases} x = 1 + t \\ y = 2 - t \\ z = 3 + 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 2 - s \\ y = 1 + 2s \\ z = 1 + s \end{cases} \quad (s \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Extract base points $A \in \mathcal{D}_1$, $B \in \mathcal{D}_2$ and direction vectors $\vec{d}_1, \vec{d}_2$:**
+
+$$A(1, 2, 3), \quad \vec{d}_1 = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix} \qquad \text{and} \qquad B(2, 1, 1), \quad \vec{d}_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}$$
+The connecting vector is $\overrightarrow{AB} = \begin{pmatrix} 2 - 1 \\ 1 - 2 \\ 1 - 3 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ -2 \end{pmatrix}$.
+
+**Step 2: Compute the common normal $\vec{n} = \vec{d}_1 \times \vec{d}_2$ and its norm:**
+
+$$\vec{n} = \vec{d}_1 \times \vec{d}_2 = \begin{pmatrix} (-1) \cdot 1 - 2 \cdot 2 \\ 2 \cdot (-1) - 1 \cdot 1 \\ 1 \cdot 2 - (-1) \cdot (-1) \end{pmatrix} = \begin{pmatrix} -5 \\ -3 \\ 1 \end{pmatrix}$$
+$$\|\vec{d}_1 \times \vec{d}_2\| = \sqrt{(-5)^2 + (-3)^2 + 1^2} = \sqrt{25 + 9 + 1} = \sqrt{35}$$
+
+**Step 3: Apply $d(\mathcal{D}_1, \mathcal{D}_2) = \dfrac{|(\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB}|}{\|\vec{d}_1 \times \vec{d}_2\|}$:**
+
+$$(\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB} = (-5) \cdot 1 + (-3) \cdot (-1) + 1 \cdot (-2) = -5 + 3 - 2 = -4$$
+$$d(\mathcal{D}_1, \mathcal{D}_2) = \frac{|-4|}{\sqrt{35}} = \frac{4}{\sqrt{35}} = \mathbf{\frac{4\sqrt{35}}{35}}$$
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Point-to-Plane & Parallel-Plane Distances**
+
+In an orthonormal coordinate system, consider the point $P(3, -2, 4)$ and the planes:
+$$\mathcal{P}_1: 2x + y - 2z + 7 = 0 \qquad \text{and} \qquad \mathcal{P}_2: 6x + 3y - 6z - 15 = 0$$
+
+a. Compute the exact distance $d(P, \mathcal{P}_1)$.
+b. Show that $\mathcal{P}_1 \parallel \mathcal{P}_2$ and compute the exact distance $d(\mathcal{P}_1, \mathcal{P}_2)$ between them.
+c. Find the two real values of $k$ such that the point $Q(k, 1, 2)$ lies at distance $3$ from $\mathcal{P}_1$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $d(P, \mathcal{P}_1) = \dfrac{|2(3) + (-2) - 2(4) + 7|}{\sqrt{4 + 1 + 4}} = \dfrac{|6 - 2 - 8 + 7|}{3} = \dfrac{3}{3} = 1$. <br>
+b. Dividing $\mathcal{P}_2$ by $3$ gives $2x + y - 2z - 5 = 0$; $d(\mathcal{P}_1, \mathcal{P}_2) = \dfrac{|-5 - 7|}{3} = \dfrac{12}{3} = 4$. <br>
+c. $\dfrac{|2k + 1 - 4 + 7|}{3} = 3 \iff |2k + 4| = 9 \implies 2k + 4 = \pm 9 \implies k = \dfrac{5}{2}$ or $k = -\dfrac{13}{2}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Distance from a Point to a 3D Line & Between Parallel Lines**
+
+In a right-handed orthonormal coordinate system, consider the point $A(2, 0, 3)$ and the two lines:
+$$\mathcal{D}_1: \begin{cases} x = 1 + t \\ y = -1 + 2t \\ z = 2 - 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4 - 2s \\ y = 1 - 4s \\ z = 5 + 4s \end{cases} \quad (s \in \mathbb{R})$$
+
+a. Compute the exact distance $d(A, \mathcal{D}_1)$ using the cross-product formula.
+b. Verify that $\mathcal{D}_1 \parallel \mathcal{D}_2$ and compute the exact distance $d(\mathcal{D}_1, \mathcal{D}_2)$ between the two parallel lines.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. With $M_1(1, -1, 2) \in \mathcal{D}_1$ and $\vec{d}_1\begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}$ ($\|\vec{d}_1\| = 3$): $\overrightarrow{M_1 A} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$, $\overrightarrow{M_1 A} \times \vec{d}_1 = \begin{pmatrix} -4 \\ 3 \\ 1 \end{pmatrix}$, so $d(A, \mathcal{D}_1) = \dfrac{\sqrt{16 + 9 + 1}}{3} = \dfrac{\sqrt{26}}{3}$. <br>
+b. $\vec{d}_2 = -2\vec{d}_1$ ($\mathcal{D}_1 \parallel \mathcal{D}_2$); with $M_2(4, 1, 5) \in \mathcal{D}_2$, $\overrightarrow{M_1 M_2} = \begin{pmatrix} 3 \\ 2 \\ 3 \end{pmatrix}$ and $\overrightarrow{M_1 M_2} \times \vec{d}_1 = \begin{pmatrix} -10 \\ 9 \\ 4 \end{pmatrix}$, so $d(\mathcal{D}_1, \mathcal{D}_2) = \dfrac{\sqrt{100 + 81 + 16}}{3} = \dfrac{\sqrt{197}}{3}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Shortest Distance Between Two Skew Lines**
+
+In a right-handed orthonormal coordinate system, consider the two skew lines:
+$$\mathcal{D}_1: \begin{cases} x = 2 + t \\ y = 1 + t \\ z = 1 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 1 - s \\ y = 3 + 2s \\ z = 4 + s \end{cases} \quad (s \in \mathbb{R})$$
+
+a. Compute $\vec{d}_1 \times \vec{d}_2$ and verify that $\mathcal{D}_1$ and $\mathcal{D}_2$ are not parallel.
+b. Compute the exact shortest distance $d(\mathcal{D}_1, \mathcal{D}_2)$ between the two lines.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\vec{d}_1\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix} \times \vec{d}_2\begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 0 \\ 3 \end{pmatrix} \neq \vec{0}$. <br>
+b. With $A(2, 1, 1) \in \mathcal{D}_1$ and $B(1, 3, 4) \in \mathcal{D}_2$, $\overrightarrow{AB} = \begin{pmatrix} -1 \\ 2 \\ 3 \end{pmatrix}$, so $d(\mathcal{D}_1, \mathcal{D}_2) = \dfrac{|3(-1) + 0(2) + 3(3)|}{\sqrt{9 + 0 + 9}} = \dfrac{6}{3\sqrt{2}} = \sqrt{2}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Sphere Tangent to a Plane**
+
+In an orthonormal coordinate system, consider the sphere $\mathcal{S}$ centered at $\Omega(3, -1, 2)$ and tangent to the plane $\mathcal{P}: 2x - 2y + z + 5 = 0$:
+
+a. Determine the exact radius $R$ of the sphere $\mathcal{S}$ and write its Cartesian equation $(x - x_\Omega)^2 + (y - y_\Omega)^2 + (z - z_\Omega)^2 = R^2$.
+b. Find the exact coordinates of the unique **point of tangency** $T = \mathcal{S} \cap \mathcal{P}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $R = d(\Omega, \mathcal{P}) = \dfrac{|2(3) - 2(-1) + 1(2) + 5|}{\sqrt{4 + 4 + 1}} = \dfrac{15}{3} = 5$, giving $(x - 3)^2 + (y + 1)^2 + (z - 2)^2 = 25$. <br>
+b. $T$ is the orthogonal projection of $\Omega$ onto $\mathcal{P}$: substituting $(3 + 2t, -1 - 2t, 2 + t)$ into $\mathcal{P}$ gives $9t + 15 = 0 \implies t = -\dfrac{5}{3}$, so $T\left(-\dfrac{1}{3},\; \dfrac{7}{3},\; \dfrac{1}{3}\right)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Altitude & Volume of a 3D Pyramid Using Point-to-Plane Distance**
+
+The diagram below shows a triangular pyramid (tetrahedron) $SABC$ with base vertices $A(1, 0, 0)$, $B(0, 2, 0)$, $C(0, 0, 2)$ and apex $S(4, 3, 5)$ in an orthonormal coordinate system:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 440 250" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Base triangle ABC -->
+  <polygon points="95,190 345,190 230,145" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="2"/>
+  <line x1="95" y1="190" x2="230" y2="145" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Lateral edges from S(225, 38) -->
+  <line x1="225" y1="38" x2="95" y2="190" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="225" y1="38" x2="345" y2="190" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="225" y1="38" x2="230" y2="145" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <!-- Altitude h = d(S, (ABC)) -->
+  <line x1="225" y1="38" x2="225" y2="173" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <polyline points="225,161 237,161 237,173" fill="none" stroke="#10b981" stroke-width="1.3"/>
+  <text x="172" y="114" fill="#10b981" font-size="11" font-weight="bold">h = d(S, (ABC))</text>
+
+  <!-- Vertices -->
+  <circle cx="95" cy="190" r="4" fill="#f59e0b"/>
+  <text x="54" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">A(1, 0, 0)</text>
+
+  <circle cx="345" cy="190" r="4" fill="#f59e0b"/>
+  <text x="316" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">B(0, 2, 0)</text>
+
+  <circle cx="230" cy="145" r="4" fill="#06b6d4"/>
+  <text x="238" y="146" fill="#06b6d4" font-size="10.5" font-weight="bold">C(0, 0, 2)</text>
+
+  <circle cx="225" cy="38" r="4.5" fill="#a855f7"/>
+  <text x="234" y="42" fill="#a855f7" font-size="11" font-weight="bold">S(4, 3, 5)</text>
+</svg>
+</div>
+```
+
+a. Verify that $2x + y + z - 2 = 0$ is a Cartesian equation of the base plane $(ABC)$, and compute the exact altitude $h = d\bigl(S, (ABC)\bigr)$.
+b. Compute the base area $\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\|\overrightarrow{AB} \times \overrightarrow{AC}\|$ and deduce the volume $V = \dfrac{1}{3}\,\mathcal{A}_{\triangle ABC} \cdot h$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $A, B, C$ satisfy $2x + y + z - 2 = 0$; $h = d\bigl(S, (ABC)\bigr) = \dfrac{|2(4) + 3 + 5 - 2|}{\sqrt{4 + 1 + 1}} = \dfrac{14}{\sqrt{6}} = \dfrac{7\sqrt{6}}{3}$. <br>
+b. $\overrightarrow{AB} \times \overrightarrow{AC} = \begin{pmatrix} 4 \\ 2 \\ 2 \end{pmatrix} \implies \mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\sqrt{16 + 4 + 4} = \sqrt{6}\text{ u.a.}$, so $V = \dfrac{1}{3} \cdot \sqrt{6} \cdot \dfrac{14}{\sqrt{6}} = \dfrac{14}{3}\text{ u.v.}$
+</div>
+</details>
+:::

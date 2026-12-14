@@ -5,3 +5,5 @@
 {{< include sections/s2_PlanesVectorParametric.qmd >}}
 
 {{< include sections/s3_PlanesCartesianParallelism.qmd >}}
+
+

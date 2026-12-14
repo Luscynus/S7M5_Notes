@@ -1,0 +1,321 @@
+## 4. Forecasting & Reliability of Regression Models {#sec-stochastics-regression-forecasting}
+
+In Sections 2 and 3, we learned how to fit both linear regression lines ($y = ax + b$) and linearized curves ($y = k \cdot e^{ax}$, $y = a\ln x + b$, or $y = k \cdot x^a$) to bivariate datasets. The ultimate goal of building these models is **prediction (forecasting)**: estimating the response variable $y$ for a new input $x_0$, or estimating the time $x_0$ when a growing or decaying quantity will reach a target threshold $y_0$.
+
+In this section, we distinguish reliable **interpolation** from risky **extrapolation**, make predictions with both linear and non-linear models, and summarize the **critical conditions** required for a valid forecast.
+
+---
+
+### Interpolation vs. Extrapolation
+
+Suppose our observed data covers explanatory values $x_1, x_2, \dots, x_n$ lying inside the interval $[x_{\min}, x_{\max}]$. When we plug a new value $x_0$ into our regression model, its reliability depends heavily on whether $x_0$ falls **inside** or **outside** $[x_{\min}, x_{\max}]$.
+
+::: {.block-definition}
+**Interpolation vs. Extrapolation:**
+
+Let $[x_{\min}, x_{\max}]$ be the range of observed explanatory values in the dataset:
+
+1. **Interpolation ($x_0 \in [x_{\min}, x_{\max}]$):** Predicting $\hat{y}_0$ for an input $x_0$ located **within** the observed range of data. When $|r|$ is close to $1$, interpolation is generally **reliable** because we have direct empirical evidence that the model holds across that interval.
+2. **Extrapolation ($x_0 < x_{\min}$ or $x_0 > x_{\max}$):** Predicting $\hat{y}_0$ for an input $x_0$ located **outside** the observed range of data (such as forecasting future years or extreme temperatures). Extrapolation assumes the trend continues unchanged beyond the observed data—making **short-term** extrapolation cautious and **long-term** extrapolation highly unreliable.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Interpolation (Inside [x_min, x_max]) vs. Extrapolation (Beyond Observed Data)</div>
+  <svg viewBox="0 0 480 235" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Shaded Interpolation Zone [x_min=110, x_max=295] -->
+    <rect x="110" y="25" width="185" height="175" fill="rgba(16, 185, 129, 0.12)"/>
+    <!-- Shaded Extrapolation Zone [x_max=295, 435] -->
+    <rect x="295" y="25" width="140" height="175" fill="rgba(245, 158, 11, 0.10)"/>
+
+    <!-- Axes -->
+    <line x1="45" y1="200" x2="445" y2="200" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="65" y1="218" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="434" y="216" fill="#94a3b8" font-size="11">x</text>
+    <text x="48" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Boundary dashed lines -->
+    <line x1="110" y1="25" x2="110" y2="200" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="295" y1="25" x2="295" y2="200" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+    <text x="102" y="215" fill="#10b981" font-size="10" font-weight="bold">x_min</text>
+    <text x="285" y="215" fill="#f59e0b" font-size="10" font-weight="bold">x_max</text>
+
+    <!-- Zone headers -->
+    <text x="202" y="42" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">INTERPOLATION</text>
+    <text x="202" y="55" fill="#10b981" font-size="9.5" text-anchor="middle">(Reliable when |r| ≈ 1)</text>
+    <text x="365" y="42" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">EXTRAPOLATION</text>
+    <text x="365" y="55" fill="#f59e0b" font-size="9.5" text-anchor="middle">(Risky as distance grows)</text>
+
+    <!-- Solid regression line inside observed zone: (110, 168) to (295, 98) -->
+    <line x1="110" y1="168" x2="295" y2="98" stroke="#06b6d4" stroke-width="2.6"/>
+    <!-- Dashed extrapolated linear continuation: (295, 98) to (425, 49) -->
+    <line x1="295" y1="98" x2="425" y2="49" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4"/>
+    <!-- Possible real-world saturation curve bending away -->
+    <path d="M 295 98 Q 355 82 425 84" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,3"/>
+    <text x="352" y="99" fill="#a855f7" font-size="9.5" font-weight="bold">Real trend may bend</text>
+
+    <!-- Observed data dots -->
+    <circle cx="110" cy="170" r="4" fill="#06b6d4"/>
+    <circle cx="155" cy="148" r="4" fill="#06b6d4"/>
+    <circle cx="205" cy="134" r="4" fill="#06b6d4"/>
+    <circle cx="250" cy="112" r="4" fill="#06b6d4"/>
+    <circle cx="295" cy="96" r="4" fill="#06b6d4"/>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**Why Unchecked Extrapolation Fails in Real Life:**
+
+1. **Physical & Domain Limits:** A linear model for a child's height between ages $2$ and $12$ ($\hat{h} = 6.5t + 75\text{ cm}$) works well for interpolation at age $7$, but extrapolating to age $40$ predicts an absurd height of $335\text{ cm}$!
+2. **Model Breakdown:** Exponential growth models ($y = k e^{ax}$) eventually hit saturation limits (carrying capacity, market saturation), while linear decay models eventually predict negative quantities ($y < 0$). Always comment on **time horizon** and **domain validity** when interpreting a forecast on an exam.
+:::
+
+::: {.block-example}
+**Example 1: Interpolation vs. Extrapolation in Solar Energy Output**
+
+An engineer records the daily solar energy output $y_i$ (in $\text{kWh}$) of a rooftop panel array as a function of daily sunshine duration $x_i$ (in hours) for $x_i \in [2, 10]$, obtaining the least-squares regression line:
+
+$$\mathcal{D}_{Y/X}: \quad y = 3.4x + 1.8 \qquad (r = 0.985)$$
+
+a. Estimate the energy output on a day with $6.5$ hours of sunshine, and state whether this is interpolation or extrapolation.
+b. Estimate the energy output if sunshine duration were $15$ hours, and give **two** reasons why this forecast is unreliable.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Predict $\hat{y}$ at $x_0 = 6.5$ hours:**
+
+$$\hat{y} = 3.4(6.5) + 1.8 = 22.1 + 1.8 = \mathbf{23.9\text{ kWh}}$$
+Because $x_0 = 6.5 \in [2, 10]$ lies inside the observed range of sunshine durations and $r = 0.985$ is very close to $1$, this is **interpolation** and the estimate is **reliable**.
+
+**Step 2: Predict $\hat{y}$ at $x_0 = 15$ hours and critique the forecast:**
+
+$$\hat{y} = 3.4(15) + 1.8 = 51.0 + 1.8 = \mathbf{52.8\text{ kWh}}$$
+Because $x_0 = 15 > 10$ lies well outside $[2, 10]$, this is **extrapolation** and is unreliable for two reasons:
+1. **No empirical evidence above $10\text{ h}$:** At very long summer sun angles or high panel temperatures, solar efficiency drops (non-linear saturation).
+2. **Geographic/seasonal constraint:** $15$ hours of direct peak sunshine may exceed the daylight hours of the region where the data was collected.
+:::
+:::
+---
+
+### Forecasting with Non-Linear Models & Choosing the Right Line
+
+On European Baccalaureate Paper 2 exams, forecasting questions routinely combine **linearized exponential or logarithmic models** with **inverse threshold solving** (such as *"In which year will the population first exceed $50\,000$?"*). Choosing the right formula—and deciding whether to use $\mathcal{D}_{Y/X}$ or $\mathcal{D}_{X/Y}$—is essential for full marks.
+
+::: {.block-preview}
+**Protocol: Four-Step Forecasting Checklist**
+
+1. **Choose the right regression direction:**
+
+   - Predicting $y$ from a given $x_0$: always use **$\mathcal{D}_{Y/X}: y = ax + b$** (or the back-substituted model $y = k e^{ax}$).
+   - Predicting $x$ from a given $y_0$: if both linear regressions are given in a statistical study, use **$\mathcal{D}_{X/Y}: x = a'y + b'$**; if only a single deterministic/empirical curve $y = f(x)$ is established (such as a time-series growth model $y = k e^{ax}$), solve $f(x) = y_0$ for $x$.
+2. **Substitute exact unrounded parameters:** Use the full precision stored in your calculator for $a$, $b$, or $k$ during intermediate steps, rounding only at the final line.
+3. **Interpret integer indices carefully:** When $x_i$ represents a discrete year index ($x_1 = 1$ for $2020$, $x_2 = 2$ for $2021$, etc.), round threshold solutions **up** to the next integer when answering *"During which year will $y$ first exceed $y_0$?"*.
+4. **Assess reliability:** State clearly whether the forecast is **interpolation** or **extrapolation** and note the strength of $|r|$.
+:::
+
+::: {.block-example}
+**Example 2: Forecasting & Threshold Solving with an Exponential Model**
+
+A renewable-energy startup tracks its installed battery capacity $y_i$ (in $\text{MWh}$) from $2021$ ($x = 1$) to $2025$ ($x = 5$). Linearizing via $Y = \ln(y)$ yields the regression line $Y = 0.28x + 2.15$ ($r = 0.994$):
+
+a. Write the exponential model $y = k \cdot e^{ax}$ (rounding $k$ to one decimal place) and forecast the capacity in $2027$ ($x = 7$).
+b. According to this model, in which calendar year will the installed capacity first exceed $100\text{ MWh}$?
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Recover the exponential model and forecast at $x = 7$ ($2027$):**
+
+$$Y = 0.28x + 2.15 \iff \ln y = 0.28x + 2.15 \iff y = e^{2.15} \cdot e^{0.28x} \approx \mathbf{8.6\,e^{0.28x}}$$
+Evaluating at $x = 7$ (using unrounded $e^{2.15} \approx 8.5849$):
+
+$$\hat{y}(7) = e^{2.15 + 0.28(7)} = e^{4.11} \approx \mathbf{60.9\text{ MWh}}$$
+*(Note: Since $x = 7$ is two years beyond $[1, 5]$, this is a short-term **extrapolation**, supported by $r = 0.994$.)*
+
+**Step 2: Solve $e^{0.28x + 2.15} > 100$ for the threshold year:**
+
+Take the natural logarithm of both sides:
+
+$$0.28x + 2.15 > \ln(100) \approx 4.6052$$
+$$0.28x > 4.6052 - 2.15 = 2.4552 \implies x > \frac{2.4552}{0.28} \approx 8.77$$
+The smallest integer strictly greater than $8.77$ is **$x = 9$**. Since $x = 1$ corresponds to $2021$, $x = 9$ corresponds to $2021 + (9 - 1) = \mathbf{2029}$.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Comparing Predictions from $\mathcal{D}_{Y/X}$ vs. $\mathcal{D}_{X/Y}$**
+
+In an agronomic study ($r = 0.85$), the two least-squares regression lines relating rainfall $x$ (in $\text{mm}$) and wheat yield $y$ (in $\text{quintals/ha}$) are:
+
+$$\mathcal{D}_{Y/X}: \; y = 0.08x + 12 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = 9.03y - 68.5$$
+
+a. Estimate the wheat yield when rainfall is $x_0 = 500\text{ mm}$.
+b. Estimate the rainfall required to obtain a target yield of $y_0 = 60\text{ quintals/ha}$, and explain why you should **not** solve $y = 0.08x + 12$ for $x$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Predict yield $y$ from rainfall $x_0 = 500\text{ mm}$ using $\mathcal{D}_{Y/X}$:**
+
+$$\hat{y} = 0.08(500) + 12 = 40 + 12 = \mathbf{52\text{ quintals/ha}}$$
+
+**Step 2: Predict rainfall $x$ from target yield $y_0 = 60\text{ quintals/ha}$ using $\mathcal{D}_{X/Y}$:**
+
+$$\hat{x} = 9.03(60) - 68.5 = 541.8 - 68.5 = \mathbf{473.3\text{ mm}}$$
+We must use $\mathcal{D}_{X/Y}$ rather than inverting $\mathcal{D}_{Y/X}$ (which would give $x = \frac{60 - 12}{0.08} = 600\text{ mm}$) because $r = 0.85 \neq 1$: $\mathcal{D}_{X/Y}$ specifically minimizes prediction errors in $x$, whereas $\mathcal{D}_{Y/X}$ only minimizes prediction errors in $y$.
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Interpolation, Extrapolation & Reliability Critique**
+
+A local transport authority records daily tram ridership $y_i$ (in thousands of passengers) as a function of ticket price $x_i$ (in $€$) for $x_i \in [1.50,\, 4.00]$, obtaining the least-squares regression line:
+$$\mathcal{D}_{Y/X}: \quad y = -8.5x + 62.0 \qquad (r = -0.94)$$
+
+a. Estimate the daily ridership when the ticket price is $x_0 = 2.60\,€$, and classify this prediction as interpolation or extrapolation.
+b. Compute the model's prediction if the ticket price were raised to $x_0 = 8.00\,€$, and explain why this result is physically impossible.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\hat{y} = -8.5(2.60) + 62.0 = 39.9$ thousand passengers ($39\,900$); since $2.60 \in [1.50, 4.00]$ and $|r| = 0.94$ is strong, this is reliable **interpolation**. <br>
+b. $\hat{y} = -8.5(8.00) + 62.0 = -6.0$ thousand passengers, which is physically impossible because ridership cannot be negative—an extreme **extrapolation** failure ($8.00 \gg 4.00$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Forecasting & Threshold Solving with a Linearized Exponential Model**
+
+The annual plastic waste recycled $y_i$ (in kilotons) by a municipality is tracked from $2020$ ($x = 1$) to $2025$ ($x = 6$). Transforming via $Y = \ln(y)$ yields the linearized regression line:
+$$Y = 0.19x + 1.80 \qquad (r = 0.991)$$
+
+a. Express $y$ directly in terms of $x$ in the form $y = k \cdot e^{ax}$ (rounding $k$ to two decimal places) and forecast the recycled tonnage in $2028$ ($x = 9$).
+b. According to this model, in which calendar year will the municipality first recycle more than $50\text{ kilotons}$?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $y = e^{1.80} \cdot e^{0.19x} \approx 6.05\,e^{0.19x}$; at $x = 9$ ($2028$), $\hat{y}(9) = e^{1.80 + 0.19(9)} = e^{3.51} \approx 33.45\text{ kilotons}$. <br>
+b. Solving $0.19x + 1.80 > \ln(50) \approx 3.9120 \implies 0.19x > 2.1120 \implies x > 11.12 \implies x = 12$, which corresponds to $2020 + (12 - 1) = 2031$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Choosing Between $\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$**
+
+In a clinical study ($r = 0.80$), the two least-squares regression lines connecting daily caffeine intake $x$ (in $\text{mg}$) and sleep latency $y$ (time to fall asleep, in minutes) are:
+$$\mathcal{D}_{Y/X}: \; y = 0.06x + 10 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = 10.67y - 66.7$$
+
+a. Estimate the sleep latency for a patient consuming $x_0 = 250\text{ mg}$ of caffeine.
+b. Estimate the daily caffeine intake of a patient whose sleep latency is $y_0 = 30\text{ minutes}$, stating clearly which regression line you used and why.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Using $\mathcal{D}_{Y/X}$: $\hat{y} = 0.06(250) + 10 = 25\text{ minutes}$. <br>
+b. Using $\mathcal{D}_{X/Y}$ (because we are predicting $x$ from $y$ and $r = 0.80 \neq 1$): $\hat{x} = 10.67(30) - 66.7 = 253.4\text{ mg}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Comparing Linear vs. Exponential Forecasts**
+
+A tech company's annual revenue $y_i$ (in million $€$) over $n = 4$ years ($x = 1, 2, 3, 4$) is $10.0,\; 12.2,\; 14.9,\; 18.2$:
+
+a. Given that the linear regression model on $(x_i, y_i)$ is $\hat{y}_{\text{lin}} = 2.73x + 7.00$ ($r = 0.996$) while the linearized exponential model ($Y = \ln y$) gives $\hat{y}_{\text{exp}} = 8.18\,e^{0.20x}$ ($r = 0.9999$), compute both forecasts for year $x = 8$.
+b. Explain why two models that look almost identical on the short observed interval $[1, 4]$ diverge sharply during long-term extrapolation ($x = 8$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. At $x = 8$: $\hat{y}_{\text{lin}}(8) = 2.73(8) + 7.00 = 28.84\text{ M€}$, whereas $\hat{y}_{\text{exp}}(8) = 8.18\,e^{1.60} \approx 40.52\text{ M€}$. <br>
+b. Over a short interval, a smooth exponential curve looks nearly straight ($e^{0.20x} \approx 1 + 0.20x$), so both give high $r$ values, but compounding growth accelerates away from linear growth as $x$ increases.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading a Time-Series Forecast & Threshold Crossing**
+
+The graph below shows observed data on $x \in [1, 5]$ (cyan dots), the fitted exponential model $y = 5\,e^{0.25x}$ (solid cyan on $[1, 5]$, dashed amber extrapolation for $x > 5$), and a horizontal capacity limit $y = 40$ (purple):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 480 245" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Axes: Origin at (55, 205), x-scale: 38px = 1 unit (0 to 10), y-scale: 3.4px = 1 unit (0 to 50 -> 170px) -->
+  <line x1="40" y1="205" x2="450" y2="205" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="55" y1="222" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="438" y="220" fill="#94a3b8" font-size="11">x (year)</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- X ticks -->
+  <text x="90" y="220" fill="#64748b" font-size="10">1</text>
+  <text x="166" y="220" fill="#64748b" font-size="10">3</text>
+  <text x="241" y="220" fill="#06b6d4" font-size="10" font-weight="bold">5</text>
+  <text x="317" y="220" fill="#64748b" font-size="10">7</text>
+  <text x="368" y="220" fill="#f59e0b" font-size="10" font-weight="bold">8.32</text>
+  <text x="431" y="220" fill="#64748b" font-size="10">10</text>
+
+  <!-- Y ticks -->
+  <text x="34" y="141" fill="#64748b" font-size="10">20</text>
+  <text x="34" y="73" fill="#a855f7" font-size="10" font-weight="bold">40</text>
+
+  <!-- Threshold line y = 40 -> py = 205 - 40*3.4 = 69 -->
+  <line x1="55" y1="69" x2="440" y2="69" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="72" y="61" fill="#a855f7" font-size="11" font-weight="bold">Capacity Threshold: y = 40</text>
+
+  <!-- Solid observed curve on: (1, 6.42)->(93, 183.2), (3, 10.59)->(169, 169), (5, 17.45)->(245, 145.7) -->
+  <path d="M 93 183.2 Q 169 170 245 145.7" fill="none" stroke="#06b6d4" stroke-width="2.6"/>
+
+  <!-- Dashed extrapolated curve on [5, 9.2]: (5, 17.45)->(245, 145.7), (7, 28.77)->(321, 107.2), (8.32, 40)->(371.1, 69), (9.2, 49.87)->(404.6, 35.4) -->
+  <path d="M 245 145.7 Q 332 104 404.6 35.4" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5,4"/>
+
+  <!-- Drop-down marker at threshold crossing x = 8.32 -->
+  <line x1="371.1" y1="69" x2="371.1" y2="205" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <circle cx="371.1" cy="69" r="4.5" fill="#10b981"/>
+
+  <!-- Observed data dots -->
+  <circle cx="93" cy="183.2" r="4" fill="#06b6d4"/>
+  <circle cx="131" cy="177.2" r="4" fill="#06b6d4"/>
+  <circle cx="169" cy="169.0" r="4" fill="#06b6d4"/>
+  <circle cx="207" cy="158.6" r="4" fill="#06b6d4"/>
+  <circle cx="245" cy="145.7" r="4" fill="#06b6d4"/>
+</svg>
+</div>
+```
+
+a. Verify algebraically that $5\,e^{0.25x} = 40$ gives the crossing point $x = 4\ln 8 = 12\ln 2 \approx 8.32$ marked on the graph.
+b. State the first integer year index $x \in \mathbb{N}$ where $y > 40$, and give one practical caution regarding this forecast.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $5\,e^{0.25x} = 40 \iff e^{0.25x} = 8 \iff 0.25x = \ln 8 = 3\ln 2 \iff x = 12\ln 2 \approx 8.32$. <br>
+b. The first integer year index strictly above $8.32$ is $x = 9$; because $x = 9$ lies well beyond the observed interval $[1, 5]$, it relies on **extrapolation** and assumes exponential growth continues unchecked until capacity is reached.
+</div>
+</details>
+:::
+

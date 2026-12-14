@@ -1,0 +1,345 @@
+## 3. The Scalar Triple Product {#sec-geometry-scalar-triple-product}
+
+In Section 1, we combined two vectors into a scalar via the **dot product** $\vec{u} \cdot \vec{v}$. In Section 2, we combined two vectors into a perpendicular vector via the **cross product** $\vec{u} \cdot \vec{v}$. What happens when we combine **three** 3D vectors $\vec{u}, \vec{v}, \vec{w}$ by taking the dot product of $\vec{u} \cdot \vec{v}$ with $\vec{w}$?
+
+In this section, we define the **scalar triple product** $(\vec{u} \cdot \vec{v}) \cdot \vec{w}$, compute it directly using a $3 \cdot 3$ determinant, test whether three vectors or four points are **coplanar** in one single calculation, and find exact volumes of **parallelepipeds** and **tetrahedra**.
+
+---
+
+### Definition, Determinant Formula & Properties
+
+Because $\vec{u} \cdot \vec{v}$ is a vector in $\mathbb{R}^3$, taking its dot product with a third vector $\vec{w}$ produces a **real number** (a scalar).
+
+::: {.block-definition}
+**The Scalar Triple Product:**
+
+Let $\vec{u}, \vec{v}, \vec{w}$ be three vectors in oriented 3D space equipped with a right-handed orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$. The **scalar triple product** (or **mixed product**) of $(\vec{u}, \vec{v}, \vec{w})$, denoted $[\vec{u}, \vec{v}, \vec{w}]$, is the real number:
+$$[\vec{u}, \vec{v}, \vec{w}] = (\vec{u} \cdot \vec{v}) \cdot \vec{w}$$
+
+*(Note: Parentheses around $\vec{u} \cdot \vec{v}$ are often omitted because $\vec{u} \cdot (\vec{v} \cdot \vec{w})$ is meaningless—you cannot take a cross product with a scalar!)*
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Geometric Meaning: | (u × v) · w | = Base Area × Height = Volume of Parallelepiped</div>
+  <svg viewBox="0 0 480 265" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-stp-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+      <marker id="arr-stp-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+      </marker>
+      <marker id="arr-stp-amb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+      <marker id="arr-stp-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+    </defs>
+
+    <!-- Parallelepiped vertices:
+         O(130, 210), U(275, 225), V(205, 175), UV(350, 190)
+         W(185, 85), UW(330, 100), VW(260, 50), UVW(405, 65) -->
+    <!-- Back hidden edges -->
+    <line x1="130" y1="210" x2="205" y2="175" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="205" y1="175" x2="350" y2="190" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+    <line x1="205" y1="175" x2="260" y2="50" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+
+    <!-- Shaded base parallelogram -->
+    <polygon points="130,210 275,225 350,190 205,175" fill="rgba(6, 182, 212, 0.16)"/>
+
+    <!-- Visible top and side edges -->
+    <polygon points="185,85 330,100 405,65 260,50" fill="rgba(245, 158, 11, 0.10)" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="275" y1="225" x2="350" y2="190" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="275" y1="225" x2="330" y2="100" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="350" y1="190" x2="405" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+
+    <!-- Height projection line from W(185,85) down to base plane (185,202) -->
+    <line x1="185" y1="85" x2="185" y2="202" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <polyline points="185,190 197,191 197,203" fill="none" stroke="#a855f7" stroke-width="1.2"/>
+    <text x="192" y="148" fill="#a855f7" font-size="11" font-weight="bold">h = ||w||·|cos φ|</text>
+
+    <!-- Normal vector u × v (purple) -->
+    <line x1="130" y1="210" x2="130" y2="42" stroke="#a855f7" stroke-width="2.4" marker-end="url(#arr-stp-purp)"/>
+    <text x="86" y="46" fill="#a855f7" font-size="11" font-weight="bold">u × v</text>
+
+    <!-- Angle phi between u×v and w -->
+    <path d="M 130 165 A 45 45 0 0 1 148 169" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="135" y="157" fill="#f59e0b" font-size="11" font-weight="bold">φ</text>
+
+    <!-- Vector u (cyan) -->
+    <line x1="130" y1="210" x2="271" y2="224.6" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#arr-stp-cyan)"/>
+    <text x="272" y="240" fill="#06b6d4" font-size="12" font-weight="bold">u</text>
+
+    <!-- Vector v (emerald) -->
+    <line x1="130" y1="210" x2="201" y2="176.8" stroke="#10b981" stroke-width="2.4" marker-end="url(#arr-stp-em)"/>
+    <text x="206" y="173" fill="#10b981" font-size="12" font-weight="bold">v</text>
+
+    <!-- Vector w (amber) -->
+    <line x1="130" y1="210" x2="183.5" y2="88.5" stroke="#f59e0b" stroke-width="2.6" marker-end="url(#arr-stp-amb)"/>
+    <text x="164" y="82" fill="#f59e0b" font-size="12" font-weight="bold">w</text>
+
+    <circle cx="130" cy="210" r="4" fill="#f59e0b"/>
+  </svg>
+</div>
+```
+
+::: {.block-theorem}
+**$3 \cdot 3$ Determinant Formula & Cyclic Properties:**
+
+Let $\vec{u}\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix}$, $\vec{v}\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}$, and $\vec{w}\begin{pmatrix} x_3 \\ y_3 \\ z_3 \end{pmatrix}$ in a right-handed orthonormal coordinate system:
+
+1. **Determinant Formula (Expanding Along the First Column):**
+   $$(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \det(\vec{u}, \vec{v}, \vec{w}) = \begin{vmatrix} x_1 & x_2 & x_3 \\ y_1 & y_2 & y_3 \\ z_1 & z_2 & z_3 \end{vmatrix} = x_1 \begin{vmatrix} y_2 & y_3 \\ z_2 & z_3 \end{vmatrix} - y_1 \begin{vmatrix} x_2 & x_3 \\ z_2 & z_3 \end{vmatrix} + z_1 \begin{vmatrix} x_2 & x_3 \\ y_2 & y_3 \end{vmatrix}$$
+
+2. **Cyclic Invariance & Anticommutativity:**
+   - **Cyclic shift keeps the value unchanged:**
+     $$(\vec{u} \cdot \vec{v}) \cdot \vec{w} = (\vec{v} \cdot \vec{w}) \cdot \vec{u} = (\vec{w} \cdot \vec{u}) \cdot \vec{v}$$
+   - **Swapping any two vectors flips the sign:**
+     $$(\vec{v} \cdot \vec{u}) \cdot \vec{w} = -(\vec{u} \cdot \vec{v}) \cdot \vec{w}$$
+:::
+
+::: {.block-example}
+**Example 1: Evaluating a Scalar Triple Product via Determinant**
+
+In a right-handed orthonormal coordinate system, compute $(\vec{u} \cdot \vec{v}) \cdot \vec{w}$ for $\vec{u}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$, $\vec{v}\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix}$, and $\vec{w}\begin{pmatrix} -2 \\ 1 \\ 4 \end{pmatrix}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the $3 \cdot 3$ determinant $\det(\vec{u}, \vec{v}, \vec{w})$:**
+$$(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \begin{vmatrix} 2 & 1 & -2 \\ -1 & 2 & 1 \\ 3 & 0 & 4 \end{vmatrix}$$
+
+**Step 2: Expand along the first column (remembering the alternating $+, -, +$ signs):**
+$$\begin{aligned}
+(\vec{u} \cdot \vec{v}) \cdot \vec{w} &= 2 \begin{vmatrix} 2 & 1 \\ 0 & 4 \end{vmatrix} - (-1) \begin{vmatrix} 1 & -2 \\ 0 & 4 \end{vmatrix} + 3 \begin{vmatrix} 1 & -2 \\ 2 & 1 \end{vmatrix} \\
+&= 2(8 - 0) + 1(4 - 0) + 3\bigl(1 - (-4)\bigr) \\
+&= 16 + 4 + 15 = \mathbf{35}
+\end{aligned}$$
+:::
+:::
+---
+
+### Coplanarity Test & Volumes of Parallelepipeds and Tetrahedra
+
+The scalar triple product $(\vec{u} \cdot \vec{v}) \cdot \vec{w}$ connects determinant algebra directly to 3D geometry: its sign tells us orientation, zero tells us three vectors lie in the same plane, and its absolute value measures 3D volume.
+
+::: {.block-theorem}
+**Coplanarity Test & 3D Volume Formulas:**
+
+Let $\vec{u}, \vec{v}, \vec{w}$ be three vectors in a right-handed orthonormal coordinate system:
+
+1. **Coplanarity Criterion (Vectors & Four Points):**
+   - Three vectors $\vec{u}, \vec{v}, \vec{w}$ are **coplanar** if and only if:
+     $$(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \det(\vec{u}, \vec{v}, \vec{w}) = 0$$
+   - Four points $A, B, C, D$ in space are **coplanar** if and only if:
+     $$(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 0$$
+
+2. **Volume of a Parallelepiped** spanned by $\vec{u}, \vec{v}, \vec{w}$ (in volume units, $\text{u.v.}$):
+   $$V_{\text{parallelepiped}} = \bigl|(\vec{u} \cdot \vec{v}) \cdot \vec{w}\bigr| = \bigl|\det(\vec{u}, \vec{v}, \vec{w})\bigr|$$
+
+3. **Volume of a Tetrahedron $ABCD$** (one-sixth of the enclosing parallelepiped):
+   $$V_{\text{tetrahedron}} = \frac{1}{6}\,\bigl|(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}\bigr|$$
+:::
+
+::: {.block-attention}
+**Always Take the Absolute Value for Volumes & Remember the $\frac{1}{6}$ Factor!**
+
+- Depending on whether $(\vec{u}, \vec{v}, \vec{w})$ is right-handed or left-handed, $(\vec{u} \cdot \vec{v}) \cdot \vec{w}$ can be **negative**. Since volume is always non-negative ($V \geq 0$), always wrap the scalar triple product in **absolute value bars** $\bigl|\dots\bigr|$.
+- A prism on a triangular base has half the volume of a parallelepiped ($\frac{1}{2}$), and a pyramid (tetrahedron) has one-third the volume of that prism: $\frac{1}{3} \cdot \frac{1}{2} = \mathbf{\frac{1}{6}}$.
+:::
+
+::: {.block-example}
+**Example 2: Testing Coplanarity of Four Points Using the Scalar Triple Product**
+
+In a right-handed orthonormal coordinate system, determine whether the four points $A(1, 2, -1)$, $B(3, 1, 2)$, $C(0, 4, 1)$, and $D(4, 1, 5)$ are coplanar.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the three vectors $\overrightarrow{AB}$, $\overrightarrow{AC}$, and $\overrightarrow{AD}$:**
+$$\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 1 - 2 \\ 2 - (-1) \end{pmatrix} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 0 - 1 \\ 4 - 2 \\ 1 - (-1) \end{pmatrix} = \begin{pmatrix} -1 \\ 2 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AD} = \begin{pmatrix} 4 - 1 \\ 1 - 2 \\ 5 - (-1) \end{pmatrix} = \begin{pmatrix} 3 \\ -1 \\ 6 \end{pmatrix}$$
+
+**Step 2: Evaluate the scalar triple product $(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}$:**
+$$\begin{aligned}
+(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} &= \begin{vmatrix} 2 & -1 & 3 \\ -1 & 2 & -1 \\ 3 & 2 & 6 \end{vmatrix} \\
+&= 2 \begin{vmatrix} 2 & -1 \\ 2 & 6 \end{vmatrix} - (-1) \begin{vmatrix} -1 & 3 \\ 2 & 6 \end{vmatrix} + 3 \begin{vmatrix} -1 & 3 \\ 2 & -1 \end{vmatrix} \\
+&= 2\bigl(12 - (-2)\bigr) + 1(-6 - 6) + 3(1 - 6) \\
+&= 2(14) + 1(-12) + 3(-5) = 28 - 12 - 15 = \mathbf{1}
+\end{aligned}$$
+
+**Step 3: State the geometric conclusion:**
+Since $(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 1 \neq 0$, the four points $A, B, C, D$ are **not coplanar** (they form a non-degenerate tetrahedron of volume $\frac{1}{6}\text{ u.v.}$).
+:::
+:::
+
+::: {.block-example}
+**Example 3: Volume & Height of a Tetrahedron**
+
+Consider the tetrahedron $ABCD$ with vertices $A(1, 0, 1)$, $B(3, 2, 1)$, $C(1, 4, 3)$, and $D(2, 1, 5)$ in a right-handed orthonormal coordinate system. Find the exact volume $V$ of the tetrahedron and the altitude $h$ dropped from vertex $D$ onto the base plane $(ABC)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute $\overrightarrow{AB}$, $\overrightarrow{AC}$, and $\overrightarrow{AD}$:**
+$$\overrightarrow{AB} = \begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 0 \\ 4 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AD} = \begin{pmatrix} 1 \\ 1 \\ 4 \end{pmatrix}$$
+
+**Step 2: Compute $\overrightarrow{AB} \cdot \overrightarrow{AC}$ (needed for both the volume and the base area):**
+$$\overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} (2)(2) - (0)(4) \\ (0)(0) - (2)(2) \\ (2)(4) - (2)(0) \end{pmatrix} = \begin{pmatrix} 4 \\ -4 \\ 8 \end{pmatrix}$$
+
+**Step 3: Compute the scalar triple product and the tetrahedron volume:**
+$$(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 4 \cdot 1 + (-4) \cdot 1 + 8 \cdot 4 = 4 - 4 + 32 = 32$$
+$$V_{\text{tetrahedron}} = \frac{1}{6}\,|32| = \frac{32}{6} = \mathbf{\frac{16}{3}\text{ u.v.}}$$
+
+**Step 4: Deduce the altitude $h$ from $V = \dfrac{1}{3}\,\mathcal{A}_{\triangle ABC} \cdot h$:**
+
+The base area is $\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\|\overrightarrow{AB} \cdot \overrightarrow{AC}\| = \dfrac{1}{2}\sqrt{4^2 + (-4)^2 + 8^2} = \dfrac{1}{2}\sqrt{96} = 2\sqrt{6}\text{ u.a.}$
+Solving $V = \dfrac{1}{3}\,\mathcal{A}_{\triangle ABC} \cdot h$ for $h$ gives:
+$$h = \frac{3V}{\mathcal{A}_{\triangle ABC}} = \frac{3 \cdot \frac{16}{3}}{2\sqrt{6}} = \frac{16}{2\sqrt{6}} = \frac{8}{\sqrt{6}} = \mathbf{\frac{4\sqrt{6}}{3}}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Evaluating Scalar Triple Products**
+
+In a right-handed orthonormal coordinate system, compute the scalar triple product $(\vec{u} \cdot \vec{v}) \cdot \vec{w}$ for each triple of vectors:
+
+::: {.grid-2}
+1. $\vec{u}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$, $\vec{v}\begin{pmatrix} 3 \\ 0 \\ 2 \end{pmatrix}$, $\vec{w}\begin{pmatrix} -1 \\ 4 \\ 1 \end{pmatrix}$
+2. $\vec{u}\begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}$, $\vec{v}\begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}$, $\vec{w}\begin{pmatrix} 4 \\ 5 \\ 0 \end{pmatrix}$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $-35$
+2. $0$ *(the three vectors are coplanar)*
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Coplanarity of Four Points with a Parameter**
+
+In a right-handed orthonormal coordinate system, consider the four points $A(1, -1, 2)$, $B(2, 1, 0)$, $C(0, 2, 3)$, and $D(3, 0, k)$ ($k \in \mathbb{R}$):
+
+a. Compute $\overrightarrow{AB} \cdot \overrightarrow{AC}$.
+b. Express $(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}$ in terms of $k$, and determine the unique real number $k$ for which the four points $A, B, C, D$ are coplanar.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{AB} = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}$ and $\overrightarrow{AC} = \begin{pmatrix} -1 \\ 3 \\ 1 \end{pmatrix} \implies \overrightarrow{AB} \cdot \overrightarrow{AC} = \begin{pmatrix} 8 \\ 1 \\ 5 \end{pmatrix}$.
+b. $\overrightarrow{AD} = \begin{pmatrix} 2 \\ 1 \\ k - 2 \end{pmatrix} \implies (\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = 8 \cdot 2 + 1 \cdot 1 + 5(k - 2) = 5k + 7$. Setting $5k + 7 = 0$ yields $k = -\dfrac{7}{5}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Volume of a Parallelepiped & Tetrahedron**
+
+In a right-handed orthonormal coordinate system, consider the points $O(0, 0, 0)$, $A(2, 1, -1)$, $B(1, 3, 2)$, and $C(-1, 2, 4)$:
+
+a. Compute the exact volume of the parallelepiped spanned by $\overrightarrow{OA}$, $\overrightarrow{OB}$, and $\overrightarrow{OC}$ (in $\text{u.v.}$).
+b. Deduce the exact volume of the tetrahedron $OABC$ (in $\text{u.v.}$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $(\overrightarrow{OA} \times \overrightarrow{OB}) \cdot \overrightarrow{OC} = \begin{vmatrix} 2 & 1 & -1 \\ 1 & 3 & 2 \\ -1 & 2 & 4 \end{vmatrix} = 2(12 - 4) - 1(4 + 2) - 1(2 + 3) = 16 - 6 - 5 = 5$, so $V_{\text{parallelepiped}} = |5| = 5\text{ u.v.}$
+b. $V_{\text{tetrahedron}} = \dfrac{1}{6}\,V_{\text{parallelepiped}} = \dfrac{5}{6}\text{ u.v.}$
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Basis Orientation & Cyclic Properties**
+
+Let $(\vec{u}, \vec{v}, \vec{w})$ be three non-coplanar vectors in oriented 3D space such that $(\vec{u} \cdot \vec{v}) \cdot \vec{w} = 12$:
+
+a. Without using coordinates, deduce the exact numerical values of:
+   1. $(\vec{v} \cdot \vec{w}) \cdot \vec{u}$
+   2. $(\vec{w} \cdot \vec{v}) \cdot \vec{u}$
+   3. $\bigl((2\vec{u} - \vec{w}) \cdot \vec{v}\bigr) \cdot \vec{w}$
+b. Explain why the triple $(\vec{u}, \vec{v}, \vec{w})$ is positively oriented (right-handed).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. (1) $12$ (cyclic permutation); (2) $-12$ (swapping $\vec{v}$ and $\vec{w}$ flips the sign); (3) $2(\vec{u} \cdot \vec{v}) \cdot \vec{w} - (\vec{w} \cdot \vec{v}) \cdot \vec{w} = 2(12) - 0 = 24$.
+b. Since $(\vec{u} \cdot \vec{v}) \cdot \vec{w} = \|\vec{u} \cdot \vec{v}\|\|\vec{w}\|\cos\phi = 12 > 0$, we have $\cos\phi > 0$, meaning $\vec{w}$ lies on the same side of the $(\vec{u}, \vec{v})$ plane as the right-hand normal $\vec{u} \cdot \vec{v}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Volume & Altitude of a Tetrahedron from a 3D Diagram**
+
+The diagram below displays the tetrahedron $ABCD$ with vertices $A(1, 1, 0)$, $B(4, 1, 0)$, $C(1, 5, 0)$, and apex $D(2, 2, 6)$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 440 250" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Base triangle ABC on horizontal plane -->
+  <polygon points="85,190 345,190 230,145" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="2"/>
+  <line x1="85" y1="190" x2="230" y2="145" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Lateral edges from D(210, 40) to A, B, C -->
+  <line x1="210" y1="40" x2="85" y2="190" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="210" y1="40" x2="345" y2="190" stroke="#94a3b8" stroke-width="1.8"/>
+  <line x1="210" y1="40" x2="230" y2="145" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <!-- Altitude DH to base plane (foot H at (210, 172)) -->
+  <line x1="210" y1="40" x2="210" y2="172" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
+  <polyline points="210,160 222,160 222,172" fill="none" stroke="#10b981" stroke-width="1.3"/>
+  <text x="186" y="112" fill="#10b981" font-size="11" font-weight="bold">h = DH</text>
+
+  <!-- Vertices -->
+  <circle cx="85" cy="190" r="4" fill="#f59e0b"/>
+  <text x="46" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">A(1, 1, 0)</text>
+
+  <circle cx="345" cy="190" r="4" fill="#f59e0b"/>
+  <text x="316" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">B(4, 1, 0)</text>
+
+  <circle cx="230" cy="145" r="4" fill="#06b6d4"/>
+  <text x="238" y="146" fill="#06b6d4" font-size="10.5" font-weight="bold">C(1, 5, 0)</text>
+
+  <circle cx="210" cy="40" r="4.5" fill="#a855f7"/>
+  <text x="218" y="42" fill="#a855f7" font-size="11" font-weight="bold">D(2, 2, 6)</text>
+
+  <circle cx="210" cy="172" r="3.5" fill="#10b981"/>
+  <text x="197" y="185" fill="#10b981" font-size="10.5" font-weight="bold">H</text>
+</svg>
+</div>
+```
+
+a. Compute the scalar triple product $(\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD}$ and deduce the exact volume of tetrahedron $ABCD$.
+b. Verify your volume geometrically by reading the base area $\mathcal{A}_{\triangle ABC}$ (in the plane $z = 0$) and the vertical height $h = DH$ directly from the $z$-coordinates.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{AB} = \begin{pmatrix} 3 \\ 0 \\ 0 \end{pmatrix}$, $\overrightarrow{AC} = \begin{pmatrix} 0 \\ 4 \\ 0 \end{pmatrix}$, $\overrightarrow{AD} = \begin{pmatrix} 1 \\ 1 \\ 6 \end{pmatrix} \implies (\overrightarrow{AB} \cdot \overrightarrow{AC}) \cdot \overrightarrow{AD} = \begin{pmatrix} 0 \\ 0 \\ 12 \end{pmatrix} \cdot \begin{pmatrix} 1 \\ 1 \\ 6 \end{pmatrix} = 72$, so $V = \dfrac{1}{6} \cdot 72 = 12\text{ u.v.}$
+b. In the plane $z = 0$, $\triangle ABC$ is a right triangle at $A$ with legs $AB = 3$ and $AC = 4$, so $\mathcal{A}_{\triangle ABC} = \dfrac{1}{2} \cdot 3 \cdot 4 = 6\text{ u.a.}$ With height $h = z_D - 0 = 6$, $V = \dfrac{1}{3} \cdot 6 \cdot 6 = 12\text{ u.v.}$
+</div>
+</details>
+:::

@@ -83,6 +83,35 @@ $$
 $$
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/style.css">
 
@@ -204,6 +233,24 @@ $$
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -232,9 +279,875 @@ $$
 
 </header>
 
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-geometry-3d-lines" id="toc-sec-geometry-3d-lines">1. Lines in 3D Space</a></li>
+  <li><a href="#sec-geometry-planes-parametric" id="toc-sec-geometry-planes-parametric">2. Vector &amp; Parametric Equations of a Plane</a></li>
+  <li><a href="#sec-geometry-planes-cartesian" id="toc-sec-geometry-planes-cartesian">3. Cartesian Plane Equations &amp; Parallelism</a></li>
+  </ul>
+</nav>
+<section id="sec-geometry-3d-lines" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-3d-lines">1. Lines in 3D Space</h2>
+<p>In the 2D plane <span class="math inline">\(\mathbb{R}^2\)</span>, a straight line is described by a single linear equation <span class="math inline">\(ax + by + c = 0\)</span> or <span class="math inline">\(y = mx + p\)</span>. In three-dimensional space <span class="math inline">\(\mathbb{R}^3\)</span>, however, a single linear equation defines a flat <strong>plane</strong>, not a line. To pin down a 1D straight line in 3D space, we specify a <strong>starting point</strong> <span class="math inline">\(A\)</span> on the line and a non-zero <strong>direction vector</strong> <span class="math inline">\(\vec{d}\)</span> pointing along it.</p>
+<p>In this section, we write <strong>vector</strong>, <strong>parametric</strong>, and <strong>Cartesian</strong> equations of a line in <span class="math inline">\(\mathbb{R}^3\)</span>, test whether a point lies on a given line, and classify the <strong>relative positions of two 3D lines</strong> (parallel, intersecting, or skew).</p>
+<hr>
+<section id="vector-parametric-cartesian-equations-of-a-3d-line" class="level3">
+<h3 class="anchored" data-anchor-id="vector-parametric-cartesian-equations-of-a-3d-line">Vector, Parametric &amp; Cartesian Equations of a 3D Line</h3>
+<p>Every point <span class="math inline">\(M(x, y, z)\)</span> on the line <span class="math inline">\(\mathcal{D}\)</span> passing through <span class="math inline">\(A(x_A, y_A, z_A)\)</span> with direction vector <span class="math inline">\(\vec{d}\begin{pmatrix} a \\ b \\ c \end{pmatrix} \neq \vec{0}\)</span> is reached by starting at <span class="math inline">\(A\)</span> and moving some scalar multiple <span class="math inline">\(t \in \mathbb{R}\)</span> along <span class="math inline">\(\vec{d}\)</span>: <span class="math inline">\(\overrightarrow{AM} = t\vec{d}\)</span>.</p>
+<div class="block-definition">
+<p><strong>Representations of a Line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> in <span class="math inline">\(\mathbb{R}^3\)</span>:</strong></p>
+<p>Let <span class="math inline">\(A(x_A, y_A, z_A)\)</span> be a point on <span class="math inline">\(\mathcal{D}\)</span> and <span class="math inline">\(\vec{d}\begin{pmatrix} a \\ b \\ c \end{pmatrix} \neq \vec{0}\)</span> be a <strong>direction vector</strong> of <span class="math inline">\(\mathcal{D}\)</span>:</p>
+<ol type="1">
+<li><p><strong>Vector Equation:</strong> <span class="math display">\[\overrightarrow{OM} = \overrightarrow{OA} + t\vec{d} \qquad (t \in \mathbb{R})\]</span></p></li>
+<li><p><strong>Parametric Representation:</strong> Equating the three components gives:</p>
+<p><span class="math display">\[\mathcal{D}: \begin{cases}
+x = x_A + a \cdot t \\
+y = y_A + b \cdot t \\
+z = z_A + c \cdot t
+\end{cases} \qquad (t \in \mathbb{R})\]</span> Here <span class="math inline">\(t\)</span> is the <strong>parameter</strong>; each real value of <span class="math inline">\(t\)</span> produces a unique point <span class="math inline">\(M(t)\)</span> on <span class="math inline">\(\mathcal{D}\)</span>.</p></li>
+<li><p><strong>Cartesian (Symmetric) Equations:</strong> When <span class="math inline">\(a \neq 0\)</span>, <span class="math inline">\(b \neq 0\)</span>, and <span class="math inline">\(c \neq 0\)</span>, solving each equation for <span class="math inline">\(t\)</span> yields two independent plane equations:</p>
+<p><span class="math display">\[\frac{x - x_A}{a} = \frac{y - y_A}{b} = \frac{z - z_A}{c}\]</span> <em>(If one component is zero, say <span class="math inline">\(c = 0\)</span> while <span class="math inline">\(a, b \neq 0\)</span>, we write <span class="math inline">\(\dfrac{x - x_A}{a} = \dfrac{y - y_A}{b}\)</span> and <span class="math inline">\(z = z_A\)</span>.)</em></p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Parametric Line D(A; d): Every Point M(t) Satisfies OM = OA + t · d</div>
+  <svg viewbox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-line-cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+      <marker id="arr-line-em" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+      </marker>
+      <marker id="arr-line-purp" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Line D passing through A(165, 145) and M(345, 73) -->
+    <line x1="65" y1="185" x2="435" y2="37" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="6,4"></line>
+    <text x="415" y="30" fill="#06b6d4" font-size="12" font-weight="bold">D</text>
+
+    <!-- Origin O(95, 215) -->
+    <circle cx="95" cy="215" r="4" fill="#94a3b8"></circle>
+    <text x="78" y="226" fill="#94a3b8" font-size="11" font-weight="bold">O</text>
+
+    <!-- Position vector OA -->
+    <line x1="95" y1="215" x2="161" y2="148" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arr-line-purp)"></line>
+    <text x="108" y="172" fill="#a855f7" font-size="11" font-weight="bold">OA</text>
+
+    <!-- Position vector OM -->
+    <line x1="95" y1="215" x2="341" y2="75.5" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arr-line-purp)"></line>
+    <text x="235" y="160" fill="#a855f7" font-size="11" font-weight="bold">OM = OA + t · d</text>
+
+    <!-- Direction vector d from A(165, 145) to (237, 116.2) -->
+    <line x1="165" y1="145" x2="233" y2="117.8" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-line-em)"></line>
+    <text x="192" y="120" fill="#10b981" font-size="12" font-weight="bold">d</text>
+
+    <!-- Displacement t*d from A to M -->
+    <line x1="165" y1="145" x2="341" y2="74.6" stroke="#06b6d4" stroke-width="2.4" marker-end="url(#arr-line-cyan)"></line>
+
+    <!-- Point A(x_A, y_A, z_A) -->
+    <circle cx="165" cy="145" r="4.5" fill="#f59e0b"></circle>
+    <text x="145" y="132" fill="#f59e0b" font-size="11" font-weight="bold">A (t = 0)</text>
+
+    <!-- Point M(x, y, z) -->
+    <circle cx="345" cy="73" r="4.5" fill="#f59e0b"></circle>
+    <text x="336" y="58" fill="#f59e0b" font-size="11" font-weight="bold">M(x, y, z)</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>Parametric Equations of a Line Are <em>Not</em> Unique!</strong></p>
+<p>Because you may choose <strong>any</strong> point on <span class="math inline">\(\mathcal{D}\)</span> as your starting point and <strong>any</strong> non-zero collinear vector <span class="math inline">\(k\vec{d}\)</span> (<span class="math inline">\(k \neq 0\)</span>) as your direction vector, two different-looking parametric systems can represent the <strong>exact same line</strong>! - To test if a point <span class="math inline">\(P(x_P, y_P, z_P)\)</span> belongs to <span class="math inline">\(\mathcal{D}\)</span>, plug <span class="math inline">\((x_P, y_P, z_P)\)</span> into all three equations and check whether <strong>all three give the exact same value of <span class="math inline">\(t\)</span></strong>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Parametric &amp; Cartesian Equations of a Line Through Two Points</strong></p>
+<p>Consider the points <span class="math inline">\(A(2, -1, 3)\)</span> and <span class="math inline">\(B(5, 1, -3)\)</span> in space:</p>
+<ol type="a">
+<li>Find a parametric representation and Cartesian equations of the line <span class="math inline">\((AB)\)</span>.</li>
+<li>Determine whether the point <span class="math inline">\(C(8, 3, -9)\)</span> lies on <span class="math inline">\((AB)\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute a direction vector <span class="math inline">\(\vec{d} = \overrightarrow{AB}\)</span>:</strong> <span class="math display">\[\vec{d} = \overrightarrow{AB} = \begin{pmatrix} 5 - 2 \\ 1 - (-1) \\ -3 - 3 \end{pmatrix} = \begin{pmatrix} 3 \\ 2 \\ -6 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Write the parametric representation using <span class="math inline">\(A(2, -1, 3)\)</span> and <span class="math inline">\(\vec{d}\)</span>:</strong></p>
+<p><span class="math display">\[(AB): \begin{cases}
+x = 2 + 3t \\
+y = -1 + 2t \\
+z = 3 - 6t
+\end{cases} \qquad (t \in \mathbb{R})\]</span> Isolating <span class="math inline">\(t\)</span> in each equation gives the <strong>Cartesian equations</strong>: <span class="math display">\[\frac{x - 2}{3} = \frac{y + 1}{2} = \frac{z - 3}{-6}\]</span></p>
+<p><strong>Step 3: Test whether <span class="math inline">\(C(8, 3, -9)\)</span> lies on <span class="math inline">\((AB)\)</span>:</strong> Substitute <span class="math inline">\(x = 8\)</span>, <span class="math inline">\(y = 3\)</span>, and <span class="math inline">\(z = -9\)</span> into the parametric system: <span class="math display">\[\begin{cases}
+8 = 2 + 3t \implies 3t = 6 \implies t = 2 \\
+3 = -1 + 2t \implies 2t = 4 \implies t = 2 \\
+-9 = 3 - 6t \implies -6t = -12 \implies t = 2
+\end{cases}\]</span> Since all three equations yield the <strong>exact same parameter</strong> <span class="math inline">\(t = 2\)</span>, we conclude that <strong><span class="math inline">\(C \in (AB)\)</span></strong>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="relative-positions-of-two-lines-in-space" class="level3">
+<h3 class="anchored" data-anchor-id="relative-positions-of-two-lines-in-space">Relative Positions of Two Lines in Space</h3>
+<p>In the 2D plane, two lines are either parallel or intersecting. In 3D space <span class="math inline">\(\mathbb{R}^3\)</span>, there is a crucial <strong>third possibility</strong>: two lines can fail to be parallel and <em>still</em> never intersect—like two highways crossing on different overpass levels. Such lines are called <strong>skew</strong> (<em>gauches</em>).</p>
+<div class="block-theorem">
+<p><strong>Classification of Two Lines <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d}_1)\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d}_2)\)</span> in <span class="math inline">\(\mathbb{R}^3\)</span>:</strong></p>
+<ol type="1">
+<li><strong>Test Direction Vectors First (<span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span> Collinear?):</strong>
+<ul>
+<li><strong>Case 1 — Parallel (<span class="math inline">\(\vec{d}_2 = k\vec{d}_1\)</span>):</strong>
+<ul>
+<li>If <span class="math inline">\(B \in \mathcal{D}_1\)</span>, the lines are <strong>coincident</strong> (<span class="math inline">\(\mathcal{D}_1 = \mathcal{D}_2\)</span>).</li>
+<li>If <span class="math inline">\(B \notin \mathcal{D}_1\)</span>, the lines are <strong>strictly parallel</strong> (<span class="math inline">\(\mathcal{D}_1 \parallel \mathcal{D}_2\)</span>, <span class="math inline">\(\mathcal{D}_1 \cap \mathcal{D}_2 = \emptyset\)</span>).</li>
+</ul></li>
+<li><strong>Case 2 — Non-Parallel (<span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span> Not Collinear):</strong> Equate the parametric coordinates <span class="math inline">\((x_1(t), y_1(t), z_1(t)) = (x_2(s), y_2(s), z_2(s))\)</span> using <strong>two distinct parameters</strong> <span class="math inline">\(t\)</span> and <span class="math inline">\(s\)</span>:
+<ul>
+<li>If the system of <span class="math inline">\(3\)</span> equations in <span class="math inline">\(2\)</span> unknowns <span class="math inline">\((t, s)\)</span> has a <strong>unique solution</strong>, the lines are <strong>intersecting</strong> (<em>sécantes</em>) at one point <span class="math inline">\(I\)</span>.</li>
+<li>If the system is <strong>inconsistent</strong> (no solution), the lines are <strong>skew</strong> (<em>gauches</em>)—neither parallel nor intersecting!</li>
+</ul></li>
+</ul></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Always Use Two <em>Different</em> Parameter Letters (<span class="math inline">\(t\)</span> and <span class="math inline">\(s\)</span>)!</strong></p>
+<p>When finding the intersection of <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span>, never use the same letter <span class="math inline">\(t\)</span> for both lines! Two moving points can pass through the same intersection point at <strong>different parameter values</strong> (<span class="math inline">\(t \neq s\)</span>). Rename the parameter of the second line to <span class="math inline">\(s\)</span> (or <span class="math inline">\(t'\)</span>) before equating coordinates.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Finding the Intersection Point of Two Lines in Space</strong></p>
+<p>Determine the relative position of the lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> defined by: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = -1 + t \\ z = 3 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4 - s \\ y = 2 + 2s \\ z = 1 + s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compare the direction vectors <span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span>:</strong></p>
+<p><span class="math display">\[\vec{d}_1 = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \vec{d}_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}\]</span> Since <span class="math inline">\(\dfrac{2}{-1} = -2 \neq \dfrac{1}{2}\)</span>, <span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span> are <strong>not collinear</strong>, so <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> are either intersecting or skew.</p>
+<p><strong>Step 2: Equate the <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span> coordinates to solve for <span class="math inline">\((t, s)\)</span>:</strong></p>
+<p><span class="math display">\[\begin{cases}
+1 + 2t = 4 - s &amp; (1) \\
+-1 + t = 2 + 2s &amp; (2) \\
+3 - t = 1 + s &amp; (3)
+\end{cases}\]</span> Adding equations <span class="math inline">\((2)\)</span> and <span class="math inline">\((3)\)</span> eliminates <span class="math inline">\(t\)</span> immediately:</p>
+<p><span class="math display">\[(-1 + t) + (3 - t) = (2 + 2s) + (1 + s) \implies 2 = 3 + 3s \implies 3s = -1 \implies s = -\frac{1}{3}\]</span> Substituting <span class="math inline">\(s = -\dfrac{1}{3}\)</span> into <span class="math inline">\((3)\)</span> gives: <span class="math display">\[3 - t = 1 - \frac{1}{3} = \frac{2}{3} \implies t = 3 - \frac{2}{3} = \frac{7}{3}\]</span></p>
+<p><strong>Step 3: Check consistency in equation <span class="math inline">\((1)\)</span> and compute the intersection point <span class="math inline">\(I\)</span>:</strong></p>
+<p>Substitute <span class="math inline">\(t = \dfrac{7}{3}\)</span> and <span class="math inline">\(s = -\dfrac{1}{3}\)</span> into <span class="math inline">\((1)\)</span>: <span class="math display">\[\text{LHS} = 1 + 2\left(\frac{7}{3}\right) = \frac{17}{3} \qquad \text{and} \qquad \text{RHS} = 4 - \left(-\frac{1}{3}\right) = \frac{13}{3}\]</span> Wait—check equation <span class="math inline">\((2)\)</span> with <span class="math inline">\(t = \frac{7}{3}\)</span> and <span class="math inline">\(s = -\frac{1}{3}\)</span>: <span class="math inline">\(-1 + \frac{7}{3} = \frac{4}{3}\)</span> and <span class="math inline">\(2 - \frac{2}{3} = \frac{4}{3}\)</span> (satisfied!), whereas <span class="math inline">\((1)\)</span> gives <span class="math inline">\(\frac{17}{3} \neq \frac{13}{3}\)</span>! Because equation <span class="math inline">\((1)\)</span> fails, the system has <strong>no solution</strong>, so <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> are <strong>skew lines</strong>.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Orthogonal Projection of a Point onto a 3D Line</strong></p>
+<p>Consider the point <span class="math inline">\(P(3, 1, 4)\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> given by <span class="math inline">\(\begin{cases} x = 1 + t \\ y = 2 - t \\ z = 1 + 2t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) in an orthonormal coordinate system. Find the coordinates of the <strong>orthogonal projection</strong> <span class="math inline">\(H\)</span> of <span class="math inline">\(P\)</span> onto <span class="math inline">\(\mathcal{D}\)</span>, and deduce the exact distance from <span class="math inline">\(P\)</span> to <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Express the variable point <span class="math inline">\(M(t) \in \mathcal{D}\)</span> and the vector <span class="math inline">\(\overrightarrow{PM(t)}\)</span>:</strong></p>
+<p>For any <span class="math inline">\(t \in \mathbb{R}\)</span>, <span class="math inline">\(M(1 + t,\, 2 - t,\, 1 + 2t)\)</span> lies on <span class="math inline">\(\mathcal{D}\)</span>, so: <span class="math display">\[\overrightarrow{PM(t)} = \begin{pmatrix} (1 + t) - 3 \\ (2 - t) - 1 \\ (1 + 2t) - 4 \end{pmatrix} = \begin{pmatrix} t - 2 \\ 1 - t \\ 2t - 3 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Impose the orthogonality condition <span class="math inline">\(\overrightarrow{PH} \cdot \vec{d} = 0\)</span>:</strong></p>
+<p>A direction vector of <span class="math inline">\(\mathcal{D}\)</span> is <span class="math inline">\(\vec{d}\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}\)</span>. Setting <span class="math inline">\(\overrightarrow{PM(t)} \cdot \vec{d} = 0\)</span> gives: <span class="math display">\[1 \cdot (t - 2) + (-1) \cdot (1 - t) + 2 \cdot (2t - 3) = 0\]</span> <span class="math display">\[t - 2 - 1 + t + 4t - 6 = 0 \implies 6t - 9 = 0 \implies t = \frac{9}{6} = \frac{3}{2}\]</span></p>
+<p><strong>Step 3: Substitute <span class="math inline">\(t = \dfrac{3}{2}\)</span> to find <span class="math inline">\(H\)</span> and the distance <span class="math inline">\(PH\)</span>:</strong></p>
+<p><span class="math display">\[H\left(1 + \frac{3}{2},\; 2 - \frac{3}{2},\; 1 + 2 \cdot \frac{3}{2}\right) = \mathbf{H\left(\frac{5}{2},\; \frac{1}{2},\; 4\right)}\]</span> The distance from <span class="math inline">\(P\)</span> to <span class="math inline">\(\mathcal{D}\)</span> is the length <span class="math inline">\(PH\)</span>: <span class="math display">\[PH = \sqrt{\left(\frac{5}{2} - 3\right)^2 + \left(\frac{1}{2} - 1\right)^2 + (4 - 4)^2} = \sqrt{\frac{1}{4} + \frac{1}{4} + 0} = \mathbf{\frac{\sqrt{2}}{2}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Parametric &amp; Cartesian Equations of 3D Lines</strong></p>
+<p>In an orthonormal coordinate system, consider the points <span class="math inline">\(A(1, -2, 4)\)</span> and <span class="math inline">\(B(3, 2, -2)\)</span>:</p>
+<ol type="a">
+<li>Write a parametric representation and Cartesian equations of the line <span class="math inline">\((AB)\)</span>.</li>
+<li>Determine whether the points <span class="math inline">\(C(2, 0, 1)\)</span> and <span class="math inline">\(D(4, 4, -4)\)</span> lie on <span class="math inline">\((AB)\)</span>.</li>
+<li>Find the coordinates of the intersection point <span class="math inline">\(E\)</span> of <span class="math inline">\((AB)\)</span> with the horizontal coordinate plane <span class="math inline">\((xOy)\)</span> (<span class="math inline">\(z = 0\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} 2 \\ 4 \\ -6 \end{pmatrix}\)</span> (or <span class="math inline">\(\vec{d} = \begin{pmatrix} 1 \\ 2 \\ -3 \end{pmatrix}\)</span>); parametric: <span class="math inline">\(\begin{cases} x = 1 + t \\ y = -2 + 2t \\ z = 4 - 3t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>); Cartesian: <span class="math inline">\(\dfrac{x - 1}{1} = \dfrac{y + 2}{2} = \dfrac{z - 4}{-3}\)</span>. <br></li>
+<li><span class="math inline">\(C(2, 0, 1) \in (AB)\)</span> (gives <span class="math inline">\(t = 1\)</span> in all three equations); <span class="math inline">\(D(4, 4, -4) \notin (AB)\)</span> (<span class="math inline">\(t = 3\)</span> for <span class="math inline">\(x, y\)</span>, but <span class="math inline">\(t = \frac{8}{3}\)</span> for <span class="math inline">\(z\)</span>). <br></li>
+<li>Setting <span class="math inline">\(z = 0 \implies 4 - 3t = 0 \implies t = \dfrac{4}{3}\)</span>, giving <span class="math inline">\(E\left(\dfrac{7}{3},\, \dfrac{2}{3},\, 0\right)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Classifying Relative Positions of Two Lines</strong></p>
+<p>Determine whether each pair of lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> is <strong>coincident</strong>, <strong>strictly parallel</strong>, <strong>intersecting</strong> (find the intersection point <span class="math inline">\(I\)</span>), or <strong>skew</strong>:</p>
+<ol type="1">
+<li><span class="math inline">\(\mathcal{D}_1: \begin{cases} x = 2 - t \\ y = 1 + 3t \\ z = -1 + 2t \end{cases}\)</span> and <span class="math inline">\(\mathcal{D}_2: \begin{cases} x = 5 + 2s \\ y = -8 - 6s \\ z = -7 - 4s \end{cases}\)</span></li>
+<li><span class="math inline">\(\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = 3 - t \\ z = 2 + t \end{cases}\)</span> and <span class="math inline">\(\mathcal{D}_2: \begin{cases} x = 3 + s \\ y = 2 + 2s \\ z = 3 - s \end{cases}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\vec{d}_2 = -2\vec{d}_1\)</span> (parallel), and substituting <span class="math inline">\(B(5, -8, -7)\)</span> into <span class="math inline">\(\mathcal{D}_1\)</span> gives <span class="math inline">\(t = -3\)</span> in all three equations, so <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> are <strong>coincident</strong>. <br></li>
+<li><span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span> are not collinear; equating coordinates yields <span class="math inline">\(t = 1, s = 0\)</span> (consistent in all three equations!), so <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> are <strong>intersecting</strong> at <span class="math inline">\(I(3, 2, 3)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Orthogonal Projection &amp; Distance from a Point to a Line</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(A(4, 1, -2)\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by: <span class="math display">\[\mathcal{D}: \begin{cases} x = 2 + t \\ y = -1 + 2t \\ z = 1 - t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Find the coordinates of the orthogonal projection <span class="math inline">\(H\)</span> of <span class="math inline">\(A\)</span> onto <span class="math inline">\(\mathcal{D}\)</span>.</li>
+<li>Deduce the exact distance from point <span class="math inline">\(A\)</span> to line <span class="math inline">\(\mathcal{D}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{AM(t)} \cdot \vec{d} = 1(t - 2) + 2(2t - 2) - 1(-t + 3) = 6t - 9 = 0 \implies t = \dfrac{3}{2}\)</span>, giving <span class="math inline">\(H\left(\dfrac{7}{2},\, 2,\, -\dfrac{1}{2}\right)\)</span>. <br></li>
+<li><span class="math inline">\(AH = \sqrt{\left(-\dfrac{1}{2}\right)^2 + 1^2 + \left(\dfrac{3}{2}\right)^2} = \sqrt{\dfrac{1}{4} + 1 + \dfrac{9}{4}} = \sqrt{\dfrac{14}{4}} = \dfrac{\sqrt{14}}{2}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Common Perpendicular to Two Skew Lines</strong></p>
+<p>Consider the two skew lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> in an orthonormal coordinate system: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = t \\ y = 1 + t \\ z = 2 \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 2 - s \\ y = 3 \\ z = s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<p>Let <span class="math inline">\(M(t) \in \mathcal{D}_1\)</span> and <span class="math inline">\(N(s) \in \mathcal{D}_2\)</span> be variable points on each line:</p>
+<ol type="a">
+<li>Write the components of <span class="math inline">\(\overrightarrow{MN}\)</span> in terms of <span class="math inline">\(t\)</span> and <span class="math inline">\(s\)</span>, and solve the system <span class="math inline">\(\begin{cases} \overrightarrow{MN} \cdot \vec{d}_1 = 0 \\ \overrightarrow{MN} \cdot \vec{d}_2 = 0 \end{cases}\)</span> to find the unique pair <span class="math inline">\((t, s)\)</span> where segment <span class="math inline">\([MN]\)</span> is perpendicular to <strong>both</strong> lines.</li>
+<li>Deduce the shortest distance <span class="math inline">\(MN\)</span> between the two skew lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{MN} = \begin{pmatrix} 2 - s - t \\ 2 - t \\ s - 2 \end{pmatrix}\)</span>; with <span class="math inline">\(\vec{d}_1\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{d}_2\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}\)</span>, <span class="math inline">\(\overrightarrow{MN} \cdot \vec{d}_1 = 4 - 2t - s = 0\)</span> and <span class="math inline">\(\overrightarrow{MN} \cdot \vec{d}_2 = 2s + t - 4 = 0 \implies t = \dfrac{4}{3},\; s = \dfrac{4}{3}\)</span>. <br></li>
+<li><span class="math inline">\(M\left(\dfrac{4}{3},\, \dfrac{7}{3},\, 2\right)\)</span>, <span class="math inline">\(N\left(\dfrac{2}{3},\, 3,\, \dfrac{4}{3}\right)\)</span>, so <span class="math inline">\(MN = \sqrt{\left(-\dfrac{2}{3}\right)^2 + \left(\dfrac{2}{3}\right)^2 + \left(-\dfrac{2}{3}\right)^2} = \dfrac{2\sqrt{3}}{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Identifying Parallel, Intersecting &amp; Skew Lines on a 3D Prism</strong></p>
+<p>The diagram below shows a rectangular prism <span class="math inline">\(ABCDEFGH\)</span> with <span class="math inline">\(AB = 4\)</span>, <span class="math inline">\(AD = 3\)</span>, and <span class="math inline">\(AE = 2\)</span>, placed in an orthonormal coordinate system with <span class="math inline">\(A(0, 0, 0)\)</span>, <span class="math inline">\(B(4, 0, 0)\)</span>, <span class="math inline">\(D(0, 3, 0)\)</span>, and <span class="math inline">\(E(0, 0, 2)\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 250" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Back hidden edges -->
+  <line x1="115" y1="185" x2="185" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="185" y1="140" x2="355" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="185" y1="140" x2="185" y2="45" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+
+  <!-- Visible prism edges -->
+  <polygon points="115,185 285,185 285,90 115,90" fill="none" stroke="#94a3b8" stroke-width="1.7"></polygon>
+  <polygon points="285,185 355,140 355,45 285,90" fill="none" stroke="#94a3b8" stroke-width="1.7"></polygon>
+  <polygon points="115,90 285,90 355,45 185,45" fill="none" stroke="#94a3b8" stroke-width="1.7"></polygon>
+
+  <!-- Highlighted lines: (AF) in cyan, (CG) in emerald, (EH) in amber -->
+  <line x1="115" y1="185" x2="285" y2="90" stroke="#06b6d4" stroke-width="2.6"></line>
+  <line x1="355" y1="140" x2="355" y2="45" stroke="#10b981" stroke-width="2.6"></line>
+  <line x1="115" y1="90" x2="185" y2="45" stroke="#f59e0b" stroke-width="2.6"></line>
+
+  <!-- Vertex labels -->
+  <circle cx="115" cy="185" r="3.5" fill="#94a3b8"></circle><text x="99" y="192" fill="#94a3b8" font-size="11" font-weight="bold">A</text>
+  <circle cx="285" cy="185" r="3.5" fill="#94a3b8"></circle><text x="289" y="196" fill="#94a3b8" font-size="11" font-weight="bold">B</text>
+  <circle cx="355" cy="140" r="3.5" fill="#10b981"></circle><text x="362" y="144" fill="#10b981" font-size="11" font-weight="bold">C</text>
+  <circle cx="185" cy="140" r="3.5" fill="#94a3b8"></circle><text x="170" y="136" fill="#94a3b8" font-size="11">D</text>
+  <circle cx="115" cy="90" r="3.5" fill="#f59e0b"></circle><text x="99" y="92" fill="#f59e0b" font-size="11" font-weight="bold">E</text>
+  <circle cx="285" cy="90" r="3.5" fill="#06b6d4"></circle><text x="290" y="98" fill="#06b6d4" font-size="11" font-weight="bold">F</text>
+  <circle cx="355" cy="45" r="3.5" fill="#10b981"></circle><text x="362" y="48" fill="#10b981" font-size="11" font-weight="bold">G</text>
+  <circle cx="185" cy="45" r="3.5" fill="#f59e0b"></circle><text x="172" y="40" fill="#f59e0b" font-size="11" font-weight="bold">H</text>
+</svg>
+</div>
+<ol type="a">
+<li>Write a parametric representation of the face-diagonal line <span class="math inline">\((AF)\)</span> (cyan) and the vertical edge line <span class="math inline">\((CG)\)</span> (emerald).</li>
+<li>Prove algebraically using your parametric equations that <span class="math inline">\((AF)\)</span> and <span class="math inline">\((CG)\)</span> are <strong>skew lines</strong>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>With <span class="math inline">\(F(4, 0, 2)\)</span>, <span class="math inline">\(C(4, 3, 0)\)</span>, and <span class="math inline">\(G(4, 3, 2)\)</span>: <span class="math inline">\((AF): \begin{cases} x = 4t \\ y = 0 \\ z = 2t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and <span class="math inline">\((CG): \begin{cases} x = 4 \\ y = 3 \\ z = 2s \end{cases}\)</span> (<span class="math inline">\(s \in \mathbb{R}\)</span>). <br></li>
+<li>Their direction vectors <span class="math inline">\(\begin{pmatrix} 4 \\ 0 \\ 2 \end{pmatrix}\)</span> and <span class="math inline">\(\begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}\)</span> are not collinear, and equating <span class="math inline">\(y\)</span>-coordinates gives <span class="math inline">\(0 = 3\)</span> (impossible!), so <span class="math inline">\((AF)\)</span> and <span class="math inline">\((CG)\)</span> are <strong>skew</strong>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-planes-parametric" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-planes-parametric">2. Vector &amp; Parametric Equations of a Plane</h2>
+<p>In Section 1, we saw that a line in <span class="math inline">\(\mathbb{R}^3\)</span> has one degree of freedom and is traced out using a single parameter <span class="math inline">\(t\)</span>. A <strong>plane</strong> <span class="math inline">\(\mathcal{P}\)</span> in 3D space, by contrast, is a flat two-dimensional surface: starting at a point <span class="math inline">\(A \in \mathcal{P}\)</span>, we can reach any point <span class="math inline">\(M \in \mathcal{P}\)</span> by combining movements along <strong>two non-collinear direction vectors</strong> <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> using <strong>two independent parameters</strong> <span class="math inline">\(s, t \in \mathbb{R}\)</span>.</p>
+<p>In this section, we write <strong>vector</strong> and <strong>parametric</strong> representations of a plane <span class="math inline">\(\mathcal{P}(A;\, \vec{u}, \vec{v})\)</span>, test whether a given point lies on a parametric plane, and verify when a line is contained inside a parametric plane.</p>
+<hr>
+<section id="vector-parametric-representations-of-a-plane" class="level3">
+<h3 class="anchored" data-anchor-id="vector-parametric-representations-of-a-plane">Vector &amp; Parametric Representations of a Plane</h3>
+<p>Three non-collinear points <span class="math inline">\(A, B, C\)</span>—or a base point <span class="math inline">\(A\)</span> together with two non-collinear vectors <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span>—uniquely determine a plane <span class="math inline">\(\mathcal{P}\)</span> in space.</p>
+<div class="block-definition">
+<p><strong>Vector &amp; Parametric Equations of a Plane <span class="math inline">\(\mathcal{P}(A;\, \vec{u}, \vec{v})\)</span>:</strong></p>
+<p>Let <span class="math inline">\(A(x_A, y_A, z_A)\)</span> be a point in space and let <span class="math inline">\(\vec{u}\begin{pmatrix} u_1 \\ u_2 \\ u_3 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} v_1 \\ v_2 \\ v_3 \end{pmatrix}\)</span> be two <strong>non-collinear</strong> vectors (<span class="math inline">\(\vec{u} \times \vec{v} \neq \vec{0}\)</span>). The plane <span class="math inline">\(\mathcal{P}\)</span> passing through <span class="math inline">\(A\)</span> and spanned by <span class="math inline">\((\vec{u}, \vec{v})\)</span> is the set of all points <span class="math inline">\(M(x, y, z)\)</span> satisfying:</p>
+<ol type="1">
+<li><p><strong>Vector Equation:</strong> <span class="math display">\[\overrightarrow{AM} = s\vec{u} + t\vec{v} \qquad \text{or equivalently} \qquad \overrightarrow{OM} = \overrightarrow{OA} + s\vec{u} + t\vec{v} \qquad (s, t \in \mathbb{R})\]</span></p></li>
+<li><p><strong>Parametric Representation:</strong> Equating the three coordinates gives:</p>
+<p><span class="math display">\[\mathcal{P}: \begin{cases}
+x = x_A + u_1 \cdot s + v_1 \cdot t \\
+y = y_A + u_2 \cdot s + v_2 \cdot t \\
+z = z_A + u_3 \cdot s + v_3 \cdot t
+\end{cases} \qquad (s, t \in \mathbb{R})\]</span> Here <span class="math inline">\((s, t) \in \mathbb{R}^2\)</span> is the unique pair of <strong>parameters</strong> corresponding to each point <span class="math inline">\(M \in \mathcal{P}\)</span>.</p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Parametric Plane P(A; u, v): Every Point M Satisfies AM = s · u + t · v</div>
+  <svg viewbox="0 0 480 245" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-vp-cyan" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+      <marker id="arr-vp-em" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+      </marker>
+      <marker id="arr-vp-purp" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,195 345,220 435,95 145,70" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+    <text x="392" y="108" fill="#06b6d4" font-size="13" font-weight="bold">P</text>
+
+    <!-- Parallelogram grid lines inside plane showing s*u + t*v -->
+    <line x1="255" y1="181" x2="325" y2="128" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"></line>
+    <line x1="215" y1="117" x2="325" y2="128" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"></line>
+
+    <!-- Scaled vectors s*u and t*v -->
+    <line x1="145" y1="170" x2="251" y2="180.6" stroke="#10b981" stroke-width="1.8" stroke-dasharray="4,2"></line>
+    <text x="232" y="196" fill="#10b981" font-size="11" font-weight="bold">s · u</text>
+
+    <line x1="145" y1="170" x2="212" y2="119.3" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="4,2"></line>
+    <text x="164" y="122" fill="#a855f7" font-size="11" font-weight="bold">t · v</text>
+
+    <!-- Unit direction vector u (emerald) -->
+    <line x1="145" y1="170" x2="205" y2="176" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-vp-em)"></line>
+    <text x="186" y="164" fill="#10b981" font-size="12" font-weight="bold">u</text>
+
+    <!-- Unit direction vector v (purple) -->
+    <line x1="145" y1="170" x2="183" y2="141" stroke="#a855f7" stroke-width="2.8" marker-end="url(#arr-vp-purp)"></line>
+    <text x="148" y="146" fill="#a855f7" font-size="12" font-weight="bold">v</text>
+
+    <!-- Resultant vector AM = s*u + t*v (cyan) -->
+    <line x1="145" y1="170" x2="321" y2="129" stroke="#06b6d4" stroke-width="2.5" marker-end="url(#arr-vp-cyan)"></line>
+
+    <!-- Base point A -->
+    <circle cx="145" cy="170" r="4.5" fill="#f59e0b"></circle>
+    <text x="102" y="186" fill="#f59e0b" font-size="11" font-weight="bold">A(xₐ, yₐ, zₐ)</text>
+
+    <!-- Target point M -->
+    <circle cx="325" cy="128" r="4.5" fill="#f59e0b"></circle>
+    <text x="332" y="125" fill="#f59e0b" font-size="11" font-weight="bold">M(x, y, z)</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>Two Direction Vectors Must <em>Not</em> Be Collinear!</strong></p>
+<ul>
+<li>If <span class="math inline">\(\vec{v} = k\vec{u}\)</span>, then <span class="math inline">\(s\vec{u} + t\vec{v} = (s + kt)\vec{u}\)</span> depends on only <strong>one</strong> scalar combination, collapsing the surface into a <strong>1D line</strong> instead of a 2D plane! Always check that <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are not proportional before writing a parametric plane.</li>
+<li>Just like lines, parametric equations of a plane are <strong>not unique</strong>—any point in <span class="math inline">\(\mathcal{P}\)</span> and any pair of non-collinear vectors parallel to <span class="math inline">\(\mathcal{P}\)</span> generate the exact same plane.</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Parametric Representation of a Plane Through Three Points</strong></p>
+<p>In an orthonormal coordinate system, consider the points <span class="math inline">\(A(1, -2, 3)\)</span>, <span class="math inline">\(B(3, 0, 2)\)</span>, and <span class="math inline">\(C(2, 1, 5)\)</span>:</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(A, B, C\)</span> are not collinear and write a parametric representation of the plane <span class="math inline">\(\mathcal{P} = (ABC)\)</span>.</li>
+<li>Determine whether the point <span class="math inline">\(D(4, 3, 6)\)</span> lies in the plane <span class="math inline">\(\mathcal{P}\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span> and check non-collinearity:</strong></p>
+<p><span class="math display">\[\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 0 - (-2) \\ 2 - 3 \end{pmatrix} = \begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \overrightarrow{AC} = \begin{pmatrix} 2 - 1 \\ 1 - (-2) \\ 5 - 3 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \\ 2 \end{pmatrix}\]</span> Since <span class="math inline">\(\dfrac{2}{1} = 2 \neq \dfrac{2}{3}\)</span>, <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AC}\)</span> are non-collinear, so <span class="math inline">\(A, B, C\)</span> define a unique plane <span class="math inline">\(\mathcal{P}\)</span>.</p>
+<p><strong>Step 2: Write the parametric representation using <span class="math inline">\(A(1, -2, 3)\)</span> and <span class="math inline">\((\overrightarrow{AB}, \overrightarrow{AC})\)</span>:</strong> <span class="math display">\[\mathcal{P}: \begin{cases}
+x = 1 + 2s + t \\
+y = -2 + 2s + 3t \\
+z = 3 - s + 2t
+\end{cases} \qquad (s, t \in \mathbb{R})\]</span></p>
+<p><strong>Step 3: Test whether <span class="math inline">\(D(4, 3, 6)\)</span> belongs to <span class="math inline">\(\mathcal{P}\)</span>:</strong> Substitute <span class="math inline">\((x, y, z) = (4, 3, 6)\)</span> into the parametric system: <span class="math display">\[\begin{cases}
+4 = 1 + 2s + t \iff 2s + t = 3 &amp; (1) \\
+3 = -2 + 2s + 3t \iff 2s + 3t = 5 &amp; (2) \\
+6 = 3 - s + 2t \iff -s + 2t = 3 &amp; (3)
+\end{cases}\]</span> Subtracting <span class="math inline">\((1)\)</span> from <span class="math inline">\((2)\)</span> eliminates <span class="math inline">\(s\)</span>:</p>
+<p><span class="math display">\[(2s + 3t) - (2s + t) = 5 - 3 \implies 2t = 2 \implies t = 1\]</span> Substituting <span class="math inline">\(t = 1\)</span> into <span class="math inline">\((1)\)</span> gives <span class="math inline">\(2s + 1 = 3 \implies s = 1\)</span>.</p>
+<p>Now verify equation <span class="math inline">\((3)\)</span> with <span class="math inline">\(s = 1\)</span> and <span class="math inline">\(t = 1\)</span>:</p>
+<p><span class="math display">\[-(1) + 2(1) = 1 \neq 3\]</span> Because equation <span class="math inline">\((3)\)</span> is not satisfied, no pair <span class="math inline">\((s, t)\)</span> exists—hence <strong><span class="math inline">\(D \notin \mathcal{P}\)</span></strong>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="planes-defined-by-lines-coplanarity-conditions" class="level3">
+<h3 class="anchored" data-anchor-id="planes-defined-by-lines-coplanarity-conditions">Planes Defined by Lines &amp; Coplanarity Conditions</h3>
+<p>Three non-collinear points are not the only geometric way to fix a plane in space. Any configuration that supplies <strong>one base point <span class="math inline">\(A\)</span></strong> and <strong>two non-collinear direction vectors <span class="math inline">\((\vec{u}, \vec{v})\)</span></strong> immediately yields a parametric plane <span class="math inline">\(\mathcal{P}(A;\, \vec{u}, \vec{v})\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Four Geometric Ways to Span a Parametric Plane <span class="math inline">\(\mathcal{P}(A;\, \vec{u}, \vec{v})\)</span>:</strong></p>
+<ol type="1">
+<li><strong>Three non-collinear points <span class="math inline">\(A, B, C\)</span>:</strong> Base point <span class="math inline">\(A\)</span>, direction vectors <span class="math inline">\(\vec{u} = \overrightarrow{AB}\)</span> and <span class="math inline">\(\vec{v} = \overrightarrow{AC}\)</span>.</li>
+<li><strong>A line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> and a point <span class="math inline">\(P \notin \mathcal{D}\)</span>:</strong> Base point <span class="math inline">\(A \in \mathcal{D}\)</span>, direction vectors <span class="math inline">\(\vec{u} = \vec{d}\)</span> and <span class="math inline">\(\vec{v} = \overrightarrow{AP}\)</span>.</li>
+<li><strong>Two intersecting lines <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d}_1)\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d}_2)\)</span> meeting at <span class="math inline">\(I\)</span>:</strong> Base point <span class="math inline">\(I\)</span> (or <span class="math inline">\(A\)</span>), direction vectors <span class="math inline">\(\vec{u} = \vec{d}_1\)</span> and <span class="math inline">\(\vec{v} = \vec{d}_2\)</span>.</li>
+<li><strong>Two strictly parallel lines <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d}_1)\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d}_2)\)</span>:</strong> Base point <span class="math inline">\(A \in \mathcal{D}_1\)</span>, direction vectors <span class="math inline">\(\vec{u} = \vec{d}_1\)</span> and <span class="math inline">\(\vec{v} = \overrightarrow{AB}\)</span> (connecting a point on <span class="math inline">\(\mathcal{D}_1\)</span> to a point on <span class="math inline">\(\mathcal{D}_2\)</span>).</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Parametric Equation of a Plane Containing a Line and a Point</strong></p>
+<p>Consider the line <span class="math inline">\(\mathcal{D}: \begin{cases} x = 2 - t \\ y = 1 + 3t \\ z = 4t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and the point <span class="math inline">\(P(1, 5, 2)\)</span>. Verify that <span class="math inline">\(P \notin \mathcal{D}\)</span> and write a parametric representation of the unique plane <span class="math inline">\(\mathcal{P}\)</span> containing <span class="math inline">\(\mathcal{D}\)</span> and <span class="math inline">\(P\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Verify that <span class="math inline">\(P(1, 5, 2) \notin \mathcal{D}\)</span>:</strong></p>
+<p>Substituting <span class="math inline">\(x = 1\)</span> into <span class="math inline">\(x = 2 - t\)</span> gives <span class="math inline">\(t = 1\)</span>, whereas <span class="math inline">\(y = 1 + 3(1) = 4 \neq 5\)</span>. Thus <span class="math inline">\(P \notin \mathcal{D}\)</span>.</p>
+<p><strong>Step 2: Extract a base point <span class="math inline">\(A \in \mathcal{D}\)</span> and two non-collinear direction vectors:</strong></p>
+<ul>
+<li><p>Setting <span class="math inline">\(t = 0\)</span> in <span class="math inline">\(\mathcal{D}\)</span> gives <span class="math inline">\(A(2, 1, 0) \in \mathcal{D} \subset \mathcal{P}\)</span>.</p></li>
+<li><p>The direction vector of <span class="math inline">\(\mathcal{D}\)</span> is <span class="math inline">\(\vec{u}\begin{pmatrix} -1 \\ 3 \\ 4 \end{pmatrix}\)</span>, and the second spanning vector is:</p>
+<p><span class="math display">\[\vec{v} = \overrightarrow{AP} = \begin{pmatrix} 1 - 2 \\ 5 - 1 \\ 2 - 0 \end{pmatrix} = \begin{pmatrix} -1 \\ 4 \\ 2 \end{pmatrix}\]</span> Since <span class="math inline">\(\dfrac{-1}{-1} = 1 \neq \dfrac{3}{4}\)</span>, <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span> are non-collinear.</p></li>
+</ul>
+<p><strong>Step 3: Write the parametric representation of <span class="math inline">\(\mathcal{P}(A;\, \vec{u}, \vec{v})\)</span>:</strong> <span class="math display">\[\mathcal{P}: \begin{cases}
+x = 2 - s - t \\
+y = 1 + 3s + 4t \\
+z = 4s + 2t
+\end{cases} \qquad (s, t \in \mathbb{R})\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Verifying That a Line Lies Entirely Inside a Parametric Plane</strong></p>
+<p>Consider the plane <span class="math inline">\(\mathcal{P}\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> given by:</p>
+<p><span class="math display">\[\mathcal{P}: \begin{cases} x = 1 + s + 2t \\ y = 2 - s + t \\ z = -1 + 3s - t \end{cases} \quad (s, t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}: \begin{cases} x = 4 + 3k \\ y = 2 \\ z = 1 + 2k \end{cases} \quad (k \in \mathbb{R})\]</span> Show that the line <span class="math inline">\(\mathcal{D}\)</span> is completely contained in the plane <span class="math inline">\(\mathcal{P}\)</span> (<span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span>).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Verify that the starting point <span class="math inline">\(B(4, 2, 1)\)</span> of <span class="math inline">\(\mathcal{D}\)</span> lies in <span class="math inline">\(\mathcal{P}\)</span>:</strong> Substitute <span class="math inline">\((x, y, z) = (4, 2, 1)\)</span> into <span class="math inline">\(\mathcal{P}\)</span>: <span class="math display">\[\begin{cases}
+4 = 1 + s + 2t \iff s + 2t = 3 &amp; (1) \\
+2 = 2 - s + t \iff -s + t = 0 \implies s = t &amp; (2) \\
+1 = -1 + 3s - t \iff 3s - t = 2 &amp; (3)
+\end{cases}\]</span> From <span class="math inline">\((2)\)</span> and <span class="math inline">\((1)\)</span>, <span class="math inline">\(3t = 3 \implies t = 1\)</span> and <span class="math inline">\(s = 1\)</span>. Checking <span class="math inline">\((3)\)</span>: <span class="math inline">\(3(1) - 1 = 2\)</span> (satisfied!). Thus <strong><span class="math inline">\(B(4, 2, 1) \in \mathcal{P}\)</span></strong>.</p>
+<p><strong>Step 2: Verify that the direction vector <span class="math inline">\(\vec{d}\)</span> of <span class="math inline">\(\mathcal{D}\)</span> is a linear combination of <span class="math inline">\(\vec{u}\)</span> and <span class="math inline">\(\vec{v}\)</span>:</strong></p>
+<p>Here <span class="math inline">\(\vec{d}\begin{pmatrix} 3 \\ 0 \\ 2 \end{pmatrix}\)</span>, <span class="math inline">\(\vec{u}\begin{pmatrix} 1 \\ -1 \\ 3 \end{pmatrix}\)</span>, and <span class="math inline">\(\vec{v}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}\)</span>. Notice immediately that:</p>
+<p><span class="math display">\[\vec{u} + \vec{v} = \begin{pmatrix} 1 + 2 \\ -1 + 1 \\ 3 - 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 0 \\ 2 \end{pmatrix} = \vec{d}\]</span> Because <span class="math inline">\(B \in \mathcal{P}\)</span> and <span class="math inline">\(\vec{d} = \vec{u} + \vec{v}\)</span> is coplanar with <span class="math inline">\((\vec{u}, \vec{v})\)</span>, every point on <span class="math inline">\(\mathcal{D}\)</span> belongs to <span class="math inline">\(\mathcal{P}\)</span>, so <strong><span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span></strong>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Writing Parametric Representations of Planes</strong></p>
+<p>In an orthonormal coordinate system, write a parametric representation for each plane <span class="math inline">\(\mathcal{P}\)</span>:</p>
+<ol type="1">
+<li>Passing through <span class="math inline">\(A(3, -1, 2)\)</span> with direction vectors <span class="math inline">\(\vec{u}\begin{pmatrix} 1 \\ 4 \\ -2 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} -2 \\ 1 \\ 3 \end{pmatrix}\)</span></li>
+<li>Passing through the three points <span class="math inline">\(P(0, 2, -1)\)</span>, <span class="math inline">\(Q(2, 3, 1)\)</span>, and <span class="math inline">\(R(-1, 5, 0)\)</span></li>
+<li>Passing through <span class="math inline">\(M(1, 1, 4)\)</span> and parallel to the coordinate plane <span class="math inline">\((xOy)\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\begin{cases} x = 3 + s - 2t \\ y = -1 + 4s + t \\ z = 2 - 2s + 3t \end{cases}\)</span> (<span class="math inline">\(s, t \in \mathbb{R}\)</span>) <br></li>
+<li>With <span class="math inline">\(\overrightarrow{PQ}\begin{pmatrix} 2 \\ 1 \\ 2 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{PR}\begin{pmatrix} -1 \\ 3 \\ 1 \end{pmatrix}\)</span>: <span class="math inline">\(\begin{cases} x = 2s - t \\ y = 2 + s + 3t \\ z = -1 + 2s + t \end{cases}\)</span> (<span class="math inline">\(s, t \in \mathbb{R}\)</span>) <br></li>
+<li>Using basis vectors <span class="math inline">\(\vec{i}\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{j}\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\)</span>: <span class="math inline">\(\begin{cases} x = 1 + s \\ y = 1 + t \\ z = 4 \end{cases}\)</span> (<span class="math inline">\(s, t \in \mathbb{R}\)</span>)</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Testing Point Membership in a Parametric Plane</strong></p>
+<p>Consider the plane <span class="math inline">\(\mathcal{P}\)</span> given parametrically by: <span class="math display">\[\mathcal{P}: \begin{cases}
+x = 2 + s - t \\
+y = -1 + 2s + t \\
+z = 3 - s + 2t
+\end{cases} \qquad (s, t \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Find the coordinates of the points on <span class="math inline">\(\mathcal{P}\)</span> corresponding to <span class="math inline">\((s, t) = (0, 0)\)</span> and <span class="math inline">\((s, t) = (2, -1)\)</span>.</li>
+<li>Determine whether <span class="math inline">\(B(2, 4, 4)\)</span> and <span class="math inline">\(C(5, 1, 2)\)</span> lie in <span class="math inline">\(\mathcal{P}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>For <span class="math inline">\((0, 0)\)</span>: <span class="math inline">\((2, -1, 3)\)</span>; for <span class="math inline">\((2, -1)\)</span>: <span class="math inline">\((5, 2, -1)\)</span>. <br></li>
+<li><span class="math inline">\(B(2, 4, 4) \in \mathcal{P}\)</span> (unique solution <span class="math inline">\(s = 1, t = 1\)</span> satisfies all three equations); <span class="math inline">\(C(5, 1, 2) \notin \mathcal{P}\)</span> (<span class="math inline">\(s = \frac{5}{3}, t = -\frac{4}{3}\)</span> from <span class="math inline">\(x, y\)</span> gives <span class="math inline">\(z = -\frac{4}{3} \neq 2\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Plane Spanned by Two Intersecting Lines</strong></p>
+<p>Consider the two lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> defined by: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 1 + t \\ y = 2 - t \\ z = 3 + 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 1 - 2s \\ y = 2 + s \\ z = 3 + s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>State the common intersection point <span class="math inline">\(I\)</span> of <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> and verify that their direction vectors are not collinear.</li>
+<li>Deduce a parametric representation of the unique plane <span class="math inline">\(\mathcal{P}\)</span> containing both <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Setting <span class="math inline">\(t = 0\)</span> and <span class="math inline">\(s = 0\)</span> gives the common point <span class="math inline">\(I(1, 2, 3)\)</span>, and <span class="math inline">\(\vec{d}_1\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}\)</span> is not proportional to <span class="math inline">\(\vec{d}_2\begin{pmatrix} -2 \\ 1 \\ 1 \end{pmatrix}\)</span>. <br></li>
+<li><span class="math inline">\(\mathcal{P}: \begin{cases} x = 1 + t - 2s \\ y = 2 - t + s \\ z = 3 + 2t + s \end{cases}\)</span> (<span class="math inline">\(t, s \in \mathbb{R}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Plane Containing Two Strictly Parallel Lines</strong></p>
+<p>Consider the two lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span>: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = -2 + t \\ z = 3 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4 - 4s \\ y = 1 - 2s \\ z = 2 + 2s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Prove that <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> are <strong>strictly parallel</strong> (<span class="math inline">\(\mathcal{D}_1 \parallel \mathcal{D}_2\)</span> and <span class="math inline">\(\mathcal{D}_1 \cap \mathcal{D}_2 = \emptyset\)</span>).</li>
+<li>Write a parametric representation of the unique plane <span class="math inline">\(\mathcal{P}\)</span> containing both parallel lines. <em>(Careful: You cannot use <span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span> as your two spanning vectors—why?)</em></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{d}_2 = -2\vec{d}_1\)</span> (parallel), and <span class="math inline">\(B(4, 1, 2) \notin \mathcal{D}_1\)</span> (<span class="math inline">\(t = \frac{3}{2}\)</span> from <span class="math inline">\(x\)</span> gives <span class="math inline">\(y = -\frac{1}{2} \neq 1\)</span>), so <span class="math inline">\(\mathcal{D}_1 \cap \mathcal{D}_2 = \emptyset\)</span>. <br></li>
+<li>Because <span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span> are collinear, we use <span class="math inline">\(\vec{d}_1\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{AB}\begin{pmatrix} 3 \\ 3 \\ -1 \end{pmatrix}\)</span> (connecting <span class="math inline">\(A(1, -2, 3) \in \mathcal{D}_1\)</span> to <span class="math inline">\(B(4, 1, 2) \in \mathcal{D}_2\)</span>), giving <span class="math inline">\(\mathcal{P}: \begin{cases} x = 1 + 2u + 3v \\ y = -2 + u + 3v \\ z = 3 - u - v \end{cases}\)</span> (<span class="math inline">\(u, v \in \mathbb{R}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Parametric Equation of a Diagonal Plane in a Rectangular Prism</strong></p>
+<p>The diagram below shows a rectangular prism <span class="math inline">\(ABCDEFGH\)</span> with <span class="math inline">\(A(0, 0, 0)\)</span>, <span class="math inline">\(B(4, 0, 0)\)</span>, <span class="math inline">\(D(0, 3, 0)\)</span>, and <span class="math inline">\(E(0, 0, 2)\)</span>, highlighting the shaded diagonal plane <span class="math inline">\((ABGH)\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 250" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Back hidden edges -->
+  <line x1="115" y1="185" x2="185" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="185" y1="140" x2="355" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="185" y1="140" x2="185" y2="45" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+
+  <!-- Shaded diagonal plane (ABGH): A(115,185), B(285,185), G(355,45), H(185,45) -->
+  <polygon points="115,185 285,185 355,45 185,45" fill="rgba(6, 182, 212, 0.22)" stroke="#06b6d4" stroke-width="2.2"></polygon>
+  <text x="208" y="122" fill="#06b6d4" font-size="11" font-weight="bold">Plane (ABGH)</text>
+
+  <!-- Visible prism edges -->
+  <polygon points="115,185 285,185 285,90 115,90" fill="none" stroke="#94a3b8" stroke-width="1.6"></polygon>
+  <polygon points="285,185 355,140 355,45 285,90" fill="none" stroke="#94a3b8" stroke-width="1.6"></polygon>
+  <polygon points="115,90 285,90 355,45 185,45" fill="none" stroke="#94a3b8" stroke-width="1.6"></polygon>
+
+  <!-- Vertex labels -->
+  <circle cx="115" cy="185" r="4" fill="#f59e0b"></circle><text x="99" y="192" fill="#f59e0b" font-size="11" font-weight="bold">A</text>
+  <circle cx="285" cy="185" r="4" fill="#f59e0b"></circle><text x="289" y="196" fill="#f59e0b" font-size="11" font-weight="bold">B</text>
+  <circle cx="355" cy="140" r="3.5" fill="#94a3b8"></circle><text x="362" y="144" fill="#94a3b8" font-size="11">C</text>
+  <circle cx="185" cy="140" r="3.5" fill="#94a3b8"></circle><text x="170" y="136" fill="#94a3b8" font-size="11">D</text>
+  <circle cx="115" cy="90" r="3.5" fill="#94a3b8"></circle><text x="99" y="92" fill="#94a3b8" font-size="11">E</text>
+  <circle cx="285" cy="90" r="3.5" fill="#94a3b8"></circle><text x="290" y="98" fill="#94a3b8" font-size="11">F</text>
+  <circle cx="355" cy="45" r="4" fill="#06b6d4"></circle><text x="362" y="48" fill="#06b6d4" font-size="11" font-weight="bold">G</text>
+  <circle cx="185" cy="45" r="4" fill="#06b6d4"></circle><text x="172" y="40" fill="#06b6d4" font-size="11" font-weight="bold">H</text>
+</svg>
+</div>
+<ol type="a">
+<li>State the coordinates of <span class="math inline">\(G\)</span> and <span class="math inline">\(H\)</span>, and write a parametric representation of the diagonal plane <span class="math inline">\((ABGH)\)</span> using base point <span class="math inline">\(A\)</span> and direction vectors <span class="math inline">\(\overrightarrow{AB}\)</span> and <span class="math inline">\(\overrightarrow{AH}\)</span>.</li>
+<li>Does the center <span class="math inline">\(K(2, 1.5, 1)\)</span> of the rectangular prism lie inside the plane <span class="math inline">\((ABGH)\)</span>? Justify using your parametric equations.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(G(4, 3, 2)\)</span> and <span class="math inline">\(H(0, 3, 2)\)</span>; with <span class="math inline">\(\overrightarrow{AB}\begin{pmatrix} 4 \\ 0 \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{AH}\begin{pmatrix} 0 \\ 3 \\ 2 \end{pmatrix}\)</span>, <span class="math inline">\((ABGH): \begin{cases} x = 4s \\ y = 3t \\ z = 2t \end{cases}\)</span> (<span class="math inline">\(s, t \in \mathbb{R}\)</span>). <br></li>
+<li>Yes: setting <span class="math inline">\(s = 0.5\)</span> and <span class="math inline">\(t = 0.5\)</span> gives <span class="math inline">\((x, y, z) = (2, 1.5, 1) = K\)</span>, so <span class="math inline">\(K \in (ABGH)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-planes-cartesian" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-planes-cartesian">3. Cartesian Plane Equations &amp; Parallelism</h2>
+<p>In Section 2, we described a plane <span class="math inline">\(\mathcal{P}\)</span> parametrically using a base point <span class="math inline">\(A\)</span> and two spanning direction vectors <span class="math inline">\((\vec{u}, \vec{v})\)</span>. While parametric equations make it easy to generate points inside <span class="math inline">\(\mathcal{P}\)</span>, testing whether a given point <span class="math inline">\(M(x, y, z)\)</span> lies in <span class="math inline">\(\mathcal{P}\)</span> requires solving a <span class="math inline">\(3 \times 2\)</span> linear system.</p>
+<p>In an orthonormal coordinate system, there is a far faster description: specifying a single <strong>normal vector</strong> <span class="math inline">\(\vec{n}\)</span> perpendicular to the plane turns <span class="math inline">\(\mathcal{P}\)</span> into one clean linear equation <span class="math inline">\(ax + by + cz + d = 0\)</span>. In this section, we derive <strong>Cartesian equations of planes</strong>, convert between parametric and Cartesian forms, and classify <strong>parallelism and perpendicularity</strong> between lines and planes.</p>
+<hr>
+<section id="normal-vectors-cartesian-equations-of-a-plane" class="level3">
+<h3 class="anchored" data-anchor-id="normal-vectors-cartesian-equations-of-a-plane">Normal Vectors &amp; Cartesian Equations of a Plane</h3>
+<p>In an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>, a non-zero vector <span class="math inline">\(\vec{n}\)</span> is called a <strong>normal vector</strong> to a plane <span class="math inline">\(\mathcal{P}\)</span> if <span class="math inline">\(\vec{n}\)</span> is orthogonal to every direction vector of <span class="math inline">\(\mathcal{P}\)</span>. Once a point <span class="math inline">\(A(x_A, y_A, z_A) \in \mathcal{P}\)</span> and a normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix} \neq \vec{0}\)</span> are fixed, a point <span class="math inline">\(M(x, y, z)\)</span> lies in <span class="math inline">\(\mathcal{P}\)</span> if and only if <span class="math inline">\(\overrightarrow{AM} \perp \vec{n}\)</span>:</p>
+<p><span class="math display">\[\overrightarrow{AM} \cdot \vec{n} = 0 \quad \Longleftrightarrow \quad a(x - x_A) + b(y - y_A) + c(z - z_A) = 0\]</span></p>
+<div class="block-definition">
+<p><strong>Cartesian Equation of a Plane <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<p>In an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>:</p>
+<ol type="1">
+<li><p>Every plane <span class="math inline">\(\mathcal{P}\)</span> admits a <strong>Cartesian equation</strong> of the form:</p>
+<p><span class="math display">\[\mathcal{P}: \quad a x + b y + c z + d = 0 \qquad \text{with } (a, b, c) \neq (0, 0, 0)\]</span> where <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span> is a <strong>normal vector</strong> perpendicular to <span class="math inline">\(\mathcal{P}\)</span> (<span class="math inline">\(\vec{n} \perp \mathcal{P}\)</span>), and <span class="math inline">\(d = -(a x_A + b y_A + c z_A)\)</span> for any point <span class="math inline">\(A(x_A, y_A, z_A) \in \mathcal{P}\)</span>.</p></li>
+<li><p>Conversely, every linear equation <span class="math inline">\(ax + by + cz + d = 0\)</span> with <span class="math inline">\((a, b, c) \neq (0, 0, 0)\)</span> defines a plane whose normal vector is <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span>.</p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Normal Vector Characterization: M ∈ P ⟺ AM · n = 0 ⟺ ax + by + cz + d = 0</div>
+  <svg viewbox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-cp-n" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+      <marker id="arr-cp-am" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,195 340,218 430,120 145,97" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+    <text x="335" y="128" fill="#06b6d4" font-size="13" font-weight="bold">Plane P</text>
+
+    <!-- Right-angle symbol between n and AM -->
+    <polyline points="185,152 200,151 200,165" fill="none" stroke="#10b981" stroke-width="1.5"></polyline>
+
+    <!-- Normal vector n (purple, pointing straight up from A(185, 166)) -->
+    <line x1="185" y1="166" x2="185" y2="32" stroke="#a855f7" stroke-width="2.8" marker-end="url(#arr-cp-n)"></line>
+    <text x="195" y="45" fill="#a855f7" font-size="12" font-weight="bold">n(a, b, c) ⊥ P</text>
+
+    <!-- Vector AM inside plane -->
+    <line x1="185" y1="166" x2="331" y2="154.3" stroke="#06b6d4" stroke-width="2.4" marker-end="url(#arr-cp-am)"></line>
+    <text x="242" y="150" fill="#06b6d4" font-size="11" font-weight="bold">AM ⊥ n</text>
+
+    <!-- Base point A -->
+    <circle cx="185" cy="166" r="4.5" fill="#f59e0b"></circle>
+    <text x="138" y="182" fill="#f59e0b" font-size="11" font-weight="bold">A(xₐ, yₐ, zₐ)</text>
+
+    <!-- Arbitrary point M -->
+    <circle cx="335" cy="154" r="4.5" fill="#10b981"></circle>
+    <text x="342" y="168" fill="#10b981" font-size="11" font-weight="bold">M(x, y, z)</text>
+  </svg>
+</div>
+<div class="block-preview">
+<p><strong>Protocol: Converting a Parametric Plane <span class="math inline">\(\mathcal{P}(A;\, \vec{u}, \vec{v})\)</span> to Cartesian Form</strong></p>
+<ol type="1">
+<li><strong>Compute a normal vector via the cross product:</strong> <span class="math display">\[\vec{n} = \vec{u} \times \vec{v} = \begin{pmatrix} a \\ b \\ c \end{pmatrix}\]</span> <em>(Tip: Divide <span class="math inline">\(\vec{n}\)</span> by any common factor to keep the coefficients <span class="math inline">\(a, b, c\)</span> as simple as possible.)</em></li>
+<li><strong>Substitute the base point <span class="math inline">\(A(x_A, y_A, z_A)\)</span> to find <span class="math inline">\(d\)</span>:</strong> <span class="math display">\[d = -(a x_A + b y_A + c z_A)\]</span></li>
+<li><strong>Write <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span></strong> and verify that a second point on the parametric plane satisfies the equation.</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Converting a Parametric Plane to Cartesian Form</strong></p>
+<p>In a right-handed orthonormal coordinate system, find a Cartesian equation of the plane <span class="math inline">\(\mathcal{P}\)</span> given parametrically by: <span class="math display">\[\mathcal{P}: \begin{cases}
+x = 1 + 2s - t \\
+y = -1 + s + 2t \\
+z = 3 - s + t
+\end{cases} \qquad (s, t \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Read a base point <span class="math inline">\(A\)</span> and two direction vectors <span class="math inline">\(\vec{u}, \vec{v}\)</span> from the equations:</strong></p>
+<ul>
+<li>Setting <span class="math inline">\(s = t = 0\)</span> gives <span class="math inline">\(A(1, -1, 3) \in \mathcal{P}\)</span>.</li>
+<li>The coefficients of <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> give <span class="math inline">\(\vec{u}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{v}\begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}\)</span>.</li>
+</ul>
+<p><strong>Step 2: Compute a normal vector <span class="math inline">\(\vec{n} = \vec{u} \times \vec{v}\)</span>:</strong></p>
+<p><span class="math display">\[\vec{n} = \vec{u} \times \vec{v} = \begin{pmatrix} 1 \cdot 1 - (-1) \cdot 2 \\ (-1) \cdot (-1) - 2 \cdot 1 \\ 2 \cdot 2 - 1 \cdot (-1) \end{pmatrix} = \begin{pmatrix} 1 + 2 \\ 1 - 2 \\ 4 + 1 \end{pmatrix} = \begin{pmatrix} 3 \\ -1 \\ 5 \end{pmatrix}\]</span> Thus, <span class="math inline">\(\mathcal{P}\)</span> has a Cartesian equation of the form <span class="math inline">\(3x - y + 5z + d = 0\)</span>.</p>
+<p><strong>Step 3: Substitute <span class="math inline">\(A(1, -1, 3)\)</span> to solve for <span class="math inline">\(d\)</span>:</strong></p>
+<p><span class="math display">\[3 \cdot 1 - (-1) + 5 \cdot 3 + d = 0 \implies 3 + 1 + 15 + d = 0 \implies d = -19\]</span> Hence, a Cartesian equation of <span class="math inline">\(\mathcal{P}\)</span> is: <span class="math display">\[\mathcal{P}: \quad \mathbf{3x - y + 5z - 19 = 0}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="parallelism-perpendicularity-of-lines-and-planes" class="level3">
+<h3 class="anchored" data-anchor-id="parallelism-perpendicularity-of-lines-and-planes">Parallelism &amp; Perpendicularity of Lines and Planes</h3>
+<p>Once a plane <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span> is described by its normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span>, testing whether a line or another plane is parallel or perpendicular to <span class="math inline">\(\mathcal{P}\)</span> reduces to comparing normal and direction vectors.</p>
+<div class="block-theorem">
+<p><strong>Parallelism &amp; Perpendicularity Criteria in <span class="math inline">\(\mathbb{R}^3\)</span>:</strong></p>
+<ol type="1">
+<li><p><strong>Line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> and Plane <span class="math inline">\(\mathcal{P}\)</span> (Normal <span class="math inline">\(\vec{n}\)</span>):</strong></p>
+<ul>
+<li><strong>Parallelism (<span class="math inline">\(\mathcal{D} \parallel \mathcal{P}\)</span>):</strong> <span class="math display">\[\mathcal{D} \parallel \mathcal{P} \qquad \Longleftrightarrow \qquad \vec{d} \perp \vec{n} \qquad \Longleftrightarrow \qquad \vec{d} \cdot \vec{n} = 0\]</span>
+<ul>
+<li>If <span class="math inline">\(A \in \mathcal{P}\)</span>, the line lies <strong>entirely inside</strong> the plane (<span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span>).</li>
+<li>If <span class="math inline">\(A \notin \mathcal{P}\)</span>, the line is <strong>strictly parallel</strong> to the plane (<span class="math inline">\(\mathcal{D} \cap \mathcal{P} = \emptyset\)</span>).</li>
+</ul></li>
+<li><strong>Perpendicularity (<span class="math inline">\(\mathcal{D} \perp \mathcal{P}\)</span>):</strong> <span class="math display">\[\mathcal{D} \perp \mathcal{P} \qquad \Longleftrightarrow \qquad \vec{d} \text{ and } \vec{n} \text{ are collinear } (\vec{d} = k\vec{n})\]</span></li>
+</ul></li>
+<li><p><strong>Two Planes <span class="math inline">\(\mathcal{P}_1\)</span> (Normal <span class="math inline">\(\vec{n}_1\)</span>) and <span class="math inline">\(\mathcal{P}_2\)</span> (Normal <span class="math inline">\(\vec{n}_2\)</span>):</strong></p>
+<ul>
+<li><strong>Parallelism (<span class="math inline">\(\mathcal{P}_1 \parallel \mathcal{P}_2\)</span>):</strong> <span class="math display">\[\mathcal{P}_1 \parallel \mathcal{P}_2 \qquad \Longleftrightarrow \qquad \vec{n}_1 \text{ and } \vec{n}_2 \text{ are collinear } (\vec{n}_2 = k\vec{n}_1)\]</span>
+<ul>
+<li>If their full Cartesian equations are proportional (<span class="math inline">\(a_2 x + b_2 y + c_2 z + d_2 = k(a_1 x + b_1 y + c_1 z + d_1)\)</span>), they are <strong>coincident</strong> (<span class="math inline">\(\mathcal{P}_1 = \mathcal{P}_2\)</span>); otherwise they are <strong>strictly parallel</strong> (<span class="math inline">\(\mathcal{P}_1 \cap \mathcal{P}_2 = \emptyset\)</span>).</li>
+</ul></li>
+<li><strong>Perpendicularity (<span class="math inline">\(\mathcal{P}_1 \perp \mathcal{P}_2\)</span>):</strong> <span class="math display">\[\mathcal{P}_1 \perp \mathcal{P}_2 \qquad \Longleftrightarrow \qquad \vec{n}_1 \perp \vec{n}_2 \qquad \Longleftrightarrow \qquad \vec{n}_1 \cdot \vec{n}_2 = 0\]</span></li>
+</ul></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Watch the Swap Between Dot Product and Collinearity!</strong></p>
+<ul>
+<li>For <strong>two lines</strong> (<span class="math inline">\(\vec{d}_1, \vec{d}_2\)</span>) or <strong>two planes</strong> (<span class="math inline">\(\vec{n}_1, \vec{n}_2\)</span>): <strong>Parallel</strong> means <strong>collinear</strong> (<span class="math inline">\(\vec{u} = k\vec{v}\)</span>), and <strong>Perpendicular</strong> means <strong>dot product <span class="math inline">\(= 0\)</span></strong> (<span class="math inline">\(\vec{u} \cdot \vec{v} = 0\)</span>).</li>
+<li>For a <strong>line and a plane</strong> (<span class="math inline">\(\vec{d}\)</span> and <span class="math inline">\(\vec{n}\)</span>), it flips because <span class="math inline">\(\vec{n}\)</span> is <em>perpendicular</em> to the plane: <strong>Parallel</strong> (<span class="math inline">\(\mathcal{D} \parallel \mathcal{P}\)</span>) means <span class="math inline">\(\vec{d} \cdot \vec{n} = 0\)</span>, and <strong>Perpendicular</strong> (<span class="math inline">\(\mathcal{D} \perp \mathcal{P}\)</span>) means <span class="math inline">\(\vec{d} = k\vec{n}\)</span>!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Testing Line–Plane Parallelism &amp; Containment</strong></p>
+<p>In an orthonormal coordinate system, consider the plane <span class="math inline">\(\mathcal{P}: 2x - 3y + z - 5 = 0\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by: <span class="math display">\[\mathcal{D}: \begin{cases} x = 4 + t \\ y = 1 + 2t \\ z = 0 + 4t \end{cases} \qquad (t \in \mathbb{R})\]</span> Determine whether <span class="math inline">\(\mathcal{D}\)</span> is parallel to <span class="math inline">\(\mathcal{P}\)</span>, and specify whether <span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span> or <span class="math inline">\(\mathcal{D} \cap \mathcal{P} = \emptyset\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Extract the direction vector <span class="math inline">\(\vec{d}\)</span> of <span class="math inline">\(\mathcal{D}\)</span> and the normal vector <span class="math inline">\(\vec{n}\)</span> of <span class="math inline">\(\mathcal{P}\)</span>:</strong> <span class="math display">\[\vec{d} = \begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix} \qquad \text{and} \qquad \vec{n} = \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(\vec{d} \cdot \vec{n}\)</span> to test parallelism:</strong></p>
+<p><span class="math display">\[\vec{d} \cdot \vec{n} = 1 \cdot 2 + 2 \cdot (-3) + 4 \cdot 1 = 2 - 6 + 4 = 0\]</span> Since <span class="math inline">\(\vec{d} \cdot \vec{n} = 0\)</span>, we conclude that <strong><span class="math inline">\(\mathcal{D} \parallel \mathcal{P}\)</span></strong>.</p>
+<p><strong>Step 3: Test a point <span class="math inline">\(A \in \mathcal{D}\)</span> in the equation of <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<p>Setting <span class="math inline">\(t = 0\)</span> gives the point <span class="math inline">\(A(4, 1, 0) \in \mathcal{D}\)</span>. Substituting <span class="math inline">\((x, y, z) = (4, 1, 0)\)</span> into <span class="math inline">\(\mathcal{P}\)</span>:</p>
+<p><span class="math display">\[2 \cdot 4 - 3 \cdot 1 + 0 - 5 = 8 - 3 + 0 - 5 = 0\]</span> Since <span class="math inline">\(A \in \mathcal{P}\)</span> and <span class="math inline">\(\mathcal{D} \parallel \mathcal{P}\)</span>, the line lies <strong>entirely inside</strong> the plane: <strong><span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span></strong>.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Plane Through a Point Perpendicular to Two Given Planes</strong></p>
+<p>Find a Cartesian equation of the plane <span class="math inline">\(\mathcal{Q}\)</span> passing through <span class="math inline">\(M(1, -2, 3)\)</span> and simultaneously perpendicular to the two planes <span class="math inline">\(\mathcal{P}_1: x + 2y - z + 4 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: 3x - y + 2z - 1 = 0\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Identify the normal vectors <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span> of <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span>:</strong></p>
+<p><span class="math display">\[\vec{n}_1 = \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \vec{n}_2 = \begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Find a normal vector <span class="math inline">\(\vec{n}_{\mathcal{Q}}\)</span> using the cross product <span class="math inline">\(\vec{n}_1 \times \vec{n}_2\)</span>:</strong></p>
+<p>Because <span class="math inline">\(\mathcal{Q} \perp \mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{Q} \perp \mathcal{P}_2\)</span>, the normal vector <span class="math inline">\(\vec{n}_{\mathcal{Q}}\)</span> must be orthogonal to both <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span>:</p>
+<p><span class="math display">\[\vec{n}_{\mathcal{Q}} = \vec{n}_1 \times \vec{n}_2 = \begin{pmatrix} 2 \cdot 2 - (-1) \cdot (-1) \\ (-1) \cdot 3 - 1 \cdot 2 \\ 1 \cdot (-1) - 2 \cdot 3 \end{pmatrix} = \begin{pmatrix} 4 - 1 \\ -3 - 2 \\ -1 - 6 \end{pmatrix} = \begin{pmatrix} 3 \\ -5 \\ -7 \end{pmatrix}\]</span> Thus, <span class="math inline">\(\mathcal{Q}\)</span> has equation <span class="math inline">\(3x - 5y - 7z + d = 0\)</span>.</p>
+<p><strong>Step 3: Substitute <span class="math inline">\(M(1, -2, 3)\)</span> to determine <span class="math inline">\(d\)</span>:</strong></p>
+<p><span class="math display">\[3 \cdot 1 - 5 \cdot (-2) - 7 \cdot 3 + d = 0 \implies 3 + 10 - 21 + d = 0 \implies d = 8\]</span> Hence, a Cartesian equation of <span class="math inline">\(\mathcal{Q}\)</span> is: <span class="math display">\[\mathcal{Q}: \quad \mathbf{3x - 5y - 7z + 8 = 0}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Cartesian Equations of Planes</strong></p>
+<p>In a right-handed orthonormal coordinate system, determine a Cartesian equation (<span class="math inline">\(ax + by + cz + d = 0\)</span>) of the plane <span class="math inline">\(\mathcal{P}\)</span> defined by each condition:</p>
+<ol type="1">
+<li>Passing through <span class="math inline">\(A(2, -1, 3)\)</span> with normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} 4 \\ -2 \\ 1 \end{pmatrix}\)</span></li>
+<li>Passing through <span class="math inline">\(B(1, 0, -2)\)</span> and perpendicular to the line <span class="math inline">\((CD)\)</span> where <span class="math inline">\(C(3, 1, 0)\)</span> and <span class="math inline">\(D(1, 4, 2)\)</span></li>
+<li>Passing through the three points <span class="math inline">\(P(1, 1, 2)\)</span>, <span class="math inline">\(Q(2, -1, 3)\)</span>, and <span class="math inline">\(R(0, 2, 1)\)</span></li>
+<li>Passing through <span class="math inline">\(M(3, 2, -1)\)</span> and parallel to the plane <span class="math inline">\(\mathcal{Q}: 2x - 3y + 5z - 7 = 0\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(4x - 2y + z - 13 = 0\)</span></li>
+<li><span class="math inline">\(-2x + 3y + 2z + 6 = 0\)</span> (or <span class="math inline">\(2x - 3y - 2z - 6 = 0\)</span>)</li>
+<li><span class="math inline">\(\overrightarrow{PQ} \times \overrightarrow{PR} = \begin{pmatrix} 3 \\ 0 \\ -1 \end{pmatrix} \implies 3x - z - 1 = 0\)</span></li>
+<li><span class="math inline">\(2x - 3y + 5z + 5 = 0\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Line–Plane Parallelism, Containment &amp; Perpendicularity</strong></p>
+<p>In an orthonormal coordinate system, consider the plane <span class="math inline">\(\mathcal{P}: 3x - 2y + z - 4 = 0\)</span> and the two lines: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 2 + t \\ y = 1 + 2t \\ z = -1 + t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 1 + 6s \\ y = 3 - 4s \\ z = 2 + 2s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Prove that <span class="math inline">\(\mathcal{D}_1\)</span> is strictly parallel to <span class="math inline">\(\mathcal{P}\)</span> (<span class="math inline">\(\mathcal{D}_1 \parallel \mathcal{P}\)</span> and <span class="math inline">\(\mathcal{D}_1 \cap \mathcal{P} = \emptyset\)</span>).</li>
+<li>Prove that <span class="math inline">\(\mathcal{D}_2\)</span> is perpendicular to <span class="math inline">\(\mathcal{P}\)</span> (<span class="math inline">\(\mathcal{D}_2 \perp \mathcal{P}\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{d}_1 \cdot \vec{n} = 1 \cdot 3 + 2 \cdot (-2) + 1 \cdot 1 = 0 \implies \mathcal{D}_1 \parallel \mathcal{P}\)</span>; testing <span class="math inline">\(A(2, 1, -1)\)</span> in <span class="math inline">\(\mathcal{P}\)</span> gives <span class="math inline">\(3(2) - 2(1) + (-1) - 4 = -1 \neq 0\)</span>, so <span class="math inline">\(\mathcal{D}_1 \cap \mathcal{P} = \emptyset\)</span>. <br></li>
+<li><span class="math inline">\(\vec{d}_2 = \begin{pmatrix} 6 \\ -4 \\ 2 \end{pmatrix} = 2\begin{pmatrix} 3 \\ -2 \\ 1 \end{pmatrix} = 2\vec{n}\)</span>; since <span class="math inline">\(\vec{d}_2\)</span> and <span class="math inline">\(\vec{n}\)</span> are collinear, <span class="math inline">\(\mathcal{D}_2 \perp \mathcal{P}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Parallel &amp; Perpendicular Planes with Parameters</strong></p>
+<p>Consider the family of planes <span class="math inline">\(\mathcal{P}_m: (m + 1)x - 2y + (2m - 1)z + 6 = 0\)</span> (<span class="math inline">\(m \in \mathbb{R}\)</span>) and the fixed plane <span class="math inline">\(\mathcal{Q}: 2x - y + 3z - 4 = 0\)</span>:</p>
+<ol type="a">
+<li>Determine whether there exists a real parameter <span class="math inline">\(m\)</span> for which <span class="math inline">\(\mathcal{P}_m \parallel \mathcal{Q}\)</span>.</li>
+<li>Find the unique real value of <span class="math inline">\(m\)</span> for which <span class="math inline">\(\mathcal{P}_m \perp \mathcal{Q}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Collinearity <span class="math inline">\(\vec{n}_m = k\vec{n}_{\mathcal{Q}}\)</span> requires <span class="math inline">\(-2 = -k \implies k = 2\)</span>, so <span class="math inline">\(m + 1 = 4 \implies m = 3\)</span> and <span class="math inline">\(2m - 1 = 6 \implies m = \dfrac{7}{2}\)</span> (contradiction). Thus, no such <span class="math inline">\(m\)</span> exists. <br></li>
+<li>Orthogonality <span class="math inline">\(\vec{n}_m \cdot \vec{n}_{\mathcal{Q}} = 0\)</span> gives <span class="math inline">\(2(m + 1) + (-2)(-1) + 3(2m - 1) = 8m + 1 = 0 \implies m = -\dfrac{1}{8}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Plane Containing a Line and Perpendicular to Another Plane</strong></p>
+<p>Consider the line <span class="math inline">\(\mathcal{D}: \begin{cases} x = 2 + t \\ y = -1 + 2t \\ z = 1 - t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and the plane <span class="math inline">\(\mathcal{P}: 2x + y + 3z - 5 = 0\)</span>:</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(\mathcal{D}\)</span> is not perpendicular to <span class="math inline">\(\mathcal{P}\)</span> (so there is a <strong>unique</strong> plane <span class="math inline">\(\mathcal{Q}\)</span> containing <span class="math inline">\(\mathcal{D}\)</span> and perpendicular to <span class="math inline">\(\mathcal{P}\)</span>).</li>
+<li>Find a Cartesian equation of the plane <span class="math inline">\(\mathcal{Q}\)</span>. <em>(Hint: <span class="math inline">\(\vec{n}_{\mathcal{Q}}\)</span> must be orthogonal to both <span class="math inline">\(\vec{d}\)</span> and <span class="math inline">\(\vec{n}_{\mathcal{P}}\)</span>.)</em></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{d}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}_{\mathcal{P}}\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}\)</span> are not collinear (<span class="math inline">\(\frac{1}{2} \neq \frac{2}{1}\)</span>). <br></li>
+<li><span class="math inline">\(\vec{n}_{\mathcal{Q}} = \vec{d} \times \vec{n}_{\mathcal{P}} = \begin{pmatrix} 7 \\ -5 \\ -3 \end{pmatrix}\)</span>; substituting <span class="math inline">\(A(2, -1, 1) \in \mathcal{D}\)</span> gives <span class="math inline">\(7(2) - 5(-1) - 3(1) + d = 0 \implies d = -16\)</span>, so <span class="math inline">\(\mathcal{Q}: 7x - 5y - 3z - 16 = 0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Intercept Equation of a Plane &amp; Tetrahedron Volume</strong></p>
+<p>The diagram below shows a plane <span class="math inline">\(\mathcal{P}\)</span> intersecting the positive <span class="math inline">\(x\)</span>-, <span class="math inline">\(y\)</span>-, and <span class="math inline">\(z\)</span>-axes at <span class="math inline">\(A(4, 0, 0)\)</span>, <span class="math inline">\(B(0, 3, 0)\)</span>, and <span class="math inline">\(C(0, 0, 6)\)</span> in an orthonormal coordinate system:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 265" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <defs>
+    <marker id="arr-int-axis" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"></path>
+    </marker>
+  </defs>
+
+  <!-- Axes from O(185, 185) -->
+  <line x1="185" y1="205" x2="185" y2="20" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-int-axis)"></line>
+  <text x="193" y="28" fill="#94a3b8" font-size="11" font-weight="bold">z</text>
+
+  <line x1="165" y1="185" x2="415" y2="185" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-int-axis)"></line>
+  <text x="408" y="201" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+  <line x1="205" y1="170" x2="75" y2="250" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-int-axis)"></line>
+  <text x="62" y="252" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+
+  <!-- Plane triangle ABC: A(105, 231.5), B(335, 185), C(185, 50) -->
+  <polygon points="105,231.5 335,185 185,50" fill="rgba(6, 182, 212, 0.22)" stroke="#06b6d4" stroke-width="2.4"></polygon>
+  <text x="208" y="155" fill="#06b6d4" font-size="12" font-weight="bold">Plane P</text>
+
+  <!-- Intercept dots and labels -->
+  <circle cx="105" cy="231.5" r="4.5" fill="#f59e0b"></circle>
+  <text x="52" y="226" fill="#f59e0b" font-size="10.5" font-weight="bold">A(4, 0, 0)</text>
+
+  <circle cx="335" cy="185" r="4.5" fill="#10b981"></circle>
+  <text x="322" y="174" fill="#10b981" font-size="10.5" font-weight="bold">B(0, 3, 0)</text>
+
+  <circle cx="185" cy="50" r="4.5" fill="#a855f7"></circle>
+  <text x="195" y="54" fill="#a855f7" font-size="10.5" font-weight="bold">C(0, 0, 6)</text>
+
+  <text x="171" y="180" fill="#94a3b8" font-size="10">O</text>
+</svg>
+</div>
+<ol type="a">
+<li>Verify that the <strong>intercept equation</strong> <span class="math inline">\(\dfrac{x}{4} + \dfrac{y}{3} + \dfrac{z}{6} = 1\)</span> (or <span class="math inline">\(3x + 4y + 2z - 12 = 0\)</span>) is a Cartesian equation of the plane <span class="math inline">\(\mathcal{P} = (ABC)\)</span>, and read off a normal vector <span class="math inline">\(\vec{n}\)</span>.</li>
+<li>Compute the exact volume of the tetrahedron <span class="math inline">\(OABC\)</span> bounded by <span class="math inline">\(\mathcal{P}\)</span> and the three coordinate planes (in <span class="math inline">\(\text{u.v.}\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Substituting <span class="math inline">\(A(4,0,0)\)</span>, <span class="math inline">\(B(0,3,0)\)</span>, and <span class="math inline">\(C(0,0,6)\)</span> into <span class="math inline">\(3x + 4y + 2z - 12 = 0\)</span> gives <span class="math inline">\(0\)</span> in all three cases, with normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} 3 \\ 4 \\ 2 \end{pmatrix}\)</span>. <br></li>
+<li>Since <span class="math inline">\(OA = 4\)</span>, <span class="math inline">\(OB = 3\)</span>, and <span class="math inline">\(OC = 6\)</span> lie along three mutually perpendicular axes, <span class="math inline">\(V_{OABC} = \dfrac{1}{6} \cdot OA \cdot OB \cdot OC = \dfrac{1}{6} \cdot 4 \cdot 3 \cdot 6 = 12\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
 
 
-
+</section>
+</section>
 
 </main> <!-- /main -->
 <aside id="active-section-nav"></aside>

@@ -83,6 +83,35 @@ $$
 $$
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/style.css">
 
@@ -204,6 +233,24 @@ $$
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -232,9 +279,1593 @@ $$
 
 </header>
 
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-stochastics-scatter-correlation" id="toc-sec-stochastics-scatter-correlation">1. Scatter Plots, Covariance &amp; Linear Correlation</a></li>
+  <li><a href="#sec-stochastics-least-squares" id="toc-sec-stochastics-least-squares">2. Linear Regression by Least Squares</a></li>
+  <li><a href="#sec-stochastics-nonlinear-outliers" id="toc-sec-stochastics-nonlinear-outliers">3. Non-Linear Models &amp; Outliers</a></li>
+  <li><a href="#sec-stochastics-regression-forecasting" id="toc-sec-stochastics-regression-forecasting">4. Forecasting &amp; Reliability of Regression Models</a></li>
+  </ul>
+</nav>
+<section id="sec-stochastics-scatter-correlation" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-scatter-correlation">1. Scatter Plots, Covariance &amp; Linear Correlation</h2>
+<p>In Year 5 and Year 6 statistics, we analyzed <strong>single-variable (univariate)</strong> datasets—computing the mean <span class="math inline">\(\bar{x}\)</span>, variance <span class="math inline">\(V(X)\)</span>, and standard deviation <span class="math inline">\(\sigma_x\)</span> of one variable at a time. In science, economics, and medicine, we often measure <strong>two numerical variables simultaneously</strong> on the same <span class="math inline">\(n\)</span> individuals—such as study time and exam score, temperature and ice-cream sales, or dosage and blood pressure—to investigate whether a relationship connects them.</p>
+<p>In this section, we represent paired observations <span class="math inline">\((x_i, y_i)\)</span> on a <strong>scatter plot</strong>, locate the <strong>center of gravity</strong> <span class="math inline">\(G(\bar{x}, \bar{y})\)</span>, and measure both the direction and strength of any linear relationship using <strong>covariance</strong> and <strong>Pearson’s linear correlation coefficient</strong> <span class="math inline">\(r\)</span>.</p>
+<hr>
+<section id="bivariate-data-scatter-plots-center-of-gravity" class="level3">
+<h3 class="anchored" data-anchor-id="bivariate-data-scatter-plots-center-of-gravity">Bivariate Data, Scatter Plots &amp; Center of Gravity</h3>
+<p>Suppose we observe two quantitative variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> across a sample of <span class="math inline">\(n\)</span> individuals, producing <span class="math inline">\(n\)</span> ordered pairs <span class="math inline">\((x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\)</span>. Plotting each pair <span class="math inline">\((x_i, y_i)\)</span> as a point in the Cartesian plane creates a <strong>scatter plot</strong> (<em>nuage de points</em>).</p>
+<div class="block-definition">
+<p><strong>Bivariate Summary Statistics &amp; Center of Gravity:</strong></p>
+<p>Let <span class="math inline">\(\{(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\}\)</span> be a bivariate dataset of size <span class="math inline">\(n\)</span>:</p>
+<ol type="1">
+<li><p><strong>Marginal Means (<span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span>) &amp; Center of Gravity <span class="math inline">\(G\)</span>:</strong></p>
+<p><span class="math display">\[\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad \text{and} \qquad \bar{y} = \frac{1}{n}\sum_{i=1}^{n} y_i\]</span> The point <span class="math inline">\(G(\bar{x}, \bar{y})\)</span> is called the <strong>center of gravity</strong> (or <strong>mean point</strong>) of the scatter plot.</p></li>
+<li><p><strong>Marginal Variances &amp; Standard Deviations:</strong></p>
+<p><span class="math display">\[V(X) = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2 = \left(\frac{1}{n}\sum_{i=1}^{n} x_i^2\right) - \bar{x}^2, \qquad \sigma_x = \sqrt{V(X)}\]</span> <span class="math display">\[V(Y) = \frac{1}{n}\sum_{i=1}^{n} (y_i - \bar{y})^2 = \left(\frac{1}{n}\sum_{i=1}^{n} y_i^2\right) - \bar{y}^2, \qquad \sigma_y = \sqrt{V(Y)}\]</span></p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Scatter Plot Patterns &amp; Pearson Correlation Coefficient r ∈ [−1, 1]</div>
+  <svg viewbox="0 0 540 210" width="100%" style="max-width:520px; display:block; margin:auto;">
+    <!-- Panel 1: Strong Positive (r ≈ +0.95) -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="150" height="145" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="18" y1="128" x2="138" y2="128" stroke="#64748b" stroke-width="1.2"></line>
+      <line x1="18" y1="128" x2="18" y2="15" stroke="#64748b" stroke-width="1.2"></line>
+      <line x1="25" y1="120" x2="130" y2="24" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"></line>
+      <circle cx="30" cy="112" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="46" cy="103" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="58" cy="86" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="75" cy="75" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="92" cy="56" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="108" cy="48" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="124" cy="30" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="76" cy="73" r="4.5" fill="#f59e0b"></circle>
+      <text x="83" y="83" fill="#f59e0b" font-size="10" font-weight="bold">G</text>
+      <text x="75" y="166" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Strong Positive (r ≈ +0.97)</text>
+    </g>
+
+    <!-- Panel 2: Weak / No Linear Correlation (r ≈ 0) -->
+    <g transform="translate(195, 20)">
+      <rect x="0" y="0" width="150" height="145" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="18" y1="128" x2="138" y2="128" stroke="#64748b" stroke-width="1.2"></line>
+      <line x1="18" y1="128" x2="18" y2="15" stroke="#64748b" stroke-width="1.2"></line>
+      <circle cx="32" cy="40" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="44" cy="108" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="62" cy="32" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="75" cy="96" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="95" cy="46" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="110" cy="112" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="122" cy="58" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="77" cy="70" r="4.5" fill="#f59e0b"></circle>
+      <text x="84" y="74" fill="#f59e0b" font-size="10" font-weight="bold">G</text>
+      <text x="75" y="166" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">No Linear Link (r ≈ 0)</text>
+    </g>
+
+    <!-- Panel 3: Strong Negative (r ≈ -0.95) -->
+    <g transform="translate(370, 20)">
+      <rect x="0" y="0" width="150" height="145" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="18" y1="128" x2="138" y2="128" stroke="#64748b" stroke-width="1.2"></line>
+      <line x1="18" y1="128" x2="18" y2="15" stroke="#64748b" stroke-width="1.2"></line>
+      <line x1="25" y1="26" x2="130" y2="118" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"></line>
+      <circle cx="30" cy="32" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="48" cy="43" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="62" cy="60" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="76" cy="72" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="94" cy="83" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="110" cy="102" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="124" cy="112" r="3.5" fill="#06b6d4"></circle>
+      <circle cx="78" cy="72" r="4.5" fill="#f59e0b"></circle>
+      <text x="85" y="68" fill="#f59e0b" font-size="10" font-weight="bold">G</text>
+      <text x="75" y="166" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="middle">Strong Negative (r ≈ −0.97)</text>
+    </g>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Computing Marginal Means, Variances &amp; Center of Gravity</strong></p>
+<p>Five students record their weekly revision hours <span class="math inline">\(x_i\)</span> and mathematics test scores <span class="math inline">\(y_i\)</span> (out of <span class="math inline">\(20\)</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Student <span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(1\)</span></th>
+<th><span class="math inline">\(2\)</span></th>
+<th><span class="math inline">\(3\)</span></th>
+<th><span class="math inline">\(4\)</span></th>
+<th><span class="math inline">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Revision hours <span class="math inline">\(x_i\)</span></strong></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(6\)</span></td>
+<td><span class="math inline">\(8\)</span></td>
+<td><span class="math inline">\(10\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Test score <span class="math inline">\(y_i\)</span></strong></td>
+<td><span class="math inline">\(9\)</span></td>
+<td><span class="math inline">\(11\)</span></td>
+<td><span class="math inline">\(14\)</span></td>
+<td><span class="math inline">\(16\)</span></td>
+<td><span class="math inline">\(20\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Find the coordinates of the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span> and the standard deviations <span class="math inline">\(\sigma_x\)</span> and <span class="math inline">\(\sigma_y\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the marginal means <span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span> (<span class="math inline">\(n = 5\)</span>):</strong></p>
+<p><span class="math display">\[\bar{x} = \frac{2 + 4 + 6 + 8 + 10}{5} = \frac{30}{5} = 6 \qquad \text{and} \qquad \bar{y} = \frac{9 + 11 + 14 + 16 + 20}{5} = \frac{70}{5} = 14\]</span> Thus, the center of gravity of the scatter plot is <strong><span class="math inline">\(\mathbf{G(6, 14)}\)</span></strong>.</p>
+<p><strong>Step 2: Compute the variance <span class="math inline">\(V(X)\)</span> and standard deviation <span class="math inline">\(\sigma_x\)</span>:</strong></p>
+<p><span class="math display">\[V(X) = \frac{(2 - 6)^2 + (4 - 6)^2 + (6 - 6)^2 + (8 - 6)^2 + (10 - 6)^2}{5} = \frac{16 + 4 + 0 + 4 + 16}{5} = \frac{40}{5} = 8\]</span> <span class="math display">\[\sigma_x = \sqrt{8} = \mathbf{2\sqrt{2}} \approx \mathbf{2.83}\]</span></p>
+<p><strong>Step 3: Compute the variance <span class="math inline">\(V(Y)\)</span> and standard deviation <span class="math inline">\(\sigma_y\)</span>:</strong></p>
+<p><span class="math display">\[V(Y) = \frac{(9 - 14)^2 + (11 - 14)^2 + (14 - 14)^2 + (16 - 14)^2 + (20 - 14)^2}{5} = \frac{25 + 9 + 0 + 4 + 36}{5} = \frac{74}{5} = 14.8\]</span> <span class="math display">\[\sigma_y = \sqrt{14.8} \approx \mathbf{3.85}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="covariance-pearsons-linear-correlation-coefficient-r" class="level3">
+<h3 class="anchored" data-anchor-id="covariance-pearsons-linear-correlation-coefficient-r">Covariance &amp; Pearson’s Linear Correlation Coefficient r</h3>
+<p>While marginal variances <span class="math inline">\(V(X)\)</span> and <span class="math inline">\(V(Y)\)</span> measure how spread out <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are <em>individually</em>, they tell us nothing about whether large values of <span class="math inline">\(X\)</span> pair up with large values of <span class="math inline">\(Y\)</span> or small values of <span class="math inline">\(Y\)</span>. To measure how <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> <strong>vary together</strong>, we compute their <strong>covariance</strong>, and then standardize it by dividing by <span class="math inline">\(\sigma_x \sigma_y\)</span> to obtain a unit-free score <span class="math inline">\(r \in [-1, 1]\)</span>.</p>
+<div class="block-definition">
+<p><strong>Covariance &amp; Pearson’s Linear Correlation Coefficient (<span class="math inline">\(r\)</span>):</strong></p>
+<p>Let <span class="math inline">\(\{(x_1, y_1), \dots, (x_n, y_n)\}\)</span> be a bivariate dataset with means <span class="math inline">\((\bar{x}, \bar{y})\)</span> and non-zero standard deviations <span class="math inline">\(\sigma_x &gt; 0, \sigma_y &gt; 0\)</span>:</p>
+<ol type="1">
+<li><p><strong>Covariance <span class="math inline">\(\text{Cov}(X, Y)\)</span>:</strong></p>
+<p><span class="math display">\[\text{Cov}(X, Y) = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y}) = \left(\frac{1}{n}\sum_{i=1}^{n} x_i y_i\right) - \bar{x}\bar{y}\]</span></p>
+<ul>
+<li><span class="math inline">\(\text{Cov}(X, Y) &gt; 0\)</span>: <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> tend to increase together (<strong>positive association</strong>).</li>
+<li><span class="math inline">\(\text{Cov}(X, Y) &lt; 0\)</span>: <span class="math inline">\(Y\)</span> tends to decrease as <span class="math inline">\(X\)</span> increases (<strong>negative association</strong>).</li>
+</ul></li>
+<li><p><strong>Pearson’s Linear Correlation Coefficient <span class="math inline">\(r\)</span>:</strong></p>
+<p><span class="math display">\[r = \frac{\text{Cov}(X, Y)}{\sigma_x \cdot \sigma_y} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}\sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}\]</span></p></li>
+</ol>
+</div>
+<div class="block-theorem">
+<p><strong>Properties &amp; Interpretation of Pearson’s Correlation Coefficient <span class="math inline">\(r\)</span>:</strong></p>
+<ol type="1">
+<li><p><strong>Boundedness:</strong> For every bivariate dataset, <span class="math inline">\(-1 \leq r \leq 1\)</span>.</p></li>
+<li><p><strong>Perfect Linear Alignment:</strong> <span class="math inline">\(|r| = 1\)</span> (<span class="math inline">\(r = 1\)</span> or <span class="math inline">\(r = -1\)</span>) <strong>if and only if</strong> all <span class="math inline">\(n\)</span> points <span class="math inline">\((x_i, y_i)\)</span> lie <strong>exactly on a single non-vertical straight line</strong> <span class="math inline">\(y = ax + b\)</span>.</p></li>
+<li><p><strong>Scale &amp; Shift Invariance:</strong> Changing units (such as converting <span class="math inline">\(^{\circ}\text{C}\)</span> to <span class="math inline">\(^{\circ}\text{F}\)</span> or euros to dollars) does <strong>not</strong> change <span class="math inline">\(|r|\)</span>—<span class="math inline">\(r\)</span> is purely dimensionless.</p></li>
+<li><p><strong>Strength Scale (Rule of Thumb):</strong></p>
+<ul>
+<li><span class="math inline">\(0.85 \leq |r| \leq 1\)</span>: <strong>Strong</strong> linear correlation (a linear regression model is well justified).</li>
+<li><span class="math inline">\(0.5 \leq |r| &lt; 0.85\)</span>: <strong>Moderate</strong> linear correlation.</li>
+<li><span class="math inline">\(0 \leq |r| &lt; 0.5\)</span>: <strong>Weak or negligible</strong> linear correlation.</li>
+</ul></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Correlation Does <em>Not</em> Imply Causation—And <span class="math inline">\(r \approx 0\)</span> Only Rules Out <em>Linear</em> Links!</strong></p>
+<ul>
+<li><strong>Confounding variables:</strong> A strong correlation (<span class="math inline">\(r = 0.96\)</span>) between ice-cream sales and sunburn cases does not mean ice cream causes sunburn—both are driven by a third variable (<strong>summer temperature</strong>).</li>
+<li><strong>Non-linear patterns:</strong> If points lie perfectly on the parabola <span class="math inline">\(y = x^2\)</span> for <span class="math inline">\(x \in \{-2, -1, 0, 1, 2\}\)</span>, you get <span class="math inline">\(\text{Cov}(X, Y) = 0 \implies r = 0\)</span> even though <span class="math inline">\(Y\)</span> is an <em>exact</em> deterministic function of <span class="math inline">\(X\)</span>! Always inspect the scatter plot visually before trusting <span class="math inline">\(r\)</span>.</li>
+</ul>
+</div>
+<div class="block-preview">
+<p><strong>NumWorks Calculator Tip (<code>Regression</code> App — Correlation &amp; Summary Stats):</strong></p>
+<p>On NumWorks, open the <strong>Regression</strong> app to compute bivariate statistics quickly on Paper 2: 1. <strong><code>Data</code> tab:</strong> Enter your <span class="math inline">\(x_i\)</span> values in column <code>X1</code> and your <span class="math inline">\(y_i\)</span> values in column <code>Y1</code>. 2. <strong><code>Graph</code> tab:</strong> Inspect the scatter plot visually for outliers or curvature. 3. <strong><code>Stats</code> tab:</strong> Read <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(\bar{y}\)</span>, <span class="math inline">\(\sigma_x\)</span>, <span class="math inline">\(\sigma_y\)</span>, <strong>covariance</strong>, and <strong>Pearson’s correlation coefficient <span class="math inline">\(r\)</span></strong> directly from the summary table!</p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Computing Covariance &amp; Pearson’s <span class="math inline">\(r\)</span> by Hand</strong></p>
+<p>Using the <span class="math inline">\(n = 5\)</span> revision-hour and test-score observations from Example 1 (<span class="math inline">\(\bar{x} = 6\)</span>, <span class="math inline">\(\bar{y} = 14\)</span>, <span class="math inline">\(V(X) = 8\)</span>, <span class="math inline">\(V(Y) = 14.8\)</span>), compute <span class="math inline">\(\text{Cov}(X, Y)\)</span> and Pearson’s linear correlation coefficient <span class="math inline">\(r\)</span> (rounded to four decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the deviations <span class="math inline">\((x_i - \bar{x})\)</span>, <span class="math inline">\((y_i - \bar{y})\)</span>, and their products:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(y_i\)</span></th>
+<th><span class="math inline">\(x_i - 6\)</span></th>
+<th><span class="math inline">\(y_i - 14\)</span></th>
+<th><span class="math inline">\((x_i - 6)(y_i - 14)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(9\)</span></td>
+<td><span class="math inline">\(-4\)</span></td>
+<td><span class="math inline">\(-5\)</span></td>
+<td><span class="math inline">\(+20\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(11\)</span></td>
+<td><span class="math inline">\(-2\)</span></td>
+<td><span class="math inline">\(-3\)</span></td>
+<td><span class="math inline">\(+6\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(6\)</span></td>
+<td><span class="math inline">\(14\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(8\)</span></td>
+<td><span class="math inline">\(16\)</span></td>
+<td><span class="math inline">\(+2\)</span></td>
+<td><span class="math inline">\(+2\)</span></td>
+<td><span class="math inline">\(+4\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(5\)</span></td>
+<td><span class="math inline">\(10\)</span></td>
+<td><span class="math inline">\(20\)</span></td>
+<td><span class="math inline">\(+4\)</span></td>
+<td><span class="math inline">\(+6\)</span></td>
+<td><span class="math inline">\(+24\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Divide the sum of products by <span class="math inline">\(n = 5\)</span> to get <span class="math inline">\(\text{Cov}(X, Y)\)</span>:</strong></p>
+<p><span class="math display">\[\text{Cov}(X, Y) = \frac{20 + 6 + 0 + 4 + 24}{5} = \frac{54}{5} = \mathbf{10.8}\]</span></p>
+<p><strong>Step 3: Divide <span class="math inline">\(\text{Cov}(X, Y)\)</span> by <span class="math inline">\(\sigma_x \sigma_y\)</span> to obtain <span class="math inline">\(r\)</span>:</strong></p>
+<p><span class="math display">\[r = \frac{\text{Cov}(X, Y)}{\sqrt{V(X) \cdot V(Y)}} = \frac{10.8}{\sqrt{8 \cdot 14.8}} = \frac{10.8}{\sqrt{118.4}} \approx \frac{10.8}{10.8812} \approx \mathbf{0.9925}\]</span> Since <span class="math inline">\(r \approx 0.9925\)</span> is very close to <span class="math inline">\(+1\)</span>, there is a <strong>very strong positive linear correlation</strong> between revision hours and test score.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Using the König–Huygens Shortcut Formula for Covariance</strong></p>
+<p>For a dataset of <span class="math inline">\(n = 10\)</span> cities, summary statistics give <span class="math inline">\(\sum_{i=1}^{10} x_i = 50\)</span>, <span class="math inline">\(\sum_{i=1}^{10} y_i = 120\)</span>, <span class="math inline">\(\sum_{i=1}^{10} x_i^2 = 340\)</span>, <span class="math inline">\(\sum_{i=1}^{10} y_i^2 = 1600\)</span>, and <span class="math inline">\(\sum_{i=1}^{10} x_i y_i = 510\)</span>. Compute <span class="math inline">\(\text{Cov}(X, Y)\)</span> and <span class="math inline">\(r\)</span> (to three decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the means <span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span>:</strong></p>
+<p><span class="math display">\[\bar{x} = \frac{50}{10} = 5 \qquad \text{and} \qquad \bar{y} = \frac{120}{10} = 12\]</span></p>
+<p><strong>Step 2: Apply the shortcut formulas for <span class="math inline">\(V(X)\)</span>, <span class="math inline">\(V(Y)\)</span>, and <span class="math inline">\(\text{Cov}(X, Y)\)</span>:</strong></p>
+<p><span class="math display">\[V(X) = \frac{340}{10} - 5^2 = 34 - 25 = 9 \implies \sigma_x = \sqrt{9} = 3\]</span> <span class="math display">\[V(Y) = \frac{1600}{10} - 12^2 = 160 - 144 = 16 \implies \sigma_y = \sqrt{16} = 4\]</span> <span class="math display">\[\text{Cov}(X, Y) = \frac{510}{10} - (5)(12) = 51 - 60 = \mathbf{-9}\]</span></p>
+<p><strong>Step 3: Compute Pearson’s correlation coefficient <span class="math inline">\(r\)</span>:</strong></p>
+<p><span class="math display">\[r = \frac{\text{Cov}(X, Y)}{\sigma_x \cdot \sigma_y} = \frac{-9}{3 \cdot 4} = -\frac{9}{12} = \mathbf{-0.750}\]</span> There is a <strong>moderate negative linear correlation</strong> (<span class="math inline">\(r = -0.750\)</span>) between the two variables.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Marginal Means, Variances, Covariance &amp; Pearson’s <span class="math inline">\(r\)</span></strong></p>
+<p>Four seedlings are grown under different daily sunlight durations <span class="math inline">\(x_i\)</span> (in hours) and their heights <span class="math inline">\(y_i\)</span> (in <span class="math inline">\(\text{cm}\)</span>) are measured after two weeks:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Seedling <span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(1\)</span></th>
+<th><span class="math inline">\(2\)</span></th>
+<th><span class="math inline">\(3\)</span></th>
+<th><span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Sunlight <span class="math inline">\(x_i\)</span> (<span class="math inline">\(\text{h}\)</span>)</strong></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(6\)</span></td>
+<td><span class="math inline">\(8\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Height <span class="math inline">\(y_i\)</span> (<span class="math inline">\(\text{cm}\)</span>)</strong></td>
+<td><span class="math inline">\(5\)</span></td>
+<td><span class="math inline">\(8\)</span></td>
+<td><span class="math inline">\(13\)</span></td>
+<td><span class="math inline">\(14\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Find the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span> and the marginal variances <span class="math inline">\(V(X)\)</span> and <span class="math inline">\(V(Y)\)</span>.</li>
+<li>Compute <span class="math inline">\(\text{Cov}(X, Y)\)</span> and Pearson’s linear correlation coefficient <span class="math inline">\(r\)</span> (to four decimal places).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\bar{x} = 5\)</span>, <span class="math inline">\(\bar{y} = 10 \implies G(5, 10)\)</span>; <span class="math inline">\(V(X) = \dfrac{9 + 1 + 1 + 9}{4} = 5\)</span>; <span class="math inline">\(V(Y) = \dfrac{25 + 4 + 9 + 16}{4} = 13.5\)</span>. <br></li>
+<li><span class="math inline">\(\text{Cov}(X, Y) = \dfrac{(-3)(-5) + (-1)(-2) + (1)(3) + (3)(4)}{4} = \dfrac{32}{4} = 8\)</span>; <span class="math inline">\(r = \dfrac{8}{\sqrt{5 \cdot 13.5}} = \dfrac{8}{\sqrt{67.5}} \approx 0.9737\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Computing <span class="math inline">\(r\)</span> from Aggregated Sums</strong></p>
+<p>For a sample of <span class="math inline">\(n = 8\)</span> bivariate observations, summary totals give <span class="math inline">\(\sum_{i=1}^8 x_i = 48\)</span>, <span class="math inline">\(\sum_{i=1}^8 y_i = 80\)</span>, <span class="math inline">\(\sum_{i=1}^8 x_i^2 = 320\)</span>, <span class="math inline">\(\sum_{i=1}^8 y_i^2 = 928\)</span>, and <span class="math inline">\(\sum_{i=1}^8 x_i y_i = 432\)</span>:</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(\bar{y}\)</span>, <span class="math inline">\(\sigma_x\)</span>, and <span class="math inline">\(\sigma_y\)</span>.</li>
+<li>Compute <span class="math inline">\(\text{Cov}(X, Y)\)</span> and Pearson’s correlation coefficient <span class="math inline">\(r\)</span>, and interpret the direction and strength of the linear relationship.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\bar{x} = 6\)</span>, <span class="math inline">\(\bar{y} = 10\)</span>; <span class="math inline">\(V(X) = \dfrac{320}{8} - 36 = 4 \implies \sigma_x = 2\)</span>; <span class="math inline">\(V(Y) = \dfrac{928}{8} - 100 = 16 \implies \sigma_y = 4\)</span>. <br></li>
+<li><span class="math inline">\(\text{Cov}(X, Y) = \dfrac{432}{8} - (6)(10) = 54 - 60 = -6\)</span>; <span class="math inline">\(r = \dfrac{-6}{2 \cdot 4} = -0.75\)</span> (moderate negative linear correlation).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Non-Linear Symmetry &amp; Zero Correlation</strong></p>
+<p>Consider the <span class="math inline">\(n = 5\)</span> points <span class="math inline">\((-2, 4)\)</span>, <span class="math inline">\((-1, 1)\)</span>, <span class="math inline">\((0, 0)\)</span>, <span class="math inline">\((1, 1)\)</span>, and <span class="math inline">\((2, 4)\)</span> lying on the parabola <span class="math inline">\(y = x^2\)</span>:</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(\bar{y}\)</span>, <span class="math inline">\(\text{Cov}(X, Y)\)</span>, and Pearson’s correlation coefficient <span class="math inline">\(r\)</span>.</li>
+<li>Explain why <span class="math inline">\(r = 0\)</span> here even though <span class="math inline">\(y\)</span> is completely determined by <span class="math inline">\(x\)</span> via <span class="math inline">\(y = x^2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\bar{x} = 0\)</span>, <span class="math inline">\(\bar{y} = 2\)</span>; <span class="math inline">\(\text{Cov}(X, Y) = \dfrac{(-2)(2) + (-1)(-1) + 0(-2) + (1)(-1) + (2)(2)}{5} = \dfrac{-4 + 1 + 0 - 1 + 4}{5} = 0 \implies r = 0\)</span>. <br></li>
+<li>Pearson’s <span class="math inline">\(r\)</span> measures <strong>linear</strong> association only; the positive slope on the right cancels the negative slope on the left by symmetry.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Effect of Linear Rescaling on Covariance &amp; <span class="math inline">\(r\)</span></strong></p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two variables with means <span class="math inline">\((\bar{x}, \bar{y})\)</span>, standard deviations <span class="math inline">\((\sigma_x, \sigma_y)\)</span>, and correlation <span class="math inline">\(r\)</span>. Define transformed variables <span class="math inline">\(U = aX + b\)</span> (<span class="math inline">\(a &gt; 0\)</span>) and <span class="math inline">\(V = cY + d\)</span> (<span class="math inline">\(c &lt; 0\)</span>):</p>
+<ol type="a">
+<li>Show from the definitions that <span class="math inline">\(\text{Cov}(U, V) = a c\,\text{Cov}(X, Y)\)</span>, <span class="math inline">\(\sigma_u = a\,\sigma_x\)</span>, and <span class="math inline">\(\sigma_v = |c|\,\sigma_y = -c\,\sigma_y\)</span>.</li>
+<li>Deduce that Pearson’s correlation coefficient satisfies <span class="math inline">\(r(U, V) = -r(X, Y)\)</span> (its magnitude <span class="math inline">\(|r|\)</span> is invariant, while reversing the sign of one variable flips the sign of <span class="math inline">\(r\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Since <span class="math inline">\(u_i - \bar{u} = a(x_i - \bar{x})\)</span> and <span class="math inline">\(v_i - \bar{v} = c(y_i - \bar{y})\)</span>, <span class="math inline">\(\text{Cov}(U, V) = \dfrac{1}{n}\sum a c(x_i - \bar{x})(y_i - \bar{y}) = a c\,\text{Cov}(X, Y)\)</span>, while <span class="math inline">\(\sigma_u = |a|\sigma_x = a\sigma_x\)</span> and <span class="math inline">\(\sigma_v = |c|\sigma_y = -c\sigma_y\)</span>. <br></li>
+<li><span class="math inline">\(r(U, V) = \dfrac{a c\,\text{Cov}(X, Y)}{(a\sigma_x)(-c\sigma_y)} = -\dfrac{\text{Cov}(X, Y)}{\sigma_x\sigma_y} = -r(X, Y)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Interpreting Scatter Plots &amp; Outlier Impact</strong></p>
+<p>The diagram below compares two scatter plots: <strong>Dataset A</strong> (left, 6 tightly aligned points) and <strong>Dataset B</strong> (right, the exact same 6 points plus one high-leverage outlier <span class="math inline">\(P\)</span> in amber):</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 500 225" width="100%" style="max-width:480px; display:block; margin:auto;">
+  <!-- Left Panel: Dataset A -->
+  <g transform="translate(25, 20)">
+    <rect x="0" y="0" width="205" height="160" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+    <line x1="22" y1="140" x2="188" y2="140" stroke="#64748b" stroke-width="1.3"></line>
+    <line x1="22" y1="140" x2="22" y2="16" stroke="#64748b" stroke-width="1.3"></line>
+    <line x1="32" y1="130" x2="172" y2="30" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <circle cx="38" cy="126" r="4" fill="#06b6d4"></circle>
+    <circle cx="64" cy="106" r="4" fill="#06b6d4"></circle>
+    <circle cx="88" cy="91" r="4" fill="#06b6d4"></circle>
+    <circle cx="114" cy="70" r="4" fill="#06b6d4"></circle>
+    <circle cx="140" cy="54" r="4" fill="#06b6d4"></circle>
+    <circle cx="164" cy="34" r="4" fill="#06b6d4"></circle>
+    <text x="102" y="182" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">Dataset A (r = 0.99)</text>
+  </g>
+
+  <!-- Right Panel: Dataset B with Outlier P -->
+  <g transform="translate(270, 20)">
+    <rect x="0" y="0" width="205" height="160" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+    <line x1="22" y1="140" x2="188" y2="140" stroke="#64748b" stroke-width="1.3"></line>
+    <line x1="22" y1="140" x2="22" y2="16" stroke="#64748b" stroke-width="1.3"></line>
+    <line x1="32" y1="112" x2="178" y2="62" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <circle cx="38" cy="126" r="4" fill="#06b6d4"></circle>
+    <circle cx="64" cy="106" r="4" fill="#06b6d4"></circle>
+    <circle cx="88" cy="91" r="4" fill="#06b6d4"></circle>
+    <circle cx="114" cy="70" r="4" fill="#06b6d4"></circle>
+    <circle cx="140" cy="54" r="4" fill="#06b6d4"></circle>
+    <circle cx="164" cy="34" r="4" fill="#06b6d4"></circle>
+    <!-- Outlier P -->
+    <circle cx="168" cy="126" r="5" fill="#f59e0b"></circle>
+    <text x="150" y="118" fill="#f59e0b" font-size="11" font-weight="bold">Outlier P</text>
+    <text x="102" y="182" fill="#a855f7" font-size="11.5" font-weight="bold" text-anchor="middle">Dataset B (r = 0.62)</text>
+  </g>
+</svg>
+</div>
+<ol type="a">
+<li>Explain how adding the single outlier point <span class="math inline">\(P\)</span> (high <span class="math inline">\(x\)</span>, low <span class="math inline">\(y\)</span>) affects <span class="math inline">\(\text{Cov}(X, Y)\)</span>, <span class="math inline">\(\sigma_y\)</span>, and Pearson’s correlation coefficient <span class="math inline">\(r\)</span>.</li>
+<li>Why should you always examine a scatter plot visually alongside computing <span class="math inline">\(r\)</span>?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Point <span class="math inline">\(P\)</span> has <span class="math inline">\(x_P - \bar{x} &gt; 0\)</span> and <span class="math inline">\(y_P - \bar{y} &lt; 0\)</span>, contributing a large <strong>negative</strong> product <span class="math inline">\((x_P - \bar{x})(y_P - \bar{y}) &lt; 0\)</span> that lowers <span class="math inline">\(\text{Cov}(X, Y)\)</span> while inflating <span class="math inline">\(\sigma_y\)</span>, pulling <span class="math inline">\(r\)</span> sharply down from <span class="math inline">\(0.99\)</span> to <span class="math inline">\(0.62\)</span>. <br></li>
+<li>A single outlier or a curved non-linear trend can dramatically distort <span class="math inline">\(r\)</span>, so visual inspection prevents misinterpreting the true relationship.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stochastics-least-squares" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-least-squares">2. Linear Regression by Least Squares</h2>
+<p>In Section 1, we measured the direction and strength of a linear relationship between two variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> using Pearson’s correlation coefficient <span class="math inline">\(r\)</span>. Once <span class="math inline">\(|r|\)</span> is sufficiently close to <span class="math inline">\(1\)</span>, our next goal is to find the <strong>single straight line</strong> <span class="math inline">\(y = ax + b\)</span> that best summarizes the scatter plot so we can model the trend and make predictions.</p>
+<p>In this section, we derive the <strong>Ordinary Least Squares (OLS) regression line</strong> of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>, prove that it always passes through the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span>, and compare the <strong>regression of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span></strong> with the <strong>regression of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span></strong>.</p>
+<hr>
+<section id="the-least-squares-principle-regression-line-of-y-on-x" class="level3">
+<h3 class="anchored" data-anchor-id="the-least-squares-principle-regression-line-of-y-on-x">The Least-Squares Principle &amp; Regression Line of Y on X</h3>
+<p>Given <span class="math inline">\(n\)</span> points <span class="math inline">\(M_i(x_i, y_i)\)</span> and a candidate line <span class="math inline">\(\mathcal{D}: y = ax + b\)</span>, the vertical gap between the observed value <span class="math inline">\(y_i\)</span> and the predicted value <span class="math inline">\(\hat{y}_i = a x_i + b\)</span> is called the <strong>residual</strong> <span class="math inline">\(e_i = y_i - (a x_i + b)\)</span>. To avoid positive and negative residuals canceling out—and to penalize large errors heavily—Gauss and Legendre proposed minimizing the <strong>sum of squared vertical residuals</strong>:</p>
+<p><span class="math display">\[S(a, b) = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} \bigl(y_i - (a x_i + b)\bigr)^2\]</span></p>
+<div class="block-theorem">
+<p><strong>Equation of the Least-Squares Regression Line of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span> (<span class="math inline">\(\mathcal{D}_{Y/X}\)</span>):</strong></p>
+<p>Let <span class="math inline">\(\{(x_1, y_1), \dots, (x_n, y_n)\}\)</span> be a bivariate dataset with <span class="math inline">\(V(X) &gt; 0\)</span>. There is a <strong>unique</strong> line <span class="math inline">\(\mathcal{D}_{Y/X}: y = a x + b\)</span> minimizing the sum of squared vertical residuals <span class="math inline">\(\sum_{i=1}^n (y_i - (a x_i + b))^2\)</span>, given by:</p>
+<p><span class="math display">\[a = \frac{\text{Cov}(X, Y)}{V(X)} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} \qquad \text{and} \qquad b = \bar{y} - a\bar{x}\]</span></p>
+<p><strong>Key Geometric Properties:</strong></p>
+<ol type="1">
+<li><strong>Center of Gravity Property:</strong> Because <span class="math inline">\(b = \bar{y} - a\bar{x} \iff \bar{y} = a\bar{x} + b\)</span>, the regression line <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> <strong>always passes through the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span></strong>.</li>
+<li><strong>Zero Residual Sum:</strong> The sum of vertical residuals around <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> is always identically zero: <span class="math inline">\(\sum_{i=1}^n (y_i - \hat{y}_i) = 0\)</span>.</li>
+<li><strong>Slope–Correlation Link:</strong> Since <span class="math inline">\(\text{Cov}(X, Y) = r \cdot \sigma_x \sigma_y\)</span> and <span class="math inline">\(V(X) = \sigma_x^2\)</span>, the slope satisfies <span class="math inline">\(a = r \cdot \dfrac{\sigma_y}{\sigma_x}\)</span> (so <span class="math inline">\(a\)</span> and <span class="math inline">\(r\)</span> always share the exact same sign!).</li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Ordinary Least Squares (OLS): Minimizing Σ eᵢ² Through Center of Gravity G(x̄, ȳ)</div>
+  <svg viewbox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Axes -->
+    <line x1="45" y1="210" x2="445" y2="210" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="65" y1="228" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="434" y="226" fill="#94a3b8" font-size="11">x</text>
+    <text x="48" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Dashed guides to G(250, 118) -->
+    <line x1="250" y1="118" x2="250" y2="210" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"></line>
+    <line x1="65" y1="118" x2="250" y2="118" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"></line>
+    <text x="246" y="225" fill="#f59e0b" font-size="11" font-weight="bold">x̄</text>
+    <text x="48" y="122" fill="#f59e0b" font-size="11" font-weight="bold">ȳ</text>
+
+    <!-- Regression line D_{Y/X}: passes through (90, 198) -> (250, 118) -> (410, 38) -->
+    <line x1="90" y1="198" x2="410" y2="38" stroke="#10b981" stroke-width="2.5"></line>
+    <text x="345" y="42" fill="#10b981" font-size="11.5" font-weight="bold">y = ax + b</text>
+
+    <!-- Vertical residual segments e_i = y_i - (ax_i + b) -->
+    <!-- x=120: line y=183, pt y=156 (e > 0) -->
+    <line x1="120" y1="156" x2="120" y2="183" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"></line>
+    <text x="125" y="168" fill="#a855f7" font-size="10.5" font-weight="bold">e₁</text>
+
+    <!-- x=180: line y=153, pt y=178 (e < 0) -->
+    <line x1="180" y1="153" x2="180" y2="178" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"></line>
+    <text x="185" y="172" fill="#a855f7" font-size="10.5" font-weight="bold">e₂</text>
+
+    <!-- x=310: line y=88, pt y=62 (e > 0) -->
+    <line x1="310" y1="62" x2="310" y2="88" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"></line>
+    <text x="315" y="75" fill="#a855f7" font-size="10.5" font-weight="bold">e₃</text>
+
+    <!-- x=380: line y=53, pt y=82 (e < 0) -->
+    <line x1="380" y1="53" x2="380" y2="82" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"></line>
+    <text x="385" y="73" fill="#a855f7" font-size="10.5" font-weight="bold">e₄</text>
+
+    <!-- Data points M_i -->
+    <circle cx="120" cy="156" r="4.5" fill="#06b6d4"></circle>
+    <circle cx="180" cy="178" r="4.5" fill="#06b6d4"></circle>
+    <circle cx="310" cy="62" r="4.5" fill="#06b6d4"></circle>
+    <circle cx="380" cy="82" r="4.5" fill="#06b6d4"></circle>
+
+    <!-- Center of Gravity G -->
+    <circle cx="250" cy="118" r="5.5" fill="#f59e0b"></circle>
+    <text x="234" y="106" fill="#f59e0b" font-size="11.5" font-weight="bold">G(x̄, ȳ)</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Computing the Regression Line of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span></strong></p>
+<p>A café records the outside noon temperature <span class="math inline">\(x_i\)</span> (in <span class="math inline">\(^{\circ}\text{C}\)</span>) and iced-coffee sales <span class="math inline">\(y_i\)</span> (in cups) over <span class="math inline">\(n = 6\)</span> days:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Day <span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(1\)</span></th>
+<th><span class="math inline">\(2\)</span></th>
+<th><span class="math inline">\(3\)</span></th>
+<th><span class="math inline">\(4\)</span></th>
+<th><span class="math inline">\(5\)</span></th>
+<th><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Temperature <span class="math inline">\(x_i\)</span> (<span class="math inline">\(^{\circ}\text{C}\)</span>)</strong></td>
+<td><span class="math inline">\(15\)</span></td>
+<td><span class="math inline">\(18\)</span></td>
+<td><span class="math inline">\(20\)</span></td>
+<td><span class="math inline">\(22\)</span></td>
+<td><span class="math inline">\(25\)</span></td>
+<td><span class="math inline">\(26\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Sales <span class="math inline">\(y_i\)</span> (cups)</strong></td>
+<td><span class="math inline">\(32\)</span></td>
+<td><span class="math inline">\(40\)</span></td>
+<td><span class="math inline">\(44\)</span></td>
+<td><span class="math inline">\(51\)</span></td>
+<td><span class="math inline">\(58\)</span></td>
+<td><span class="math inline">\(63\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Find the equation <span class="math inline">\(y = ax + b\)</span> of the least-squares regression line <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> (rounding <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> to two decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute the means <span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span> (<span class="math inline">\(n = 6\)</span>):</strong></p>
+<p><span class="math display">\[\bar{x} = \frac{15 + 18 + 20 + 22 + 25 + 26}{6} = \frac{126}{6} = 21 \qquad \text{and} \qquad \bar{y} = \frac{32 + 40 + 44 + 51 + 58 + 63}{6} = \frac{288}{6} = 48\]</span> So the center of gravity is <span class="math inline">\(G(21, 48)\)</span>.</p>
+<p><strong>Step 2: Compute <span class="math inline">\(\sum (x_i - \bar{x})^2\)</span> and <span class="math inline">\(\sum (x_i - \bar{x})(y_i - \bar{y})\)</span>:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(x_i - 21\)</span></th>
+<th><span class="math inline">\(y_i - 48\)</span></th>
+<th><span class="math inline">\((x_i - 21)^2\)</span></th>
+<th><span class="math inline">\((x_i - 21)(y_i - 48)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(-6\)</span></td>
+<td><span class="math inline">\(-16\)</span></td>
+<td><span class="math inline">\(36\)</span></td>
+<td><span class="math inline">\(+96\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(-3\)</span></td>
+<td><span class="math inline">\(-8\)</span></td>
+<td><span class="math inline">\(9\)</span></td>
+<td><span class="math inline">\(+24\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(-1\)</span></td>
+<td><span class="math inline">\(-4\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(+4\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(+1\)</span></td>
+<td><span class="math inline">\(+3\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(+3\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(5\)</span></td>
+<td><span class="math inline">\(+4\)</span></td>
+<td><span class="math inline">\(+10\)</span></td>
+<td><span class="math inline">\(16\)</span></td>
+<td><span class="math inline">\(+40\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(6\)</span></td>
+<td><span class="math inline">\(+5\)</span></td>
+<td><span class="math inline">\(+15\)</span></td>
+<td><span class="math inline">\(25\)</span></td>
+<td><span class="math inline">\(+75\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Summing the columns gives <span class="math inline">\(\sum_{i=1}^6 (x_i - 21)^2 = 88\)</span> and <span class="math inline">\(\sum_{i=1}^6 (x_i - 21)(y_i - 48) = 242\)</span>.</p>
+<p><strong>Step 3: Calculate the slope <span class="math inline">\(a\)</span> and intercept <span class="math inline">\(b = \bar{y} - a\bar{x}\)</span>:</strong></p>
+<p><span class="math display">\[a = \frac{242}{88} = \frac{11}{4} = \mathbf{2.75}\]</span> <span class="math display">\[b = 48 - 2.75 \cdot 21 = 48 - 57.75 = \mathbf{-9.75}\]</span> Thus, the least-squares regression line of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span> is: <span class="math display">\[\mathcal{D}_{Y/X}: \quad \mathbf{y = 2.75x - 9.75}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="regression-of-x-on-y-coefficient-of-determination-r2" class="level3">
+<h3 class="anchored" data-anchor-id="regression-of-x-on-y-coefficient-of-determination-r2">Regression of X on Y &amp; Coefficient of Determination <em>R^2</em></h3>
+<p>In Example 1, we minimized <strong>vertical</strong> residuals <span class="math inline">\((y_i - \hat{y}_i)^2\)</span> to predict <span class="math inline">\(Y\)</span> from <span class="math inline">\(X\)</span>. What if instead we need to predict <span class="math inline">\(X\)</span> from <span class="math inline">\(Y\)</span> (minimizing <strong>horizontal</strong> residuals <span class="math inline">\((x_i - \hat{x}_i)^2\)</span>)? That produces a <strong>second, distinct</strong> regression line <span class="math inline">\(\mathcal{D}_{X/Y}: x = a'y + b'\)</span>, which meets <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> at the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Regression Line of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> (<span class="math inline">\(\mathcal{D}_{X/Y}\)</span>) &amp; Coefficient of Determination <span class="math inline">\(R^2\)</span>:</strong></p>
+<ol type="1">
+<li><p><strong>Regression Line of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span> (<span class="math inline">\(\mathcal{D}_{X/Y}: x = a' y + b'\)</span>):</strong></p>
+<p>When <span class="math inline">\(V(Y) &gt; 0\)</span>, the unique line minimizing <span class="math inline">\(\sum_{i=1}^n (x_i - (a' y_i + b'))^2\)</span> has coefficients:</p>
+<p><span class="math display">\[a' = \frac{\text{Cov}(X, Y)}{V(Y)} = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (y_i - \bar{y})^2} \qquad \text{and} \qquad b' = \bar{x} - a'\bar{y}\]</span> Both <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> intersect at <strong><span class="math inline">\(G(\bar{x}, \bar{y})\)</span></strong>.</p></li>
+<li><p><strong>Connection to Pearson’s Correlation Coefficient <span class="math inline">\(r\)</span> &amp; <span class="math inline">\(R^2\)</span>:</strong></p>
+<p>Multiplying the two slopes <span class="math inline">\(a = \dfrac{\text{Cov}(X, Y)}{V(X)}\)</span> and <span class="math inline">\(a' = \dfrac{\text{Cov}(X, Y)}{V(Y)}\)</span> yields:</p>
+<p><span class="math display">\[a \cdot a' = \frac{[\text{Cov}(X, Y)]^2}{V(X) \cdot V(Y)} = r^2 = R^2\]</span></p>
+<ul>
+<li>The <strong>coefficient of determination</strong> <span class="math inline">\(R^2 = r^2 \in [0, 1]\)</span> represents the <strong>proportion of total variance in <span class="math inline">\(Y\)</span> explained by the linear model</strong> <span class="math inline">\(y = ax + b\)</span>.</li>
+<li>The two regression lines <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> coincide into a <strong>single line</strong> if and only if <span class="math inline">\(R^2 = 1\)</span> (<span class="math inline">\(|r| = 1\)</span>, all points perfectly aligned).</li>
+</ul></li>
+</ol>
+</div>
+<div class="block-attention">
+<p><strong>Do <em>Not</em> Invert <span class="math inline">\(y = ax + b\)</span> to Get <span class="math inline">\(\mathcal{D}_{X/Y}\)</span>!</strong></p>
+<p>Solving <span class="math inline">\(\mathcal{D}_{Y/X}: y = ax + b\)</span> for <span class="math inline">\(x\)</span> gives <span class="math inline">\(x = \frac{1}{a}y - \frac{b}{a}\)</span>, which has slope <span class="math inline">\(\frac{1}{a}\)</span>—<strong>not</strong> <span class="math inline">\(a' = \frac{r^2}{a}\)</span>! Unless <span class="math inline">\(|r| = 1\)</span>, <span class="math inline">\(\frac{1}{a} \neq a'\)</span>. Always use <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> when predicting <span class="math inline">\(Y\)</span> from <span class="math inline">\(X\)</span>, and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> when predicting <span class="math inline">\(X\)</span> from <span class="math inline">\(Y\)</span>.</p>
+</div>
+<div class="block-preview">
+<p><strong>NumWorks Calculator Tip (<code>Regression</code> App — Line Fitting &amp; Predictions):</strong></p>
+<p>To fit <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and predict values on NumWorks: 1. In the <strong>Regression</strong> app (<code>Graph</code> tab), press <strong><code>OK</code></strong> (or select <strong><code>Regression</code></strong>) and choose <strong><code>Linear</code> (<span class="math inline">\(y = ax + b\)</span>)</strong> to display the exact slope <span class="math inline">\(a\)</span>, intercept <span class="math inline">\(b\)</span>, and <span class="math inline">\(R^2\)</span> below the scatter plot. 2. Select <strong><code>Predict Y given X</code></strong> (or <strong><code>Find X given Y</code></strong>) in the regression menu to evaluate forecasts without intermediate rounding errors. 3. <em>(Note: Because NumWorks fits <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span> by default, swap columns <code>X1</code> and <code>Y1</code> if you ever need the regression line <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> of <span class="math inline">\(X\)</span> on <span class="math inline">\(Y\)</span>.)</em></p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Computing Both Regression Lines &amp; <span class="math inline">\(R^2\)</span> from Summary Statistics</strong></p>
+<p>For a bivariate dataset of <span class="math inline">\(n = 10\)</span> observations, summary statistics give <span class="math inline">\(\bar{x} = 8\)</span>, <span class="math inline">\(\bar{y} = 20\)</span>, <span class="math inline">\(V(X) = 16\)</span>, <span class="math inline">\(V(Y) = 25\)</span>, and <span class="math inline">\(\text{Cov}(X, Y) = 18\)</span>:</p>
+<ol type="a">
+<li>Find the equations of both least-squares regression lines <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> (<span class="math inline">\(y = ax + b\)</span>) and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> (<span class="math inline">\(x = a'y + b'\)</span>).</li>
+<li>Compute the coefficient of determination <span class="math inline">\(R^2\)</span> and interpret its meaning in context.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find <span class="math inline">\(\mathcal{D}_{Y/X}: y = ax + b\)</span>:</strong></p>
+<p><span class="math display">\[a = \frac{\text{Cov}(X, Y)}{V(X)} = \frac{18}{16} = 1.125, \qquad b = \bar{y} - a\bar{x} = 20 - 1.125 \cdot 8 = 20 - 9 = 11\]</span> <span class="math display">\[\mathcal{D}_{Y/X}: \quad \mathbf{y = 1.125x + 11}\]</span></p>
+<p><strong>Step 2: Find <span class="math inline">\(\mathcal{D}_{X/Y}: x = a'y + b'\)</span>:</strong></p>
+<p><span class="math display">\[a' = \frac{\text{Cov}(X, Y)}{V(Y)} = \frac{18}{25} = 0.72, \qquad b' = \bar{x} - a'\bar{y} = 8 - 0.72 \cdot 20 = 8 - 14.4 = -6.4\]</span> <span class="math display">\[\mathcal{D}_{X/Y}: \quad \mathbf{x = 0.72y - 6.4}\]</span></p>
+<p><strong>Step 3: Compute <span class="math inline">\(R^2 = a \cdot a'\)</span> and interpret:</strong></p>
+<p><span class="math display">\[R^2 = a \cdot a' = 1.125 \cdot 0.72 = \mathbf{0.81} \quad (81\%)\]</span> This means that <strong><span class="math inline">\(81\%\)</span> of the variation in <span class="math inline">\(Y\)</span> is explained</strong> by the linear relationship with <span class="math inline">\(X\)</span> (and <span class="math inline">\(r = +\sqrt{0.81} = 0.90\)</span>, since <span class="math inline">\(\text{Cov}(X, Y) &gt; 0\)</span>).</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Recovering Summary Means &amp; Correlation from Given Regression Equations</strong></p>
+<p>In an economic study, the two least-squares regression lines are given by:</p>
+<p><span class="math display">\[\mathcal{D}_{Y/X}: \; y = 0.8x + 4 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = 0.8y + 1\]</span> Find the coordinates of the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span> and Pearson’s correlation coefficient <span class="math inline">\(r\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Find <span class="math inline">\(G(\bar{x}, \bar{y})\)</span> as the intersection of <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span>:</strong></p>
+<p>Since both lines pass through <span class="math inline">\(G(\bar{x}, \bar{y})\)</span>, <span class="math inline">\((\bar{x}, \bar{y})\)</span> satisfies both equations simultaneously:</p>
+<p><span class="math display">\[\begin{cases}
+\bar{y} = 0.8\bar{x} + 4 &amp; (1) \\
+\bar{x} = 0.8\bar{y} + 1 &amp; (2)
+\end{cases}\]</span> Substitute <span class="math inline">\((1)\)</span> into <span class="math inline">\((2)\)</span>:</p>
+<p><span class="math display">\[\bar{x} = 0.8(0.8\bar{x} + 4) + 1 = 0.64\bar{x} + 3.2 + 1 \implies 0.36\bar{x} = 4.2 \implies \bar{x} = \frac{4.2}{0.36} = \frac{35}{3}\]</span> Substituting <span class="math inline">\(\bar{x} = \dfrac{35}{3}\)</span> into <span class="math inline">\((1)\)</span> gives:</p>
+<p><span class="math display">\[\bar{y} = 0.8 \cdot \frac{35}{3} + 4 = \frac{28}{3} + \frac{12}{3} = \frac{40}{3}\]</span> Hence, the center of gravity is <span class="math inline">\(\mathbf{G\left(\dfrac{35}{3},\; \dfrac{40}{3}\right)}\)</span>.</p>
+<p><strong>Step 2: Deduce <span class="math inline">\(r\)</span> from <span class="math inline">\(r^2 = a \cdot a'\)</span> and the common sign of the slopes:</strong></p>
+<p><span class="math display">\[r^2 = a \cdot a' = 0.8 \cdot 0.8 = 0.64 \implies |r| = \sqrt{0.64} = 0.8\]</span> Because both slopes <span class="math inline">\(a = 0.8 &gt; 0\)</span> and <span class="math inline">\(a' = 0.8 &gt; 0\)</span> are positive, <span class="math inline">\(r\)</span> is positive: <strong><span class="math inline">\(\mathbf{r = 0.8}\)</span></strong>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Computing the Least-Squares Regression Line <span class="math inline">\(\mathcal{D}_{Y/X}\)</span></strong></p>
+<p>A delivery company tracks the distance <span class="math inline">\(x_i\)</span> (in <span class="math inline">\(\text{km}\)</span>) and delivery time <span class="math inline">\(y_i\)</span> (in minutes) for <span class="math inline">\(n = 5\)</span> local trips:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Trip <span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(1\)</span></th>
+<th><span class="math inline">\(2\)</span></th>
+<th><span class="math inline">\(3\)</span></th>
+<th><span class="math inline">\(4\)</span></th>
+<th><span class="math inline">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Distance <span class="math inline">\(x_i\)</span> (<span class="math inline">\(\text{km}\)</span>)</strong></td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(6\)</span></td>
+<td><span class="math inline">\(8\)</span></td>
+<td><span class="math inline">\(10\)</span></td>
+<td><span class="math inline">\(12\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Time <span class="math inline">\(y_i\)</span> (<span class="math inline">\(\text{min}\)</span>)</strong></td>
+<td><span class="math inline">\(13\)</span></td>
+<td><span class="math inline">\(18\)</span></td>
+<td><span class="math inline">\(21\)</span></td>
+<td><span class="math inline">\(27\)</span></td>
+<td><span class="math inline">\(31\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Find the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span>, <span class="math inline">\(V(X)\)</span>, and <span class="math inline">\(\text{Cov}(X, Y)\)</span>.</li>
+<li>Determine the exact equation <span class="math inline">\(y = ax + b\)</span> of the least-squares regression line <span class="math inline">\(\mathcal{D}_{Y/X}\)</span>.</li>
+<li>Compute the predicted value <span class="math inline">\(\hat{y}_3\)</span> and the residual <span class="math inline">\(e_3 = y_3 - \hat{y}_3\)</span> for Trip <span class="math inline">\(3\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\bar{x} = 8\)</span>, <span class="math inline">\(\bar{y} = 22 \implies G(8, 22)\)</span>; <span class="math inline">\(V(X) = \dfrac{16 + 4 + 0 + 4 + 16}{5} = 8\)</span>; <span class="math inline">\(\text{Cov}(X, Y) = \dfrac{(-4)(-9) + (-2)(-4) + 0 + (2)(5) + (4)(9)}{5} = \dfrac{90}{5} = 18\)</span>. <br></li>
+<li><span class="math inline">\(a = \dfrac{18}{8} = 2.25\)</span>, <span class="math inline">\(b = 22 - 2.25 \cdot 8 = 4 \implies y = 2.25x + 4\)</span>. <br></li>
+<li><span class="math inline">\(\hat{y}_3 = 2.25(8) + 4 = 22\)</span>, so the residual is <span class="math inline">\(e_3 = 21 - 22 = -1\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Both Regression Lines (<span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span>) &amp; <span class="math inline">\(R^2\)</span></strong></p>
+<p>For a sample of <span class="math inline">\(n = 12\)</span> bivariate measurements, summary statistics give <span class="math inline">\(\bar{x} = 10\)</span>, <span class="math inline">\(\bar{y} = 15\)</span>, <span class="math inline">\(\sigma_x = 4\)</span>, <span class="math inline">\(\sigma_y = 5\)</span>, and <span class="math inline">\(\text{Cov}(X, Y) = -16\)</span>:</p>
+<ol type="a">
+<li>Find the equations of both regression lines <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> (<span class="math inline">\(y = ax + b\)</span>) and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> (<span class="math inline">\(x = a'y + b'\)</span>).</li>
+<li>Compute Pearson’s correlation coefficient <span class="math inline">\(r\)</span> and the coefficient of determination <span class="math inline">\(R^2\)</span>, and state what percentage of the variance in <span class="math inline">\(Y\)</span> is explained by the linear regression on <span class="math inline">\(X\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(V(X) = 16 \implies a = \dfrac{-16}{16} = -1\)</span>, <span class="math inline">\(b = 15 - (-1)(10) = 25 \implies \mathcal{D}_{Y/X}: y = -x + 25\)</span>. <br> <span class="math inline">\(V(Y) = 25 \implies a' = \dfrac{-16}{25} = -0.64\)</span>, <span class="math inline">\(b' = 10 - (-0.64)(15) = 19.6 \implies \mathcal{D}_{X/Y}: x = -0.64y + 19.6\)</span>. <br></li>
+<li><span class="math inline">\(r = \dfrac{-16}{4 \cdot 5} = -0.80\)</span> and <span class="math inline">\(R^2 = (-0.80)^2 = 0.64\)</span> (<span class="math inline">\(64\%\)</span> of the variance in <span class="math inline">\(Y\)</span> is explained).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Recovering <span class="math inline">\(G(\bar{x}, \bar{y})\)</span> and <span class="math inline">\(r\)</span> from Given Regression Lines</strong></p>
+<p>In a laboratory experiment, the two least-squares regression lines are: <span class="math display">\[\mathcal{D}_{Y/X}: \; y = -0.6x + 14 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = -1.35y + 23.9\]</span></p>
+<ol type="a">
+<li>Find the exact coordinates of the center of gravity <span class="math inline">\(G(\bar{x}, \bar{y})\)</span>.</li>
+<li>Determine Pearson’s correlation coefficient <span class="math inline">\(r\)</span> (remembering to check the sign of the slopes!).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Solving <span class="math inline">\(\bar{y} = -0.6\bar{x} + 14\)</span> and <span class="math inline">\(\bar{x} = -1.35(-0.6\bar{x} + 14) + 23.9 = 0.81\bar{x} + 5\)</span> gives <span class="math inline">\(0.19\bar{x} = 5 \implies \bar{x} = \dfrac{500}{19} \approx 26.32\)</span> and <span class="math inline">\(\bar{y} = -\dfrac{300}{19} + \dfrac{266}{19} = -\dfrac{34}{19} \approx -1.79\)</span>, so <span class="math inline">\(G\left(\dfrac{500}{19},\; -\dfrac{34}{19}\right)\)</span>. <br></li>
+<li><span class="math inline">\(r^2 = (-0.6)(-1.35) = 0.81 \implies |r| = 0.9\)</span>; since both slopes are negative, <span class="math inline">\(r = -0.9\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Proving That the Sum of Vertical Residuals Is Zero</strong></p>
+<p>Let <span class="math inline">\(\mathcal{D}_{Y/X}: y = ax + b\)</span> be the least-squares regression line of <span class="math inline">\(Y\)</span> on <span class="math inline">\(X\)</span>, where <span class="math inline">\(b = \bar{y} - a\bar{x}\)</span> and <span class="math inline">\(\hat{y}_i = a x_i + b\)</span>:</p>
+<ol type="a">
+<li>Show that for every observation <span class="math inline">\(i \in \{1, \dots, n\}\)</span>, the residual <span class="math inline">\(e_i = y_i - \hat{y}_i\)</span> can be written as <span class="math inline">\(e_i = (y_i - \bar{y}) - a(x_i - \bar{x})\)</span>.</li>
+<li>Deduce algebraically that <span class="math inline">\(\sum_{i=1}^{n} e_i = 0\)</span> and <span class="math inline">\(\sum_{i=1}^{n} (x_i - \bar{x}) e_i = 0\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(e_i = y_i - (a x_i + \bar{y} - a\bar{x}) = (y_i - \bar{y}) - a(x_i - \bar{x})\)</span>. <br></li>
+<li>Summing over <span class="math inline">\(i\)</span>: <span class="math inline">\(\sum e_i = \sum (y_i - \bar{y}) - a\sum (x_i - \bar{x}) = 0 - a(0) = 0\)</span>. <br> Similarly, <span class="math inline">\(\sum (x_i - \bar{x})e_i = \sum (x_i - \bar{x})(y_i - \bar{y}) - a\sum (x_i - \bar{x})^2 = n\,\text{Cov}(X,Y) - \dfrac{\text{Cov}(X,Y)}{V(X)} \cdot n\,V(X) = 0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Interpreting the Two Regression Lines <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span></strong></p>
+<p>The diagram below shows both regression lines <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> (in emerald, minimizing vertical residuals) and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> (in purple, minimizing horizontal residuals) intersecting at <span class="math inline">\(G(10, 12)\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 245" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes -->
+  <line x1="45" y1="205" x2="425" y2="205" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="65" y1="222" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="414" y="220" fill="#94a3b8" font-size="11">x</text>
+  <text x="48" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Dashed guides to G(230, 115) -->
+  <line x1="230" y1="115" x2="230" y2="205" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"></line>
+  <line x1="65" y1="115" x2="230" y2="115" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"></line>
+  <text x="223" y="220" fill="#f59e0b" font-size="11" font-weight="bold">10</text>
+  <text x="46" y="119" fill="#f59e0b" font-size="11" font-weight="bold">12</text>
+
+  <!-- Line D_{Y/X} (shallower slope a = 0.6): passes through (90, 171) -> (230, 115) -> (380, 55) -->
+  <line x1="90" y1="171" x2="380" y2="55" stroke="#10b981" stroke-width="2.5"></line>
+  <text x="325" y="48" fill="#10b981" font-size="11.5" font-weight="bold">D_{Y/X}: y = 0.6x + 6</text>
+
+  <!-- Line D_{X/Y} (steeper in y-vs-x, slope 1/a' = 1/0.6 = 1.67): passes through (145, 195) -> (230, 115) -> (315, 35) -->
+  <line x1="145" y1="195" x2="315" y2="35" stroke="#a855f7" stroke-width="2.5"></line>
+  <text x="155" y="34" fill="#a855f7" font-size="11.5" font-weight="bold">D_{X/Y}: x = 0.6y + 2.8</text>
+
+  <!-- Intersection G(10, 12) -->
+  <circle cx="230" cy="115" r="5" fill="#f59e0b"></circle>
+  <text x="240" y="124" fill="#f59e0b" font-size="11.5" font-weight="bold">G(10, 12)</text>
+</svg>
+</div>
+<ol type="a">
+<li>Using the equations labeled on the graph, verify that both lines intersect at <span class="math inline">\(G(10, 12)\)</span> and compute the correlation coefficient <span class="math inline">\(r\)</span>.</li>
+<li>If <span class="math inline">\(|r|\)</span> increased from <span class="math inline">\(0.6\)</span> toward <span class="math inline">\(1\)</span>, how would the angle between the two regression lines <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> change?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>At <span class="math inline">\(x = 10\)</span>, <span class="math inline">\(y = 0.6(10) + 6 = 12\)</span>; at <span class="math inline">\(y = 12\)</span>, <span class="math inline">\(x = 0.6(12) + 2.8 = 10\)</span>. Since <span class="math inline">\(r^2 = 0.6 \cdot 0.6 = 0.36\)</span> and both slopes are positive, <span class="math inline">\(r = 0.6\)</span>. <br></li>
+<li>As <span class="math inline">\(|r| \to 1\)</span>, the two lines rotate closer together (the angle between them shrinks toward <span class="math inline">\(0^\circ\)</span>) until they merge into a single line when <span class="math inline">\(|r| = 1\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stochastics-nonlinear-outliers" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-nonlinear-outliers">3. Non-Linear Models &amp; Outliers</h2>
+<p>In Section 2, we fitted a straight line <span class="math inline">\(y = ax + b\)</span> to bivariate data whenever the scatter plot followed a linear trend. In many real-world phenomena—such as bacterial growth, radioactive decay, viral spread, or allometric scaling in biology—the scatter plot follows a <strong>distinct curve</strong> rather than a straight line, so fitting <span class="math inline">\(y = ax + b\)</span> directly yields poor predictions and curved residual patterns.</p>
+<p>In this section, we straighten curved exponential, logarithmic, and power-law data using <strong>logarithmic changes of variables</strong> (<span class="math inline">\(Y = \ln y\)</span> or <span class="math inline">\(X = \ln x\)</span>), recover the original non-linear equation by back-substitution, and examine how <strong>outliers</strong> affect regression models.</p>
+<hr>
+<section id="linearizing-exponential-logarithmic-power-models" class="level3">
+<h3 class="anchored" data-anchor-id="linearizing-exponential-logarithmic-power-models">Linearizing Exponential, Logarithmic &amp; Power Models</h3>
+<p>When <span class="math inline">\((x_i, y_i)\)</span> follows a curved relationship, transforming one or both variables with the natural logarithm <span class="math inline">\(\ln\)</span> turns the curve into a linear equation <span class="math inline">\(Y = A X + B\)</span>, allowing us to apply standard least-squares linear regression.</p>
+<div class="block-theorem">
+<p><strong>Standard Linearization Transformations:</strong></p>
+<div style="font-size: 0.88rem; overflow-x: auto;">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Model Type</strong></th>
+<th><strong>Original Curve</strong></th>
+<th><strong>Change of Variables</strong></th>
+<th><strong>Linearized Line (<span class="math inline">\(Y = AX + B\)</span>)</strong></th>
+<th><strong>Back-Substitution</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Exponential</strong></td>
+<td><span class="math inline">\(y = k \cdot e^{ax}\)</span> (<span class="math inline">\(k &gt; 0\)</span>)</td>
+<td><span class="math inline">\(Y = \ln y\)</span>, <span class="math inline">\(X = x\)</span></td>
+<td><span class="math inline">\(Y = ax + \ln k\)</span></td>
+<td><span class="math inline">\(a = A\)</span>, <span class="math inline">\(k = e^B\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Logarithmic</strong></td>
+<td><span class="math inline">\(y = a \ln x + b\)</span> (<span class="math inline">\(x &gt; 0\)</span>)</td>
+<td><span class="math inline">\(Y = y\)</span>, <span class="math inline">\(X = \ln x\)</span></td>
+<td><span class="math inline">\(y = aX + b\)</span></td>
+<td><span class="math inline">\(a = A\)</span>, <span class="math inline">\(b = B\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Power Law</strong></td>
+<td><span class="math inline">\(y = k \cdot x^{a}\)</span> (<span class="math inline">\(x, y &gt; 0\)</span>)</td>
+<td><span class="math inline">\(Y = \ln y\)</span>, <span class="math inline">\(X = \ln x\)</span></td>
+<td><span class="math inline">\(Y = aX + \ln k\)</span></td>
+<td><span class="math inline">\(a = A\)</span>, <span class="math inline">\(k = e^B\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Linearization: Transforming Curved Exponential Data (x, y) into a Straight Line (x, ln y)</div>
+  <svg viewbox="0 0 520 215" width="100%" style="max-width:500px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-lin-tr" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"></path>
+      </marker>
+    </defs>
+
+    <!-- Left Panel: Exact Exponential Curve y = 7 * e^(0.55x) on x in [0.4, 4.9] -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="195" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="25" y1="130" x2="178" y2="130" stroke="#64748b" stroke-width="1.3"></line>
+      <line x1="25" y1="130" x2="25" y2="16" stroke="#64748b" stroke-width="1.3"></line>
+      <text x="172" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="14" y="24" fill="#94a3b8" font-size="10">y</text>
+
+      <!-- Exact Exponential curve passing cleanly through all 5 points -->
+      <path d="M 31 123.5 L 43 121.8 L 55 119.5 L 67 116.6 L 79 112.9 L 91 108.1 L 103 102.0 L 115 94.1 L 127 84.1 L 139 71.2 L 151 54.8 L 163 33.8 L 167 25.5" fill="none" stroke="#06b6d4" stroke-width="2.3"></path>
+      <circle cx="43" cy="121.8" r="3.8" fill="#06b6d4"></circle>
+      <circle cx="73" cy="114.9" r="3.8" fill="#06b6d4"></circle>
+      <circle cx="103" cy="102.0" r="3.8" fill="#06b6d4"></circle>
+      <circle cx="133" cy="78.1" r="3.8" fill="#06b6d4"></circle>
+      <circle cx="163" cy="33.8" r="3.8" fill="#06b6d4"></circle>
+
+      <text x="97" y="172" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">Original: y = k · eᵃˣ (Curved)</text>
+    </g>
+
+    <!-- Transformation Arrow -->
+    <text x="260" y="84" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">Y = ln(y)</text>
+    <line x1="226" y1="95" x2="290" y2="95" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-lin-tr)"></line>
+
+    <!-- Right Panel: Linearized Data (x, Y = ln y) -->
+    <g transform="translate(305, 20)">
+      <rect x="0" y="0" width="195" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="25" y1="130" x2="178" y2="130" stroke="#64748b" stroke-width="1.3"></line>
+      <line x1="25" y1="130" x2="25" y2="16" stroke="#64748b" stroke-width="1.3"></line>
+      <text x="172" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="11" y="24" fill="#94a3b8" font-size="10">ln y</text>
+
+      <!-- Straight line Y = ax + ln k -->
+      <line x1="31" y1="122" x2="167" y2="31.3" stroke="#10b981" stroke-width="2.3"></line>
+      <circle cx="43" cy="114" r="3.8" fill="#10b981"></circle>
+      <circle cx="73" cy="94" r="3.8" fill="#10b981"></circle>
+      <circle cx="103" cy="74" r="3.8" fill="#10b981"></circle>
+      <circle cx="133" cy="54" r="3.8" fill="#10b981"></circle>
+      <circle cx="163" cy="34" r="3.8" fill="#10b981"></circle>
+
+      <text x="97" y="172" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Linearized: Y = ax + ln k</text>
+    </g>
+  </svg>
+</div>
+<div class="block-preview">
+<p><strong>Protocol: Fitting an Exponential Model <span class="math inline">\(y = k \cdot e^{ax}\)</span> via Linearization</strong></p>
+<ol type="1">
+<li><strong>Verify <span class="math inline">\(y_i &gt; 0\)</span> and transform:</strong> Compute <span class="math inline">\(Y_i = \ln(y_i)\)</span> for every observation <span class="math inline">\(i = 1, \dots, n\)</span>.</li>
+<li><strong>Fit linear regression on <span class="math inline">\((x_i, Y_i)\)</span>:</strong> Find the least-squares regression line <span class="math inline">\(Y = A x + B\)</span> and check that <span class="math inline">\(|r(x, Y)|\)</span> is close to <span class="math inline">\(1\)</span>.</li>
+<li><strong>Back-substitute to recover <span class="math inline">\(y = k \cdot e^{ax}\)</span>:</strong> <span class="math display">\[Y = Ax + B \iff \ln y = Ax + B \iff y = e^{Ax + B} = e^B \cdot e^{Ax}\]</span> Set <span class="math inline">\(a = A\)</span> and <span class="math inline">\(k = e^B\)</span> (rounding as requested in the problem).</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Fitting an Exponential Decay Model via <span class="math inline">\(Y = \ln y\)</span></strong></p>
+<p>A pharmacist measures the concentration <span class="math inline">\(y_i\)</span> (in <span class="math inline">\(\text{mg/L}\)</span>) of a medication in a patient’s bloodstream at <span class="math inline">\(x_i\)</span> hours after injection:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Time <span class="math inline">\(x_i\)</span> (<span class="math inline">\(\text{h}\)</span>)</th>
+<th><span class="math inline">\(0\)</span></th>
+<th><span class="math inline">\(1\)</span></th>
+<th><span class="math inline">\(2\)</span></th>
+<th><span class="math inline">\(3\)</span></th>
+<th><span class="math inline">\(4\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Concentration <span class="math inline">\(y_i\)</span> (<span class="math inline">\(\text{mg/L}\)</span>)</strong></td>
+<td><span class="math inline">\(20.0\)</span></td>
+<td><span class="math inline">\(13.4\)</span></td>
+<td><span class="math inline">\(9.0\)</span></td>
+<td><span class="math inline">\(6.0\)</span></td>
+<td><span class="math inline">\(4.0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Using the change of variables <span class="math inline">\(Y_i = \ln(y_i)\)</span>, fit an exponential model <span class="math inline">\(y = k \cdot e^{ax}\)</span> (rounding <span class="math inline">\(a\)</span> and <span class="math inline">\(k\)</span> to two decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute <span class="math inline">\(Y_i = \ln(y_i)\)</span> (to three decimal places) and the means <span class="math inline">\(\bar{x}, \bar{Y}\)</span>:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(y_i\)</span></th>
+<th><span class="math inline">\(Y_i = \ln(y_i)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(20.0\)</span></td>
+<td><span class="math inline">\(2.996\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(13.4\)</span></td>
+<td><span class="math inline">\(2.595\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(9.0\)</span></td>
+<td><span class="math inline">\(2.197\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(6.0\)</span></td>
+<td><span class="math inline">\(1.792\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(5\)</span></td>
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(4.0\)</span></td>
+<td><span class="math inline">\(1.386\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\bar{x} = \frac{0 + 1 + 2 + 3 + 4}{5} = 2 \qquad \text{and} \qquad \bar{Y} = \frac{2.996 + 2.595 + 2.197 + 1.792 + 1.386}{5} = \frac{10.966}{5} = 2.1932\]</span></p>
+<p><strong>Step 2: Compute the least-squares regression line <span class="math inline">\(Y = Ax + B\)</span> on <span class="math inline">\((x_i, Y_i)\)</span>:</strong></p>
+<p>With <span class="math inline">\(V(X) = \dfrac{4 + 1 + 0 + 1 + 4}{5} = 2\)</span> and <span class="math inline">\(\text{Cov}(X, Y) = \dfrac{(-2)(0.8028) + (-1)(0.4018) + 0 + (1)(-0.4012) + (2)(-0.8072)}{5} = \dfrac{-4.0230}{5} = -0.8046\)</span>:</p>
+<p><span class="math display">\[A = \frac{-0.8046}{2} = -0.4023 \approx -0.40, \qquad B = 2.1932 - (-0.4023)(2) = 2.9978 \approx 3.00\]</span> So the linearized regression equation is <span class="math inline">\(Y = -0.40x + 3.00\)</span>.</p>
+<p><strong>Step 3: Back-substitute <span class="math inline">\(Y = \ln y\)</span> to obtain <span class="math inline">\(y = k \cdot e^{ax}\)</span>:</strong></p>
+<p><span class="math display">\[\ln y = -0.40x + 2.9978 \implies y = e^{2.9978} \cdot e^{-0.40x} \approx \mathbf{20.04\,e^{-0.40x}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="power-law-logarithmic-models-and-outlier-analysis" class="level3">
+<h3 class="anchored" data-anchor-id="power-law-logarithmic-models-and-outlier-analysis">Power-Law &amp; Logarithmic Models and Outlier Analysis</h3>
+<p>When <em>both</em> variables <span class="math inline">\(x_i &gt; 0\)</span> and <span class="math inline">\(y_i &gt; 0\)</span> follow a <strong>power law</strong> <span class="math inline">\(y = k \cdot x^a\)</span> (such as Kepler’s third law <span class="math inline">\(T^2 \propto R^3\)</span> or biological scaling laws), taking the natural logarithm of <strong>both</strong> sides (<span class="math inline">\(X = \ln x\)</span> and <span class="math inline">\(Y = \ln y\)</span>) yields a straight line <span class="math inline">\(Y = aX + \ln k\)</span>.</p>
+<p>Alongside choosing the right functional curve, real-world datasets frequently contain <strong>outliers</strong>—unusual observations that sit far away from the main cloud and can distort least-squares slopes and correlation coefficients.</p>
+<div class="block-definition">
+<p><strong>Outliers, High-Leverage Points &amp; Residuals:</strong></p>
+<ol type="1">
+<li><strong>Outlier in <span class="math inline">\(Y\)</span> (Large Vertical Residual):</strong> A data point <span class="math inline">\((x_i, y_i)\)</span> whose observed <span class="math inline">\(y_i\)</span> lies far from the regression line (<span class="math inline">\(|e_i| = |y_i - \hat{y}_i|\)</span> is unusually large). It inflates the sum of squared residuals <span class="math inline">\(\sum e_i^2\)</span> and lowers <span class="math inline">\(|r|\)</span>.</li>
+<li><strong>High-Leverage Point (Extreme <span class="math inline">\(x_i\)</span>):</strong> A data point whose <span class="math inline">\(x\)</span>-coordinate <span class="math inline">\(x_i\)</span> lies far from the mean <span class="math inline">\(\bar{x}\)</span>. Because least squares minimizes <span class="math inline">\(\sum (y_i - \hat{y}_i)^2\)</span>, a high-leverage point that deviates from the trend acts like a long lever arm, pulling the slope <span class="math inline">\(a\)</span> and intercept <span class="math inline">\(b\)</span> sharply toward itself.</li>
+<li><strong>Handling Protocol:</strong> Never delete an outlier silently! Always check whether it reflects a <strong>measurement/recording error</strong> (correct or remove with justification) or a <strong>genuine extreme phenomenon</strong> (compare the regression equations and <span class="math inline">\(r\)</span> <strong>with</strong> and <strong>without</strong> the outlier).</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Fitting a Power-Law Model (<span class="math inline">\(y = k \cdot x^a\)</span>) via Log–Log Linearization</strong></p>
+<p>In a physics experiment, the period <span class="math inline">\(y_i\)</span> (in seconds) of a pendulum is measured for <span class="math inline">\(n = 4\)</span> lengths <span class="math inline">\(x_i\)</span> (in meters):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Length <span class="math inline">\(x_i\)</span> (<span class="math inline">\(\text{m}\)</span>)</th>
+<th><span class="math inline">\(0.25\)</span></th>
+<th><span class="math inline">\(0.50\)</span></th>
+<th><span class="math inline">\(1.00\)</span></th>
+<th><span class="math inline">\(2.00\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Period <span class="math inline">\(y_i\)</span> (<span class="math inline">\(\text{s}\)</span>)</strong></td>
+<td><span class="math inline">\(1.00\)</span></td>
+<td><span class="math inline">\(1.42\)</span></td>
+<td><span class="math inline">\(2.01\)</span></td>
+<td><span class="math inline">\(2.84\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Using <span class="math inline">\(X_i = \ln(x_i)\)</span> and <span class="math inline">\(Y_i = \ln(y_i)\)</span>, fit a power-law model <span class="math inline">\(y = k \cdot x^a\)</span> (rounding <span class="math inline">\(a\)</span> and <span class="math inline">\(k\)</span> to two decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Transform both variables via <span class="math inline">\(X_i = \ln(x_i)\)</span> and <span class="math inline">\(Y_i = \ln(y_i)\)</span>:</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">\(i\)</span></th>
+<th><span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(y_i\)</span></th>
+<th><span class="math inline">\(X_i = \ln(x_i)\)</span></th>
+<th><span class="math inline">\(Y_i = \ln(y_i)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(0.25\)</span></td>
+<td><span class="math inline">\(1.00\)</span></td>
+<td><span class="math inline">\(-1.386\)</span></td>
+<td><span class="math inline">\(0.000\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(2\)</span></td>
+<td><span class="math inline">\(0.50\)</span></td>
+<td><span class="math inline">\(1.42\)</span></td>
+<td><span class="math inline">\(-0.693\)</span></td>
+<td><span class="math inline">\(0.351\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(3\)</span></td>
+<td><span class="math inline">\(1.00\)</span></td>
+<td><span class="math inline">\(2.01\)</span></td>
+<td><span class="math inline">\(0.000\)</span></td>
+<td><span class="math inline">\(0.698\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(4\)</span></td>
+<td><span class="math inline">\(2.00\)</span></td>
+<td><span class="math inline">\(2.84\)</span></td>
+<td><span class="math inline">\(0.693\)</span></td>
+<td><span class="math inline">\(1.044\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\bar{X} = \frac{-1.386 - 0.693 + 0 + 0.693}{4} = -0.3465, \qquad \bar{Y} = \frac{0 + 0.351 + 0.698 + 1.044}{4} = 0.5233\]</span></p>
+<p><strong>Step 2: Compute the regression line <span class="math inline">\(Y = AX + B\)</span> on <span class="math inline">\((X_i, Y_i)\)</span>:</strong></p>
+<p>With <span class="math inline">\(V(X) = \dfrac{(-1.0395)^2 + (-0.3465)^2 + (0.3465)^2 + (1.0395)^2}{4} = \dfrac{2.4014}{4} = 0.6004\)</span> and <span class="math inline">\(\text{Cov}(X, Y) = 0.3014\)</span>:</p>
+<p><span class="math display">\[A = \frac{0.3014}{0.6004} \approx 0.50, \qquad B = 0.5233 - 0.5020(-0.3465) \approx 0.6972 \approx 0.70\]</span> So the log–log regression equation is <span class="math inline">\(Y = 0.50X + 0.70\)</span>.</p>
+<p><strong>Step 3: Back-substitute <span class="math inline">\(X = \ln x\)</span> and <span class="math inline">\(Y = \ln y\)</span> to recover <span class="math inline">\(y = k \cdot x^a\)</span>:</strong></p>
+<p><span class="math display">\[\ln y = 0.50\ln x + 0.6972 \iff y = e^{0.6972} \cdot x^{0.50} \approx \mathbf{2.01\,x^{0.50}} \quad (\approx 2.01\sqrt{x})\]</span> <em>(This matches the theoretical pendulum formula <span class="math inline">\(T = \frac{2\pi}{\sqrt{g}}\sqrt{L} \approx 2.006\sqrt{L}\)</span>!)</em></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Quantifying the Impact of an Outlier on Regression</strong></p>
+<p>A teacher records study hours <span class="math inline">\(x_i\)</span> and test scores <span class="math inline">\(y_i\)</span> for <span class="math inline">\(5\)</span> students: <span class="math inline">\((2, 60)\)</span>, <span class="math inline">\((4, 70)\)</span>, <span class="math inline">\((6, 80)\)</span>, <span class="math inline">\((8, 90)\)</span>, and one outlier <span class="math inline">\((10, 40)\)</span> (a student who fell ill during the exam):</p>
+<ol type="a">
+<li>Show that for the first <span class="math inline">\(4\)</span> consistent students, the regression line is <span class="math inline">\(y = 5x + 50\)</span> with <span class="math inline">\(r = 1\)</span>.</li>
+<li>With all <span class="math inline">\(5\)</span> students included (<span class="math inline">\(\bar{x} = 6\)</span>, <span class="math inline">\(\bar{y} = 68\)</span>, <span class="math inline">\(V(X) = 8\)</span>, <span class="math inline">\(\text{Cov}(X, Y) = 0\)</span>), state the new regression line and correlation coefficient <span class="math inline">\(r\)</span>, and explain the distortion.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Verify the clean regression line on the first <span class="math inline">\(4\)</span> points <span class="math inline">\((2,60), (4,70), (6,80), (8,90)\)</span>:</strong></p>
+<p>Every one of the four points satisfies <span class="math inline">\(y = 5x + 50\)</span> exactly (<span class="math inline">\(5(2)+50=60\)</span>, <span class="math inline">\(5(4)+50=70\)</span>, <span class="math inline">\(5(6)+50=80\)</span>, <span class="math inline">\(5(8)+50=90\)</span>), so <span class="math inline">\(\mathcal{D}_{Y/X}: \mathbf{y = 5x + 50}\)</span> and <span class="math inline">\(\mathbf{r = 1}\)</span>.</p>
+<p><strong>Step 2: Compute the distorted regression line with all <span class="math inline">\(5\)</span> points included:</strong></p>
+<p>Using <span class="math inline">\(\bar{x} = 6\)</span>, <span class="math inline">\(\bar{y} = 68\)</span>, <span class="math inline">\(V(X) = 8\)</span>, and <span class="math inline">\(\text{Cov}(X, Y) = 0\)</span>:</p>
+<p><span class="math display">\[a = \frac{\text{Cov}(X, Y)}{V(X)} = \frac{0}{8} = 0, \qquad b = \bar{y} - a\bar{x} = 68 - 0 = 68\]</span> Thus, the regression line collapses to a flat horizontal line <strong><span class="math inline">\(\mathbf{y = 68}\)</span></strong> with <strong><span class="math inline">\(\mathbf{r = 0}\)</span></strong>!</p>
+<p><strong>Step 3: State the statistical conclusion:</strong></p>
+<p>Because <span class="math inline">\((10, 40)\)</span> is a high-leverage outlier (<span class="math inline">\(x_5 = 10\)</span> is the largest <span class="math inline">\(x\)</span>-value while <span class="math inline">\(y_5 = 40\)</span> is far below the trend), it completely destroys the slope (<span class="math inline">\(5 \to 0\)</span>) and correlation (<span class="math inline">\(1 \to 0\)</span>). Reporting the clean model <span class="math inline">\(y = 5x + 50\)</span> while flagging <span class="math inline">\((10, 40)\)</span> separately is essential.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Linearizing an Exponential Growth Dataset</strong></p>
+<p>The number of active users <span class="math inline">\(y_i\)</span> (in thousands) of a mobile app is recorded <span class="math inline">\(x_i\)</span> months after launch:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Month <span class="math inline">\(x_i\)</span></th>
+<th><span class="math inline">\(1\)</span></th>
+<th><span class="math inline">\(2\)</span></th>
+<th><span class="math inline">\(3\)</span></th>
+<th><span class="math inline">\(4\)</span></th>
+<th><span class="math inline">\(5\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Users <span class="math inline">\(y_i\)</span> (thousands)</strong></td>
+<td><span class="math inline">\(3.0\)</span></td>
+<td><span class="math inline">\(4.5\)</span></td>
+<td><span class="math inline">\(6.7\)</span></td>
+<td><span class="math inline">\(10.1\)</span></td>
+<td><span class="math inline">\(15.2\)</span></td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Complete a table of values for <span class="math inline">\(Y_i = \ln(y_i)\)</span> (rounded to three decimal places) and find the least-squares regression line <span class="math inline">\(Y = Ax + B\)</span> on <span class="math inline">\((x_i, Y_i)\)</span>.</li>
+<li>Back-substitute <span class="math inline">\(Y = \ln y\)</span> to express the model in exponential form <span class="math inline">\(y = k \cdot e^{ax}\)</span> (rounding <span class="math inline">\(a\)</span> and <span class="math inline">\(k\)</span> to two decimal places).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(Y_i\)</span>: <span class="math inline">\(1.099,\; 1.504,\; 1.902,\; 2.313,\; 2.721\)</span>; <span class="math inline">\(\bar{x} = 3\)</span>, <span class="math inline">\(\bar{Y} = 1.9078\)</span>, <span class="math inline">\(V(X) = 2\)</span>, <span class="math inline">\(\text{Cov}(X, Y) = 0.8106 \implies Y = 0.4053x + 0.6919\)</span> (or <span class="math inline">\(Y \approx 0.41x + 0.69\)</span>). <br></li>
+<li><span class="math inline">\(y = e^{0.6919} e^{0.4053x} \approx 2.00\,e^{0.41x}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Fitting a Logarithmic Model (<span class="math inline">\(y = a \ln x + b\)</span>)</strong></p>
+<p>An agricultural study tests how fertilizer dosage <span class="math inline">\(x_i\)</span> (in <span class="math inline">\(\text{g/m}^2\)</span>, <span class="math inline">\(x_i &gt; 0\)</span>) affects crop yield <span class="math inline">\(y_i\)</span> (in <span class="math inline">\(\text{kg/m}^2\)</span>). Using the change of variables <span class="math inline">\(X_i = \ln(x_i)\)</span>, summary statistics for <span class="math inline">\(n = 6\)</span> plots yield <span class="math inline">\(\bar{X} = 2.0\)</span>, <span class="math inline">\(\bar{y} = 8.4\)</span>, <span class="math inline">\(V(X) = 1.5\)</span>, and <span class="math inline">\(\text{Cov}(X, y) = 3.6\)</span>:</p>
+<ol type="a">
+<li>Find the least-squares regression line <span class="math inline">\(y = A X + B\)</span> relating <span class="math inline">\(y\)</span> to <span class="math inline">\(X = \ln x\)</span>.</li>
+<li>Write the non-linear logarithmic model <span class="math inline">\(y = a \ln x + b\)</span> and use it to predict the yield when the dosage is <span class="math inline">\(x = e^3 \approx 20.09\text{ g/m}^2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(A = \dfrac{3.6}{1.5} = 2.4\)</span>, <span class="math inline">\(B = 8.4 - 2.4(2.0) = 3.6 \implies y = 2.4X + 3.6\)</span>. <br></li>
+<li><span class="math inline">\(y = 2.4\ln x + 3.6\)</span>; at <span class="math inline">\(x = e^3\)</span>, <span class="math inline">\(\hat{y} = 2.4(3) + 3.6 = 10.8\text{ kg/m}^2\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Power-Law Model (<span class="math inline">\(y = k \cdot x^a\)</span>) from Log–Log Regression</strong></p>
+<p>For <span class="math inline">\(n = 5\)</span> species of mammals, body mass <span class="math inline">\(x_i\)</span> (in <span class="math inline">\(\text{kg}\)</span>) and metabolic rate <span class="math inline">\(y_i\)</span> (in <span class="math inline">\(\text{kcal/day}\)</span>) are transformed via <span class="math inline">\(X_i = \ln(x_i)\)</span> and <span class="math inline">\(Y_i = \ln(y_i)\)</span>, giving the linearized regression line: <span class="math display">\[Y = 0.75X + 4.25\]</span></p>
+<ol type="a">
+<li>Recover the power-law equation <span class="math inline">\(y = k \cdot x^a\)</span> in terms of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> (rounding <span class="math inline">\(k\)</span> to one decimal place).</li>
+<li>According to this model, by what factor does metabolic rate <span class="math inline">\(y\)</span> increase when body mass <span class="math inline">\(x\)</span> is multiplied by <span class="math inline">\(16\)</span>?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\ln y = 0.75\ln x + 4.25 \implies y = e^{4.25} x^{0.75} \approx 70.1\,x^{0.75}\)</span> (Kleiber’s <span class="math inline">\(\frac{3}{4}\)</span>-power metabolic scaling law). <br></li>
+<li>Multiplying <span class="math inline">\(x\)</span> by <span class="math inline">\(16\)</span> multiplies <span class="math inline">\(y\)</span> by <span class="math inline">\(16^{0.75} = 16^{3/4} = 2^3 = 8\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Identifying &amp; Evaluating Outlier Leverage</strong></p>
+<p>Consider the four aligned points <span class="math inline">\((1, 3)\)</span>, <span class="math inline">\((2, 5)\)</span>, <span class="math inline">\((3, 7)\)</span>, and <span class="math inline">\((4, 9)\)</span>, plus a fifth point <span class="math inline">\((9, k)\)</span> (<span class="math inline">\(k \in \mathbb{R}\)</span>):</p>
+<ol type="a">
+<li>Show that for the first four points alone, the regression line is <span class="math inline">\(y = 2x + 1\)</span>.</li>
+<li>Find the value of <span class="math inline">\(k\)</span> for which adding <span class="math inline">\((9, k)\)</span> leaves the regression slope completely unchanged (<span class="math inline">\(a = 2\)</span>).</li>
+<li>Suppose instead a data-entry typo records <span class="math inline">\((9, 4)\)</span> (<span class="math inline">\(k = 4\)</span>). Explain qualitatively why <span class="math inline">\(x_5 = 9\)</span> pulls the regression line downward far more strongly than an outlier at <span class="math inline">\(x = 2.5\)</span> would.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Every point satisfies <span class="math inline">\(y = 2x + 1\)</span> (<span class="math inline">\(2(1)+1=3\)</span>, <span class="math inline">\(2(2)+1=5\)</span>, <span class="math inline">\(2(3)+1=7\)</span>, <span class="math inline">\(2(4)+1=9\)</span>). <br></li>
+<li>The slope stays <span class="math inline">\(2\)</span> when <span class="math inline">\((9, k)\)</span> lies directly on the existing line: <span class="math inline">\(k = 2(9) + 1 = 19\)</span>. <br></li>
+<li>Because <span class="math inline">\(x_5 = 9\)</span> is far from the mean <span class="math inline">\(\bar{x}\)</span>, it has <strong>high leverage</strong>: <span class="math inline">\((x_5 - \bar{x})\)</span> is large, so its vertical deviation <span class="math inline">\((y_5 - \hat{y}_5)\)</span> contributes a large weight <span class="math inline">\((x_5 - \bar{x})(y_5 - \hat{y}_5)\)</span> to <span class="math inline">\(\text{Cov}(X, Y)\)</span>, tilting the slope sharply downward.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Diagnosing Model Fit from Residual Plots</strong></p>
+<p>The two residual plots below display <span class="math inline">\(e_i = y_i - \hat{y}_i\)</span> versus <span class="math inline">\(x_i\)</span> after fitting a straight line <span class="math inline">\(y = ax + b\)</span> to two different datasets:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 500 215" width="100%" style="max-width:480px; display:block; margin:auto;">
+  <!-- Left Panel: Random scatter around e = 0 (Good linear fit) -->
+  <g transform="translate(25, 20)">
+    <rect x="0" y="0" width="205" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+    <line x1="22" y1="75" x2="188" y2="75" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"></line>
+    <line x1="22" y1="135" x2="22" y2="15" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="10" y="79" fill="#10b981" font-size="10" font-weight="bold">0</text>
+    <text x="10" y="24" fill="#94a3b8" font-size="10">eᵢ</text>
+    <text x="180" y="88" fill="#94a3b8" font-size="10">x</text>
+
+    <circle cx="38" cy="54" r="4" fill="#06b6d4"></circle>
+    <circle cx="62" cy="96" r="4" fill="#06b6d4"></circle>
+    <circle cx="88" cy="60" r="4" fill="#06b6d4"></circle>
+    <circle cx="114" cy="92" r="4" fill="#06b6d4"></circle>
+    <circle cx="140" cy="52" r="4" fill="#06b6d4"></circle>
+    <circle cx="168" cy="88" r="4" fill="#06b6d4"></circle>
+
+    <text x="102" y="172" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">Residual Plot A</text>
+  </g>
+
+  <!-- Right Panel: U-shaped curved pattern (Exact quadratic passing through all 6 dots) -->
+  <g transform="translate(270, 20)">
+    <rect x="0" y="0" width="205" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+    <line x1="22" y1="75" x2="188" y2="75" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"></line>
+    <line x1="22" y1="135" x2="22" y2="15" stroke="#64748b" stroke-width="1.3"></line>
+    <text x="10" y="79" fill="#f59e0b" font-size="10" font-weight="bold">0</text>
+    <text x="10" y="24" fill="#94a3b8" font-size="10">eᵢ</text>
+    <text x="180" y="88" fill="#94a3b8" font-size="10">x</text>
+
+    <!-- Exact quadratic Bézier: endpoints (38, 34) & (170, 34), vertex at (104, 112) => control y = 2*112 - 34 = 190 -->
+    <path d="M 38 34 Q 104 190 170 34" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="3,2" opacity="0.75"></path>
+    <circle cx="38" cy="34.0" r="4" fill="#a855f7"></circle>
+    <circle cx="64" cy="82.2" r="4" fill="#a855f7"></circle>
+    <circle cx="90" cy="108.5" r="4" fill="#a855f7"></circle>
+    <circle cx="118" cy="108.5" r="4" fill="#a855f7"></circle>
+    <circle cx="144" cy="82.2" r="4" fill="#a855f7"></circle>
+    <circle cx="170" cy="34.0" r="4" fill="#a855f7"></circle>
+
+    <text x="102" y="172" fill="#a855f7" font-size="11.5" font-weight="bold" text-anchor="middle">Residual Plot B</text>
+  </g>
+
+</svg>
+</div>
+<ol type="a">
+<li>Which residual plot indicates that a <strong>linear model</strong> <span class="math inline">\(y = ax + b\)</span> is appropriate? Justify your answer.</li>
+<li>What does the U-shaped curve in <strong>Residual Plot B</strong> tell you about the underlying relationship between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>, and what should you try next?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><strong>Residual Plot A</strong>, because the residuals bounce randomly above and below <span class="math inline">\(e = 0\)</span> with no systematic pattern. <br></li>
+<li>The U-shaped pattern shows that the true relationship is <strong>curved (non-linear)</strong>—a straight line overpredicts in the middle (<span class="math inline">\(e_i &lt; 0\)</span>) and underpredicts at both ends (<span class="math inline">\(e_i &gt; 0\)</span>). You should apply a non-linear transformation (such as exponential or power-law linearization).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stochastics-regression-forecasting" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-regression-forecasting">4. Forecasting &amp; Reliability of Regression Models</h2>
+<p>In Sections 2 and 3, we learned how to fit both linear regression lines (<span class="math inline">\(y = ax + b\)</span>) and linearized curves (<span class="math inline">\(y = k \cdot e^{ax}\)</span>, <span class="math inline">\(y = a\ln x + b\)</span>, or <span class="math inline">\(y = k \cdot x^a\)</span>) to bivariate datasets. The ultimate goal of building these models is <strong>prediction (forecasting)</strong>: estimating the response variable <span class="math inline">\(y\)</span> for a new input <span class="math inline">\(x_0\)</span>, or estimating the time <span class="math inline">\(x_0\)</span> when a growing or decaying quantity will reach a target threshold <span class="math inline">\(y_0\)</span>.</p>
+<p>In this section, we distinguish reliable <strong>interpolation</strong> from risky <strong>extrapolation</strong>, make predictions with both linear and non-linear models, and summarize the <strong>critical conditions</strong> required for a valid forecast.</p>
+<hr>
+<section id="interpolation-vs.-extrapolation" class="level3">
+<h3 class="anchored" data-anchor-id="interpolation-vs.-extrapolation">Interpolation vs.&nbsp;Extrapolation</h3>
+<p>Suppose our observed data covers explanatory values <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> lying inside the interval <span class="math inline">\([x_{\min}, x_{\max}]\)</span>. When we plug a new value <span class="math inline">\(x_0\)</span> into our regression model, its reliability depends heavily on whether <span class="math inline">\(x_0\)</span> falls <strong>inside</strong> or <strong>outside</strong> <span class="math inline">\([x_{\min}, x_{\max}]\)</span>.</p>
+<div class="block-definition">
+<p><strong>Interpolation vs.&nbsp;Extrapolation:</strong></p>
+<p>Let <span class="math inline">\([x_{\min}, x_{\max}]\)</span> be the range of observed explanatory values in the dataset:</p>
+<ol type="1">
+<li><strong>Interpolation (<span class="math inline">\(x_0 \in [x_{\min}, x_{\max}]\)</span>):</strong> Predicting <span class="math inline">\(\hat{y}_0\)</span> for an input <span class="math inline">\(x_0\)</span> located <strong>within</strong> the observed range of data. When <span class="math inline">\(|r|\)</span> is close to <span class="math inline">\(1\)</span>, interpolation is generally <strong>reliable</strong> because we have direct empirical evidence that the model holds across that interval.</li>
+<li><strong>Extrapolation (<span class="math inline">\(x_0 &lt; x_{\min}\)</span> or <span class="math inline">\(x_0 &gt; x_{\max}\)</span>):</strong> Predicting <span class="math inline">\(\hat{y}_0\)</span> for an input <span class="math inline">\(x_0\)</span> located <strong>outside</strong> the observed range of data (such as forecasting future years or extreme temperatures). Extrapolation assumes the trend continues unchanged beyond the observed data—making <strong>short-term</strong> extrapolation cautious and <strong>long-term</strong> extrapolation highly unreliable.</li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Interpolation (Inside [x_min, x_max]) vs. Extrapolation (Beyond Observed Data)</div>
+  <svg viewbox="0 0 480 235" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Shaded Interpolation Zone [x_min=110, x_max=295] -->
+    <rect x="110" y="25" width="185" height="175" fill="rgba(16, 185, 129, 0.12)"></rect>
+    <!-- Shaded Extrapolation Zone [x_max=295, 435] -->
+    <rect x="295" y="25" width="140" height="175" fill="rgba(245, 158, 11, 0.10)"></rect>
+
+    <!-- Axes -->
+    <line x1="45" y1="200" x2="445" y2="200" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="65" y1="218" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="434" y="216" fill="#94a3b8" font-size="11">x</text>
+    <text x="48" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Boundary dashed lines -->
+    <line x1="110" y1="25" x2="110" y2="200" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"></line>
+    <line x1="295" y1="25" x2="295" y2="200" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+    <text x="102" y="215" fill="#10b981" font-size="10" font-weight="bold">x_min</text>
+    <text x="285" y="215" fill="#f59e0b" font-size="10" font-weight="bold">x_max</text>
+
+    <!-- Zone headers -->
+    <text x="202" y="42" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">INTERPOLATION</text>
+    <text x="202" y="55" fill="#10b981" font-size="9.5" text-anchor="middle">(Reliable when |r| ≈ 1)</text>
+    <text x="365" y="42" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">EXTRAPOLATION</text>
+    <text x="365" y="55" fill="#f59e0b" font-size="9.5" text-anchor="middle">(Risky as distance grows)</text>
+
+    <!-- Solid regression line inside observed zone: (110, 168) to (295, 98) -->
+    <line x1="110" y1="168" x2="295" y2="98" stroke="#06b6d4" stroke-width="2.6"></line>
+    <!-- Dashed extrapolated linear continuation: (295, 98) to (425, 49) -->
+    <line x1="295" y1="98" x2="425" y2="49" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5,4"></line>
+    <!-- Possible real-world saturation curve bending away -->
+    <path d="M 295 98 Q 355 82 425 84" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,3"></path>
+    <text x="352" y="99" fill="#a855f7" font-size="9.5" font-weight="bold">Real trend may bend</text>
+
+    <!-- Observed data dots -->
+    <circle cx="110" cy="170" r="4" fill="#06b6d4"></circle>
+    <circle cx="155" cy="148" r="4" fill="#06b6d4"></circle>
+    <circle cx="205" cy="134" r="4" fill="#06b6d4"></circle>
+    <circle cx="250" cy="112" r="4" fill="#06b6d4"></circle>
+    <circle cx="295" cy="96" r="4" fill="#06b6d4"></circle>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>Why Unchecked Extrapolation Fails in Real Life:</strong></p>
+<ol type="1">
+<li><strong>Physical &amp; Domain Limits:</strong> A linear model for a child’s height between ages <span class="math inline">\(2\)</span> and <span class="math inline">\(12\)</span> (<span class="math inline">\(\hat{h} = 6.5t + 75\text{ cm}\)</span>) works well for interpolation at age <span class="math inline">\(7\)</span>, but extrapolating to age <span class="math inline">\(40\)</span> predicts an absurd height of <span class="math inline">\(335\text{ cm}\)</span>!</li>
+<li><strong>Model Breakdown:</strong> Exponential growth models (<span class="math inline">\(y = k e^{ax}\)</span>) eventually hit saturation limits (carrying capacity, market saturation), while linear decay models eventually predict negative quantities (<span class="math inline">\(y &lt; 0\)</span>). Always comment on <strong>time horizon</strong> and <strong>domain validity</strong> when interpreting a forecast on an exam.</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Interpolation vs.&nbsp;Extrapolation in Solar Energy Output</strong></p>
+<p>An engineer records the daily solar energy output <span class="math inline">\(y_i\)</span> (in <span class="math inline">\(\text{kWh}\)</span>) of a rooftop panel array as a function of daily sunshine duration <span class="math inline">\(x_i\)</span> (in hours) for <span class="math inline">\(x_i \in [2, 10]\)</span>, obtaining the least-squares regression line:</p>
+<p><span class="math display">\[\mathcal{D}_{Y/X}: \quad y = 3.4x + 1.8 \qquad (r = 0.985)\]</span></p>
+<ol type="a">
+<li>Estimate the energy output on a day with <span class="math inline">\(6.5\)</span> hours of sunshine, and state whether this is interpolation or extrapolation.</li>
+<li>Estimate the energy output if sunshine duration were <span class="math inline">\(15\)</span> hours, and give <strong>two</strong> reasons why this forecast is unreliable.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Predict <span class="math inline">\(\hat{y}\)</span> at <span class="math inline">\(x_0 = 6.5\)</span> hours:</strong></p>
+<p><span class="math display">\[\hat{y} = 3.4(6.5) + 1.8 = 22.1 + 1.8 = \mathbf{23.9\text{ kWh}}\]</span> Because <span class="math inline">\(x_0 = 6.5 \in [2, 10]\)</span> lies inside the observed range of sunshine durations and <span class="math inline">\(r = 0.985\)</span> is very close to <span class="math inline">\(1\)</span>, this is <strong>interpolation</strong> and the estimate is <strong>reliable</strong>.</p>
+<p><strong>Step 2: Predict <span class="math inline">\(\hat{y}\)</span> at <span class="math inline">\(x_0 = 15\)</span> hours and critique the forecast:</strong></p>
+<p><span class="math display">\[\hat{y} = 3.4(15) + 1.8 = 51.0 + 1.8 = \mathbf{52.8\text{ kWh}}\]</span> Because <span class="math inline">\(x_0 = 15 &gt; 10\)</span> lies well outside <span class="math inline">\([2, 10]\)</span>, this is <strong>extrapolation</strong> and is unreliable for two reasons: 1. <strong>No empirical evidence above <span class="math inline">\(10\text{ h}\)</span>:</strong> At very long summer sun angles or high panel temperatures, solar efficiency drops (non-linear saturation). 2. <strong>Geographic/seasonal constraint:</strong> <span class="math inline">\(15\)</span> hours of direct peak sunshine may exceed the daylight hours of the region where the data was collected.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="forecasting-with-non-linear-models-choosing-the-right-line" class="level3">
+<h3 class="anchored" data-anchor-id="forecasting-with-non-linear-models-choosing-the-right-line">Forecasting with Non-Linear Models &amp; Choosing the Right Line</h3>
+<p>On European Baccalaureate Paper 2 exams, forecasting questions routinely combine <strong>linearized exponential or logarithmic models</strong> with <strong>inverse threshold solving</strong> (such as <em>“In which year will the population first exceed <span class="math inline">\(50\,000\)</span>?”</em>). Choosing the right formula—and deciding whether to use <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> or <span class="math inline">\(\mathcal{D}_{X/Y}\)</span>—is essential for full marks.</p>
+<div class="block-preview">
+<p><strong>Protocol: Four-Step Forecasting Checklist</strong></p>
+<ol type="1">
+<li><p><strong>Choose the right regression direction:</strong></p>
+<ul>
+<li>Predicting <span class="math inline">\(y\)</span> from a given <span class="math inline">\(x_0\)</span>: always use <strong><span class="math inline">\(\mathcal{D}_{Y/X}: y = ax + b\)</span></strong> (or the back-substituted model <span class="math inline">\(y = k e^{ax}\)</span>).</li>
+<li>Predicting <span class="math inline">\(x\)</span> from a given <span class="math inline">\(y_0\)</span>: if both linear regressions are given in a statistical study, use <strong><span class="math inline">\(\mathcal{D}_{X/Y}: x = a'y + b'\)</span></strong>; if only a single deterministic/empirical curve <span class="math inline">\(y = f(x)\)</span> is established (such as a time-series growth model <span class="math inline">\(y = k e^{ax}\)</span>), solve <span class="math inline">\(f(x) = y_0\)</span> for <span class="math inline">\(x\)</span>.</li>
+</ul></li>
+<li><p><strong>Substitute exact unrounded parameters:</strong> Use the full precision stored in your calculator for <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, or <span class="math inline">\(k\)</span> during intermediate steps, rounding only at the final line.</p></li>
+<li><p><strong>Interpret integer indices carefully:</strong> When <span class="math inline">\(x_i\)</span> represents a discrete year index (<span class="math inline">\(x_1 = 1\)</span> for <span class="math inline">\(2020\)</span>, <span class="math inline">\(x_2 = 2\)</span> for <span class="math inline">\(2021\)</span>, etc.), round threshold solutions <strong>up</strong> to the next integer when answering <em>“During which year will <span class="math inline">\(y\)</span> first exceed <span class="math inline">\(y_0\)</span>?”</em>.</p></li>
+<li><p><strong>Assess reliability:</strong> State clearly whether the forecast is <strong>interpolation</strong> or <strong>extrapolation</strong> and note the strength of <span class="math inline">\(|r|\)</span>.</p></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Forecasting &amp; Threshold Solving with an Exponential Model</strong></p>
+<p>A renewable-energy startup tracks its installed battery capacity <span class="math inline">\(y_i\)</span> (in <span class="math inline">\(\text{MWh}\)</span>) from <span class="math inline">\(2021\)</span> (<span class="math inline">\(x = 1\)</span>) to <span class="math inline">\(2025\)</span> (<span class="math inline">\(x = 5\)</span>). Linearizing via <span class="math inline">\(Y = \ln(y)\)</span> yields the regression line <span class="math inline">\(Y = 0.28x + 2.15\)</span> (<span class="math inline">\(r = 0.994\)</span>):</p>
+<ol type="a">
+<li>Write the exponential model <span class="math inline">\(y = k \cdot e^{ax}\)</span> (rounding <span class="math inline">\(k\)</span> to one decimal place) and forecast the capacity in <span class="math inline">\(2027\)</span> (<span class="math inline">\(x = 7\)</span>).</li>
+<li>According to this model, in which calendar year will the installed capacity first exceed <span class="math inline">\(100\text{ MWh}\)</span>?</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Recover the exponential model and forecast at <span class="math inline">\(x = 7\)</span> (<span class="math inline">\(2027\)</span>):</strong></p>
+<p><span class="math display">\[Y = 0.28x + 2.15 \iff \ln y = 0.28x + 2.15 \iff y = e^{2.15} \cdot e^{0.28x} \approx \mathbf{8.6\,e^{0.28x}}\]</span> Evaluating at <span class="math inline">\(x = 7\)</span> (using unrounded <span class="math inline">\(e^{2.15} \approx 8.5849\)</span>):</p>
+<p><span class="math display">\[\hat{y}(7) = e^{2.15 + 0.28(7)} = e^{4.11} \approx \mathbf{60.9\text{ MWh}}\]</span> <em>(Note: Since <span class="math inline">\(x = 7\)</span> is two years beyond <span class="math inline">\([1, 5]\)</span>, this is a short-term <strong>extrapolation</strong>, supported by <span class="math inline">\(r = 0.994\)</span>.)</em></p>
+<p><strong>Step 2: Solve <span class="math inline">\(e^{0.28x + 2.15} &gt; 100\)</span> for the threshold year:</strong></p>
+<p>Take the natural logarithm of both sides:</p>
+<p><span class="math display">\[0.28x + 2.15 &gt; \ln(100) \approx 4.6052\]</span> <span class="math display">\[0.28x &gt; 4.6052 - 2.15 = 2.4552 \implies x &gt; \frac{2.4552}{0.28} \approx 8.77\]</span> The smallest integer strictly greater than <span class="math inline">\(8.77\)</span> is <strong><span class="math inline">\(x = 9\)</span></strong>. Since <span class="math inline">\(x = 1\)</span> corresponds to <span class="math inline">\(2021\)</span>, <span class="math inline">\(x = 9\)</span> corresponds to <span class="math inline">\(2021 + (9 - 1) = \mathbf{2029}\)</span>.</p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Comparing Predictions from <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> vs.&nbsp;<span class="math inline">\(\mathcal{D}_{X/Y}\)</span></strong></p>
+<p>In an agronomic study (<span class="math inline">\(r = 0.85\)</span>), the two least-squares regression lines relating rainfall <span class="math inline">\(x\)</span> (in <span class="math inline">\(\text{mm}\)</span>) and wheat yield <span class="math inline">\(y\)</span> (in <span class="math inline">\(\text{quintals/ha}\)</span>) are:</p>
+<p><span class="math display">\[\mathcal{D}_{Y/X}: \; y = 0.08x + 12 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = 9.03y - 68.5\]</span></p>
+<ol type="a">
+<li>Estimate the wheat yield when rainfall is <span class="math inline">\(x_0 = 500\text{ mm}\)</span>.</li>
+<li>Estimate the rainfall required to obtain a target yield of <span class="math inline">\(y_0 = 60\text{ quintals/ha}\)</span>, and explain why you should <strong>not</strong> solve <span class="math inline">\(y = 0.08x + 12\)</span> for <span class="math inline">\(x\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Predict yield <span class="math inline">\(y\)</span> from rainfall <span class="math inline">\(x_0 = 500\text{ mm}\)</span> using <span class="math inline">\(\mathcal{D}_{Y/X}\)</span>:</strong></p>
+<p><span class="math display">\[\hat{y} = 0.08(500) + 12 = 40 + 12 = \mathbf{52\text{ quintals/ha}}\]</span></p>
+<p><strong>Step 2: Predict rainfall <span class="math inline">\(x\)</span> from target yield <span class="math inline">\(y_0 = 60\text{ quintals/ha}\)</span> using <span class="math inline">\(\mathcal{D}_{X/Y}\)</span>:</strong></p>
+<p><span class="math display">\[\hat{x} = 9.03(60) - 68.5 = 541.8 - 68.5 = \mathbf{473.3\text{ mm}}\]</span> We must use <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> rather than inverting <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> (which would give <span class="math inline">\(x = \frac{60 - 12}{0.08} = 600\text{ mm}\)</span>) because <span class="math inline">\(r = 0.85 \neq 1\)</span>: <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> specifically minimizes prediction errors in <span class="math inline">\(x\)</span>, whereas <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> only minimizes prediction errors in <span class="math inline">\(y\)</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Interpolation, Extrapolation &amp; Reliability Critique</strong></p>
+<p>A local transport authority records daily tram ridership <span class="math inline">\(y_i\)</span> (in thousands of passengers) as a function of ticket price <span class="math inline">\(x_i\)</span> (in <span class="math inline">\(€\)</span>) for <span class="math inline">\(x_i \in [1.50,\, 4.00]\)</span>, obtaining the least-squares regression line: <span class="math display">\[\mathcal{D}_{Y/X}: \quad y = -8.5x + 62.0 \qquad (r = -0.94)\]</span></p>
+<ol type="a">
+<li>Estimate the daily ridership when the ticket price is <span class="math inline">\(x_0 = 2.60\,€\)</span>, and classify this prediction as interpolation or extrapolation.</li>
+<li>Compute the model’s prediction if the ticket price were raised to <span class="math inline">\(x_0 = 8.00\,€\)</span>, and explain why this result is physically impossible.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\hat{y} = -8.5(2.60) + 62.0 = 39.9\)</span> thousand passengers (<span class="math inline">\(39\,900\)</span>); since <span class="math inline">\(2.60 \in [1.50, 4.00]\)</span> and <span class="math inline">\(|r| = 0.94\)</span> is strong, this is reliable <strong>interpolation</strong>. <br></li>
+<li><span class="math inline">\(\hat{y} = -8.5(8.00) + 62.0 = -6.0\)</span> thousand passengers, which is physically impossible because ridership cannot be negative—an extreme <strong>extrapolation</strong> failure (<span class="math inline">\(8.00 \gg 4.00\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Forecasting &amp; Threshold Solving with a Linearized Exponential Model</strong></p>
+<p>The annual plastic waste recycled <span class="math inline">\(y_i\)</span> (in kilotons) by a municipality is tracked from <span class="math inline">\(2020\)</span> (<span class="math inline">\(x = 1\)</span>) to <span class="math inline">\(2025\)</span> (<span class="math inline">\(x = 6\)</span>). Transforming via <span class="math inline">\(Y = \ln(y)\)</span> yields the linearized regression line: <span class="math display">\[Y = 0.19x + 1.80 \qquad (r = 0.991)\]</span></p>
+<ol type="a">
+<li>Express <span class="math inline">\(y\)</span> directly in terms of <span class="math inline">\(x\)</span> in the form <span class="math inline">\(y = k \cdot e^{ax}\)</span> (rounding <span class="math inline">\(k\)</span> to two decimal places) and forecast the recycled tonnage in <span class="math inline">\(2028\)</span> (<span class="math inline">\(x = 9\)</span>).</li>
+<li>According to this model, in which calendar year will the municipality first recycle more than <span class="math inline">\(50\text{ kilotons}\)</span>?</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(y = e^{1.80} \cdot e^{0.19x} \approx 6.05\,e^{0.19x}\)</span>; at <span class="math inline">\(x = 9\)</span> (<span class="math inline">\(2028\)</span>), <span class="math inline">\(\hat{y}(9) = e^{1.80 + 0.19(9)} = e^{3.51} \approx 33.45\text{ kilotons}\)</span>. <br></li>
+<li>Solving <span class="math inline">\(0.19x + 1.80 &gt; \ln(50) \approx 3.9120 \implies 0.19x &gt; 2.1120 \implies x &gt; 11.12 \implies x = 12\)</span>, which corresponds to <span class="math inline">\(2020 + (12 - 1) = 2031\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Choosing Between <span class="math inline">\(\mathcal{D}_{Y/X}\)</span> and <span class="math inline">\(\mathcal{D}_{X/Y}\)</span></strong></p>
+<p>In a clinical study (<span class="math inline">\(r = 0.80\)</span>), the two least-squares regression lines connecting daily caffeine intake <span class="math inline">\(x\)</span> (in <span class="math inline">\(\text{mg}\)</span>) and sleep latency <span class="math inline">\(y\)</span> (time to fall asleep, in minutes) are: <span class="math display">\[\mathcal{D}_{Y/X}: \; y = 0.06x + 10 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = 10.67y - 66.7\]</span></p>
+<ol type="a">
+<li>Estimate the sleep latency for a patient consuming <span class="math inline">\(x_0 = 250\text{ mg}\)</span> of caffeine.</li>
+<li>Estimate the daily caffeine intake of a patient whose sleep latency is <span class="math inline">\(y_0 = 30\text{ minutes}\)</span>, stating clearly which regression line you used and why.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Using <span class="math inline">\(\mathcal{D}_{Y/X}\)</span>: <span class="math inline">\(\hat{y} = 0.06(250) + 10 = 25\text{ minutes}\)</span>. <br></li>
+<li>Using <span class="math inline">\(\mathcal{D}_{X/Y}\)</span> (because we are predicting <span class="math inline">\(x\)</span> from <span class="math inline">\(y\)</span> and <span class="math inline">\(r = 0.80 \neq 1\)</span>): <span class="math inline">\(\hat{x} = 10.67(30) - 66.7 = 253.4\text{ mg}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Comparing Linear vs.&nbsp;Exponential Forecasts</strong></p>
+<p>A tech company’s annual revenue <span class="math inline">\(y_i\)</span> (in million <span class="math inline">\(€\)</span>) over <span class="math inline">\(n = 4\)</span> years (<span class="math inline">\(x = 1, 2, 3, 4\)</span>) is <span class="math inline">\(10.0,\; 12.2,\; 14.9,\; 18.2\)</span>:</p>
+<ol type="a">
+<li>Given that the linear regression model on <span class="math inline">\((x_i, y_i)\)</span> is <span class="math inline">\(\hat{y}_{\text{lin}} = 2.73x + 7.00\)</span> (<span class="math inline">\(r = 0.996\)</span>) while the linearized exponential model (<span class="math inline">\(Y = \ln y\)</span>) gives <span class="math inline">\(\hat{y}_{\text{exp}} = 8.18\,e^{0.20x}\)</span> (<span class="math inline">\(r = 0.9999\)</span>), compute both forecasts for year <span class="math inline">\(x = 8\)</span>.</li>
+<li>Explain why two models that look almost identical on the short observed interval <span class="math inline">\([1, 4]\)</span> diverge sharply during long-term extrapolation (<span class="math inline">\(x = 8\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>At <span class="math inline">\(x = 8\)</span>: <span class="math inline">\(\hat{y}_{\text{lin}}(8) = 2.73(8) + 7.00 = 28.84\text{ M€}\)</span>, whereas <span class="math inline">\(\hat{y}_{\text{exp}}(8) = 8.18\,e^{1.60} \approx 40.52\text{ M€}\)</span>. <br></li>
+<li>Over a short interval, a smooth exponential curve looks nearly straight (<span class="math inline">\(e^{0.20x} \approx 1 + 0.20x\)</span>), so both give high <span class="math inline">\(r\)</span> values, but compounding growth accelerates away from linear growth as <span class="math inline">\(x\)</span> increases.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading a Time-Series Forecast &amp; Threshold Crossing</strong></p>
+<p>The graph below shows observed data on <span class="math inline">\(x \in [1, 5]\)</span> (cyan dots), the fitted exponential model <span class="math inline">\(y = 5\,e^{0.25x}\)</span> (solid cyan on <span class="math inline">\([1, 5]\)</span>, dashed amber extrapolation for <span class="math inline">\(x &gt; 5\)</span>), and a horizontal capacity limit <span class="math inline">\(y = 40\)</span> (purple):</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 480 245" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Axes: Origin at (55, 205), x-scale: 38px = 1 unit (0 to 10), y-scale: 3.4px = 1 unit (0 to 50 -> 170px) -->
+  <line x1="40" y1="205" x2="450" y2="205" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="55" y1="222" x2="55" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="438" y="220" fill="#94a3b8" font-size="11">x (year)</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- X ticks -->
+  <text x="90" y="220" fill="#64748b" font-size="10">1</text>
+  <text x="166" y="220" fill="#64748b" font-size="10">3</text>
+  <text x="241" y="220" fill="#06b6d4" font-size="10" font-weight="bold">5</text>
+  <text x="317" y="220" fill="#64748b" font-size="10">7</text>
+  <text x="368" y="220" fill="#f59e0b" font-size="10" font-weight="bold">8.32</text>
+  <text x="431" y="220" fill="#64748b" font-size="10">10</text>
+
+  <!-- Y ticks -->
+  <text x="34" y="141" fill="#64748b" font-size="10">20</text>
+  <text x="34" y="73" fill="#a855f7" font-size="10" font-weight="bold">40</text>
+
+  <!-- Threshold line y = 40 -> py = 205 - 40*3.4 = 69 -->
+  <line x1="55" y1="69" x2="440" y2="69" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="5,3"></line>
+  <text x="72" y="61" fill="#a855f7" font-size="11" font-weight="bold">Capacity Threshold: y = 40</text>
+
+  <!-- Solid observed curve on: (1, 6.42)->(93, 183.2), (3, 10.59)->(169, 169), (5, 17.45)->(245, 145.7) -->
+  <path d="M 93 183.2 Q 169 170 245 145.7" fill="none" stroke="#06b6d4" stroke-width="2.6"></path>
+
+  <!-- Dashed extrapolated curve on [5, 9.2]: (5, 17.45)->(245, 145.7), (7, 28.77)->(321, 107.2), (8.32, 40)->(371.1, 69), (9.2, 49.87)->(404.6, 35.4) -->
+  <path d="M 245 145.7 Q 332 104 404.6 35.4" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5,4"></path>
+
+  <!-- Drop-down marker at threshold crossing x = 8.32 -->
+  <line x1="371.1" y1="69" x2="371.1" y2="205" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"></line>
+  <circle cx="371.1" cy="69" r="4.5" fill="#10b981"></circle>
+
+  <!-- Observed data dots -->
+  <circle cx="93" cy="183.2" r="4" fill="#06b6d4"></circle>
+  <circle cx="131" cy="177.2" r="4" fill="#06b6d4"></circle>
+  <circle cx="169" cy="169.0" r="4" fill="#06b6d4"></circle>
+  <circle cx="207" cy="158.6" r="4" fill="#06b6d4"></circle>
+  <circle cx="245" cy="145.7" r="4" fill="#06b6d4"></circle>
+</svg>
+</div>
+<ol type="a">
+<li>Verify algebraically that <span class="math inline">\(5\,e^{0.25x} = 40\)</span> gives the crossing point <span class="math inline">\(x = 4\ln 8 = 12\ln 2 \approx 8.32\)</span> marked on the graph.</li>
+<li>State the first integer year index <span class="math inline">\(x \in \mathbb{N}\)</span> where <span class="math inline">\(y &gt; 40\)</span>, and give one practical caution regarding this forecast.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(5\,e^{0.25x} = 40 \iff e^{0.25x} = 8 \iff 0.25x = \ln 8 = 3\ln 2 \iff x = 12\ln 2 \approx 8.32\)</span>. <br></li>
+<li>The first integer year index strictly above <span class="math inline">\(8.32\)</span> is <span class="math inline">\(x = 9\)</span>; because <span class="math inline">\(x = 9\)</span> lies well beyond the observed interval <span class="math inline">\([1, 5]\)</span>, it relies on <strong>extrapolation</strong> and assumes exponential growth continues unchecked until capacity is reached.</li>
+</ol>
+</div>
+</details>
+</div>
 
 
-
+</section>
+</section>
 
 </main> <!-- /main -->
 <aside id="active-section-nav"></aside>

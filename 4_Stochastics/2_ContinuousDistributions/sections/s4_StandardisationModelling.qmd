@@ -1,0 +1,299 @@
+## 4. Standardisation & Normal Modelling {#sec-stochastics-standardisation-modelling}
+
+In Section 3, we explored the normal distribution $\mathcal{N}(\mu, \sigma^2)$ for fixed, known parameters $\mu$ and $\sigma$. What happens, however, when we want to compare scores across two different scales—or when **$\mu$ or $\sigma$ itself is unknown** and must be recovered from a known probability condition?
+
+In this final section, we convert any normal random variable $X \sim \mathcal{N}(\mu, \sigma^2)$ into the **standard normal distribution** $Z \sim \mathcal{N}(0, 1)$ via the **$z$-score transformation** $Z = \dfrac{X - \mu}{\sigma}$, solve for unknown parameters $(\mu, \sigma)$, and apply normal modeling to multi-step European Baccalaureate problems.
+
+---
+
+### The Standard Normal Distribution N(0, 1) & z-Scores
+
+By subtracting the mean $\mu$ (shifting the center to $0$) and dividing by the standard deviation $\sigma$ (rescaling the spread to $1$), every normal distribution collapses onto one single universal bell curve: the **standard normal distribution** $\mathcal{N}(0, 1)$.
+
+::: {.block-theorem}
+**Standardisation Theorem ($z$-Score Transformation):**
+
+If $X \sim \mathcal{N}(\mu, \sigma^2)$ ($\sigma > 0$), then the standardized random variable:
+
+$$Z = \frac{X - \mu}{\sigma}$$
+follows the **standard normal distribution** $Z \sim \mathcal{N}(0, 1)$ with mean $E(Z) = 0$, variance $V(Z) = 1$, and standard deviation $\sigma(Z) = 1$.
+
+**Consequences for Probabilities & Quantiles:**
+
+1. **Interval Conversion:** For all $a < b$,
+
+   $$P(a \leq X \leq b) = P\!\left(\frac{a - \mu}{\sigma} \leq Z \leq \frac{b - \mu}{\sigma}\right)$$
+2. **Standard Normal CDF $\Phi(z) = P(Z \leq z)$:**
+
+   $$\Phi(-z) = 1 - \Phi(z) \qquad \text{and} \qquad P(-z \leq Z \leq z) = 2\Phi(z) - 1 \quad (\forall z \geq 0)$$
+3. **Unstandardising ($z \to x$):** Solving $z = \dfrac{x - \mu}{\sigma}$ for $x$ recovers the original measurement:
+
+   $$x = \mu + z \cdot \sigma$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Standardisation: Mapping Any X ~ N(μ, σ²) onto Z = (X − μ)/σ ~ N(0, 1)</div>
+  <svg viewBox="0 0 520 220" width="100%" style="max-width:500px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-std-z" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+    </defs>
+
+    <!-- Left Panel: General Normal X ~ N(μ, σ²) -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="205" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="15" y1="130" x2="190" y2="130" stroke="#64748b" stroke-width="1.3"/>
+      <!-- Shaded area up to x -->
+      <path d="M 22 129 C 52 128, 72 95, 95 45 C 106 68, 118 92, 130 108 L 130 130 Z" fill="rgba(6, 182, 212, 0.25)"/>
+      <!-- Bell curve -->
+      <path d="M 22 129 C 52 128, 72 95, 95 45 C 118 95, 138 128, 182 129" fill="none" stroke="#06b6d4" stroke-width="2.3"/>
+      <line x1="95" y1="45" x2="95" y2="130" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="130" y1="108" x2="130" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="95" y="144" fill="#94a3b8" font-size="10" text-anchor="middle">μ</text>
+      <text x="130" y="144" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">x</text>
+      <text x="102" y="176" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">X ~ N(μ, σ²)</text>
+    </g>
+
+    <!-- Transformation Arrow -->
+    <text x="260" y="82" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Z = (X − μ)/σ</text>
+    <line x1="230" y1="95" x2="288" y2="95" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-std-z)"/>
+
+    <!-- Right Panel: Standard Normal Z ~ N(0, 1) -->
+    <g transform="translate(295, 20)">
+      <rect x="0" y="0" width="205" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="15" y1="130" x2="190" y2="130" stroke="#64748b" stroke-width="1.3"/>
+      <!-- Shaded area up to z -->
+      <path d="M 22 129 C 52 128, 75 90, 102 38 C 114 64, 126 90, 138 108 L 138 130 Z" fill="rgba(16, 185, 129, 0.25)"/>
+      <!-- Bell curve -->
+      <path d="M 22 129 C 52 128, 75 90, 102 38 C 129 90, 152 128, 182 129" fill="none" stroke="#10b981" stroke-width="2.3"/>
+      <line x1="102" y1="38" x2="102" y2="130" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <line x1="138" y1="108" x2="138" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="102" y="144" fill="#94a3b8" font-size="10" text-anchor="middle">0</text>
+      <text x="138" y="144" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">z</text>
+      <text x="102" y="176" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Z ~ N(0, 1) (Equal Area)</text>
+    </g>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Comparing Performances Across Two Different Scales Using $z$-Scores**
+
+In the European Baccalaureate, a student scores $78$ in Mathematics, where grades follow $\mathcal{N}(68, 8^2)$, and $84$ in Physics, where grades follow $\mathcal{N}(75, 6^2)$:
+
+a. Compute the student's standardized $z$-score in both subjects.
+b. In which subject did the student perform better **relative to the cohort**, and what percentage of students scored lower than them in Mathematics?
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute $z = \dfrac{x - \mu}{\sigma}$ for both subjects:**
+
+$$z_{\text{Math}} = \frac{78 - 68}{8} = \frac{10}{8} = \mathbf{1.25} \qquad \text{and} \qquad z_{\text{Physics}} = \frac{84 - 75}{6} = \frac{9}{6} = \mathbf{1.50}$$
+
+**Step 2: Compare relative standing & evaluate $\Phi(1.25)$:**
+
+Because $z_{\text{Physics}} = 1.50 > z_{\text{Math}} = 1.25$, the student placed further above the class average in **Physics** ($1.50$ standard deviations above the mean vs. $1.25$ in Mathematics).
+Using NumWorks `Normal(0, 1)` (left tail $P(Z \leq 1.25)$), we obtain $\Phi(1.25) \approx \mathbf{0.8944}$
+
+:::
+:::
+---
+
+### Finding Unknown Parameters (μ, σ) & Normal Modelling
+
+A signature European Baccalaureate Paper 2 question gives a normal variable $X \sim \mathcal{N}(\mu, \sigma^2)$ where **either $\mu$ or $\sigma$ (or both!) is unknown**, alongside one or two probability conditions such as $P(X \leq x_0) = p$. Because NumWorks needs numerical values for $\mu$ and $\sigma$ to compute quantiles directly on $X$,
+
+
+::: {.block-preview}
+**Protocol: Solving for Unknown $\mu$ and/or $\sigma$ via Standardisation**
+
+1. **Translate the probability into a left-tail condition $P(X \leq x_0) = p$:**
+   If given $P(X \geq x_0) = \alpha$, rewrite as $P(X \leq x_0) = 1 - \alpha$.
+2. **Standardize to $Z = \dfrac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)$:**
+
+   $$P\!\left(Z \leq \frac{x_0 - \mu}{\sigma}\right) = p$$
+3. **Find $z_0 = \Phi^{-1}(p)$ using NumWorks `Normal(0, 1)`** (enter $p$ in left-tail mode $P(Z \leq z_0) = p$; watch the sign: $z_0 < 0$ whenever $p < 0.5$, and $z_0 > 0$ whenever $p > 0.5$!).
+4. **Solve the linear equation $\dfrac{x_0 - \mu}{\sigma} = z_0$** (or solve a $2 \times 2$ linear system if both $\mu$ and $\sigma$ are unknown).
+:::
+
+::: {.block-example}
+**Example 2: Finding an Unknown Standard Deviation $\sigma$**
+
+A machine fills bags of coffee beans with mass $X$ (in grams) following $X \sim \mathcal{N}(500, \sigma^2)$ ($\mu = 500\text{ g}$). Quality-control standards require that **at most $4\%$** of bags weigh less than $492\text{ g}$ ($P(X < 492) = 0.04$). Find the required standard deviation $\sigma$ (to two decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Standardize $P(X < 492) = 0.04$ using $Z = \dfrac{X - 500}{\sigma} \sim \mathcal{N}(0, 1)$:**
+
+$$P\!\left(Z < \frac{492 - 500}{\sigma}\right) = 0.04 \iff P\!\left(Z < -\frac{8}{\sigma}\right) = 0.04$$
+
+**Step 2: Use `Normal(0, 1)` to find the standard normal quantile $z_0$:**
+
+Using **NumWorks `Normal(0, 1)`** with left tail $P(Z \leq z_0) = 0.04$ gives $z_0 \approx -1.7507$.
+
+**Step 3: Equate $z$-scores and solve for $\sigma$:**
+
+$$-\frac{8}{\sigma} = -1.7507 \implies \sigma = \frac{8}{1.7507} \approx \mathbf{4.57\text{ g}}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Recovering Both Unknown Parameters $\mu$ and $\sigma$ Simultaneously**
+
+The battery life $X$ (in hours) of a smartphone model follows $X \sim \mathcal{N}(\mu, \sigma^2)$. Testing reveals that $10\%$ of batteries last **less than $18$ hours** ($P(X < 18) = 0.10$) and $5\%$ last **more than $26$ hours** ($P(X > 26) = 0.05$). Determine $\mu$ and $\sigma$ (to two decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Standardize both probability conditions to obtain two linear equations in $(\mu, \sigma)$:**
+
+- Condition 1: Using NumWorks `Normal(0, 1)` (left tail $P(Z < z_1) = 0.10$) gives $z_1 \approx -1.2816$:
+- Condition 2:   Using NumWorks `Normal(0, 1)` (right tail $P(Z > z_2) = 0.05$) gives $z_2 \approx +1.6449$:
+
+  $$\frac{26 - \mu}{\sigma} = 1.6449 \iff \mu + 1.6449\sigma = 26 \quad (2)$$
+
+**Step 2: Subtract equation $(1)$ from equation $(2)$ to eliminate $\mu$ and find $\sigma$:**
+
+$$(\mu + 1.6449\sigma) - (\mu - 1.2816\sigma) = 26 - 18 \implies 2.9265\sigma = 8 \implies \sigma = \frac{8}{2.9265} \approx \mathbf{2.73\text{ hours}}$$
+
+**Step 3: Substitute $\sigma \approx 2.7336$ back into $(1)$ to find $\mu$:**
+
+$$\mu = 18 + 1.2816(2.7336) \approx 18 + 3.50 = \mathbf{21.50\text{ hours}}$$
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Standard Normal Probabilities & $z$-Score Comparisons (Paper 1 & 2)**
+
+Let $Z \sim \mathcal{N}(0, 1)$ be the standard normal random variable. Given that $\Phi(1.60) = P(Z \leq 1.60) \approx 0.9452$:
+
+a. Without a calculator, determine $P(Z > 1.60)$, $P(Z \leq -1.60)$, and $P(-1.60 \leq Z \leq 1.60)$.
+b. A student scores $142$ on a test modeled by $\mathcal{N}(120, 15^2)$ and $69$ on a test modeled by $\mathcal{N}(55, 8^2)$. Compute both $z$-scores and state on which test the student achieved the higher relative percentile.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $P(Z > 1.60) = 1 - 0.9452 = 0.0548$; $P(Z \leq -1.60) = 0.0548$; $P(-1.60 \leq Z \leq 1.60) = 2(0.9452) - 1 = 0.8904$. <br>
+b. $z_1 = \dfrac{142 - 120}{15} = \dfrac{22}{15} \approx 1.47$ and $z_2 = \dfrac{69 - 55}{8} = \dfrac{14}{8} = 1.75$; since $1.75 > 1.47$, the student achieved the higher percentile on the second test ($\Phi(1.75) \approx 96.0\%$ vs. $\Phi(1.47) \approx 92.9\%$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Finding an Unknown Mean $\mu$ or Standard Deviation $\sigma$**
+
+1. The diameter $D$ (in $\text{mm}$) of precision steel rods follows $D \sim \mathcal{N}(\mu, 0.05^2)$. If $8\%$ of rods have a diameter **greater than $12.10\text{ mm}$** ($P(D > 12.10) = 0.08$), find the machine's mean setting $\mu$ (to three decimal places).
+2. The reaction time $T$ (in $\text{ms}$) of athletes follows $T \sim \mathcal{N}(210, \sigma^2)$. If $15\%$ of athletes react in **less than $185\text{ ms}$** ($P(T < 185) = 0.15$), find the standard deviation $\sigma$ (to two decimal places).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Using NumWorks <code>Normal(0, 1)</code> (right tail $P(Z > z_1) = 0.08$): $z_1 \approx 1.4051 \implies \dfrac{12.10 - \mu}{0.05} = 1.4051 \implies \mu = 12.10 - 0.05(1.4051) \approx 12.030\text{ mm}$. <br>
+2. Using NumWorks <code>Normal(0, 1)</code> (left tail $P(Z < z_2) = 0.15$): $z_2 \approx -1.0364 \implies \dfrac{185 - 210}{\sigma} = -1.0364 \implies \sigma = \dfrac{25}{1.0364} \approx 24.12\text{ ms}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Solving for Both $\mu$ and $\sigma$ Simultaneously**
+
+The lifetime $L$ (in hours) of a brand of lithium-ion batteries follows $L \sim \mathcal{N}(\mu, \sigma^2)$. Quality testing shows that $20\%$ of batteries fail **before $900$ hours** ($P(L < 900) = 0.20$) and $10\%$ last **longer than $1\,250$ hours** ($P(L > 1250) = 0.10$):
+
+a. Set up a $2 \times 2$ linear system in $\mu$ and $\sigma$ and solve for both parameters (to one decimal place).
+b. Using your values of $\mu$ and $\sigma$, compute the probability that a randomly selected battery lasts between $1\,000$ and $1\,200$ hours.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Using NumWorks <code>Normal(0, 1)</code>: $\dfrac{900 - \mu}{\sigma} = z_1 \approx -0.8416$ (left tail $0.20$) and $\dfrac{1250 - \mu}{\sigma} = z_2 \approx +1.2816$ (right tail $0.10$). Subtracting gives $2.1232\sigma = 350 \implies \sigma \approx 164.8\text{ hours}$ and $\mu = 900 + 0.8416(164.84) \approx 1038.7\text{ hours}$. <br>
+b. Using NumWorks <code>Normal(1038.7, 164.8)</code> (interval mode): $P(1000 \leq L \leq 1200) \approx 0.429$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Combining Normal Modelling with Binomial Trials**
+
+Apples harvested at an orchard have masses $X$ (in grams) modeled by $X \sim \mathcal{N}(180, 16^2)$. An apple is classified as **"Premium Grade"** if its mass exceeds $195\text{ g}$:
+
+a. Compute the probability $p = P(X > 195)$ that a randomly picked apple is Premium Grade (to four decimal places).
+b. A box contains $n = 12$ independently selected apples. Letting $Y \sim \mathcal{B}(12, p)$ denote the number of Premium Grade apples in the box, compute the probability that **at least $3$ apples** in the box are Premium Grade.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Using NumWorks <code>Normal(180, 16)</code> (right tail $P(X > 195)$): $p = P(Z > 0.9375) \approx 0.1743$. <br>
+b. Using NumWorks <code>Binomial(12, 0.17425)</code> (right tail $P(Y \geq 3)$): $P(Y \geq 3) \approx 0.3469$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading Standard Normal Quantiles from a Symmetry Diagram**
+
+The diagram below shows the standard normal curve $Z \sim \mathcal{N}(0, 1)$ with a central shaded area of $0.90$ ($90\%$) bounded by $-z^*$ and $+z^*$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 225" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Base axis: 0 at x=230, baseline y=180, peak y=40 -->
+  <line x1="35" y1="180" x2="425" y2="180" stroke="#64748b" stroke-width="1.5"/>
+
+  <!-- Shaded central 90% region between -z* (135) and +z* (325) -->
+  <path d="M 135 180 L 135 144 C 165 112, 195 40, 230 40 C 265 40, 295 112, 325 144 L 325 180 Z" fill="rgba(16, 185, 129, 0.25)"/>
+  <text x="230" y="132" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle">Central Area = 0.90</text>
+
+  <!-- Tail labels -->
+  <text x="92" y="166" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">0.05</text>
+  <text x="368" y="166" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">0.05</text>
+
+  <!-- Vertical dashed markers -->
+  <line x1="230" y1="40" x2="230" y2="180" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <line x1="135" y1="144" x2="135" y2="180" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <line x1="325" y1="144" x2="325" y2="180" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+
+  <!-- Bell curve -->
+  <path d="M 45 179 C 80 178, 108 168, 135 144 C 165 112, 195 40, 230 40 C 265 40, 295 112, 325 144 C 352 168, 380 178, 415 179" fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+
+  <!-- Axis labels -->
+  <text x="135" y="197" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">−z*</text>
+  <text x="230" y="197" fill="#94a3b8" font-size="11" text-anchor="middle">0</text>
+  <text x="325" y="197" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">+z*</text>
+</svg>
+</div>
+```
+
+a. Explain why each unshaded outer tail has area $0.05$, and use NumWorks `Normal(0, 1)` (left tail $\Phi(z^*) = 0.95$, or central interval $0.90$) to state the value of $z^*$ (to three decimal places).
+b. A normal variable $X \sim \mathcal{N}(250, 20^2)$ has its middle $90\%$ of values inside $[\mu - z^*\sigma,\; \mu + z^*\sigma]$. Compute this exact interval.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. By symmetry around $0$, the remaining $1 - 0.90 = 0.10$ splits equally into $0.05$ on each side; using NumWorks <code>Normal(0, 1)</code> gives $z^* \approx 1.645$. <br>
+b. $250 \pm 1.645(20) = 250 \pm 32.9 = [217.1,\; 282.9]$.
+</div>
+</details>
+:::

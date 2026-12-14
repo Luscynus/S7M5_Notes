@@ -1,0 +1,319 @@
+## 4. Angles in 3D Space {#sec-geometry-3d-angles}
+
+In Section 1 of Chapter 1, we used the dot product $\vec{u} \cdot \vec{v} = \|\vec{u}\|\|\vec{v}\|\cos\theta$ to compute the angle $\theta \in [0, \pi]$ between two **directed vectors**. When measuring the geometric angle between **lines** and **planes** in space, however, direction arrows can point in opposite ways even though the geometric lines or planes themselves form a single **acute** angle $\theta \in \left[0, \dfrac{\pi}{2}\right]$ ($0^\circ \leq \theta \leq 90^\circ$).
+
+In this section, we establish the exact trigonometric formulas for the **angle between two lines**, the **angle between a line and a plane**, and the **dihedral angle between two planes** in $\mathbb{R}^3$.
+
+---
+
+### Angle Between Two Lines & Between a Line and a Plane
+
+Because a line $\mathcal{D}$ has two opposite direction vectors ($\vec{d}$ and $-\vec{d}$), wrapping the dot product in **absolute value bars** $|\dots|$ automatically selects the acute (or right) geometric angle $\theta \in \left[0, \dfrac{\pi}{2}\right]$. When measuring the angle $\alpha$ between a line $\mathcal{D}(A;\, \vec{d})$ and a plane $\mathcal{P}$ (with normal $\vec{n}$), $\alpha$ is the **complement** of the angle $\beta$ between $\vec{d}$ and $\vec{n}$, so $\sin\alpha = \cos\beta$.
+
+::: {.block-theorem}
+**Acute Angle Formulas for Lines and Planes in $\mathbb{R}^3$:**
+
+In an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$:
+
+1. **Angle $\theta \in \left[0, \dfrac{\pi}{2}\right]$ Between Two Lines $\mathcal{D}_1(A;\, \vec{d}_1)$ and $\mathcal{D}_2(B;\, \vec{d}_2)$:**
+
+   *(Applies whether $\mathcal{D}_1$ and $\mathcal{D}_2$ intersect or are skew!)*
+   $$\cos\theta = \frac{|\vec{d}_1 \cdot \vec{d}_2|}{\|\vec{d}_1\| \cdot \|\vec{d}_2\|}$$
+
+2. **Angle $\alpha \in \left[0, \dfrac{\pi}{2}\right]$ Between a Line $\mathcal{D}(A;\, \vec{d})$ and a Plane $\mathcal{P}$ (Normal $\vec{n}$):**
+
+   $$\sin\alpha = \frac{|\vec{d} \cdot \vec{n}|}{\|\vec{d}\| \cdot \|\vec{n}\|}$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Line–Plane Angle α Is Complementary to Normal Angle β: sin(α) = cos(β) = |d · n| / (||d|| · ||n||)</div>
+  <svg viewBox="0 0 480 255" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-ang-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+      <marker id="arr-ang-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,190 350,215 430,135 135,110" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="68" y="178" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Piercing point I(210, 165) -->
+    <!-- Normal vector n pointing straight up from I(210, 165) to (210, 35) -->
+    <line x1="210" y1="165" x2="210" y2="35" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arr-ang-n)"/>
+    <text x="172" y="46" fill="#a855f7" font-size="11.5" font-weight="bold">n ⊥ P</text>
+
+    <!-- Projected line D' inside Plane P from I(210, 165) to (375, 165) -->
+    <line x1="210" y1="165" x2="375" y2="165" stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="5,3"/>
+    <text x="335" y="182" fill="#06b6d4" font-size="11" font-weight="bold">Projection D'</text>
+
+    <!-- Right-angle marker between n and D' -->
+    <polyline points="210,151 224,151 224,165" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+
+    <!-- Slanted Line D from I(210, 165) up-right to (365, 58) -->
+    <line x1="210" y1="165" x2="365" y2="58" stroke="#f59e0b" stroke-width="2.4"/>
+    <text x="372" y="64" fill="#f59e0b" font-size="12" font-weight="bold">Line D</text>
+
+    <!-- Direction vector d along Line D -->
+    <line x1="210" y1="165" x2="296" y2="105.6" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-ang-d)"/>
+    <text x="276" y="102" fill="#10b981" font-size="12" font-weight="bold">d</text>
+
+    <!-- Angle beta between n and d -->
+    <path d="M 210 120 A 45 45 0 0 1 247 139.5" fill="none" stroke="#a855f7" stroke-width="2"/>
+    <text x="223" y="112" fill="#a855f7" font-size="11.5" font-weight="bold">β</text>
+
+    <!-- Angle alpha between D' and d -->
+    <path d="M 262 165 A 52 52 0 0 0 253 135.5" fill="none" stroke="#10b981" stroke-width="2"/>
+    <text x="268" y="154" fill="#10b981" font-size="11.5" font-weight="bold">α = 90° − β</text>
+
+    <!-- Piercing dot I -->
+    <circle cx="210" cy="165" r="4.5" fill="#f59e0b"/>
+    <text x="196" y="182" fill="#f59e0b" font-size="11" font-weight="bold">I</text>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**$\cos\theta$ for Two Lines vs. $\sin\alpha$ for a Line and a Plane!**
+
+- **Two lines ($\vec{d}_1, \vec{d}_2$):** Use **$\cos\theta$** ($\theta = 0^\circ$ when $\vec{d}_1 \parallel \vec{d}_2$, and $\theta = 90^\circ$ when $\vec{d}_1 \perp \vec{d}_2$).
+- **Line and plane ($\vec{d}, \vec{n}$):** Use **$\sin\alpha$**! When a line is parallel to a plane, $\vec{d} \perp \vec{n}$, so $\vec{d} \cdot \vec{n} = 0 \implies \sin\alpha = 0 \implies \alpha = 0^\circ$. Mixing up $\sin$ and $\cos$ turns every angle into its complement $90^\circ - \alpha$!
+:::
+
+::: {.block-example}
+**Example 1: Angle Between a Line and a Plane**
+
+In an orthonormal coordinate system, compute the exact sine and the degree measure (to $0.1^\circ$) of the acute angle $\alpha$ between the plane $\mathcal{P}: 2x - y + 2z - 5 = 0$ and the line $\mathcal{D}$ defined by:
+$$\mathcal{D}: \begin{cases} x = 1 + t \\ y = 3 - 2t \\ z = -1 + 2t \end{cases} \qquad (t \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Extract the direction vector $\vec{d}$ of $\mathcal{D}$ and the normal vector $\vec{n}$ of $\mathcal{P}$:**
+
+$$\vec{d} = \begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{n} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$$
+
+**Step 2: Compute $|\vec{d} \cdot \vec{n}|$, $\|\vec{d}\|$, and $\|\vec{n}\|$:**
+
+$$|\vec{d} \cdot \vec{n}| = |1 \cdot 2 + (-2) \cdot (-1) + 2 \cdot 2| = |2 + 2 + 4| = 8$$
+$$\|\vec{d}\| = \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt{9} = 3 \qquad \text{and} \qquad \|\vec{n}\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3$$
+
+**Step 3: Apply $\sin\alpha = \dfrac{|\vec{d} \cdot \vec{n}|}{\|\vec{d}\| \cdot \|\vec{n}\|}$ and solve for $\alpha$:**
+
+$$\sin\alpha = \frac{8}{3 \cdot 3} = \mathbf{\frac{8}{9}} \implies \alpha = \arcsin\!\left(\frac{8}{9}\right) \approx \mathbf{62.7^\circ}$$
+:::
+:::
+---
+
+### Dihedral Angle Between Two Planes
+
+When two planes $\mathcal{P}_1$ and $\mathcal{P}_2$ intersect along a line $\mathcal{D}$, they form two pairs of supplementary angles ($\theta$ and $180^\circ - \theta$). By convention, the **geometric (dihedral) angle** between $\mathcal{P}_1$ and $\mathcal{P}_2$ is the **acute or right angle** $\theta \in \left[0, \dfrac{\pi}{2}\right]$, which equals the acute angle between their normal vectors $\vec{n}_1$ and $\vec{n}_2$.
+
+::: {.block-theorem}
+**Angle Between Two Planes $\mathcal{P}_1$ and $\mathcal{P}_2$:**
+
+In an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$, let $\mathcal{P}_1: a_1 x + b_1 y + c_1 z + d_1 = 0$ and $\mathcal{P}_2: a_2 x + b_2 y + c_2 z + d_2 = 0$ have normal vectors $\vec{n}_1\begin{pmatrix} a_1 \\ b_1 \\ c_1 \end{pmatrix}$ and $\vec{n}_2\begin{pmatrix} a_2 \\ b_2 \\ c_2 \end{pmatrix}$. The acute angle $\theta \in \left[0, \dfrac{\pi}{2}\right]$ between $\mathcal{P}_1$ and $\mathcal{P}_2$ satisfies:
+
+$$\cos\theta = \frac{|\vec{n}_1 \cdot \vec{n}_2|}{\|\vec{n}_1\| \cdot \|\vec{n}_2\|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2 + b_1^2 + c_1^2}\sqrt{a_2^2 + b_2^2 + c_2^2}}$$
+:::
+
+::: {.block-preview}
+**Summary Reference: Which Trig Function to Use for 3D Angles?**
+
+| **Geometric Pair** | **Vectors Used** | **Formula for Acute Angle $\theta \in [0, 90^\circ]$** |
+|---|---|---|
+| **Line $\mathcal{D}_1$ & Line $\mathcal{D}_2$** | Direction vectors $\vec{d}_1, \vec{d}_2$ | $\cos\theta = \dfrac{|\vec{d}_1 \cdot \vec{d}_2|}{\|\vec{d}_1\| \cdot \|\vec{d}_2\|}$ |
+| **Plane $\mathcal{P}_1$ & Plane $\mathcal{P}_2$** | Normal vectors $\vec{n}_1, \vec{n}_2$ | $\cos\theta = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{\|\vec{n}_1\| \cdot \|\vec{n}_2\|}$ |
+| **Line $\mathcal{D}$ & Plane $\mathcal{P}$** | Direction $\vec{d}$ & Normal $\vec{n}$ | $\sin\theta = \dfrac{|\vec{d} \cdot \vec{n}|}{\|\vec{d}\| \cdot \|\vec{n}\|}$ |
+:::
+
+::: {.block-example}
+**Example 2: Dihedral Angle Between Two Planes**
+
+In an orthonormal coordinate system, compute the exact cosine and the degree measure (to $0.1^\circ$) of the acute angle $\theta$ between the two planes:
+
+$$\mathcal{P}_1: x + 2y - 2z + 3 = 0 \qquad \text{and} \qquad \mathcal{P}_2: 2x - y + 3z - 7 = 0$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Read the normal vectors $\vec{n}_1$ and $\vec{n}_2$ from the Cartesian equations:**
+
+$$\vec{n}_1 = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix} \qquad \text{and} \qquad \vec{n}_2 = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$$
+
+**Step 2: Compute $|\vec{n}_1 \cdot \vec{n}_2|$, $\|\vec{n}_1\|$, and $\|\vec{n}_2\|$:**
+
+$$|\vec{n}_1 \cdot \vec{n}_2| = |1 \cdot 2 + 2 \cdot (-1) + (-2) \cdot 3| = |2 - 2 - 6| = |-6| = 6$$
+$$\|\vec{n}_1\| = \sqrt{1^2 + 2^2 + (-2)^2} = \sqrt{9} = 3 \qquad \text{and} \qquad \|\vec{n}_2\| = \sqrt{2^2 + (-1)^2 + 3^2} = \sqrt{14}$$
+
+**Step 3: Apply $\cos\theta = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{\|\vec{n}_1\| \cdot \|\vec{n}_2\|}$ and find $\theta$:**
+
+$$\cos\theta = \frac{6}{3\sqrt{14}} = \frac{2}{\sqrt{14}} = \mathbf{\frac{\sqrt{14}}{7}} \implies \theta = \arccos\!\left(\frac{\sqrt{14}}{7}\right) \approx \mathbf{57.7^\circ}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Acute Angle Between Two Skew Lines**
+
+Find the exact cosine and the degree measure (to $0.1^\circ$) of the acute angle $\theta$ between the two lines:
+
+$$\mathcal{D}_1: \begin{cases} x = 3 - t \\ y = 1 + 2t \\ z = 2 + 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4s \\ y = 2 - 3s \\ z = 1 \end{cases} \quad (s \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Extract the direction vectors $\vec{d}_1$ and $\vec{d}_2$:**
+
+$$\vec{d}_1 = \begin{pmatrix} -1 \\ 2 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{d}_2 = \begin{pmatrix} 4 \\ -3 \\ 0 \end{pmatrix}$$
+
+**Step 2: Compute $|\vec{d}_1 \cdot \vec{d}_2|$, $\|\vec{d}_1\|$, and $\|\vec{d}_2\|$:**
+
+$$|\vec{d}_1 \cdot \vec{d}_2| = |(-1) \cdot 4 + 2 \cdot (-3) + 2 \cdot 0| = |-4 - 6 + 0| = |-10| = 10$$
+$$\|\vec{d}_1\| = \sqrt{(-1)^2 + 2^2 + 2^2} = \sqrt{9} = 3 \qquad \text{and} \qquad \|\vec{d}_2\| = \sqrt{4^2 + (-3)^2 + 0^2} = \sqrt{25} = 5$$
+
+**Step 3: Apply $\cos\theta = \dfrac{|\vec{d}_1 \cdot \vec{d}_2|}{\|\vec{d}_1\| \cdot \|\vec{d}_2\|}$ and solve for $\theta$:**
+
+$$\cos\theta = \frac{10}{3 \cdot 5} = \mathbf{\frac{2}{3}} \implies \theta = \arccos\!\left(\frac{2}{3}\right) \approx \mathbf{48.2^\circ}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Acute Angle Between Two Lines**
+
+In an orthonormal coordinate system, find the exact cosine and the degree measure (to $0.1^\circ$) of the acute angle $\theta$ between each pair of lines:
+
+1. $\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = 3 - t \\ z = 2 + 2t \end{cases}$ and $\mathcal{D}_2: \begin{cases} x = 4 - s \\ y = 1 + 2s \\ z = 5 - 2s \end{cases}$
+2. Line $(AB)$ through $A(1, 0, -1)$ and $B(3, 2, 0)$, and line $(CD)$ through $C(2, -1, 4)$ and $D(3, -1, 3)$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\cos\theta = \dfrac{|-2 - 2 - 4|}{3 \cdot 3} = \dfrac{8}{9} \implies \theta \approx 27.3^\circ$. <br>
+2. With $\overrightarrow{AB}\begin{pmatrix} 2 \\ 2 \\ 1 \end{pmatrix}$ and $\overrightarrow{CD}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$: $\cos\theta = \dfrac{|2 + 0 - 1|}{3 \cdot \sqrt{2}} = \dfrac{1}{3\sqrt{2}} = \dfrac{\sqrt{2}}{6} \implies \theta \approx 76.4^\circ$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Angle Between a Line and a Plane**
+
+In an orthonormal coordinate system, consider the plane $\mathcal{P}: 3x - 2y + 6z - 12 = 0$ and the line $\mathcal{D}$ defined by:
+$$\mathcal{D}: \begin{cases} x = 2 + t \\ y = -1 + 4t \\ z = 1 - t \end{cases} \qquad (t \in \mathbb{R})$$
+
+a. Compute the exact value of $\sin\alpha$, where $\alpha \in \left[0, \dfrac{\pi}{2}\right]$ is the angle between $\mathcal{D}$ and $\mathcal{P}$.
+b. Deduce the measure of $\alpha$ in degrees (rounded to $0.1^\circ$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. With $\vec{d}\begin{pmatrix} 1 \\ 4 \\ -1 \end{pmatrix}$ ($\|\vec{d}\| = \sqrt{18} = 3\sqrt{2}$) and $\vec{n}\begin{pmatrix} 3 \\ -2 \\ 6 \end{pmatrix}$ ($\|\vec{n}\| = \sqrt{49} = 7$): $\sin\alpha = \dfrac{|3 - 8 - 6|}{3\sqrt{2} \cdot 7} = \dfrac{11}{21\sqrt{2}} = \dfrac{11\sqrt{2}}{42}$. <br>
+b. $\alpha = \arcsin\!\left(\dfrac{11\sqrt{2}}{42}\right) \approx 21.7^\circ$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Dihedral Angle Between Two Planes**
+
+Find the exact cosine and the degree measure (to $0.1^\circ$) of the acute dihedral angle $\theta$ between each pair of planes:
+
+1. $\mathcal{P}_1: x - y + z - 2 = 0$ and $\mathcal{P}_2: 2x + y - 2z + 5 = 0$
+2. $\mathcal{P}_1: 3x + 4y - 10 = 0$ and the vertical coordinate plane $\mathcal{P}_2: y = 0$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\cos\theta = \dfrac{|2 - 1 - 2|}{\sqrt{3} \cdot 3} = \dfrac{1}{3\sqrt{3}} = \dfrac{\sqrt{3}}{9} \implies \theta \approx 78.9^\circ$. <br>
+2. With $\vec{n}_1\begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$ and $\vec{n}_2\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$: $\cos\theta = \dfrac{|4|}{5 \cdot 1} = \dfrac{4}{5} \implies \theta \approx 36.9^\circ$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Finding a Plane Forming a Given Angle with a Coordinate Plane**
+
+Consider the line $\mathcal{D}$ defined by $\begin{cases} x = 0 \\ y = t \\ z = 0 \end{cases}$ ($t \in \mathbb{R}$, the $y$-axis):
+
+a. Show that every plane $\mathcal{P}_m$ containing the $y$-axis (and not vertical) can be written in the form $mx + z = 0$ ($m \in \mathbb{R}$), and state its normal vector $\vec{n}_m$.
+b. Find the two exact values of $m \in \mathbb{R}$ for which the plane $\mathcal{P}_m$ forms an acute dihedral angle of $\theta = 60^\circ$ ($\dfrac{\pi}{3}\text{ rad}$) with the horizontal plane $(xOy): z = 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Passing through $O(0,0,0)$ gives $d = 0$, and containing $\vec{j}\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}$ gives $b = 0$; dividing by $c \neq 0$ leaves $mx + z = 0$ with normal vector $\vec{n}_m\begin{pmatrix} m \\ 0 \\ 1 \end{pmatrix}$. <br>
+b. Using $\vec{n}_{(xOy)}\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$ and $\cos 60^\circ = \dfrac{1}{2}$: $\dfrac{|1|}{\sqrt{m^2 + 1} \cdot 1} = \dfrac{1}{2} \iff \sqrt{m^2 + 1} = 2 \iff m^2 = 3 \implies m = \pm\sqrt{3}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Dihedral Angle & Space-Diagonal Angle Inside a Cube**
+
+The diagram below shows a unit cube $ABCDEFGH$ equipped with the orthonormal coordinate system $(A;\, \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})$, highlighting the diagonal plane $(ABGH)$ (in cyan) and the base plane $(ABCD)$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 440 265" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Back hidden edges -->
+  <line x1="145" y1="185" x2="210" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="210" y1="140" x2="340" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="210" y1="140" x2="210" y2="35" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Shaded diagonal plane (ABGH): A(145,185), B(275,185), G(340,35), H(210,35) -->
+  <polygon points="145,185 275,185 340,35 210,35" fill="rgba(6, 182, 212, 0.20)" stroke="#06b6d4" stroke-width="2.2"/>
+
+  <!-- Visible cube edges -->
+  <polygon points="145,185 275,185 275,80 145,80" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="275,185 340,140 340,35 275,80" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+  <polygon points="145,80 275,80 340,35 210,35" fill="none" stroke="#94a3b8" stroke-width="1.6"/>
+
+  <!-- Dihedral angle arc at B between BC and BG -->
+  <path d="M 304 165 A 36 36 0 0 0 289 152" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="307" y="153" fill="#f59e0b" font-size="11" font-weight="bold">θ</text>
+
+  <!-- Vertex labels -->
+  <circle cx="145" cy="185" r="3.5" fill="#94a3b8"/><text x="129" y="192" fill="#94a3b8" font-size="11" font-weight="bold">A</text>
+  <circle cx="275" cy="185" r="4" fill="#f59e0b"/><text x="279" y="196" fill="#f59e0b" font-size="11" font-weight="bold">B</text>
+  <circle cx="340" cy="140" r="3.5" fill="#94a3b8"/><text x="347" y="144" fill="#94a3b8" font-size="11">C</text>
+  <circle cx="210" cy="140" r="3.5" fill="#94a3b8"/><text x="195" y="136" fill="#94a3b8" font-size="11">D</text>
+  <circle cx="145" cy="80" r="3.5" fill="#94a3b8"/><text x="129" y="82" fill="#94a3b8" font-size="11">E</text>
+  <circle cx="275" cy="80" r="3.5" fill="#94a3b8"/><text x="280" y="88" fill="#94a3b8" font-size="11">F</text>
+  <circle cx="340" cy="35" r="4" fill="#06b6d4"/><text x="347" y="38" fill="#06b6d4" font-size="11" font-weight="bold">G</text>
+  <circle cx="210" cy="35" r="4" fill="#06b6d4"/><text x="197" y="32" fill="#06b6d4" font-size="11" font-weight="bold">H</text>
+</svg>
+</div>
+```
+
+a. Verify that $y - z = 0$ is a Cartesian equation of the diagonal plane $(ABGH)$, and use the dihedral angle formula with the base plane $(ABCD): z = 0$ to prove that $\theta = 45^\circ$.
+b. Compute the acute angle $\alpha$ (in degrees, to $0.1^\circ$) between the space diagonal line $(AG)$ and the top face plane $(EFGH): z = 1$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Points $A(0,0,0)$, $B(1,0,0)$, $G(1,1,1)$, and $H(0,1,1)$ all satisfy $y - z = 0$. With $\vec{n}_1\begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}$ and $\vec{n}_2\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$: $\cos\theta = \dfrac{|-1|}{\sqrt{2} \cdot 1} = \dfrac{\sqrt{2}}{2} \implies \theta = 45^\circ$. <br>
+b. With $\overrightarrow{AG}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ and $\vec{n}_{(EFGH)}\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}$: $\sin\alpha = \dfrac{|1|}{\sqrt{3} \cdot 1} = \dfrac{\sqrt{3}}{3} \implies \alpha = \arcsin\!\left(\dfrac{\sqrt{3}}{3}\right) \approx 35.3^\circ$.
+</div>
+</details>
+:::

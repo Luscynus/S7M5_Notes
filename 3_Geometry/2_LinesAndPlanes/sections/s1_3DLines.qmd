@@ -1,0 +1,353 @@
+## 1. Lines in 3D Space {#sec-geometry-3d-lines}
+
+In the 2D plane $\mathbb{R}^2$, a straight line is described by a single linear equation $ax + by + c = 0$ or $y = mx + p$. In three-dimensional space $\mathbb{R}^3$, however, a single linear equation defines a flat **plane**, not a line. To pin down a 1D straight line in 3D space, we specify a **starting point** $A$ on the line and a non-zero **direction vector** $\vec{d}$ pointing along it.
+
+In this section, we write **vector**, **parametric**, and **Cartesian** equations of a line in $\mathbb{R}^3$, test whether a point lies on a given line, and classify the **relative positions of two 3D lines** (parallel, intersecting, or skew).
+
+---
+
+### Vector, Parametric & Cartesian Equations of a 3D Line
+
+Every point $M(x, y, z)$ on the line $\mathcal{D}$ passing through $A(x_A, y_A, z_A)$ with direction vector $\vec{d}\begin{pmatrix} a \\ b \\ c \end{pmatrix} \neq \vec{0}$ is reached by starting at $A$ and moving some scalar multiple $t \in \mathbb{R}$ along $\vec{d}$: $\overrightarrow{AM} = t\vec{d}$.
+
+::: {.block-definition}
+**Representations of a Line $\mathcal{D}(A;\, \vec{d})$ in $\mathbb{R}^3$:**
+
+Let $A(x_A, y_A, z_A)$ be a point on $\mathcal{D}$ and $\vec{d}\begin{pmatrix} a \\ b \\ c \end{pmatrix} \neq \vec{0}$ be a **direction vector** of $\mathcal{D}$:
+
+1. **Vector Equation:**
+   $$\overrightarrow{OM} = \overrightarrow{OA} + t\vec{d} \qquad (t \in \mathbb{R})$$
+
+2. **Parametric Representation:** Equating the three components gives:
+
+   $$\mathcal{D}: \begin{cases}
+   x = x_A + a \cdot t \\
+   y = y_A + b \cdot t \\
+   z = z_A + c \cdot t
+   \end{cases} \qquad (t \in \mathbb{R})$$
+   Here $t$ is the **parameter**; each real value of $t$ produces a unique point $M(t)$ on $\mathcal{D}$.
+
+3. **Cartesian (Symmetric) Equations:** When $a \neq 0$, $b \neq 0$, and $c \neq 0$, solving each equation for $t$ yields two independent plane equations:
+
+   $$\frac{x - x_A}{a} = \frac{y - y_A}{b} = \frac{z - z_A}{c}$$
+   *(If one component is zero, say $c = 0$ while $a, b \neq 0$, we write $\dfrac{x - x_A}{a} = \dfrac{y - y_A}{b}$ and $z = z_A$.)*
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Parametric Line D(A; d): Every Point M(t) Satisfies OM = OA + t · d</div>
+  <svg viewBox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-line-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+      <marker id="arr-line-em" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+      </marker>
+      <marker id="arr-line-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+    </defs>
+
+    <!-- Line D passing through A(165, 145) and M(345, 73) -->
+    <line x1="65" y1="185" x2="435" y2="37" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="6,4"/>
+    <text x="415" y="30" fill="#06b6d4" font-size="12" font-weight="bold">D</text>
+
+    <!-- Origin O(95, 215) -->
+    <circle cx="95" cy="215" r="4" fill="#94a3b8"/>
+    <text x="78" y="226" fill="#94a3b8" font-size="11" font-weight="bold">O</text>
+
+    <!-- Position vector OA -->
+    <line x1="95" y1="215" x2="161" y2="148" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arr-line-purp)"/>
+    <text x="108" y="172" fill="#a855f7" font-size="11" font-weight="bold">OA</text>
+
+    <!-- Position vector OM -->
+    <line x1="95" y1="215" x2="341" y2="75.5" stroke="#a855f7" stroke-width="2.2" marker-end="url(#arr-line-purp)"/>
+    <text x="235" y="160" fill="#a855f7" font-size="11" font-weight="bold">OM = OA + t · d</text>
+
+    <!-- Direction vector d from A(165, 145) to (237, 116.2) -->
+    <line x1="165" y1="145" x2="233" y2="117.8" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-line-em)"/>
+    <text x="192" y="120" fill="#10b981" font-size="12" font-weight="bold">d</text>
+
+    <!-- Displacement t*d from A to M -->
+    <line x1="165" y1="145" x2="341" y2="74.6" stroke="#06b6d4" stroke-width="2.4" marker-end="url(#arr-line-cyan)"/>
+
+    <!-- Point A(x_A, y_A, z_A) -->
+    <circle cx="165" cy="145" r="4.5" fill="#f59e0b"/>
+    <text x="145" y="132" fill="#f59e0b" font-size="11" font-weight="bold">A (t = 0)</text>
+
+    <!-- Point M(x, y, z) -->
+    <circle cx="345" cy="73" r="4.5" fill="#f59e0b"/>
+    <text x="336" y="58" fill="#f59e0b" font-size="11" font-weight="bold">M(x, y, z)</text>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**Parametric Equations of a Line Are *Not* Unique!**
+
+Because you may choose **any** point on $\mathcal{D}$ as your starting point and **any** non-zero collinear vector $k\vec{d}$ ($k \neq 0$) as your direction vector, two different-looking parametric systems can represent the **exact same line**!
+- To test if a point $P(x_P, y_P, z_P)$ belongs to $\mathcal{D}$, plug $(x_P, y_P, z_P)$ into all three equations and check whether **all three give the exact same value of $t$**.
+:::
+
+::: {.block-example}
+**Example 1: Parametric & Cartesian Equations of a Line Through Two Points**
+
+Consider the points $A(2, -1, 3)$ and $B(5, 1, -3)$ in space:
+
+a. Find a parametric representation and Cartesian equations of the line $(AB)$.
+b. Determine whether the point $C(8, 3, -9)$ lies on $(AB)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute a direction vector $\vec{d} = \overrightarrow{AB}$:**
+$$\vec{d} = \overrightarrow{AB} = \begin{pmatrix} 5 - 2 \\ 1 - (-1) \\ -3 - 3 \end{pmatrix} = \begin{pmatrix} 3 \\ 2 \\ -6 \end{pmatrix}$$
+
+**Step 2: Write the parametric representation using $A(2, -1, 3)$ and $\vec{d}$:**
+
+$$(AB): \begin{cases}
+x = 2 + 3t \\
+y = -1 + 2t \\
+z = 3 - 6t
+\end{cases} \qquad (t \in \mathbb{R})$$
+Isolating $t$ in each equation gives the **Cartesian equations**:
+$$\frac{x - 2}{3} = \frac{y + 1}{2} = \frac{z - 3}{-6}$$
+
+**Step 3: Test whether $C(8, 3, -9)$ lies on $(AB)$:**
+Substitute $x = 8$, $y = 3$, and $z = -9$ into the parametric system:
+$$\begin{cases}
+8 = 2 + 3t \implies 3t = 6 \implies t = 2 \\
+3 = -1 + 2t \implies 2t = 4 \implies t = 2 \\
+-9 = 3 - 6t \implies -6t = -12 \implies t = 2
+\end{cases}$$
+Since all three equations yield the **exact same parameter** $t = 2$, we conclude that **$C \in (AB)$**.
+:::
+:::
+---
+
+### Relative Positions of Two Lines in Space
+
+In the 2D plane, two lines are either parallel or intersecting. In 3D space $\mathbb{R}^3$, there is a crucial **third possibility**: two lines can fail to be parallel and *still* never intersect—like two highways crossing on different overpass levels. Such lines are called **skew** (*gauches*).
+
+::: {.block-theorem}
+**Classification of Two Lines $\mathcal{D}_1(A;\, \vec{d}_1)$ and $\mathcal{D}_2(B;\, \vec{d}_2)$ in $\mathbb{R}^3$:**
+
+1. **Test Direction Vectors First ($\vec{d}_1$ and $\vec{d}_2$ Collinear?):**
+   - **Case 1 — Parallel ($\vec{d}_2 = k\vec{d}_1$):**
+     - If $B \in \mathcal{D}_1$, the lines are **coincident** ($\mathcal{D}_1 = \mathcal{D}_2$).
+     - If $B \notin \mathcal{D}_1$, the lines are **strictly parallel** ($\mathcal{D}_1 \parallel \mathcal{D}_2$, $\mathcal{D}_1 \cap \mathcal{D}_2 = \emptyset$).
+   - **Case 2 — Non-Parallel ($\vec{d}_1$ and $\vec{d}_2$ Not Collinear):**
+     Equate the parametric coordinates $(x_1(t), y_1(t), z_1(t)) = (x_2(s), y_2(s), z_2(s))$ using **two distinct parameters** $t$ and $s$:
+     - If the system of $3$ equations in $2$ unknowns $(t, s)$ has a **unique solution**, the lines are **intersecting** (*sécantes*) at one point $I$.
+     - If the system is **inconsistent** (no solution), the lines are **skew** (*gauches*)—neither parallel nor intersecting!
+:::
+
+::: {.block-attention}
+**Always Use Two *Different* Parameter Letters ($t$ and $s$)!**
+
+When finding the intersection of $\mathcal{D}_1$ and $\mathcal{D}_2$, never use the same letter $t$ for both lines! Two moving points can pass through the same intersection point at **different parameter values** ($t \neq s$). Rename the parameter of the second line to $s$ (or $t'$) before equating coordinates.
+:::
+
+::: {.block-example}
+**Example 2: Finding the Intersection Point of Two Lines in Space**
+
+Determine the relative position of the lines $\mathcal{D}_1$ and $\mathcal{D}_2$ defined by:
+$$\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = -1 + t \\ z = 3 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4 - s \\ y = 2 + 2s \\ z = 1 + s \end{cases} \quad (s \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compare the direction vectors $\vec{d}_1$ and $\vec{d}_2$:**
+
+$$\vec{d}_1 = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \vec{d}_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}$$
+Since $\dfrac{2}{-1} = -2 \neq \dfrac{1}{2}$, $\vec{d}_1$ and $\vec{d}_2$ are **not collinear**, so $\mathcal{D}_1$ and $\mathcal{D}_2$ are either intersecting or skew.
+
+**Step 2: Equate the $x$, $y$, and $z$ coordinates to solve for $(t, s)$:**
+
+$$\begin{cases}
+1 + 2t = 4 - s & (1) \\
+-1 + t = 2 + 2s & (2) \\
+3 - t = 1 + s & (3)
+\end{cases}$$
+Adding equations $(2)$ and $(3)$ eliminates $t$ immediately:
+
+$$(-1 + t) + (3 - t) = (2 + 2s) + (1 + s) \implies 2 = 3 + 3s \implies 3s = -1 \implies s = -\frac{1}{3}$$
+Substituting $s = -\dfrac{1}{3}$ into $(3)$ gives:
+$$3 - t = 1 - \frac{1}{3} = \frac{2}{3} \implies t = 3 - \frac{2}{3} = \frac{7}{3}$$
+
+**Step 3: Check consistency in equation $(1)$ and compute the intersection point $I$:**
+
+Substitute $t = \dfrac{7}{3}$ and $s = -\dfrac{1}{3}$ into $(1)$:
+$$\text{LHS} = 1 + 2\left(\frac{7}{3}\right) = \frac{17}{3} \qquad \text{and} \qquad \text{RHS} = 4 - \left(-\frac{1}{3}\right) = \frac{13}{3}$$
+Wait—check equation $(2)$ with $t = \frac{7}{3}$ and $s = -\frac{1}{3}$: $-1 + \frac{7}{3} = \frac{4}{3}$ and $2 - \frac{2}{3} = \frac{4}{3}$ (satisfied!), whereas $(1)$ gives $\frac{17}{3} \neq \frac{13}{3}$! Because equation $(1)$ fails, the system has **no solution**, so $\mathcal{D}_1$ and $\mathcal{D}_2$ are **skew lines**.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Orthogonal Projection of a Point onto a 3D Line**
+
+Consider the point $P(3, 1, 4)$ and the line $\mathcal{D}$ given by $\begin{cases} x = 1 + t \\ y = 2 - t \\ z = 1 + 2t \end{cases}$ ($t \in \mathbb{R}$) in an orthonormal coordinate system. Find the coordinates of the **orthogonal projection** $H$ of $P$ onto $\mathcal{D}$, and deduce the exact distance from $P$ to $\mathcal{D}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Express the variable point $M(t) \in \mathcal{D}$ and the vector $\overrightarrow{PM(t)}$:**
+
+For any $t \in \mathbb{R}$, $M(1 + t,\, 2 - t,\, 1 + 2t)$ lies on $\mathcal{D}$, so:
+$$\overrightarrow{PM(t)} = \begin{pmatrix} (1 + t) - 3 \\ (2 - t) - 1 \\ (1 + 2t) - 4 \end{pmatrix} = \begin{pmatrix} t - 2 \\ 1 - t \\ 2t - 3 \end{pmatrix}$$
+
+**Step 2: Impose the orthogonality condition $\overrightarrow{PH} \cdot \vec{d} = 0$:**
+
+A direction vector of $\mathcal{D}$ is $\vec{d}\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$. Setting $\overrightarrow{PM(t)} \cdot \vec{d} = 0$ gives:
+$$1 \cdot (t - 2) + (-1) \cdot (1 - t) + 2 \cdot (2t - 3) = 0$$
+$$t - 2 - 1 + t + 4t - 6 = 0 \implies 6t - 9 = 0 \implies t = \frac{9}{6} = \frac{3}{2}$$
+
+**Step 3: Substitute $t = \dfrac{3}{2}$ to find $H$ and the distance $PH$:**
+
+$$H\left(1 + \frac{3}{2},\; 2 - \frac{3}{2},\; 1 + 2 \cdot \frac{3}{2}\right) = \mathbf{H\left(\frac{5}{2},\; \frac{1}{2},\; 4\right)}$$
+The distance from $P$ to $\mathcal{D}$ is the length $PH$:
+$$PH = \sqrt{\left(\frac{5}{2} - 3\right)^2 + \left(\frac{1}{2} - 1\right)^2 + (4 - 4)^2} = \sqrt{\frac{1}{4} + \frac{1}{4} + 0} = \mathbf{\frac{\sqrt{2}}{2}}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Parametric & Cartesian Equations of 3D Lines**
+
+In an orthonormal coordinate system, consider the points $A(1, -2, 4)$ and $B(3, 2, -2)$:
+
+a. Write a parametric representation and Cartesian equations of the line $(AB)$.
+b. Determine whether the points $C(2, 0, 1)$ and $D(4, 4, -4)$ lie on $(AB)$.
+c. Find the coordinates of the intersection point $E$ of $(AB)$ with the horizontal coordinate plane $(xOy)$ ($z = 0$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{AB} = \begin{pmatrix} 2 \\ 4 \\ -6 \end{pmatrix}$ (or $\vec{d} = \begin{pmatrix} 1 \\ 2 \\ -3 \end{pmatrix}$); parametric: $\begin{cases} x = 1 + t \\ y = -2 + 2t \\ z = 4 - 3t \end{cases}$ ($t \in \mathbb{R}$); Cartesian: $\dfrac{x - 1}{1} = \dfrac{y + 2}{2} = \dfrac{z - 4}{-3}$. <br>
+b. $C(2, 0, 1) \in (AB)$ (gives $t = 1$ in all three equations); $D(4, 4, -4) \notin (AB)$ ($t = 3$ for $x, y$, but $t = \frac{8}{3}$ for $z$). <br>
+c. Setting $z = 0 \implies 4 - 3t = 0 \implies t = \dfrac{4}{3}$, giving $E\left(\dfrac{7}{3},\, \dfrac{2}{3},\, 0\right)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Classifying Relative Positions of Two Lines**
+
+Determine whether each pair of lines $\mathcal{D}_1$ and $\mathcal{D}_2$ is **coincident**, **strictly parallel**, **intersecting** (find the intersection point $I$), or **skew**:
+
+1. $\mathcal{D}_1: \begin{cases} x = 2 - t \\ y = 1 + 3t \\ z = -1 + 2t \end{cases}$ and $\mathcal{D}_2: \begin{cases} x = 5 + 2s \\ y = -8 - 6s \\ z = -7 - 4s \end{cases}$
+2. $\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = 3 - t \\ z = 2 + t \end{cases}$ and $\mathcal{D}_2: \begin{cases} x = 3 + s \\ y = 2 + 2s \\ z = 3 - s \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $\vec{d}_2 = -2\vec{d}_1$ (parallel), and substituting $B(5, -8, -7)$ into $\mathcal{D}_1$ gives $t = -3$ in all three equations, so $\mathcal{D}_1$ and $\mathcal{D}_2$ are **coincident**. <br>
+2. $\vec{d}_1$ and $\vec{d}_2$ are not collinear; equating coordinates yields $t = 1, s = 0$ (consistent in all three equations!), so $\mathcal{D}_1$ and $\mathcal{D}_2$ are **intersecting** at $I(3, 2, 3)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Orthogonal Projection & Distance from a Point to a Line**
+
+In an orthonormal coordinate system, consider the point $A(4, 1, -2)$ and the line $\mathcal{D}$ defined by:
+$$\mathcal{D}: \begin{cases} x = 2 + t \\ y = -1 + 2t \\ z = 1 - t \end{cases} \qquad (t \in \mathbb{R})$$
+
+a. Find the coordinates of the orthogonal projection $H$ of $A$ onto $\mathcal{D}$.
+b. Deduce the exact distance from point $A$ to line $\mathcal{D}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{AM(t)} \cdot \vec{d} = 1(t - 2) + 2(2t - 2) - 1(-t + 3) = 6t - 9 = 0 \implies t = \dfrac{3}{2}$, giving $H\left(\dfrac{7}{2},\, 2,\, -\dfrac{1}{2}\right)$. <br>
+b. $AH = \sqrt{\left(-\dfrac{1}{2}\right)^2 + 1^2 + \left(\dfrac{3}{2}\right)^2} = \sqrt{\dfrac{1}{4} + 1 + \dfrac{9}{4}} = \sqrt{\dfrac{14}{4}} = \dfrac{\sqrt{14}}{2}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Common Perpendicular to Two Skew Lines**
+
+Consider the two skew lines $\mathcal{D}_1$ and $\mathcal{D}_2$ in an orthonormal coordinate system:
+$$\mathcal{D}_1: \begin{cases} x = t \\ y = 1 + t \\ z = 2 \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 2 - s \\ y = 3 \\ z = s \end{cases} \quad (s \in \mathbb{R})$$
+
+Let $M(t) \in \mathcal{D}_1$ and $N(s) \in \mathcal{D}_2$ be variable points on each line:
+
+a. Write the components of $\overrightarrow{MN}$ in terms of $t$ and $s$, and solve the system $\begin{cases} \overrightarrow{MN} \cdot \vec{d}_1 = 0 \\ \overrightarrow{MN} \cdot \vec{d}_2 = 0 \end{cases}$ to find the unique pair $(t, s)$ where segment $[MN]$ is perpendicular to **both** lines.
+b. Deduce the shortest distance $MN$ between the two skew lines $\mathcal{D}_1$ and $\mathcal{D}_2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{MN} = \begin{pmatrix} 2 - s - t \\ 2 - t \\ s - 2 \end{pmatrix}$; with $\vec{d}_1\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ and $\vec{d}_2\begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}$, $\overrightarrow{MN} \cdot \vec{d}_1 = 4 - 2t - s = 0$ and $\overrightarrow{MN} \cdot \vec{d}_2 = 2s + t - 4 = 0 \implies t = \dfrac{4}{3},\; s = \dfrac{4}{3}$. <br>
+b. $M\left(\dfrac{4}{3},\, \dfrac{7}{3},\, 2\right)$, $N\left(\dfrac{2}{3},\, 3,\, \dfrac{4}{3}\right)$, so $MN = \sqrt{\left(-\dfrac{2}{3}\right)^2 + \left(\dfrac{2}{3}\right)^2 + \left(-\dfrac{2}{3}\right)^2} = \dfrac{2\sqrt{3}}{3}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Identifying Parallel, Intersecting & Skew Lines on a 3D Prism**
+
+The diagram below shows a rectangular prism $ABCDEFGH$ with $AB = 4$, $AD = 3$, and $AE = 2$, placed in an orthonormal coordinate system with $A(0, 0, 0)$, $B(4, 0, 0)$, $D(0, 3, 0)$, and $E(0, 0, 2)$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 250" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Back hidden edges -->
+  <line x1="115" y1="185" x2="185" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="185" y1="140" x2="355" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="185" y1="140" x2="185" y2="45" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Visible prism edges -->
+  <polygon points="115,185 285,185 285,90 115,90" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
+  <polygon points="285,185 355,140 355,45 285,90" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
+  <polygon points="115,90 285,90 355,45 185,45" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
+
+  <!-- Highlighted lines: (AF) in cyan, (CG) in emerald, (EH) in amber -->
+  <line x1="115" y1="185" x2="285" y2="90" stroke="#06b6d4" stroke-width="2.6"/>
+  <line x1="355" y1="140" x2="355" y2="45" stroke="#10b981" stroke-width="2.6"/>
+  <line x1="115" y1="90" x2="185" y2="45" stroke="#f59e0b" stroke-width="2.6"/>
+
+  <!-- Vertex labels -->
+  <circle cx="115" cy="185" r="3.5" fill="#94a3b8"/><text x="99" y="192" fill="#94a3b8" font-size="11" font-weight="bold">A</text>
+  <circle cx="285" cy="185" r="3.5" fill="#94a3b8"/><text x="289" y="196" fill="#94a3b8" font-size="11" font-weight="bold">B</text>
+  <circle cx="355" cy="140" r="3.5" fill="#10b981"/><text x="362" y="144" fill="#10b981" font-size="11" font-weight="bold">C</text>
+  <circle cx="185" cy="140" r="3.5" fill="#94a3b8"/><text x="170" y="136" fill="#94a3b8" font-size="11">D</text>
+  <circle cx="115" cy="90" r="3.5" fill="#f59e0b"/><text x="99" y="92" fill="#f59e0b" font-size="11" font-weight="bold">E</text>
+  <circle cx="285" cy="90" r="3.5" fill="#06b6d4"/><text x="290" y="98" fill="#06b6d4" font-size="11" font-weight="bold">F</text>
+  <circle cx="355" cy="45" r="3.5" fill="#10b981"/><text x="362" y="48" fill="#10b981" font-size="11" font-weight="bold">G</text>
+  <circle cx="185" cy="45" r="3.5" fill="#f59e0b"/><text x="172" y="40" fill="#f59e0b" font-size="11" font-weight="bold">H</text>
+</svg>
+</div>
+```
+
+a. Write a parametric representation of the face-diagonal line $(AF)$ (cyan) and the vertical edge line $(CG)$ (emerald).
+b. Prove algebraically using your parametric equations that $(AF)$ and $(CG)$ are **skew lines**.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. With $F(4, 0, 2)$, $C(4, 3, 0)$, and $G(4, 3, 2)$: $(AF): \begin{cases} x = 4t \\ y = 0 \\ z = 2t \end{cases}$ ($t \in \mathbb{R}$) and $(CG): \begin{cases} x = 4 \\ y = 3 \\ z = 2s \end{cases}$ ($s \in \mathbb{R}$). <br>
+b. Their direction vectors $\begin{pmatrix} 4 \\ 0 \\ 2 \end{pmatrix}$ and $\begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix}$ are not collinear, and equating $y$-coordinates gives $0 = 3$ (impossible!), so $(AF)$ and $(CG)$ are **skew**.
+</div>
+</details>
+:::

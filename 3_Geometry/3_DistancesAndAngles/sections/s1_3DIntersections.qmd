@@ -1,0 +1,333 @@
+## 1. Intersections of Lines & Planes in Space {#sec-geometry-3d-intersections}
+
+In Chapter 2, we classified when lines and planes are parallel or perpendicular using their direction vectors $\vec{d}$ and normal vectors $\vec{n}$. When geometric objects are **not** parallel, they pierce or slice through one another—creating points or lines of intersection that form the foundation for 3D projections, distances, and angles.
+
+In this section, we compute the **exact intersection point** of a line and a plane ($\mathcal{D} \cap \mathcal{P}$), find the **parametric line of intersection** of two non-parallel planes ($\mathcal{P}_1 \cap \mathcal{P}_2$), and classify how **three planes** intersect in space.
+
+---
+
+### Intersection of a Line and a Plane
+
+Consider a line $\mathcal{D}(A;\, \vec{d})$ and a plane $\mathcal{P}: ax + by + cz + d = 0$ with normal vector $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$. Substituting the parametric coordinates $(x(t), y(t), z(t))$ of $\mathcal{D}$ directly into the Cartesian equation of $\mathcal{P}$ reduces the 3D geometry problem to a single linear equation in $t$.
+
+::: {.block-theorem}
+**Line–Plane Intersection Theorem ($\mathcal{D} \cap \mathcal{P}$):**
+
+Let $\mathcal{D}: \begin{cases} x = x_A + d_1 t \\ y = y_A + d_2 t \\ z = z_A + d_3 t \end{cases}$ ($t \in \mathbb{R}$) and $\mathcal{P}: ax + by + cz + d = 0$:
+
+1. **Unique Intersection Point ($\vec{d} \cdot \vec{n} \neq 0$):**
+
+   Substituting $(x(t), y(t), z(t))$ into $\mathcal{P}$ yields $(\vec{d} \cdot \vec{n})t + (a x_A + b y_A + c z_A + d) = 0$, which gives a **unique parameter**:
+
+   $$t_I = -\frac{a x_A + b y_A + c z_A + d}{\vec{d} \cdot \vec{n}}$$
+   Plugging $t_I$ back into $\mathcal{D}$ produces the unique piercing point $I(x(t_I), y(t_I), z(t_I))$.
+
+2. **No Intersection or Full Containment ($\vec{d} \cdot \vec{n} = 0$, i.e., $\mathcal{D} \parallel \mathcal{P}$):**
+   - If $a x_A + b y_A + c z_A + d \neq 0$, the equation has **no solution** ($\mathcal{D} \cap \mathcal{P} = \emptyset$).
+   - If $a x_A + b y_A + c z_A + d = 0$, the equation holds for **all $t \in \mathbb{R}$** ($\mathcal{D} \subset \mathcal{P}$).
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Line D Piercing Plane P at a Unique Point I (when d · n ≠ 0)</div>
+  <svg viewBox="0 0 480 255" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-int-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+      </marker>
+      <marker id="arr-int-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,180 340,205 430,115 145,90" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="342" y="126" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Normal vector n (purple, pointing up from left side of plane) -->
+    <line x1="150" y1="152" x2="150" y2="42" stroke="#a855f7" stroke-width="2.4" marker-end="url(#arr-int-n)"/>
+    <polyline points="150,139 163,140 163,153" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="159" y="54" fill="#a855f7" font-size="11.5" font-weight="bold">n ⊥ P</text>
+
+    <!-- Lower hidden segment of line D (below plane, dashed) from I(245, 148) to (185, 238) -->
+    <line x1="245" y1="148" x2="185" y2="238" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.75"/>
+
+    <!-- Upper visible segment of line D (above plane, solid) from (318, 38) to I(245, 148) -->
+    <line x1="318" y1="38" x2="245" y2="148" stroke="#06b6d4" stroke-width="2.5"/>
+    <text x="325" y="46" fill="#06b6d4" font-size="12" font-weight="bold">Line D</text>
+
+    <!-- Direction vector d along line D -->
+    <line x1="285" y1="88" x2="255" y2="133" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-int-d)"/>
+    <text x="282" y="114" fill="#10b981" font-size="12" font-weight="bold">d</text>
+
+    <!-- Intersection point I -->
+    <circle cx="245" cy="148" r="5" fill="#f59e0b"/>
+    <text x="255" y="156" fill="#f59e0b" font-size="11.5" font-weight="bold">I = D ∩ P</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Finding the Piercing Point of a Line and a Plane**
+
+In an orthonormal coordinate system, find the coordinates of the intersection point $I$ of the plane $\mathcal{P}: 2x - y + 3z - 9 = 0$ and the line $\mathcal{D}$ defined by:
+$$\mathcal{D}: \begin{cases} x = 1 + t \\ y = 2 - 2t \\ z = -1 + t \end{cases} \qquad (t \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Verify that $\mathcal{D}$ is not parallel to $\mathcal{P}$ using $\vec{d} \cdot \vec{n}$:**
+
+Here $\vec{d}\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}$ and $\vec{n}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$, so:
+
+$$\vec{d} \cdot \vec{n} = 1 \cdot 2 + (-2) \cdot (-1) + 1 \cdot 3 = 2 + 2 + 3 = 7 \neq 0$$
+Because $\vec{d} \cdot \vec{n} \neq 0$, the line $\mathcal{D}$ pierces $\mathcal{P}$ at a unique point $I$.
+
+**Step 2: Substitute the parametric coordinates $(x(t), y(t), z(t))$ into $\mathcal{P}$:**
+
+$$2(1 + t) - (2 - 2t) + 3(-1 + t) - 9 = 0$$
+$$2 + 2t - 2 + 2t - 3 + 3t - 9 = 0 \implies 7t - 12 = 0 \implies t = \frac{12}{7}$$
+
+**Step 3: Substitute $t = \dfrac{12}{7}$ back into $\mathcal{D}$ to obtain the coordinates of $I$:**
+
+$$x_I = 1 + \frac{12}{7} = \frac{19}{7}, \qquad y_I = 2 - 2\left(\frac{12}{7}\right) = -\frac{10}{7}, \qquad z_I = -1 + \frac{12}{7} = \frac{5}{7}$$
+Hence, the intersection point is $\mathbf{I\left(\dfrac{19}{7},\; -\dfrac{10}{7},\; \dfrac{5}{7}\right)}$.
+:::
+:::
+---
+
+### Intersection of Two Planes & Three-Plane Systems
+
+When two planes $\mathcal{P}_1$ and $\mathcal{P}_2$ have non-collinear normal vectors ($\vec{n}_1 \times \vec{n}_2 \neq \vec{0}$), they slice through each other along a unique straight line $\mathcal{D} = \mathcal{P}_1 \cap \mathcal{P}_2$. Adding a third plane $\mathcal{P}_3$ leads to a $3 \times 3$ linear system whose geometric solution is either a single point, a common line, or empty.
+
+::: {.block-theorem}
+**Two-Plane & Three-Plane Intersections:**
+
+1. **Line of Intersection of Two Non-Parallel Planes ($\mathcal{P}_1 \cap \mathcal{P}_2 = \mathcal{D}$):**
+
+   Let $\mathcal{P}_1: a_1 x + b_1 y + c_1 z + d_1 = 0$ and $\mathcal{P}_2: a_2 x + b_2 y + c_2 z + d_2 = 0$ with $\vec{n}_1 \times \vec{n}_2 \neq \vec{0}$:
+
+   - **Parametric Method:** Set one coordinate equal to a parameter $t \in \mathbb{R}$ (choose a variable that does not vanish when solving the remaining $2 \times 2$ system) and express the other two coordinates linearly in terms of $t$.
+   - **Cross-Product Shortcut:** A direction vector of $\mathcal{D}$ is always given immediately by $\vec{d} = \vec{n}_1 \times \vec{n}_2$, because $\mathcal{D}$ lies in both planes and is therefore perpendicular to both $\vec{n}_1$ and $\vec{n}_2$.
+
+2. **Intersection of Three Planes ($\mathcal{P}_1 \cap \mathcal{P}_2 \cap \mathcal{P}_3$):**
+
+   Solving the $3 \times 3$ system of Cartesian equations yields one of three outcomes when no two planes are parallel:
+
+   - **Unique intersection point $I(x_I, y_I, z_I)$** (when the three normal vectors $\vec{n}_1, \vec{n}_2, \vec{n}_3$ are non-coplanar, i.e., $\det(\vec{n}_1, \vec{n}_2, \vec{n}_3) \neq 0$).
+   - **Common line of intersection $\mathcal{D}$** (all three planes belong to the same "book-pages" pencil of planes sharing a line).
+   - **Empty intersection ($\emptyset$)** (the three planes form an infinite triangular prism).
+:::
+
+::: {.block-example}
+**Example 2: Parametric Line of Intersection of Two Planes**
+
+In an orthonormal coordinate system, consider the two planes $\mathcal{P}_1: x + 2y - z - 3 = 0$ and $\mathcal{P}_2: 2x - y + z - 1 = 0$:
+
+a. Verify that $\mathcal{P}_1$ and $\mathcal{P}_2$ intersect along a line $\mathcal{D}$.
+b. Find a parametric representation of $\mathcal{D} = \mathcal{P}_1 \cap \mathcal{P}_2$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compare the normal vectors $\vec{n}_1$ and $\vec{n}_2$:**
+
+$$\vec{n}_1 = \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \vec{n}_2 = \begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$$
+Since $\dfrac{1}{2} \neq \dfrac{2}{-1}$, $\vec{n}_1$ and $\vec{n}_2$ are non-collinear, so $\mathcal{P}_1$ and $\mathcal{P}_2$ intersect along a unique line $\mathcal{D}$.
+
+**Step 2: Set $x = t$ ($t \in \mathbb{R}$) and solve the $2 \times 2$ system for $y$ and $z$:**
+
+$$\begin{cases}
+t + 2y - z - 3 = 0 & (1) \\
+2t - y + z - 1 = 0 & (2)
+\end{cases}$$
+Adding $(1)$ and $(2)$ eliminates $z$ immediately:
+
+$$(t + 2y - z - 3) + (2t - y + z - 1) = 0 \implies 3t + y - 4 = 0 \implies y = 4 - 3t$$
+Substituting $y = 4 - 3t$ into $(1)$ gives:
+$$t + 2(4 - 3t) - z - 3 = 0 \implies -5t + 5 - z = 0 \implies z = 5 - 5t$$
+
+**Step 3: Write the parametric representation of $\mathcal{D}$:**
+$$\mathcal{D}: \begin{cases}
+x = t \\
+y = 4 - 3t \\
+z = 5 - 5t
+\end{cases} \qquad (t \in \mathbb{R})$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Intersection Point of Three Planes**
+
+Find the unique intersection point $I$ of the three planes:
+$$\mathcal{P}_1: x + y + z - 6 = 0, \qquad \mathcal{P}_2: 2x - y + z - 3 = 0, \qquad \mathcal{P}_3: x + 2y - z - 2 = 0$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the $3 \times 3$ linear system:**
+$$\begin{cases}
+x + y + z = 6 & (1) \\
+2x - y + z = 3 & (2) \\
+x + 2y - z = 2 & (3)
+\end{cases}$$
+
+**Step 2: Eliminate $z$ by adding $(1) + (3)$ and $(2) + (3)$:**
+
+- Adding $(1) + (3)$: $(x + y + z) + (x + 2y - z) = 6 + 2 \implies 2x + 3y = 8 \quad (4)$
+- Adding $(2) + (3)$: $(2x - y + z) + (x + 2y - z) = 3 + 2 \implies 3x + y = 5 \implies y = 5 - 3x \quad (5)$
+
+**Step 3: Solve for $x$, $y$, and $z$:**
+
+Substitute $y = 5 - 3x$ into $(4)$:
+
+$$2x + 3(5 - 3x) = 8 \implies 2x + 15 - 9x = 8 \implies -7x = -7 \implies x = 1$$
+Then $y = 5 - 3(1) = 2$, and substituting $x = 1, y = 2$ into $(1)$ gives $1 + 2 + z = 6 \implies z = 3$.
+Hence, the three planes meet at the unique point $\mathbf{I(1, 2, 3)}$.
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Intersection of a Line and a Plane**
+
+In an orthonormal coordinate system, determine the intersection $\mathcal{D} \cap \mathcal{P}$ for each pair (give the coordinates of the intersection point $I$ if unique, or state whether $\mathcal{D} \subset \mathcal{P}$ or $\mathcal{D} \cap \mathcal{P} = \emptyset$):
+
+1. $\mathcal{D}: \begin{cases} x = 2 + 3t \\ y = -1 + t \\ z = 4 - 2t \end{cases}$ ($t \in \mathbb{R}$) and $\mathcal{P}: x + 2y - z + 1 = 0$
+2. $\mathcal{D}: \begin{cases} x = 1 + 2t \\ y = 3 - t \\ z = 2 + t \end{cases}$ ($t \in \mathbb{R}$) and $\mathcal{P}: 2x + 3y - z - 9 = 0$
+3. $\mathcal{D}: \begin{cases} x = -1 + t \\ y = 2 + 2t \\ z = 3 - t \end{cases}$ ($t \in \mathbb{R}$) and $\mathcal{P}: 3x - y + z + 5 = 0$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Substituting gives $7t - 3 = 0 \implies t = \dfrac{3}{7}$, giving unique point $I\left(\dfrac{23}{7},\; -\dfrac{4}{7},\; \dfrac{22}{7}\right)$. <br>
+2. $\vec{d} \cdot \vec{n} = 4 - 3 - 1 = 0$, and $A(1, 3, 2) \in \mathcal{P}$ ($2 + 9 - 2 - 9 = 0$), so $\mathcal{D} \subset \mathcal{P}$ (infinitely many points). <br>
+3. $\vec{d} \cdot \vec{n} = 3 - 2 - 1 = 0$, and $A(-1, 2, 3) \notin \mathcal{P}$ ($-3 - 2 + 3 + 5 = 3 \neq 0$), so $\mathcal{D} \cap \mathcal{P} = \emptyset$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Line of Intersection of Two Planes**
+
+Consider the two planes $\mathcal{P}_1: 2x + y - 3z + 1 = 0$ and $\mathcal{P}_2: x - y + 2z - 4 = 0$:
+
+a. Verify that $\mathcal{P}_1$ and $\mathcal{P}_2$ are not parallel.
+b. Find a parametric representation of the line of intersection $\mathcal{D} = \mathcal{P}_1 \cap \mathcal{P}_2$ by setting $z = t$ ($t \in \mathbb{R}$).
+c. Verify that a direction vector $\vec{d}$ of $\mathcal{D}$ is collinear with $\vec{n}_1 \times \vec{n}_2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\vec{n}_1\begin{pmatrix} 2 \\ 1 \\ -3 \end{pmatrix}$ and $\vec{n}_2\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$ are not proportional ($\frac{2}{1} \neq \frac{1}{-1}$). <br>
+b. Setting $z = t$: adding $2x + y = 3t - 1$ and $x - y = 4 - 2t$ gives $x = 1 + \dfrac{1}{3}t$ and $y = -3 + \dfrac{7}{3}t$, so $\mathcal{D}: \begin{cases} x = 1 + \frac{1}{3}t \\ y = -3 + \frac{7}{3}t \\ z = t \end{cases}$ ($t \in \mathbb{R}$). <br>
+c. $\vec{n}_1 \times \vec{n}_2 = \begin{pmatrix} -1 \\ -7 \\ -3 \end{pmatrix} = -3\begin{pmatrix} 1/3 \\ 7/3 \\ 1 \end{pmatrix} = -3\vec{d}$ (collinear).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Intersection of Three Planes**
+
+Solve each $3 \times 3$ system to determine the geometric intersection $\mathcal{P}_1 \cap \mathcal{P}_2 \cap \mathcal{P}_3$:
+
+1. $\begin{cases} x - y + 2z = 5 \\ 2x + y - z = 4 \\ x + 2y + z = 7 \end{cases}$
+2. $\begin{cases} x + y - z = 2 \\ 2x - y + z = 1 \\ 3x + 0y + 0z = 5 \end{cases}$
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. Unique intersection point $I(2, 1, 2)$. <br>
+2. Adding the first two equations gives $3x = 3 \implies x = 1$, which contradicts the third equation $3x = 5$; hence $\mathcal{P}_1 \cap \mathcal{P}_2 \cap \mathcal{P}_3 = \emptyset$ (triangular prism).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Finding a Line Intersecting Two Skew Lines Through a Given Point**
+
+In an orthonormal coordinate system, consider the point $P(1, 0, 2)$ and the two skew lines:
+$$\mathcal{D}_1: \begin{cases} x = t \\ y = 1 + t \\ z = 1 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 2 \\ y = s \\ z = 3 + s \end{cases} \quad (s \in \mathbb{R})$$
+
+a. Find a Cartesian equation of the plane $\mathcal{P}_1$ containing $P$ and $\mathcal{D}_1$.
+b. Find the intersection point $B = \mathcal{P}_1 \cap \mathcal{D}_2$, and deduce a parametric representation of the unique line $\Delta = (PB)$ that passes through $P$ and intersects both $\mathcal{D}_1$ and $\mathcal{D}_2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\mathcal{P}_1$ passes through $A(0, 1, 1) \in \mathcal{D}_1$ with spanning vectors $\vec{d}_1\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}$ and $\overrightarrow{AP}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}$, giving normal $\vec{n}_1 = \vec{d}_1 \times \overrightarrow{AP} = \begin{pmatrix} 0 \\ -2 \\ -2 \end{pmatrix}$ (or $\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$) and Cartesian equation $\mathcal{P}_1: y + z - 2 = 0$. <br>
+b. Substituting $\mathcal{D}_2$ into $\mathcal{P}_1$ gives $s + (3 + s) - 2 = 2s + 1 = 0 \implies s = -\dfrac{1}{2}$, so $B\left(2,\, -\dfrac{1}{2},\, \dfrac{5}{2}\right)$. <br> The line $\Delta = (PB)$ has direction $\overrightarrow{PB}\begin{pmatrix} 1 \\ -1/2 \\ 1/2 \end{pmatrix}$ (or $\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}$) and parametric representation $\Delta: \begin{cases} x = 1 + 2k \\ y = -k \\ z = 2 + k \end{cases}$ ($k \in \mathbb{R}$), meeting $\mathcal{D}_1$ at $A(0, 1, 1)$ ($k = -\frac{1}{2}, t = 0$) and $\mathcal{D}_2$ at $B\left(2, -\frac{1}{2}, \frac{5}{2}\right)$ ($k = \frac{1}{2}, s = -\frac{1}{2}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading the Intersection Line of Two Planes**
+
+The diagram below shows two intersecting planes $\mathcal{P}_1: x + y + z - 4 = 0$ and $\mathcal{P}_2: x - y + z - 2 = 0$ meeting along the line $\mathcal{D}$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 250" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <defs>
+    <marker id="arr-2pl-d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Back-left flap of Plane P2 (horizontal-ish sheet behind crease) -->
+  <polygon points="105,130 235,105 165,185 35,210" fill="rgba(168, 85, 247, 0.14)" stroke="#a855f7" stroke-width="1.6"/>
+
+  <!-- Back-top flap of Plane P1 (inclined sheet above crease) -->
+  <polygon points="165,185 235,105 235,25 165,105" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="1.6"/>
+
+  <!-- Front-right flap of Plane P2 (in front of crease) -->
+  <polygon points="165,185 235,105 405,72 335,152" fill="rgba(168, 85, 247, 0.18)" stroke="#a855f7" stroke-width="1.6"/>
+
+  <!-- Bottom-front flap of Plane P1 (below crease, dashed hidden top part) -->
+  <polygon points="165,185 235,105 235,165 165,245" fill="rgba(6, 182, 212, 0.12)" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Exact Line of Intersection D = P1 ∩ P2 along the crease -->
+  <line x1="140" y1="213.6" x2="260" y2="76.4" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6,3"/>
+
+  <!-- Direction vector d along the crease -->
+  <line x1="185" y1="162.1" x2="222" y2="119.9" stroke="#10b981" stroke-width="3" marker-end="url(#arr-2pl-d)"/>
+
+  <!-- Clean, non-overlapping labels -->
+  <text x="174" y="64" fill="#06b6d4" font-size="12" font-weight="bold">Plane P₁</text>
+  <text x="328" y="106" fill="#a855f7" font-size="12" font-weight="bold">Plane P₂</text>
+  <text x="266" y="75" fill="#f59e0b" font-size="11.5" font-weight="bold">D = P₁ ∩ P₂</text>
+  <text x="216" y="152" fill="#10b981" font-size="11.5" font-weight="bold">d = n₁ × n₂</text>
+</svg>
+</div>
+
+```
+
+a. Compute $\vec{n}_1 \times \vec{n}_2$ to verify that $\vec{d}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}$ is a direction vector of $\mathcal{D}$.
+b. Solve the system $\begin{cases} x + y + z - 4 = 0 \\ x - y + z - 2 = 0 \end{cases}$ by setting $z = t$ ($t \in \mathbb{R}$) to write a parametric representation of $\mathcal{D}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\vec{n}_1 \times \vec{n}_2 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} \times \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 0 \\ -2 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} = 2\vec{d}$. <br>
+b. Subtracting the two equations gives $2y - 2 = 0 \implies y = 1$; adding gives $2x + 2z - 6 = 0 \implies x = 3 - z$. With $z = t$, $\mathcal{D}: \begin{cases} x = 3 - t \\ y = 1 \\ z = t \end{cases}$ ($t \in \mathbb{R}$).
+</div>
+</details>
+:::

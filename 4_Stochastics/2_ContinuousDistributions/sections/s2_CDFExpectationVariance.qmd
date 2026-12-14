@@ -1,0 +1,345 @@
+## 2. Cumulative Distribution Function, Expectation & Variance {#sec-stochastics-cdf-expectation-variance}
+
+In Section 1, we defined continuous random variables through their probability density function $f(x)$, computing interval probabilities $P(a \leq X \leq b)$ as integrals $\int_a^b f(x)\,dx$. Evaluating a separate integral every time we need a probability—or solving for a percentile threshold such as the **median**—becomes repetitive unless we accumulate the area once and for all.
+
+In this section, we define the **cumulative distribution function (CDF)** $F(x) = P(X \leq x)$, relate $F$ and $f$ through the Fundamental Theorem of Calculus ($F'(x) = f(x)$), and extend **expected value** $E(X)$, **variance** $V(X)$, and **standard deviation** $\sigma(X)$ from discrete sums to continuous integrals.
+
+---
+
+### The Cumulative Distribution Function F(x) & Quantiles
+
+For any continuous random variable $X$ with density $f(x)$, the cumulative distribution function $F(x)$ tracks the total accumulated probability from $-\infty$ up to $x$.
+
+::: {.block-definition}
+**Cumulative Distribution Function (CDF) & Quantiles:**
+
+Let $X$ be a continuous random variable with probability density function $f$:
+
+1. **Cumulative Distribution Function $F$:** For every $x \in \mathbb{R}$,
+
+   $$F(x) = P(X \leq x) = \int_{-\infty}^{x} f(t)\,dt$$
+
+2. **Key Properties of $F(x)$:**
+
+   - **Interval Probabilities:** For all $a < b$, $P(a \leq X \leq b) = F(b) - F(a)$ and $P(X > a) = 1 - F(a)$.
+   - **Monotonicity & Limits:** $F$ is continuous and non-decreasing on $\mathbb{R}$, with $\lim_{x \to -\infty} F(x) = 0$ and $\lim_{x \to +\infty} F(x) = 1$.
+   - **Derivative Link:** At every point where $f$ is continuous, **$F'(x) = f(x)$**.
+
+3. **Quantiles & Median ($m$):** For any proportion $p \in ]0, 1[$, the **$p$-quantile** $q_p$ is the threshold satisfying $F(q_p) = p$. In particular:
+
+   - **Median $m$ ($q_{0.5}$):** $F(m) = \dfrac{1}{2} = 0.5$ (splits the area under $f$ into two equal halves of $0.5$).
+   - **Lower & Upper Quartiles ($Q_1, Q_3$):** $F(Q_1) = 0.25$ and $F(Q_3) = 0.75$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">PDF f(x) vs. CDF F(x) = P(X ≤ x) for Uniform Distribution U([a, b])</div>
+  <svg viewBox="0 0 520 220" width="100%" style="max-width:500px; display:block; margin:auto;">
+    <!-- Left Panel: PDF f(x) -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="215" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="25" y1="130" x2="195" y2="130" stroke="#64748b" stroke-width="1.3"/>
+      <line x1="25" y1="130" x2="25" y2="18" stroke="#64748b" stroke-width="1.3"/>
+      <text x="188" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="10" y="26" fill="#94a3b8" font-size="10">f(t)</text>
+
+      <!-- Shaded area up to x (from a=50 to x=122) -->
+      <rect x="50" y="55" width="72" height="75" fill="rgba(6, 182, 212, 0.28)"/>
+      <text x="86" y="96" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">Area = F(x)</text>
+
+      <!-- Full PDF box [a=50, b=165] -->
+      <rect x="50" y="55" width="115" height="75" fill="none" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="122" y1="55" x2="122" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <text x="47" y="143" fill="#94a3b8" font-size="10">a</text>
+      <text x="119" y="143" fill="#f59e0b" font-size="10.5" font-weight="bold">x</text>
+      <text x="162" y="143" fill="#94a3b8" font-size="10">b</text>
+      <text x="10" y="59" fill="#10b981" font-size="9.5" font-weight="bold">1/(b−a)</text>
+
+      <text x="107" y="176" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Density f(t)</text>
+    </g>
+
+    <!-- Right Panel: CDF F(x) -->
+    <g transform="translate(275, 20)">
+      <rect x="0" y="0" width="225" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="30" y1="130" x2="205" y2="130" stroke="#64748b" stroke-width="1.3"/>
+      <line x1="30" y1="130" x2="30" y2="18" stroke="#64748b" stroke-width="1.3"/>
+      <text x="198" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="12" y="26" fill="#94a3b8" font-size="10">F(x)</text>
+
+      <!-- F(x) = 1 horizontal line -->
+      <line x1="30" y1="38" x2="200" y2="38" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <text x="18" y="42" fill="#94a3b8" font-size="10">1</text>
+      <text x="18" y="133" fill="#94a3b8" font-size="10">0</text>
+
+      <!-- Piecewise CDF ramp: 0 up to a=55, linear ramp to (b=170, y=38), 1 after b -->
+      <polyline points="30,130 55,130 170,38 200,38" fill="none" stroke="#a855f7" stroke-width="2.5"/>
+
+      <!-- Guide at x = 127 -> F(x) = 130 - (72/115)*92 = 72.4 -->
+      <line x1="127" y1="72.4" x2="127" y2="130" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <line x1="30" y1="72.4" x2="127" y2="72.4" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <circle cx="127" cy="72.4" r="4" fill="#f59e0b"/>
+
+      <text x="52" y="143" fill="#94a3b8" font-size="10">a</text>
+      <text x="124" y="143" fill="#f59e0b" font-size="10.5" font-weight="bold">x</text>
+      <text x="167" y="143" fill="#94a3b8" font-size="10">b</text>
+      <text x="8" y="76" fill="#06b6d4" font-size="9.5" font-weight="bold">F(x)</text>
+
+      <text x="112" y="176" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="middle">Cumulative F(x) = P(X ≤ x)</text>
+    </g>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Finding the CDF $F(x)$ & Median of an Exponential Random Variable**
+
+Let $T \sim \mathcal{E}(\lambda)$ ($\lambda > 0$) have probability density function $f(t) = \lambda e^{-\lambda t}$ for $t \geq 0$ (and $0$ for $t < 0$):
+
+a. Derive the cumulative distribution function $F(t) = P(T \leq t)$ for all $t \in \mathbb{R}$.
+b. Find the exact formula for the **median lifetime** $m$ in terms of $\lambda$, and evaluate $m$ when $\lambda = 0.2\text{ hr}^{-1}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Integrate $f(u) = \lambda e^{-\lambda u}$ from $0$ to $t$ for $t \geq 0$:**
+For $t < 0$, $F(t) = 0$. For $t \geq 0$:
+
+$$F(t) = \int_0^t \lambda e^{-\lambda u}\,du = \Bigl[-e^{-\lambda u}\Bigr]_0^t = -e^{-\lambda t} - (-e^0) = 1 - e^{-\lambda t}$$
+Thus, across all of $\mathbb{R}$:
+
+$$F(t) = \begin{cases} 0 & \text{if } t < 0 \\ 1 - e^{-\lambda t} & \text{if } t \geq 0 \end{cases}$$
+
+**Step 2: Solve $F(m) = 0.5$ for the median lifetime $m$:**
+
+$$1 - e^{-\lambda m} = 0.5 \iff e^{-\lambda m} = 0.5 = \frac{1}{2}$$
+Taking $\ln$ of both sides gives $-\lambda m = -\ln 2$, so:
+
+$$m = \mathbf{\frac{\ln 2}{\lambda}}$$
+When $\lambda = 0.2\text{ hr}^{-1}$, $m = \dfrac{\ln 2}{0.2} = \mathbf{5\ln 2} \approx \mathbf{3.47\text{ hours}}$.
+:::
+:::
+---
+
+### Expectation, Variance & Standard Deviation of Continuous Variables
+
+In Year 6, we computed the expected value $E(X) = \sum x_i P(X = x_i)$ and variance $V(X) = E(X^2) - [E(X)]^2$ of discrete random variables by summing over isolated outcomes. For a continuous random variable $X$ with density $f(x)$ on an interval $I$, we simply replace the discrete sum $\sum$ with a **definite integral** $\int_I$.
+
+::: {.block-definition}
+**Expected Value, Variance & Standard Deviation (Continuous Case):**
+
+Let $X$ be a continuous random variable with probability density function $f$ on an interval $I$:
+
+1. **Expected Value (Mean) $\mu = E(X)$:**
+
+   $$E(X) = \int_I x \cdot f(x)\,dx$$
+   *(Geometrically, $E(X)$ is the **balance point / center of mass** along the $x$-axis of the region under $y = f(x)$.)*
+
+2. **Variance $V(X)$ & Standard Deviation $\sigma(X)$:**
+
+   $$V(X) = \int_I \bigl(x - E(X)\bigr)^2 f(x)\,dx = \left(\int_I x^2 \cdot f(x)\,dx\right) - \bigl[E(X)\bigr]^2$$
+   $$\sigma(X) = \sqrt{V(X)}$$
+
+3. **Linearity Properties:** For all real constants $a, b \in \mathbb{R}$:
+
+   $$E(aX + b) = a E(X) + b, \qquad V(aX + b) = a^2 V(X), \qquad \sigma(aX + b) = |a|\sigma(X)$$
+:::
+
+::: {.block-theorem}
+**Mean & Variance of Our Two Standard Continuous Distributions:**
+
+| **Distribution** | **PDF $f(x)$** | **Mean $E(X)$** | **Variance $V(X)$** | **Standard Deviation $\sigma(X)$** |
+|---|---|---|---|---|
+| **Uniform $\mathcal{U}([a, b])$** | $\dfrac{1}{b - a}$ on $[a, b]$ | $\dfrac{a + b}{2}$ | $\dfrac{(b - a)^2}{12}$ | $\dfrac{b - a}{\sqrt{12}}$ |
+| **Exponential $\mathcal{E}(\lambda)$** | $\lambda e^{-\lambda x}$ on $[0, +\infty[$ | $\dfrac{1}{\lambda}$ | $\dfrac{1}{\lambda^2}$ | $\dfrac{1}{\lambda}$ |
+:::
+
+::: {.block-example}
+**Example 2: Computing $E(X)$, $V(X)$, and $\sigma(X)$ for a Polynomial PDF**
+
+A continuous random variable $X$ on $[0, 2]$ has probability density function $f(x) = \dfrac{3}{8}x^2$:
+
+a. Compute the expected value $E(X)$.
+b. Compute the variance $V(X)$ and standard deviation $\sigma(X)$ (exact and rounded to three decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute $E(X) = \displaystyle \int_0^2 x \cdot f(x)\,dx$:**
+
+$$E(X) = \int_0^2 x \cdot \frac{3}{8}x^2\,dx = \frac{3}{8}\int_0^2 x^3\,dx = \frac{3}{8}\left[\frac{x^4}{4}\right]_0^2 = \frac{3}{8} \cdot \frac{16}{4} = \mathbf{\frac{3}{2}} = \mathbf{1.5}$$
+
+**Step 2: Compute $E(X^2) = \displaystyle \int_0^2 x^2 \cdot f(x)\,dx$:**
+
+$$E(X^2) = \int_0^2 x^2 \cdot \frac{3}{8}x^2\,dx = \frac{3}{8}\int_0^2 x^4\,dx = \frac{3}{8}\left[\frac{x^5}{5}\right]_0^2 = \frac{3}{8} \cdot \frac{32}{5} = \frac{12}{5} = 2.4$$
+
+**Step 3: Apply the König–Huygens shortcut $V(X) = E(X^2) - [E(X)]^2$:**
+
+$$V(X) = \frac{12}{5} - \left(\frac{3}{2}\right)^2 = \frac{12}{5} - \frac{9}{4} = \frac{48 - 45}{20} = \mathbf{\frac{3}{20}} = \mathbf{0.15}$$
+$$\sigma(X) = \sqrt{\frac{3}{20}} = \mathbf{\frac{\sqrt{15}}{10}} \approx \mathbf{0.387}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Proving $E(T) = \dfrac{1}{\lambda}$ for the Exponential Distribution via Integration by Parts**
+
+Let $T \sim \mathcal{E}(\lambda)$ ($\lambda > 0$) with density $f(t) = \lambda e^{-\lambda t}$ on $[0, +\infty[$. Prove using integration by parts that $E(T) = \dfrac{1}{\lambda}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Set up the improper integral $E(T) = \displaystyle \int_0^{+\infty} t \cdot \lambda e^{-\lambda t}\,dt$:**
+
+Choose $u(t) = t$ ($u'(t) = 1$) and $v'(t) = \lambda e^{-\lambda t}$ ($v(t) = -e^{-\lambda t}$). On $[0, b]$:
+
+$$\int_0^b t \cdot \lambda e^{-\lambda t}\,dt = \Bigl[-t e^{-\lambda t}\Bigr]_0^b - \int_0^b (-e^{-\lambda t})\,dt = -b e^{-\lambda b} + \left[-\frac{1}{\lambda}e^{-\lambda t}\right]_0^b = -b e^{-\lambda b} - \frac{1}{\lambda}e^{-\lambda b} + \frac{1}{\lambda}$$
+
+**Step 2: Take the limit as $b \to +\infty$ using the exponential growth hierarchy:**
+
+Since $\lambda > 0$, $\lim_{b \to +\infty} b e^{-\lambda b} = 0$ and $\lim_{b \to +\infty} e^{-\lambda b} = 0$, leaving:
+
+$$E(T) = 0 - 0 + \frac{1}{\lambda} = \mathbf{\frac{1}{\lambda}}$$
+*(For instance, if LED bulbs fail at rate $\lambda = 0.2$ per thousand hours, their mean lifetime is $E(T) = \frac{1}{0.2} = 5\,000\text{ hours}$—notice that $E(T) = \frac{1}{\lambda}$ is strictly larger than the median $m = \frac{\ln 2}{\lambda} \approx \frac{0.693}{\lambda}$ because of the long right tail!)*
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing the CDF $F(x)$, Quartiles & Median**
+
+A continuous random variable $X$ on $[0, 2]$ has probability density function $f(x) = \dfrac{1}{2}x$:
+
+a. Derive the cumulative distribution function $F(x) = P(X \leq x)$ for all $x \in \mathbb{R}$ (on $]-\infty, 0[$, $[0, 2]$, and $]2, +\infty[$).
+b. Use $F(x)$ to compute $P(1 \leq X \leq \sqrt{3})$ and $P(X > 1.5)$.
+c. Find the exact **median** $m$ and **lower quartile** $Q_1$ of $X$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $F(x) = \begin{cases} 0 & \text{if } x < 0 \\ \dfrac{1}{4}x^2 & \text{if } x \in [0, 2] \\ 1 & \text{if } x > 2 \end{cases}$. <br>
+b. $P(1 \leq X \leq \sqrt{3}) = F(\sqrt{3}) - F(1) = \dfrac{3}{4} - \dfrac{1}{4} = \dfrac{1}{2} = 0.50$; $P(X > 1.5) = 1 - F(1.5) = 1 - \dfrac{9}{16} = \dfrac{7}{16} = 0.4375$. <br>
+c. $\dfrac{1}{4}m^2 = 0.5 \implies m = \sqrt{2} \approx 1.414$; $\dfrac{1}{4}Q_1^2 = 0.25 \implies Q_1 = 1$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Expectation, Variance & Standard Deviation**
+
+A continuous random variable $X$ on $[1, 3]$ has probability density function $f(x) = \dfrac{3}{26}x^2$:
+
+a. Verify that $\displaystyle \int_1^3 \dfrac{3}{26}x^2\,dx = 1$ and compute the expected value $E(X)$.
+b. Compute $E(X^2)$, the variance $V(X)$, and the standard deviation $\sigma(X)$ (rounded to three decimal places).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\dfrac{3}{26}\left[\dfrac{x^3}{3}\right]_1^3 = \dfrac{26}{26} = 1$; $E(X) = \dfrac{3}{26}\left[\dfrac{x^4}{4}\right]_1^3 = \dfrac{3}{26} \cdot \dfrac{80}{4} = \dfrac{30}{13} \approx 2.308$. <br>
+b. $E(X^2) = \dfrac{3}{26}\left[\dfrac{x^5}{5}\right]_1^3 = \dfrac{3}{26} \cdot \dfrac{242}{5} = \dfrac{363}{65} \approx 5.585$; $V(X) = \dfrac{363}{65} - \left(\dfrac{30}{13}\right)^2 = \dfrac{4719 - 4500}{845} = \dfrac{219}{845} \approx 0.2592 \implies \sigma(X) \approx 0.509$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Uniform & Exponential Summary Parameters**
+
+1. A tram arrives every $12$ minutes, so waiting time $X$ (in minutes) follows $X \sim \mathcal{U}([0, 12])$. State $E(X)$, $V(X)$, $\sigma(X)$, and the median waiting time $m$.
+2. The time $T$ (in hours) between server requests follows $T \sim \mathcal{E}(4)$ ($\lambda = 4\text{ hr}^{-1}$). State $E(T)$ (in minutes), $\sigma(T)$ (in minutes), and the exact median time $m$ (in hours).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+1. $E(X) = \dfrac{0 + 12}{2} = 6\text{ min}$, $V(X) = \dfrac{12^2}{12} = 12$, $\sigma(X) = \sqrt{12} = 2\sqrt{3} \approx 3.46\text{ min}$, and $m = 6\text{ min}$. <br>
+2. $E(T) = \dfrac{1}{4}\text{ hr} = 15\text{ min}$, $\sigma(T) = \dfrac{1}{4}\text{ hr} = 15\text{ min}$, and $m = \dfrac{\ln 2}{4}\text{ hr}$ ($\approx 10.40\text{ min}$).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Proving $V(X) = \dfrac{(b - a)^2}{12}$ for $\mathcal{U}([a, b])$**
+
+Let $X \sim \mathcal{U}([a, b])$ ($a < b$) with density $f(x) = \dfrac{1}{b - a}$ on $[a, b]$ and expected value $E(X) = \dfrac{a + b}{2}$:
+
+a. Compute $E(X^2) = \displaystyle \int_a^b \dfrac{x^2}{b - a}\,dx$ and simplify using $b^3 - a^3 = (b - a)(a^2 + ab + b^2)$.
+b. Deduce that $V(X) = E(X^2) - \bigl[E(X)\bigr]^2 = \dfrac{(b - a)^2}{12}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $E(X^2) = \dfrac{1}{b - a}\left[\dfrac{x^3}{3}\right]_a^b = \dfrac{b^3 - a^3}{3(b - a)} = \dfrac{a^2 + ab + b^2}{3}$. <br>
+b. $V(X) = \dfrac{a^2 + ab + b^2}{3} - \dfrac{(a + b)^2}{4} = \dfrac{4a^2 + 4ab + 4b^2 - 3a^2 - 6ab - 3b^2}{12} = \dfrac{a^2 - 2ab + b^2}{12} = \dfrac{(b - a)^2}{12}$.
+</div>
+</details>
+:::
+
+
+::: {.block-exercise}
+**Exercise 5: Recovering the PDF $f(x)$ from a Given CDF Graph**
+
+The graph below shows the cumulative distribution function $F(x) = P(X \leq x)$ of a continuous random variable $X$ defined on $[0, 3]$, where $F(x) = \dfrac{1}{9}(6x - x^2)$ for $x \in [0, 3]$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 225" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes: Origin at (65, 185), x-scale: 100px = 1 unit (0 to 3.5), y-scale: 140px = 1 unit (1 -> py=45) -->
+  <line x1="40" y1="185" x2="430" y2="185" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="65" y1="205" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="418" y="201" fill="#94a3b8" font-size="11">x</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">F(x)</text>
+
+  <!-- Ticks -->
+  <text x="53" y="201" fill="#64748b" font-size="10">0</text>
+  <text x="162" y="201" fill="#64748b" font-size="10">1</text>
+  <text x="262" y="201" fill="#64748b" font-size="10">2</text>
+  <text x="362" y="201" fill="#06b6d4" font-size="10" font-weight="bold">3</text>
+  <text x="46" y="49" fill="#10b981" font-size="10" font-weight="bold">1</text>
+
+  <!-- Horizontal asymptote / plateau y = 1 -->
+  <line x1="65" y1="45" x2="420" y2="45" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"/>
+
+  <!-- Median guide at F(m) = 0.5 -> py = 185 - 70 = 115, m = 3 - sqrt(4.5) ≈ 0.879 -> px = 65 + 87.9 = 152.9 -->
+  <line x1="65" y1="115" x2="152.9" y2="115" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="152.9" y1="115" x2="152.9" y2="185" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="42" y="119" fill="#f59e0b" font-size="10" font-weight="bold">0.5</text>
+  <text x="148" y="201" fill="#f59e0b" font-size="10" font-weight="bold">m</text>
+
+  <!-- CDF curve: 0 on (-inf,0], exact quadratic Bezier on [0,3] from (65,185) to (365,45) with control (215, 45), 1 on [3,+inf) -->
+  <line x1="40" y1="185" x2="65" y2="185" stroke="#a855f7" stroke-width="2.5"/>
+  <path d="M 65 185 Q 215 45 365 45" fill="none" stroke="#a855f7" stroke-width="2.6"/>
+  <line x1="365" y1="45" x2="420" y2="45" stroke="#a855f7" stroke-width="2.5"/>
+
+  <circle cx="152.9" cy="115" r="4" fill="#f59e0b"/>
+  <circle cx="365" cy="45" r="4" fill="#06b6d4"/>
+</svg>
+</div>
+```
+
+a. Differentiate $F(x)$ on $[0, 3]$ to find the probability density function $f(x)$, and verify that $f(x) \geq 0$ on $[0, 3]$.
+b. Solve $F(m) = 0.5$ to find the exact median $m$ marked on the graph.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $f(x) = F'(x) = \dfrac{1}{9}(6 - 2x) = \dfrac{2}{9}(3 - x)$ for $x \in [0, 3]$ (and $0$ otherwise), which satisfies $f(x) \geq 0$ since $3 - x \geq 0$ on $[0, 3]$. <br>
+b. $\dfrac{1}{9}(6m - m^2) = \dfrac{1}{2} \iff 2m^2 - 12m + 9 = 0 \implies m = \dfrac{12 - \sqrt{72}}{4} = 3 - \dfrac{3\sqrt{2}}{2} \approx 0.879$ (keeping the root in $[0, 3]$).
+</div>
+</details>
+:::
+

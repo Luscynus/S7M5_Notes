@@ -1,0 +1,341 @@
+## 3. Cartesian Plane Equations & Parallelism {#sec-geometry-planes-cartesian}
+
+In Section 2, we described a plane $\mathcal{P}$ parametrically using a base point $A$ and two spanning direction vectors $(\vec{u}, \vec{v})$. While parametric equations make it easy to generate points inside $\mathcal{P}$, testing whether a given point $M(x, y, z)$ lies in $\mathcal{P}$ requires solving a $3 \times 2$ linear system.
+
+In an orthonormal coordinate system, there is a far faster description: specifying a single **normal vector** $\vec{n}$ perpendicular to the plane turns $\mathcal{P}$ into one clean linear equation $ax + by + cz + d = 0$. In this section, we derive **Cartesian equations of planes**, convert between parametric and Cartesian forms, and classify **parallelism and perpendicularity** between lines and planes.
+
+---
+
+### Normal Vectors & Cartesian Equations of a Plane
+
+In an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$, a non-zero vector $\vec{n}$ is called a **normal vector** to a plane $\mathcal{P}$ if $\vec{n}$ is orthogonal to every direction vector of $\mathcal{P}$. Once a point $A(x_A, y_A, z_A) \in \mathcal{P}$ and a normal vector $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix} \neq \vec{0}$ are fixed, a point $M(x, y, z)$ lies in $\mathcal{P}$ if and only if $\overrightarrow{AM} \perp \vec{n}$:
+
+$$\overrightarrow{AM} \cdot \vec{n} = 0 \quad \Longleftrightarrow \quad a(x - x_A) + b(y - y_A) + c(z - z_A) = 0$$
+
+::: {.block-definition}
+**Cartesian Equation of a Plane $\mathcal{P}$:**
+
+In an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$:
+
+1. Every plane $\mathcal{P}$ admits a **Cartesian equation** of the form:
+
+   $$\mathcal{P}: \quad a x + b y + c z + d = 0 \qquad \text{with } (a, b, c) \neq (0, 0, 0)$$
+   where $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$ is a **normal vector** perpendicular to $\mathcal{P}$ ($\vec{n} \perp \mathcal{P}$), and $d = -(a x_A + b y_A + c z_A)$ for any point $A(x_A, y_A, z_A) \in \mathcal{P}$.
+
+2. Conversely, every linear equation $ax + by + cz + d = 0$ with $(a, b, c) \neq (0, 0, 0)$ defines a plane whose normal vector is $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$.
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Normal Vector Characterization: M ∈ P ⟺ AM · n = 0 ⟺ ax + by + cz + d = 0</div>
+  <svg viewBox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-cp-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"/>
+      </marker>
+      <marker id="arr-cp-am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,195 340,218 430,120 145,97" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"/>
+    <text x="335" y="128" fill="#06b6d4" font-size="13" font-weight="bold">Plane P</text>
+
+    <!-- Right-angle symbol between n and AM -->
+    <polyline points="185,152 200,151 200,165" fill="none" stroke="#10b981" stroke-width="1.5"/>
+
+    <!-- Normal vector n (purple, pointing straight up from A(185, 166)) -->
+    <line x1="185" y1="166" x2="185" y2="32" stroke="#a855f7" stroke-width="2.8" marker-end="url(#arr-cp-n)"/>
+    <text x="195" y="45" fill="#a855f7" font-size="12" font-weight="bold">n(a, b, c) ⊥ P</text>
+
+    <!-- Vector AM inside plane -->
+    <line x1="185" y1="166" x2="331" y2="154.3" stroke="#06b6d4" stroke-width="2.4" marker-end="url(#arr-cp-am)"/>
+    <text x="242" y="150" fill="#06b6d4" font-size="11" font-weight="bold">AM ⊥ n</text>
+
+    <!-- Base point A -->
+    <circle cx="185" cy="166" r="4.5" fill="#f59e0b"/>
+    <text x="138" y="182" fill="#f59e0b" font-size="11" font-weight="bold">A(xₐ, yₐ, zₐ)</text>
+
+    <!-- Arbitrary point M -->
+    <circle cx="335" cy="154" r="4.5" fill="#10b981"/>
+    <text x="342" y="168" fill="#10b981" font-size="11" font-weight="bold">M(x, y, z)</text>
+  </svg>
+</div>
+```
+
+::: {.block-preview}
+**Protocol: Converting a Parametric Plane $\mathcal{P}(A;\, \vec{u}, \vec{v})$ to Cartesian Form**
+
+1. **Compute a normal vector via the cross product:**
+   $$\vec{n} = \vec{u} \times \vec{v} = \begin{pmatrix} a \\ b \\ c \end{pmatrix}$$
+   *(Tip: Divide $\vec{n}$ by any common factor to keep the coefficients $a, b, c$ as simple as possible.)*
+2. **Substitute the base point $A(x_A, y_A, z_A)$ to find $d$:**
+   $$d = -(a x_A + b y_A + c z_A)$$
+3. **Write $\mathcal{P}: ax + by + cz + d = 0$** and verify that a second point on the parametric plane satisfies the equation.
+:::
+
+::: {.block-example}
+**Example 1: Converting a Parametric Plane to Cartesian Form**
+
+In a right-handed orthonormal coordinate system, find a Cartesian equation of the plane $\mathcal{P}$ given parametrically by:
+$$\mathcal{P}: \begin{cases}
+x = 1 + 2s - t \\
+y = -1 + s + 2t \\
+z = 3 - s + t
+\end{cases} \qquad (s, t \in \mathbb{R})$$
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Read a base point $A$ and two direction vectors $\vec{u}, \vec{v}$ from the equations:**
+
+- Setting $s = t = 0$ gives $A(1, -1, 3) \in \mathcal{P}$.
+- The coefficients of $s$ and $t$ give $\vec{u}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}$ and $\vec{v}\begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}$.
+
+**Step 2: Compute a normal vector $\vec{n} = \vec{u} \times \vec{v}$:**
+
+$$\vec{n} = \vec{u} \times \vec{v} = \begin{pmatrix} 1 \cdot 1 - (-1) \cdot 2 \\ (-1) \cdot (-1) - 2 \cdot 1 \\ 2 \cdot 2 - 1 \cdot (-1) \end{pmatrix} = \begin{pmatrix} 1 + 2 \\ 1 - 2 \\ 4 + 1 \end{pmatrix} = \begin{pmatrix} 3 \\ -1 \\ 5 \end{pmatrix}$$
+Thus, $\mathcal{P}$ has a Cartesian equation of the form $3x - y + 5z + d = 0$.
+
+**Step 3: Substitute $A(1, -1, 3)$ to solve for $d$:**
+
+$$3 \cdot 1 - (-1) + 5 \cdot 3 + d = 0 \implies 3 + 1 + 15 + d = 0 \implies d = -19$$
+Hence, a Cartesian equation of $\mathcal{P}$ is:
+$$\mathcal{P}: \quad \mathbf{3x - y + 5z - 19 = 0}$$
+:::
+:::
+---
+
+### Parallelism & Perpendicularity of Lines and Planes
+
+Once a plane $\mathcal{P}: ax + by + cz + d = 0$ is described by its normal vector $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$, testing whether a line or another plane is parallel or perpendicular to $\mathcal{P}$ reduces to comparing normal and direction vectors.
+
+::: {.block-theorem}
+**Parallelism & Perpendicularity Criteria in $\mathbb{R}^3$:**
+
+1. **Line $\mathcal{D}(A;\, \vec{d})$ and Plane $\mathcal{P}$ (Normal $\vec{n}$):**
+
+   - **Parallelism ($\mathcal{D} \parallel \mathcal{P}$):**
+     $$\mathcal{D} \parallel \mathcal{P} \qquad \Longleftrightarrow \qquad \vec{d} \perp \vec{n} \qquad \Longleftrightarrow \qquad \vec{d} \cdot \vec{n} = 0$$
+     - If $A \in \mathcal{P}$, the line lies **entirely inside** the plane ($\mathcal{D} \subset \mathcal{P}$).
+     - If $A \notin \mathcal{P}$, the line is **strictly parallel** to the plane ($\mathcal{D} \cap \mathcal{P} = \emptyset$).
+   - **Perpendicularity ($\mathcal{D} \perp \mathcal{P}$):**
+     $$\mathcal{D} \perp \mathcal{P} \qquad \Longleftrightarrow \qquad \vec{d} \text{ and } \vec{n} \text{ are collinear } (\vec{d} = k\vec{n})$$
+
+2. **Two Planes $\mathcal{P}_1$ (Normal $\vec{n}_1$) and $\mathcal{P}_2$ (Normal $\vec{n}_2$):**
+   - **Parallelism ($\mathcal{P}_1 \parallel \mathcal{P}_2$):**
+     $$\mathcal{P}_1 \parallel \mathcal{P}_2 \qquad \Longleftrightarrow \qquad \vec{n}_1 \text{ and } \vec{n}_2 \text{ are collinear } (\vec{n}_2 = k\vec{n}_1)$$
+     - If their full Cartesian equations are proportional ($a_2 x + b_2 y + c_2 z + d_2 = k(a_1 x + b_1 y + c_1 z + d_1)$), they are **coincident** ($\mathcal{P}_1 = \mathcal{P}_2$); otherwise they are **strictly parallel** ($\mathcal{P}_1 \cap \mathcal{P}_2 = \emptyset$).
+   - **Perpendicularity ($\mathcal{P}_1 \perp \mathcal{P}_2$):**
+     $$\mathcal{P}_1 \perp \mathcal{P}_2 \qquad \Longleftrightarrow \qquad \vec{n}_1 \perp \vec{n}_2 \qquad \Longleftrightarrow \qquad \vec{n}_1 \cdot \vec{n}_2 = 0$$
+:::
+
+::: {.block-attention}
+**Watch the Swap Between Dot Product and Collinearity!**
+
+- For **two lines** ($\vec{d}_1, \vec{d}_2$) or **two planes** ($\vec{n}_1, \vec{n}_2$): **Parallel** means **collinear** ($\vec{u} = k\vec{v}$), and **Perpendicular** means **dot product $= 0$** ($\vec{u} \cdot \vec{v} = 0$).
+- For a **line and a plane** ($\vec{d}$ and $\vec{n}$), it flips because $\vec{n}$ is *perpendicular* to the plane: **Parallel** ($\mathcal{D} \parallel \mathcal{P}$) means $\vec{d} \cdot \vec{n} = 0$, and **Perpendicular** ($\mathcal{D} \perp \mathcal{P}$) means $\vec{d} = k\vec{n}$!
+:::
+
+::: {.block-example}
+**Example 2: Testing Line–Plane Parallelism & Containment**
+
+In an orthonormal coordinate system, consider the plane $\mathcal{P}: 2x - 3y + z - 5 = 0$ and the line $\mathcal{D}$ defined by:
+$$\mathcal{D}: \begin{cases} x = 4 + t \\ y = 1 + 2t \\ z = 0 + 4t \end{cases} \qquad (t \in \mathbb{R})$$
+Determine whether $\mathcal{D}$ is parallel to $\mathcal{P}$, and specify whether $\mathcal{D} \subset \mathcal{P}$ or $\mathcal{D} \cap \mathcal{P} = \emptyset$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Extract the direction vector $\vec{d}$ of $\mathcal{D}$ and the normal vector $\vec{n}$ of $\mathcal{P}$:**
+$$\vec{d} = \begin{pmatrix} 1 \\ 2 \\ 4 \end{pmatrix} \qquad \text{and} \qquad \vec{n} = \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix}$$
+
+**Step 2: Compute $\vec{d} \cdot \vec{n}$ to test parallelism:**
+
+$$\vec{d} \cdot \vec{n} = 1 \cdot 2 + 2 \cdot (-3) + 4 \cdot 1 = 2 - 6 + 4 = 0$$
+Since $\vec{d} \cdot \vec{n} = 0$, we conclude that **$\mathcal{D} \parallel \mathcal{P}$**.
+
+**Step 3: Test a point $A \in \mathcal{D}$ in the equation of $\mathcal{P}$:**
+
+Setting $t = 0$ gives the point $A(4, 1, 0) \in \mathcal{D}$. Substituting $(x, y, z) = (4, 1, 0)$ into $\mathcal{P}$:
+
+$$2 \cdot 4 - 3 \cdot 1 + 0 - 5 = 8 - 3 + 0 - 5 = 0$$
+Since $A \in \mathcal{P}$ and $\mathcal{D} \parallel \mathcal{P}$, the line lies **entirely inside** the plane: **$\mathcal{D} \subset \mathcal{P}$**.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Plane Through a Point Perpendicular to Two Given Planes**
+
+Find a Cartesian equation of the plane $\mathcal{Q}$ passing through $M(1, -2, 3)$ and simultaneously perpendicular to the two planes $\mathcal{P}_1: x + 2y - z + 4 = 0$ and $\mathcal{P}_2: 3x - y + 2z - 1 = 0$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Identify the normal vectors $\vec{n}_1$ and $\vec{n}_2$ of $\mathcal{P}_1$ and $\mathcal{P}_2$:**
+
+$$\vec{n}_1 = \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \vec{n}_2 = \begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}$$
+
+**Step 2: Find a normal vector $\vec{n}_{\mathcal{Q}}$ using the cross product $\vec{n}_1 \times \vec{n}_2$:**
+
+Because $\mathcal{Q} \perp \mathcal{P}_1$ and $\mathcal{Q} \perp \mathcal{P}_2$, the normal vector $\vec{n}_{\mathcal{Q}}$ must be orthogonal to both $\vec{n}_1$ and $\vec{n}_2$:
+
+$$\vec{n}_{\mathcal{Q}} = \vec{n}_1 \times \vec{n}_2 = \begin{pmatrix} 2 \cdot 2 - (-1) \cdot (-1) \\ (-1) \cdot 3 - 1 \cdot 2 \\ 1 \cdot (-1) - 2 \cdot 3 \end{pmatrix} = \begin{pmatrix} 4 - 1 \\ -3 - 2 \\ -1 - 6 \end{pmatrix} = \begin{pmatrix} 3 \\ -5 \\ -7 \end{pmatrix}$$
+Thus, $\mathcal{Q}$ has equation $3x - 5y - 7z + d = 0$.
+
+**Step 3: Substitute $M(1, -2, 3)$ to determine $d$:**
+
+$$3 \cdot 1 - 5 \cdot (-2) - 7 \cdot 3 + d = 0 \implies 3 + 10 - 21 + d = 0 \implies d = 8$$
+Hence, a Cartesian equation of $\mathcal{Q}$ is:
+$$\mathcal{Q}: \quad \mathbf{3x - 5y - 7z + 8 = 0}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Cartesian Equations of Planes**
+
+In a right-handed orthonormal coordinate system, determine a Cartesian equation ($ax + by + cz + d = 0$) of the plane $\mathcal{P}$ defined by each condition:
+
+
+1. Passing through $A(2, -1, 3)$ with normal vector $\vec{n}\begin{pmatrix} 4 \\ -2 \\ 1 \end{pmatrix}$
+2. Passing through $B(1, 0, -2)$ and perpendicular to the line $(CD)$ where $C(3, 1, 0)$ and $D(1, 4, 2)$
+3. Passing through the three points $P(1, 1, 2)$, $Q(2, -1, 3)$, and $R(0, 2, 1)$
+4. Passing through $M(3, 2, -1)$ and parallel to the plane $\mathcal{Q}: 2x - 3y + 5z - 7 = 0$
+
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $4x - 2y + z - 13 = 0$
+2. $-2x + 3y + 2z + 6 = 0$ (or $2x - 3y - 2z - 6 = 0$)
+3. $\overrightarrow{PQ} \times \overrightarrow{PR} = \begin{pmatrix} 3 \\ 0 \\ -1 \end{pmatrix} \implies 3x - z - 1 = 0$
+4. $2x - 3y + 5z + 5 = 0$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Line–Plane Parallelism, Containment & Perpendicularity**
+
+In an orthonormal coordinate system, consider the plane $\mathcal{P}: 3x - 2y + z - 4 = 0$ and the two lines:
+$$\mathcal{D}_1: \begin{cases} x = 2 + t \\ y = 1 + 2t \\ z = -1 + t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 1 + 6s \\ y = 3 - 4s \\ z = 2 + 2s \end{cases} \quad (s \in \mathbb{R})$$
+
+a. Prove that $\mathcal{D}_1$ is strictly parallel to $\mathcal{P}$ ($\mathcal{D}_1 \parallel \mathcal{P}$ and $\mathcal{D}_1 \cap \mathcal{P} = \emptyset$).
+b. Prove that $\mathcal{D}_2$ is perpendicular to $\mathcal{P}$ ($\mathcal{D}_2 \perp \mathcal{P}$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\vec{d}_1 \cdot \vec{n} = 1 \cdot 3 + 2 \cdot (-2) + 1 \cdot 1 = 0 \implies \mathcal{D}_1 \parallel \mathcal{P}$; testing $A(2, 1, -1)$ in $\mathcal{P}$ gives $3(2) - 2(1) + (-1) - 4 = -1 \neq 0$, so $\mathcal{D}_1 \cap \mathcal{P} = \emptyset$. <br>
+b. $\vec{d}_2 = \begin{pmatrix} 6 \\ -4 \\ 2 \end{pmatrix} = 2\begin{pmatrix} 3 \\ -2 \\ 1 \end{pmatrix} = 2\vec{n}$; since $\vec{d}_2$ and $\vec{n}$ are collinear, $\mathcal{D}_2 \perp \mathcal{P}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Parallel & Perpendicular Planes with Parameters**
+
+Consider the family of planes $\mathcal{P}_m: (m + 1)x - 2y + (2m - 1)z + 6 = 0$ ($m \in \mathbb{R}$) and the fixed plane $\mathcal{Q}: 2x - y + 3z - 4 = 0$:
+
+a. Determine whether there exists a real parameter $m$ for which $\mathcal{P}_m \parallel \mathcal{Q}$.
+b. Find the unique real value of $m$ for which $\mathcal{P}_m \perp \mathcal{Q}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Collinearity $\vec{n}_m = k\vec{n}_{\mathcal{Q}}$ requires $-2 = -k \implies k = 2$, so $m + 1 = 4 \implies m = 3$ and $2m - 1 = 6 \implies m = \dfrac{7}{2}$ (contradiction). Thus, no such $m$ exists. <br>
+b. Orthogonality $\vec{n}_m \cdot \vec{n}_{\mathcal{Q}} = 0$ gives $2(m + 1) + (-2)(-1) + 3(2m - 1) = 8m + 1 = 0 \implies m = -\dfrac{1}{8}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Plane Containing a Line and Perpendicular to Another Plane**
+
+Consider the line $\mathcal{D}: \begin{cases} x = 2 + t \\ y = -1 + 2t \\ z = 1 - t \end{cases}$ ($t \in \mathbb{R}$) and the plane $\mathcal{P}: 2x + y + 3z - 5 = 0$:
+
+a. Verify that $\mathcal{D}$ is not perpendicular to $\mathcal{P}$ (so there is a **unique** plane $\mathcal{Q}$ containing $\mathcal{D}$ and perpendicular to $\mathcal{P}$).
+b. Find a Cartesian equation of the plane $\mathcal{Q}$. *(Hint: $\vec{n}_{\mathcal{Q}}$ must be orthogonal to both $\vec{d}$ and $\vec{n}_{\mathcal{P}}$.)*
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\vec{d}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$ and $\vec{n}_{\mathcal{P}}\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix}$ are not collinear ($\frac{1}{2} \neq \frac{2}{1}$). <br>
+b. $\vec{n}_{\mathcal{Q}} = \vec{d} \times \vec{n}_{\mathcal{P}} = \begin{pmatrix} 7 \\ -5 \\ -3 \end{pmatrix}$; substituting $A(2, -1, 1) \in \mathcal{D}$ gives $7(2) - 5(-1) - 3(1) + d = 0 \implies d = -16$, so $\mathcal{Q}: 7x - 5y - 3z - 16 = 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Intercept Equation of a Plane & Tetrahedron Volume**
+
+The diagram below shows a plane $\mathcal{P}$ intersecting the positive $x$-, $y$-, and $z$-axes at $A(4, 0, 0)$, $B(0, 3, 0)$, and $C(0, 0, 6)$ in an orthonormal coordinate system:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 265" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <defs>
+    <marker id="arr-int-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Axes from O(185, 185) -->
+  <line x1="185" y1="205" x2="185" y2="20" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-int-axis)"/>
+  <text x="193" y="28" fill="#94a3b8" font-size="11" font-weight="bold">z</text>
+
+  <line x1="165" y1="185" x2="415" y2="185" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-int-axis)"/>
+  <text x="408" y="201" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+  <line x1="205" y1="170" x2="75" y2="250" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-int-axis)"/>
+  <text x="62" y="252" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+
+  <!-- Plane triangle ABC: A(105, 231.5), B(335, 185), C(185, 50) -->
+  <polygon points="105,231.5 335,185 185,50" fill="rgba(6, 182, 212, 0.22)" stroke="#06b6d4" stroke-width="2.4"/>
+  <text x="208" y="155" fill="#06b6d4" font-size="12" font-weight="bold">Plane P</text>
+
+  <!-- Intercept dots and labels -->
+  <circle cx="105" cy="231.5" r="4.5" fill="#f59e0b"/>
+  <text x="52" y="226" fill="#f59e0b" font-size="10.5" font-weight="bold">A(4, 0, 0)</text>
+
+  <circle cx="335" cy="185" r="4.5" fill="#10b981"/>
+  <text x="322" y="174" fill="#10b981" font-size="10.5" font-weight="bold">B(0, 3, 0)</text>
+
+  <circle cx="185" cy="50" r="4.5" fill="#a855f7"/>
+  <text x="195" y="54" fill="#a855f7" font-size="10.5" font-weight="bold">C(0, 0, 6)</text>
+
+  <text x="171" y="180" fill="#94a3b8" font-size="10">O</text>
+</svg>
+</div>
+```
+
+a. Verify that the **intercept equation** $\dfrac{x}{4} + \dfrac{y}{3} + \dfrac{z}{6} = 1$ (or $3x + 4y + 2z - 12 = 0$) is a Cartesian equation of the plane $\mathcal{P} = (ABC)$, and read off a normal vector $\vec{n}$.
+b. Compute the exact volume of the tetrahedron $OABC$ bounded by $\mathcal{P}$ and the three coordinate planes (in $\text{u.v.}$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Substituting $A(4,0,0)$, $B(0,3,0)$, and $C(0,0,6)$ into $3x + 4y + 2z - 12 = 0$ gives $0$ in all three cases, with normal vector $\vec{n}\begin{pmatrix} 3 \\ 4 \\ 2 \end{pmatrix}$. <br>
+b. Since $OA = 4$, $OB = 3$, and $OC = 6$ lie along three mutually perpendicular axes, $V_{OABC} = \dfrac{1}{6} \cdot OA \cdot OB \cdot OC = \dfrac{1}{6} \cdot 4 \cdot 3 \cdot 6 = 12\text{ u.v.}$
+</div>
+</details>
+:::

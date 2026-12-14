@@ -1,0 +1,372 @@
+## 1. Scatter Plots, Covariance & Linear Correlation {#sec-stochastics-scatter-correlation}
+
+In Year 5 and Year 6 statistics, we analyzed **single-variable (univariate)** datasets—computing the mean $\bar{x}$, variance $V(X)$, and standard deviation $\sigma_x$ of one variable at a time. In science, economics, and medicine, we often measure **two numerical variables simultaneously** on the same $n$ individuals—such as study time and exam score, temperature and ice-cream sales, or dosage and blood pressure—to investigate whether a relationship connects them.
+
+In this section, we represent paired observations $(x_i, y_i)$ on a **scatter plot**, locate the **center of gravity** $G(\bar{x}, \bar{y})$, and measure both the direction and strength of any linear relationship using **covariance** and **Pearson's linear correlation coefficient** $r$.
+
+---
+
+### Bivariate Data, Scatter Plots & Center of Gravity
+
+Suppose we observe two quantitative variables $X$ and $Y$ across a sample of $n$ individuals, producing $n$ ordered pairs $(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)$. Plotting each pair $(x_i, y_i)$ as a point in the Cartesian plane creates a **scatter plot** (*nuage de points*).
+
+::: {.block-definition}
+**Bivariate Summary Statistics & Center of Gravity:**
+
+Let $\{(x_1, y_1), (x_2, y_2), \dots, (x_n, y_n)\}$ be a bivariate dataset of size $n$:
+
+1. **Marginal Means ($\bar{x}$ and $\bar{y}$) & Center of Gravity $G$:**
+
+   $$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i \qquad \text{and} \qquad \bar{y} = \frac{1}{n}\sum_{i=1}^{n} y_i$$
+   The point $G(\bar{x}, \bar{y})$ is called the **center of gravity** (or **mean point**) of the scatter plot.
+
+2. **Marginal Variances & Standard Deviations:**
+
+   $$V(X) = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2 = \left(\frac{1}{n}\sum_{i=1}^{n} x_i^2\right) - \bar{x}^2, \qquad \sigma_x = \sqrt{V(X)}$$
+   $$V(Y) = \frac{1}{n}\sum_{i=1}^{n} (y_i - \bar{y})^2 = \left(\frac{1}{n}\sum_{i=1}^{n} y_i^2\right) - \bar{y}^2, \qquad \sigma_y = \sqrt{V(Y)}$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Scatter Plot Patterns & Pearson Correlation Coefficient r ∈ [−1, 1]</div>
+  <svg viewBox="0 0 540 210" width="100%" style="max-width:520px; display:block; margin:auto;">
+    <!-- Panel 1: Strong Positive (r ≈ +0.95) -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="150" height="145" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="18" y1="128" x2="138" y2="128" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="18" y1="128" x2="18" y2="15" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="25" y1="120" x2="130" y2="24" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
+      <circle cx="30" cy="112" r="3.5" fill="#06b6d4"/>
+      <circle cx="46" cy="103" r="3.5" fill="#06b6d4"/>
+      <circle cx="58" cy="86" r="3.5" fill="#06b6d4"/>
+      <circle cx="75" cy="75" r="3.5" fill="#06b6d4"/>
+      <circle cx="92" cy="56" r="3.5" fill="#06b6d4"/>
+      <circle cx="108" cy="48" r="3.5" fill="#06b6d4"/>
+      <circle cx="124" cy="30" r="3.5" fill="#06b6d4"/>
+      <circle cx="76" cy="73" r="4.5" fill="#f59e0b"/>
+      <text x="83" y="83" fill="#f59e0b" font-size="10" font-weight="bold">G</text>
+      <text x="75" y="166" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Strong Positive (r ≈ +0.97)</text>
+    </g>
+
+    <!-- Panel 2: Weak / No Linear Correlation (r ≈ 0) -->
+    <g transform="translate(195, 20)">
+      <rect x="0" y="0" width="150" height="145" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="18" y1="128" x2="138" y2="128" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="18" y1="128" x2="18" y2="15" stroke="#64748b" stroke-width="1.2"/>
+      <circle cx="32" cy="40" r="3.5" fill="#06b6d4"/>
+      <circle cx="44" cy="108" r="3.5" fill="#06b6d4"/>
+      <circle cx="62" cy="32" r="3.5" fill="#06b6d4"/>
+      <circle cx="75" cy="96" r="3.5" fill="#06b6d4"/>
+      <circle cx="95" cy="46" r="3.5" fill="#06b6d4"/>
+      <circle cx="110" cy="112" r="3.5" fill="#06b6d4"/>
+      <circle cx="122" cy="58" r="3.5" fill="#06b6d4"/>
+      <circle cx="77" cy="70" r="4.5" fill="#f59e0b"/>
+      <text x="84" y="74" fill="#f59e0b" font-size="10" font-weight="bold">G</text>
+      <text x="75" y="166" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">No Linear Link (r ≈ 0)</text>
+    </g>
+
+    <!-- Panel 3: Strong Negative (r ≈ -0.95) -->
+    <g transform="translate(370, 20)">
+      <rect x="0" y="0" width="150" height="145" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="18" y1="128" x2="138" y2="128" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="18" y1="128" x2="18" y2="15" stroke="#64748b" stroke-width="1.2"/>
+      <line x1="25" y1="26" x2="130" y2="118" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.75"/>
+      <circle cx="30" cy="32" r="3.5" fill="#06b6d4"/>
+      <circle cx="48" cy="43" r="3.5" fill="#06b6d4"/>
+      <circle cx="62" cy="60" r="3.5" fill="#06b6d4"/>
+      <circle cx="76" cy="72" r="3.5" fill="#06b6d4"/>
+      <circle cx="94" cy="83" r="3.5" fill="#06b6d4"/>
+      <circle cx="110" cy="102" r="3.5" fill="#06b6d4"/>
+      <circle cx="124" cy="112" r="3.5" fill="#06b6d4"/>
+      <circle cx="78" cy="72" r="4.5" fill="#f59e0b"/>
+      <text x="85" y="68" fill="#f59e0b" font-size="10" font-weight="bold">G</text>
+      <text x="75" y="166" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="middle">Strong Negative (r ≈ −0.97)</text>
+    </g>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Computing Marginal Means, Variances & Center of Gravity**
+
+Five students record their weekly revision hours $x_i$ and mathematics test scores $y_i$ (out of $20$):
+
+| Student $i$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|---|---|---|---|---|---|
+| **Revision hours $x_i$** | $2$ | $4$ | $6$ | $8$ | $10$ |
+| **Test score $y_i$** | $9$ | $11$ | $14$ | $16$ | $20$ |
+
+Find the coordinates of the center of gravity $G(\bar{x}, \bar{y})$ and the standard deviations $\sigma_x$ and $\sigma_y$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the marginal means $\bar{x}$ and $\bar{y}$ ($n = 5$):**
+
+$$\bar{x} = \frac{2 + 4 + 6 + 8 + 10}{5} = \frac{30}{5} = 6 \qquad \text{and} \qquad \bar{y} = \frac{9 + 11 + 14 + 16 + 20}{5} = \frac{70}{5} = 14$$
+Thus, the center of gravity of the scatter plot is **$\mathbf{G(6, 14)}$**.
+
+**Step 2: Compute the variance $V(X)$ and standard deviation $\sigma_x$:**
+
+$$V(X) = \frac{(2 - 6)^2 + (4 - 6)^2 + (6 - 6)^2 + (8 - 6)^2 + (10 - 6)^2}{5} = \frac{16 + 4 + 0 + 4 + 16}{5} = \frac{40}{5} = 8$$
+$$\sigma_x = \sqrt{8} = \mathbf{2\sqrt{2}} \approx \mathbf{2.83}$$
+
+**Step 3: Compute the variance $V(Y)$ and standard deviation $\sigma_y$:**
+
+$$V(Y) = \frac{(9 - 14)^2 + (11 - 14)^2 + (14 - 14)^2 + (16 - 14)^2 + (20 - 14)^2}{5} = \frac{25 + 9 + 0 + 4 + 36}{5} = \frac{74}{5} = 14.8$$
+$$\sigma_y = \sqrt{14.8} \approx \mathbf{3.85}$$
+:::
+:::
+---
+
+### Covariance & Pearson's Linear Correlation Coefficient r
+
+While marginal variances $V(X)$ and $V(Y)$ measure how spread out $X$ and $Y$ are *individually*, they tell us nothing about whether large values of $X$ pair up with large values of $Y$ or small values of $Y$. To measure how $X$ and $Y$ **vary together**, we compute their **covariance**, and then standardize it by dividing by $\sigma_x \sigma_y$ to obtain a unit-free score $r \in [-1, 1]$.
+
+::: {.block-definition}
+**Covariance & Pearson's Linear Correlation Coefficient ($r$):**
+
+Let $\{(x_1, y_1), \dots, (x_n, y_n)\}$ be a bivariate dataset with means $(\bar{x}, \bar{y})$ and non-zero standard deviations $\sigma_x > 0, \sigma_y > 0$:
+
+1. **Covariance $\text{Cov}(X, Y)$:**
+
+   $$\text{Cov}(X, Y) = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y}) = \left(\frac{1}{n}\sum_{i=1}^{n} x_i y_i\right) - \bar{x}\bar{y}$$
+
+   - $\text{Cov}(X, Y) > 0$: $X$ and $Y$ tend to increase together (**positive association**).
+   - $\text{Cov}(X, Y) < 0$: $Y$ tends to decrease as $X$ increases (**negative association**).
+
+2. **Pearson's Linear Correlation Coefficient $r$:**
+
+   $$r = \frac{\text{Cov}(X, Y)}{\sigma_x \cdot \sigma_y} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}\sqrt{\sum_{i=1}^{n} (y_i - \bar{y})^2}}$$
+:::
+
+::: {.block-theorem}
+**Properties & Interpretation of Pearson's Correlation Coefficient $r$:**
+
+1. **Boundedness:** For every bivariate dataset, $-1 \leq r \leq 1$.
+2. **Perfect Linear Alignment:** $|r| = 1$ ($r = 1$ or $r = -1$) **if and only if** all $n$ points $(x_i, y_i)$ lie **exactly on a single non-vertical straight line** $y = ax + b$.
+3. **Scale & Shift Invariance:** Changing units (such as converting $^{\circ}\text{C}$ to $^{\circ}\text{F}$ or euros to dollars) does **not** change $|r|$—$r$ is purely dimensionless.
+4. **Strength Scale (Rule of Thumb):**
+
+   - $0.85 \leq |r| \leq 1$: **Strong** linear correlation (a linear regression model is well justified).
+   - $0.5 \leq |r| < 0.85$: **Moderate** linear correlation.
+   - $0 \leq |r| < 0.5$: **Weak or negligible** linear correlation.
+:::
+
+::: {.block-attention}
+**Correlation Does *Not* Imply Causation—And $r \approx 0$ Only Rules Out *Linear* Links!**
+
+- **Confounding variables:** A strong correlation ($r = 0.96$) between ice-cream sales and sunburn cases does not mean ice cream causes sunburn—both are driven by a third variable (**summer temperature**).
+- **Non-linear patterns:** If points lie perfectly on the parabola $y = x^2$ for $x \in \{-2, -1, 0, 1, 2\}$, you get $\text{Cov}(X, Y) = 0 \implies r = 0$ even though $Y$ is an *exact* deterministic function of $X$! Always inspect the scatter plot visually before trusting $r$.
+:::
+
+::: {.block-preview}
+**NumWorks Calculator Tip (`Regression` App — Correlation & Summary Stats):**
+
+On NumWorks, open the **Regression** app to compute bivariate statistics quickly on Paper 2:
+1. **`Data` tab:** Enter your $x_i$ values in column `X1` and your $y_i$ values in column `Y1`.
+2. **`Graph` tab:** Inspect the scatter plot visually for outliers or curvature.
+3. **`Stats` tab:** Read $\bar{x}$, $\bar{y}$, $\sigma_x$, $\sigma_y$, **covariance**, and **Pearson's correlation coefficient $r$** directly from the summary table!
+:::
+
+
+::: {.block-example}
+**Example 2: Computing Covariance & Pearson's $r$ by Hand**
+
+Using the $n = 5$ revision-hour and test-score observations from Example 1 ($\bar{x} = 6$, $\bar{y} = 14$, $V(X) = 8$, $V(Y) = 14.8$), compute $\text{Cov}(X, Y)$ and Pearson's linear correlation coefficient $r$ (rounded to four decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the deviations $(x_i - \bar{x})$, $(y_i - \bar{y})$, and their products:**
+
+| $i$ | $x_i$ | $y_i$ | $x_i - 6$ | $y_i - 14$ | $(x_i - 6)(y_i - 14)$ |
+|---|---|---|---|---|---|
+| $1$ | $2$ | $9$ | $-4$ | $-5$ | $+20$ |
+| $2$ | $4$ | $11$ | $-2$ | $-3$ | $+6$ |
+| $3$ | $6$ | $14$ | $0$ | $0$ | $0$ |
+| $4$ | $8$ | $16$ | $+2$ | $+2$ | $+4$ |
+| $5$ | $10$ | $20$ | $+4$ | $+6$ | $+24$ |
+
+**Step 2: Divide the sum of products by $n = 5$ to get $\text{Cov}(X, Y)$:**
+
+$$\text{Cov}(X, Y) = \frac{20 + 6 + 0 + 4 + 24}{5} = \frac{54}{5} = \mathbf{10.8}$$
+
+**Step 3: Divide $\text{Cov}(X, Y)$ by $\sigma_x \sigma_y$ to obtain $r$:**
+
+$$r = \frac{\text{Cov}(X, Y)}{\sqrt{V(X) \cdot V(Y)}} = \frac{10.8}{\sqrt{8 \cdot 14.8}} = \frac{10.8}{\sqrt{118.4}} \approx \frac{10.8}{10.8812} \approx \mathbf{0.9925}$$
+Since $r \approx 0.9925$ is very close to $+1$, there is a **very strong positive linear correlation** between revision hours and test score.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Using the König–Huygens Shortcut Formula for Covariance**
+
+For a dataset of $n = 10$ cities, summary statistics give $\sum_{i=1}^{10} x_i = 50$, $\sum_{i=1}^{10} y_i = 120$, $\sum_{i=1}^{10} x_i^2 = 340$, $\sum_{i=1}^{10} y_i^2 = 1600$, and $\sum_{i=1}^{10} x_i y_i = 510$. Compute $\text{Cov}(X, Y)$ and $r$ (to three decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the means $\bar{x}$ and $\bar{y}$:**
+
+$$\bar{x} = \frac{50}{10} = 5 \qquad \text{and} \qquad \bar{y} = \frac{120}{10} = 12$$
+
+**Step 2: Apply the shortcut formulas for $V(X)$, $V(Y)$, and $\text{Cov}(X, Y)$:**
+
+$$V(X) = \frac{340}{10} - 5^2 = 34 - 25 = 9 \implies \sigma_x = \sqrt{9} = 3$$
+$$V(Y) = \frac{1600}{10} - 12^2 = 160 - 144 = 16 \implies \sigma_y = \sqrt{16} = 4$$
+$$\text{Cov}(X, Y) = \frac{510}{10} - (5)(12) = 51 - 60 = \mathbf{-9}$$
+
+**Step 3: Compute Pearson's correlation coefficient $r$:**
+
+$$r = \frac{\text{Cov}(X, Y)}{\sigma_x \cdot \sigma_y} = \frac{-9}{3 \cdot 4} = -\frac{9}{12} = \mathbf{-0.750}$$
+There is a **moderate negative linear correlation** ($r = -0.750$) between the two variables.
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Marginal Means, Variances, Covariance & Pearson's $r$**
+
+Four seedlings are grown under different daily sunlight durations $x_i$ (in hours) and their heights $y_i$ (in $\text{cm}$) are measured after two weeks:
+
+| Seedling $i$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|
+| **Sunlight $x_i$ ($\text{h}$)** | $2$ | $4$ | $6$ | $8$ |
+| **Height $y_i$ ($\text{cm}$)** | $5$ | $8$ | $13$ | $14$ |
+
+a. Find the center of gravity $G(\bar{x}, \bar{y})$ and the marginal variances $V(X)$ and $V(Y)$.
+b. Compute $\text{Cov}(X, Y)$ and Pearson's linear correlation coefficient $r$ (to four decimal places).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\bar{x} = 5$, $\bar{y} = 10 \implies G(5, 10)$; $V(X) = \dfrac{9 + 1 + 1 + 9}{4} = 5$; $V(Y) = \dfrac{25 + 4 + 9 + 16}{4} = 13.5$. <br>
+b. $\text{Cov}(X, Y) = \dfrac{(-3)(-5) + (-1)(-2) + (1)(3) + (3)(4)}{4} = \dfrac{32}{4} = 8$; $r = \dfrac{8}{\sqrt{5 \cdot 13.5}} = \dfrac{8}{\sqrt{67.5}} \approx 0.9737$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Computing $r$ from Aggregated Sums**
+
+For a sample of $n = 8$ bivariate observations, summary totals give $\sum_{i=1}^8 x_i = 48$, $\sum_{i=1}^8 y_i = 80$, $\sum_{i=1}^8 x_i^2 = 320$, $\sum_{i=1}^8 y_i^2 = 928$, and $\sum_{i=1}^8 x_i y_i = 432$:
+
+a. Compute $\bar{x}$, $\bar{y}$, $\sigma_x$, and $\sigma_y$.
+b. Compute $\text{Cov}(X, Y)$ and Pearson's correlation coefficient $r$, and interpret the direction and strength of the linear relationship.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\bar{x} = 6$, $\bar{y} = 10$; $V(X) = \dfrac{320}{8} - 36 = 4 \implies \sigma_x = 2$; $V(Y) = \dfrac{928}{8} - 100 = 16 \implies \sigma_y = 4$. <br>
+b. $\text{Cov}(X, Y) = \dfrac{432}{8} - (6)(10) = 54 - 60 = -6$; $r = \dfrac{-6}{2 \cdot 4} = -0.75$ (moderate negative linear correlation).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Non-Linear Symmetry & Zero Correlation**
+
+Consider the $n = 5$ points $(-2, 4)$, $(-1, 1)$, $(0, 0)$, $(1, 1)$, and $(2, 4)$ lying on the parabola $y = x^2$:
+
+a. Compute $\bar{x}$, $\bar{y}$, $\text{Cov}(X, Y)$, and Pearson's correlation coefficient $r$.
+b. Explain why $r = 0$ here even though $y$ is completely determined by $x$ via $y = x^2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\bar{x} = 0$, $\bar{y} = 2$; $\text{Cov}(X, Y) = \dfrac{(-2)(2) + (-1)(-1) + 0(-2) + (1)(-1) + (2)(2)}{5} = \dfrac{-4 + 1 + 0 - 1 + 4}{5} = 0 \implies r = 0$. <br>
+b. Pearson's $r$ measures **linear** association only; the positive slope on the right cancels the negative slope on the left by symmetry.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Effect of Linear Rescaling on Covariance & $r$**
+
+Let $X$ and $Y$ be two variables with means $(\bar{x}, \bar{y})$, standard deviations $(\sigma_x, \sigma_y)$, and correlation $r$. Define transformed variables $U = aX + b$ ($a > 0$) and $V = cY + d$ ($c < 0$):
+
+a. Show from the definitions that $\text{Cov}(U, V) = a c\,\text{Cov}(X, Y)$, $\sigma_u = a\,\sigma_x$, and $\sigma_v = |c|\,\sigma_y = -c\,\sigma_y$.
+b. Deduce that Pearson's correlation coefficient satisfies $r(U, V) = -r(X, Y)$ (its magnitude $|r|$ is invariant, while reversing the sign of one variable flips the sign of $r$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Since $u_i - \bar{u} = a(x_i - \bar{x})$ and $v_i - \bar{v} = c(y_i - \bar{y})$, $\text{Cov}(U, V) = \dfrac{1}{n}\sum a c(x_i - \bar{x})(y_i - \bar{y}) = a c\,\text{Cov}(X, Y)$, while $\sigma_u = |a|\sigma_x = a\sigma_x$ and $\sigma_v = |c|\sigma_y = -c\sigma_y$. <br>
+b. $r(U, V) = \dfrac{a c\,\text{Cov}(X, Y)}{(a\sigma_x)(-c\sigma_y)} = -\dfrac{\text{Cov}(X, Y)}{\sigma_x\sigma_y} = -r(X, Y)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Interpreting Scatter Plots & Outlier Impact**
+
+The diagram below compares two scatter plots: **Dataset A** (left, 6 tightly aligned points) and **Dataset B** (right, the exact same 6 points plus one high-leverage outlier $P$ in amber):
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 500 225" width="100%" style="max-width:480px; display:block; margin:auto;">
+  <!-- Left Panel: Dataset A -->
+  <g transform="translate(25, 20)">
+    <rect x="0" y="0" width="205" height="160" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="22" y1="140" x2="188" y2="140" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="22" y1="140" x2="22" y2="16" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="32" y1="130" x2="172" y2="30" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <circle cx="38" cy="126" r="4" fill="#06b6d4"/>
+    <circle cx="64" cy="106" r="4" fill="#06b6d4"/>
+    <circle cx="88" cy="91" r="4" fill="#06b6d4"/>
+    <circle cx="114" cy="70" r="4" fill="#06b6d4"/>
+    <circle cx="140" cy="54" r="4" fill="#06b6d4"/>
+    <circle cx="164" cy="34" r="4" fill="#06b6d4"/>
+    <text x="102" y="182" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">Dataset A (r = 0.99)</text>
+  </g>
+
+  <!-- Right Panel: Dataset B with Outlier P -->
+  <g transform="translate(270, 20)">
+    <rect x="0" y="0" width="205" height="160" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="22" y1="140" x2="188" y2="140" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="22" y1="140" x2="22" y2="16" stroke="#64748b" stroke-width="1.3"/>
+    <line x1="32" y1="112" x2="178" y2="62" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <circle cx="38" cy="126" r="4" fill="#06b6d4"/>
+    <circle cx="64" cy="106" r="4" fill="#06b6d4"/>
+    <circle cx="88" cy="91" r="4" fill="#06b6d4"/>
+    <circle cx="114" cy="70" r="4" fill="#06b6d4"/>
+    <circle cx="140" cy="54" r="4" fill="#06b6d4"/>
+    <circle cx="164" cy="34" r="4" fill="#06b6d4"/>
+    <!-- Outlier P -->
+    <circle cx="168" cy="126" r="5" fill="#f59e0b"/>
+    <text x="150" y="118" fill="#f59e0b" font-size="11" font-weight="bold">Outlier P</text>
+    <text x="102" y="182" fill="#a855f7" font-size="11.5" font-weight="bold" text-anchor="middle">Dataset B (r = 0.62)</text>
+  </g>
+</svg>
+</div>
+```
+
+a. Explain how adding the single outlier point $P$ (high $x$, low $y$) affects $\text{Cov}(X, Y)$, $\sigma_y$, and Pearson's correlation coefficient $r$.
+b. Why should you always examine a scatter plot visually alongside computing $r$?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Point $P$ has $x_P - \bar{x} > 0$ and $y_P - \bar{y} < 0$, contributing a large **negative** product $(x_P - \bar{x})(y_P - \bar{y}) < 0$ that lowers $\text{Cov}(X, Y)$ while inflating $\sigma_y$, pulling $r$ sharply down from $0.99$ to $0.62$. <br>
+b. A single outlier or a curved non-linear trend can dramatically distort $r$, so visual inspection prevents misinterpreting the true relationship.
+</div>
+</details>
+:::

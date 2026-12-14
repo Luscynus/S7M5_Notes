@@ -1,0 +1,386 @@
+## 1. 3D Coordinates & The Dot Product {#sec-geometry-3d-dot-product}
+
+In Year 5 and Year 6, we studied vectors in the two-dimensional plane $\mathbb{R}^2$, learning how to compute distances, test collinearity, and measure angles with the scalar (dot) product. Real-world geometry, physics, and engineering, however, take place in **three-dimensional space** $\mathbb{R}^3$, where every position and direction requires a third vertical coordinate $z$.
+
+In this section, we extend Cartesian coordinates and vector algebra from $\mathbb{R}^2$ to $\mathbb{R}^3$, review **collinearity** and **coplanarity** in space, and use the **3D dot product** to calculate lengths, angles, and perpendicularity.
+
+---
+
+### 3D Coordinate Systems, Points & Vectors in Space
+
+To locate points in space, we fix an origin $O(0, 0, 0)$ and three mutually perpendicular unit vectors $\vec{i}, \vec{j}, \vec{k}$ forming an **orthonormal basis** $(\vec{i}, \vec{j}, \vec{k})$ of $\mathbb{R}^3$. Every point $M$ and every vector $\vec{u}$ is uniquely identified by an ordered triple of real coordinates $(x, y, z)$.
+
+::: {.block-definition}
+**3D Coordinates, Position Vectors & Distance Formula:**
+
+Let $A(x_A, y_A, z_A)$ and $B(x_B, y_B, z_B)$ be two points in space equipped with an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$:
+
+1. **Components of $\overrightarrow{AB}$:**
+   $$\overrightarrow{AB} = \begin{pmatrix} x_B - x_A \\ y_B - y_A \\ z_B - z_A \end{pmatrix} = (x_B - x_A)\vec{i} + (y_B - y_A)\vec{j} + (z_B - z_A)\vec{k}$$
+
+2. **Midpoint $M$ of Segment $[AB]$:**
+   $$M\left(\frac{x_A + x_B}{2},\; \frac{y_A + y_B}{2},\; \frac{z_A + z_B}{2}\right)$$
+
+3. **Norm (Magnitude) of $\vec{u}\begin{pmatrix} x \\ y \\ z \end{pmatrix}$ and Distance $AB$:**
+   $$\|\vec{u}\| = \sqrt{x^2 + y^2 + z^2} \qquad \text{and} \qquad AB = \|\overrightarrow{AB}\| = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2 + (z_B - z_A)^2}$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">3D Orthonormal Coordinate System (O; i, j, k) & Position Vector OM</div>
+  <svg viewBox="0 0 480 270" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-3d-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+      </marker>
+      <marker id="arr-3d-vec" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"/>
+      </marker>
+    </defs>
+
+    <!-- Origin O at (210, 175) -->
+    <!-- z-axis (vertical up) -->
+    <line x1="210" y1="200" x2="210" y2="25" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-3d-axis)"/>
+    <text x="218" y="34" fill="#94a3b8" font-size="11" font-weight="bold">z</text>
+
+    <!-- y-axis (horizontal right) -->
+    <line x1="185" y1="175" x2="430" y2="175" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-3d-axis)"/>
+    <text x="424" y="191" fill="#94a3b8" font-size="11" font-weight="bold">y</text>
+
+    <!-- x-axis (oblique front-left) -->
+    <line x1="230" y1="158" x2="95" y2="255" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr-3d-axis)"/>
+    <text x="80" y="255" fill="#94a3b8" font-size="11" font-weight="bold">x</text>
+
+    <!-- Basis vectors i, j, k -->
+    <line x1="210" y1="175" x2="180" y2="196" stroke="#10b981" stroke-width="2.2"/>
+    <text x="172" y="188" fill="#10b981" font-size="11" font-weight="bold">i</text>
+
+    <line x1="210" y1="175" x2="252" y2="175" stroke="#10b981" stroke-width="2.2"/>
+    <text x="232" y="189" fill="#10b981" font-size="11" font-weight="bold">j</text>
+
+    <line x1="210" y1="175" x2="210" y2="135" stroke="#10b981" stroke-width="2.2"/>
+    <text x="196" y="152" fill="#10b981" font-size="11" font-weight="bold">k</text>
+
+    <!-- Dashed 3D coordinate box for M(x, y, z): x_shift=(-55, +40), y_shift=(+130, 0), z_shift=(0, -95) -->
+    <!-- Corners: O(210,175), X(155,215), Y(340,175), Z(210,80), XY(285,215), XZ(155,120), YZ(340,80), M(285,120) -->
+    <g stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4,3" opacity="0.85">
+      <line x1="155" y1="215" x2="285" y2="215"/>
+      <line x1="340" y1="175" x2="285" y2="215"/>
+      <line x1="285" y1="215" x2="285" y2="120"/>
+      <line x1="210" y1="80" x2="155" y2="120"/>
+      <line x1="210" y1="80" x2="340" y2="80"/>
+      <line x1="155" y1="120" x2="285" y2="120"/>
+      <line x1="340" y1="80" x2="285" y2="120"/>
+      <line x1="155" y1="215" x2="155" y2="120"/>
+      <line x1="340" y1="175" x2="340" y2="80"/>
+    </g>
+
+    <!-- Coordinate labels on axes -->
+    <text x="142" y="218" fill="#a855f7" font-size="10" font-weight="bold">x</text>
+    <text x="336" y="190" fill="#a855f7" font-size="10" font-weight="bold">y</text>
+    <text x="197" y="84" fill="#a855f7" font-size="10" font-weight="bold">z</text>
+
+    <!-- Vector OM -->
+    <line x1="210" y1="175" x2="282" y2="122" stroke="#06b6d4" stroke-width="2.6" marker-end="url(#arr-3d-vec)"/>
+    <circle cx="285" cy="120" r="4.5" fill="#f59e0b"/>
+    <text x="294" y="118" fill="#f59e0b" font-size="11" font-weight="bold">M(x, y, z)</text>
+    <text x="196" y="172" fill="#94a3b8" font-size="10">O</text>
+  </svg>
+</div>
+```
+
+::: {.block-theorem}
+**Collinearity & Coplanarity in $\mathbb{R}^3$:**
+
+1. **Collinear Vectors ($\vec{u}$ and $\vec{v}$ parallel):**
+   Two non-zero vectors $\vec{u}$ and $\vec{v}$ are **collinear** if and only if there exists a real scalar $k \in \mathbb{R}$ such that $\vec{v} = k\vec{u}$ (their coordinates are proportional). Three points $A, B, C$ are **collinear** if and only if $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are collinear.
+
+2. **Coplanar Vectors & Points:**
+   Three vectors $\vec{u}, \vec{v}, \vec{w}$ are **coplanar** (lie parallel to the same plane) if one can be written as a linear combination of the other two—for example, if $\vec{u}$ and $\vec{v}$ are non-collinear, there exist $\alpha, \beta \in \mathbb{R}$ such that:
+   $$\vec{w} = \alpha\vec{u} + \beta\vec{v}$$
+   Four points $A, B, C, D$ are **coplanar** if and only if the three vectors $\overrightarrow{AB}$, $\overrightarrow{AC}$, and $\overrightarrow{AD}$ are coplanar.
+:::
+
+::: {.block-example}
+**Example 1: Testing Coplanarity of Four Points in Space**
+
+Consider the four points $A(1, 0, 2)$, $B(3, 1, 1)$, $C(2, -1, 4)$, and $D(5, 0, 3)$ in space. Determine whether $A, B, C, D$ are coplanar.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the components of $\overrightarrow{AB}$, $\overrightarrow{AC}$, and $\overrightarrow{AD}$:**
+$$\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 1 - 0 \\ 1 - 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 2 - 1 \\ -1 - 0 \\ 4 - 2 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AD} = \begin{pmatrix} 5 - 1 \\ 0 - 0 \\ 3 - 2 \end{pmatrix} = \begin{pmatrix} 4 \\ 0 \\ 1 \end{pmatrix}$$
+
+**Step 2: Check that $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are not collinear:**
+
+Comparing the first two coordinates: $\dfrac{2}{1} = 2 \neq \dfrac{1}{-1} = -1$, so $\overrightarrow{AB}$ and $\overrightarrow{AC}$ are non-collinear.
+
+**Step 3: Solve $\overrightarrow{AD} = \alpha\overrightarrow{AB} + \beta\overrightarrow{AC}$ for $\alpha, \beta \in \mathbb{R}$:**
+
+$$\begin{cases}
+2\alpha + \beta = 4 & (1) \\
+\alpha - \beta = 0 & (2) \\
+-\alpha + 2\beta = 1 & (3)
+\end{cases}$$
+From $(2)$, $\alpha = \beta$. Substituting into $(1)$ gives $3\alpha = 4 \implies \alpha = \dfrac{4}{3}$ and $\beta = \dfrac{4}{3}$.
+
+Check equation $(3)$:
+$$-\frac{4}{3} + 2\left(\frac{4}{3}\right) = \frac{4}{3} \neq 1$$
+Because the system is inconsistent, no such scalars $\alpha, \beta$ exist—hence the points $A, B, C, D$ are **not coplanar**.
+:::
+:::
+
+---
+
+### The 3D Dot Product: Geometric & Analytic Definitions
+
+Just as in the 2D plane, the **scalar (dot) product** takes two 3D vectors and produces a **single real number** that measures how much one vector points in the direction of the other—allowing us to test perpendicularity and calculate exact angles in space.
+
+::: {.block-definition}
+**Geometric & Analytic Definitions of the 3D Dot Product:**
+
+Let $\vec{u}\begin{pmatrix} x_1 \\ y_1 \\ z_1 \end{pmatrix}$ and $\vec{v}\begin{pmatrix} x_2 \\ y_2 \\ z_2 \end{pmatrix}$ be two vectors in an orthonormal coordinate system of $\mathbb{R}^3$:
+
+1. **Geometric Definition:** If $\vec{u} \neq \vec{0}$ and $\vec{v} \neq \vec{0}$ form an angle $\theta = (\vec{u}, \vec{v}) \in [0, \pi]$, then:
+
+   $$\vec{u} \cdot \vec{v} = \|\vec{u}\| \cdot \|\vec{v}\| \cdot \cos\theta$$
+   *(If $\vec{u} = \vec{0}$ or $\vec{v} = \vec{0}$, then $\vec{u} \cdot \vec{v} = 0$.)*
+
+2. **Analytic (Coordinate) Formula:**
+   $$\vec{u} \cdot \vec{v} = x_1 x_2 + y_1 y_2 + z_1 z_2$$
+:::
+
+::: {.block-theorem}
+**Orthogonality Test, Angle Formula & Algebraic Properties:**
+
+1. **Orthogonality (Perpendicularity) Criterion:**
+   $$\vec{u} \perp \vec{v} \qquad \Longleftrightarrow \qquad \vec{u} \cdot \vec{v} = 0 \qquad \Longleftrightarrow \qquad x_1 x_2 + y_1 y_2 + z_1 z_2 = 0$$
+
+2. **Angle $\theta \in [0, \pi]$ Between Two Non-Zero Vectors:**
+   $$\cos\theta = \frac{\vec{u} \cdot \vec{v}}{\|\vec{u}\| \cdot \|\vec{v}\|} = \frac{x_1 x_2 + y_1 y_2 + z_1 z_2}{\sqrt{x_1^2 + y_1^2 + z_1^2}\sqrt{x_2^2 + y_2^2 + z_2^2}}$$
+
+3. **Algebraic Properties:**
+   - **Commutativity:** $\vec{u} \cdot \vec{v} = \vec{v} \cdot \vec{u}$
+   - **Bilinearity:** $\vec{u} \cdot (a\vec{v} + b\vec{w}) = a(\vec{u} \cdot \vec{v}) + b(\vec{u} \cdot \vec{w})$
+   - **Scalar Square:** $\vec{u} \cdot \vec{u} = \vec{u}^2 = \|\vec{u}\|^2 = x_1^2 + y_1^2 + z_1^2$
+:::
+
+::: {.block-attention}
+**The Analytic Dot Product Requires an Orthonormal Basis!**
+
+The coordinate formula $\vec{u} \cdot \vec{v} = x_1 x_2 + y_1 y_2 + z_1 z_2$ holds **only** when the coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$ is **orthonormal** (the three axes are mutually perpendicular and all unit vectors have length $1$). On European Baccalaureate papers, always verify that the problem states the coordinate system is orthonormal before using coordinates!
+:::
+
+::: {.block-example}
+**Example 2: Computing an Angle in a 3D Triangle**
+
+In an orthonormal coordinate system, consider the triangle $ABC$ with vertices $A(1, 2, -1)$, $B(3, 0, 1)$, and $C(2, 3, 2)$. Find the exact cosine of the interior angle $\widehat{BAC}$ and its measure in degrees (rounded to one decimal place).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the two edge vectors $\overrightarrow{AB}$ and $\overrightarrow{AC}$ emanating from vertex $A$:**
+$$\overrightarrow{AB} = \begin{pmatrix} 3 - 1 \\ 0 - 2 \\ 1 - (-1) \end{pmatrix} = \begin{pmatrix} 2 \\ -2 \\ 2 \end{pmatrix}, \qquad \overrightarrow{AC} = \begin{pmatrix} 2 - 1 \\ 3 - 2 \\ 2 - (-1) \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \\ 3 \end{pmatrix}$$
+
+**Step 2: Compute the dot product $\overrightarrow{AB} \cdot \overrightarrow{AC}$ and both norms:**
+$$\overrightarrow{AB} \cdot \overrightarrow{AC} = (2)(1) + (-2)(1) + (2)(3) = 2 - 2 + 6 = 6$$
+$$\|\overrightarrow{AB}\| = \sqrt{2^2 + (-2)^2 + 2^2} = \sqrt{12} = 2\sqrt{3}, \qquad \|\overrightarrow{AC}\| = \sqrt{1^2 + 1^2 + 3^2} = \sqrt{11}$$
+
+**Step 3: Apply the cosine angle formula:**
+
+$$\cos(\widehat{BAC}) = \frac{\overrightarrow{AB} \cdot \overrightarrow{AC}}{\|\overrightarrow{AB}\| \cdot \|\overrightarrow{AC}\|} = \frac{6}{2\sqrt{3} \cdot \sqrt{11}} = \frac{3}{\sqrt{33}} = \mathbf{\frac{\sqrt{33}}{11}}$$
+Using $\arccos\!\left(\dfrac{\sqrt{33}}{11}\right)$, we obtain $\widehat{BAC} \approx \mathbf{58.5^\circ}$.
+:::
+:::
+
+::: {.block-example}
+**Example 3: Finding a Vector Orthogonal to Two Given Vectors**
+
+In an orthonormal coordinate system, find a non-zero vector $\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}$ that is simultaneously orthogonal to $\vec{u}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}$ and $\vec{v}\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Translate $\vec{n} \perp \vec{u}$ and $\vec{n} \perp \vec{v}$ into a linear system:**
+$$\begin{cases}
+\vec{n} \cdot \vec{u} = 0 \\
+\vec{n} \cdot \vec{v} = 0
+\end{cases} \iff \begin{cases}
+2a - b + 3c = 0 & (1) \\
+a + 2b - c = 0 & (2)
+\end{cases}$$
+
+**Step 2: Express $a$ and $b$ in terms of the free parameter $c$:**
+
+From $(2)$, $a = c - 2b$. Substituting into $(1)$ gives:
+
+$$2(c - 2b) - b + 3c = 0 \implies 5c - 5b = 0 \implies b = c$$
+Substituting $b = c$ back into $a = c - 2b$ gives:
+$$a = c - 2c = -c$$
+
+**Step 3: Choose a convenient non-zero value for $c$ (e.g., $c = 1$):**
+
+Setting $c = 1$ yields $a = -1$ and $b = 1$, so one orthogonal vector is:
+
+$$\vec{n} = \mathbf{\begin{pmatrix} -1 \\ 1 \\ 1 \end{pmatrix}}$$
+*(Quick check: $\vec{n} \cdot \vec{u} = -2 - 1 + 3 = 0$ and $\vec{n} \cdot \vec{v} = -1 + 2 - 1 = 0$.)*
+:::
+:::
+
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: 3D Coordinates, Midpoints, Norms & Collinearity**
+
+In an orthonormal coordinate system $(O;\, \vec{i}, \vec{j}, \vec{k})$, consider the points $A(2, -1, 4)$, $B(-2, 3, 2)$, and $C(6, -5, 6)$:
+
+a. Compute the components of $\overrightarrow{AB}$, the exact distance $AB$, and the coordinates of the midpoint $M$ of $[AB]$.
+b. Show that the points $A$, $B$, and $C$ are collinear, and express $\overrightarrow{AC}$ in terms of $\overrightarrow{AB}$.
+c. Find the coordinates of the point $D$ such that $ABCD$ (with $C' = (1, 2, 0)$ replacing $C$) is a parallelogram, i.e., $\overrightarrow{AD} = \overrightarrow{BC'}$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{AB} = \begin{pmatrix} -4 \\ 4 \\ -2 \end{pmatrix}$, $AB = \sqrt{16 + 16 + 4} = 6$, and $M(0, 1, 3)$.
+b. $\overrightarrow{AC} = \begin{pmatrix} 4 \\ -4 \\ 2 \end{pmatrix} = -\overrightarrow{AB}$, so $A$, $B$, $C$ are collinear.
+c. $\overrightarrow{BC'} = \begin{pmatrix} 3 \\ -1 \\ -2 \end{pmatrix} \implies D(2 + 3,\, -1 - 1,\, 4 - 2) = D(5, -2, 2)$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Dot Product, Orthogonality & Angles in $\mathbb{R}^3$**
+
+In an orthonormal coordinate system, consider $\vec{u}\begin{pmatrix} 3 \\ -2 \\ 1 \end{pmatrix}$, $\vec{v}\begin{pmatrix} 1 \\ 2 \\ 1 \end{pmatrix}$, and $\vec{w}\begin{pmatrix} 2 \\ m \\ -4 \end{pmatrix}$ ($m \in \mathbb{R}$):
+
+a. Compute $\vec{u} \cdot \vec{v}$ and deduce whether $\vec{u}$ and $\vec{v}$ are orthogonal.
+b. Determine the real parameter $m$ so that $\vec{u} \perp \vec{w}$.
+c. Compute the exact cosine of the angle between $\vec{v}$ and $\vec{w}$ when $m = 3$, and find its measure in degrees (to $0.1^\circ$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\vec{u} \cdot \vec{v} = 3(1) + (-2)(2) + 1(1) = 3 - 4 + 1 = 0$, so $\vec{u} \perp \vec{v}$.
+b. $\vec{u} \cdot \vec{w} = 6 - 2m - 4 = 2 - 2m = 0 \implies m = 1$.
+c. For $\vec{w}\begin{pmatrix} 2 \\ 3 \\ -4 \end{pmatrix}$: $\cos\theta = \dfrac{2 + 6 - 4}{\sqrt{6}\sqrt{29}} = \dfrac{4}{\sqrt{174}} \approx 0.3032 \implies \theta \approx 72.4^\circ$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Coplanarity in Space**
+
+Consider the four points $P(1, 1, 0)$, $Q(2, 0, 2)$, $R(0, 3, 1)$, and $S(3, -2, k)$ ($k \in \mathbb{R}$):
+
+a. Verify that $P$, $Q$, and $R$ are not collinear.
+b. Find the unique real number $k$ for which the four points $P, Q, R, S$ are coplanar.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{PQ} = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}$ and $\overrightarrow{PR} = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}$ are not proportional ($\frac{1}{-1} \neq \frac{-1}{2}$).
+b. Solving $\overrightarrow{PS} = \alpha\overrightarrow{PQ} + \beta\overrightarrow{PR}$ gives $\alpha - \beta = 2$ and $-\alpha + 2\beta = -3 \implies \beta = -1, \alpha = 1$. Then $k = 2\alpha + \beta = 2(1) + (-1) = 1$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Sphere Equation & Orthogonal Diameter (Thales' Theorem in 3D)**
+
+Let $A(1, -2, 3)$ and $B(5, 4, -1)$ be two points in an orthonormal coordinate system, and let $M(x, y, z)$ be an arbitrary point in space:
+
+a. Express the dot product $\overrightarrow{MA} \cdot \overrightarrow{MB}$ in terms of $x, y, z$.
+b. Deduce that the set of all points $M$ such that $\overrightarrow{MA} \perp \overrightarrow{MB}$ is the **sphere** with diameter $[AB]$, and state its center $\Omega$ and radius $R$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\overrightarrow{MA} \cdot \overrightarrow{MB} = (1 - x)(5 - x) + (-2 - y)(4 - y) + (3 - z)(-1 - z) = x^2 - 6x + y^2 - 2y + z^2 - 2z - 6$.
+b. Completing the square gives $(x - 3)^2 + (y - 1)^2 + (z - 1)^2 = 17$, which is the sphere centered at the midpoint $\Omega(3, 1, 1)$ with radius $R = \sqrt{17} = \dfrac{AB}{2}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Angles Inside a Cube Using Coordinates**
+
+The diagram below shows a unit cube $ABCDEFGH$ of edge length $1$ equipped with the orthonormal coordinate system $(A;\, \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 440 270" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Back edges (dashed) -->
+  <line x1="150" y1="185" x2="215" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="215" y1="140" x2="345" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="215" y1="140" x2="215" y2="35" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Visible cube edges -->
+  <polygon points="150,185 280,185 280,80 150,80" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <polygon points="280,185 345,140 345,35 280,80" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+  <polygon points="150,80 280,80 345,35 215,35" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
+
+  <!-- Highlighted diagonals AG (cyan) and AC (emerald) -->
+  <line x1="150" y1="185" x2="345" y2="35" stroke="#06b6d4" stroke-width="2.5"/>
+  <line x1="150" y1="185" x2="345" y2="140" stroke="#10b981" stroke-width="2.3"/>
+
+  <!-- Angle arc at A between AC and AG -->
+  <path d="M 192 175 A 45 45 0 0 0 185 158" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text x="197" y="167" fill="#f59e0b" font-size="11" font-weight="bold">θ</text>
+
+  <!-- Vertex dots and labels -->
+  <circle cx="150" cy="185" r="4" fill="#f59e0b"/>
+  <text x="134" y="192" fill="#f59e0b" font-size="11" font-weight="bold">A</text>
+
+  <circle cx="280" cy="185" r="3.5" fill="#94a3b8"/>
+  <text x="283" y="198" fill="#94a3b8" font-size="11">B</text>
+
+  <circle cx="345" cy="140" r="4" fill="#10b981"/>
+  <text x="352" y="144" fill="#10b981" font-size="11" font-weight="bold">C</text>
+
+  <circle cx="215" cy="140" r="3.5" fill="#94a3b8"/>
+  <text x="200" y="136" fill="#94a3b8" font-size="11">D</text>
+
+  <circle cx="150" cy="80" r="3.5" fill="#94a3b8"/>
+  <text x="134" y="82" fill="#94a3b8" font-size="11">E</text>
+
+  <circle cx="280" cy="80" r="3.5" fill="#94a3b8"/>
+  <text x="285" y="88" fill="#94a3b8" font-size="11">F</text>
+
+  <circle cx="345" cy="35" r="4" fill="#06b6d4"/>
+  <text x="352" y="38" fill="#06b6d4" font-size="11" font-weight="bold">G</text>
+
+  <circle cx="215" cy="35" r="3.5" fill="#94a3b8"/>
+  <text x="202" y="32" fill="#94a3b8" font-size="11">H</text>
+</svg>
+</div>
+```
+
+a. State the coordinates of the vertices $A$, $C$, and $G$ in the orthonormal system $(A;\, \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})$.
+b. Using the dot product $\overrightarrow{AC} \cdot \overrightarrow{AG}$, compute the exact value of $\cos\theta$ where $\theta = \widehat{CAG}$, and find $\theta$ in degrees (to $0.1^\circ$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $A(0, 0, 0)$, $C(1, 1, 0)$, and $G(1, 1, 1)$.
+b. $\overrightarrow{AC} \cdot \overrightarrow{AG} = 1(1) + 1(1) + 0(1) = 2$, $\|\overrightarrow{AC}\| = \sqrt{2}$, and $\|\overrightarrow{AG}\| = \sqrt{3}$, so $\cos\theta = \dfrac{2}{\sqrt{6}} = \dfrac{\sqrt{6}}{3} \implies \theta \approx 35.3^\circ$.
+</div>
+</details>
+:::

@@ -1,0 +1,364 @@
+## 2. Linear Regression by Least Squares {#sec-stochastics-least-squares}
+
+In Section 1, we measured the direction and strength of a linear relationship between two variables $X$ and $Y$ using Pearson's correlation coefficient $r$. Once $|r|$ is sufficiently close to $1$, our next goal is to find the **single straight line** $y = ax + b$ that best summarizes the scatter plot so we can model the trend and make predictions.
+
+In this section, we derive the **Ordinary Least Squares (OLS) regression line** of $Y$ on $X$, prove that it always passes through the center of gravity $G(\bar{x}, \bar{y})$, and compare the **regression of $Y$ on $X$** with the **regression of $X$ on $Y$**.
+
+---
+
+### The Least-Squares Principle & Regression Line of Y on X
+
+Given $n$ points $M_i(x_i, y_i)$ and a candidate line $\mathcal{D}: y = ax + b$, the vertical gap between the observed value $y_i$ and the predicted value $\hat{y}_i = a x_i + b$ is called the **residual** $e_i = y_i - (a x_i + b)$. To avoid positive and negative residuals canceling out—and to penalize large errors heavily—Gauss and Legendre proposed minimizing the **sum of squared vertical residuals**:
+
+$$S(a, b) = \sum_{i=1}^{n} e_i^2 = \sum_{i=1}^{n} \bigl(y_i - (a x_i + b)\bigr)^2$$
+
+::: {.block-theorem}
+**Equation of the Least-Squares Regression Line of $Y$ on $X$ ($\mathcal{D}_{Y/X}$):**
+
+Let $\{(x_1, y_1), \dots, (x_n, y_n)\}$ be a bivariate dataset with $V(X) > 0$. There is a **unique** line $\mathcal{D}_{Y/X}: y = a x + b$ minimizing the sum of squared vertical residuals $\sum_{i=1}^n (y_i - (a x_i + b))^2$, given by:
+
+$$a = \frac{\text{Cov}(X, Y)}{V(X)} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2} \qquad \text{and} \qquad b = \bar{y} - a\bar{x}$$
+
+**Key Geometric Properties:**
+
+1. **Center of Gravity Property:** Because $b = \bar{y} - a\bar{x} \iff \bar{y} = a\bar{x} + b$, the regression line $\mathcal{D}_{Y/X}$ **always passes through the center of gravity $G(\bar{x}, \bar{y})$**.
+2. **Zero Residual Sum:** The sum of vertical residuals around $\mathcal{D}_{Y/X}$ is always identically zero: $\sum_{i=1}^n (y_i - \hat{y}_i) = 0$.
+3. **Slope–Correlation Link:** Since $\text{Cov}(X, Y) = r \cdot \sigma_x \sigma_y$ and $V(X) = \sigma_x^2$, the slope satisfies $a = r \cdot \dfrac{\sigma_y}{\sigma_x}$ (so $a$ and $r$ always share the exact same sign!).
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Ordinary Least Squares (OLS): Minimizing Σ eᵢ² Through Center of Gravity G(x̄, ȳ)</div>
+  <svg viewBox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Axes -->
+    <line x1="45" y1="210" x2="445" y2="210" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="65" y1="228" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="434" y="226" fill="#94a3b8" font-size="11">x</text>
+    <text x="48" y="28" fill="#94a3b8" font-size="11">y</text>
+
+    <!-- Dashed guides to G(250, 118) -->
+    <line x1="250" y1="118" x2="250" y2="210" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <line x1="65" y1="118" x2="250" y2="118" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"/>
+    <text x="246" y="225" fill="#f59e0b" font-size="11" font-weight="bold">x̄</text>
+    <text x="48" y="122" fill="#f59e0b" font-size="11" font-weight="bold">ȳ</text>
+
+    <!-- Regression line D_{Y/X}: passes through (90, 198) -> (250, 118) -> (410, 38) -->
+    <line x1="90" y1="198" x2="410" y2="38" stroke="#10b981" stroke-width="2.5"/>
+    <text x="345" y="42" fill="#10b981" font-size="11.5" font-weight="bold">y = ax + b</text>
+
+    <!-- Vertical residual segments e_i = y_i - (ax_i + b) -->
+    <!-- x=120: line y=183, pt y=156 (e > 0) -->
+    <line x1="120" y1="156" x2="120" y2="183" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="125" y="168" fill="#a855f7" font-size="10.5" font-weight="bold">e₁</text>
+
+    <!-- x=180: line y=153, pt y=178 (e < 0) -->
+    <line x1="180" y1="153" x2="180" y2="178" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="185" y="172" fill="#a855f7" font-size="10.5" font-weight="bold">e₂</text>
+
+    <!-- x=310: line y=88, pt y=62 (e > 0) -->
+    <line x1="310" y1="62" x2="310" y2="88" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="315" y="75" fill="#a855f7" font-size="10.5" font-weight="bold">e₃</text>
+
+    <!-- x=380: line y=53, pt y=82 (e < 0) -->
+    <line x1="380" y1="53" x2="380" y2="82" stroke="#a855f7" stroke-width="2" stroke-dasharray="3,2"/>
+    <text x="385" y="73" fill="#a855f7" font-size="10.5" font-weight="bold">e₄</text>
+
+    <!-- Data points M_i -->
+    <circle cx="120" cy="156" r="4.5" fill="#06b6d4"/>
+    <circle cx="180" cy="178" r="4.5" fill="#06b6d4"/>
+    <circle cx="310" cy="62" r="4.5" fill="#06b6d4"/>
+    <circle cx="380" cy="82" r="4.5" fill="#06b6d4"/>
+
+    <!-- Center of Gravity G -->
+    <circle cx="250" cy="118" r="5.5" fill="#f59e0b"/>
+    <text x="234" y="106" fill="#f59e0b" font-size="11.5" font-weight="bold">G(x̄, ȳ)</text>
+  </svg>
+</div>
+```
+
+::: {.block-example}
+**Example 1: Computing the Regression Line of $Y$ on $X$**
+
+A café records the outside noon temperature $x_i$ (in $^{\circ}\text{C}$) and iced-coffee sales $y_i$ (in cups) over $n = 6$ days:
+
+| Day $i$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ |
+|---|---|---|---|---|---|---|
+| **Temperature $x_i$ ($^{\circ}\text{C}$)** | $15$ | $18$ | $20$ | $22$ | $25$ | $26$ |
+| **Sales $y_i$ (cups)** | $32$ | $40$ | $44$ | $51$ | $58$ | $63$ |
+
+Find the equation $y = ax + b$ of the least-squares regression line $\mathcal{D}_{Y/X}$ (rounding $a$ and $b$ to two decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute the means $\bar{x}$ and $\bar{y}$ ($n = 6$):**
+
+$$\bar{x} = \frac{15 + 18 + 20 + 22 + 25 + 26}{6} = \frac{126}{6} = 21 \qquad \text{and} \qquad \bar{y} = \frac{32 + 40 + 44 + 51 + 58 + 63}{6} = \frac{288}{6} = 48$$
+So the center of gravity is $G(21, 48)$.
+
+**Step 2: Compute $\sum (x_i - \bar{x})^2$ and $\sum (x_i - \bar{x})(y_i - \bar{y})$:**
+
+| $i$ | $x_i - 21$ | $y_i - 48$ | $(x_i - 21)^2$ | $(x_i - 21)(y_i - 48)$ |
+|---|---|---|---|---|
+| $1$ | $-6$ | $-16$ | $36$ | $+96$ |
+| $2$ | $-3$ | $-8$ | $9$ | $+24$ |
+| $3$ | $-1$ | $-4$ | $1$ | $+4$ |
+| $4$ | $+1$ | $+3$ | $1$ | $+3$ |
+| $5$ | $+4$ | $+10$ | $16$ | $+40$ |
+| $6$ | $+5$ | $+15$ | $25$ | $+75$ |
+
+Summing the columns gives $\sum_{i=1}^6 (x_i - 21)^2 = 88$ and $\sum_{i=1}^6 (x_i - 21)(y_i - 48) = 242$.
+
+**Step 3: Calculate the slope $a$ and intercept $b = \bar{y} - a\bar{x}$:**
+
+$$a = \frac{242}{88} = \frac{11}{4} = \mathbf{2.75}$$
+$$b = 48 - 2.75 \cdot 21 = 48 - 57.75 = \mathbf{-9.75}$$
+Thus, the least-squares regression line of $Y$ on $X$ is:
+$$\mathcal{D}_{Y/X}: \quad \mathbf{y = 2.75x - 9.75}$$
+:::
+:::
+---
+
+### Regression of X on Y & Coefficient of Determination *R^2*
+
+In Example 1, we minimized **vertical** residuals $(y_i - \hat{y}_i)^2$ to predict $Y$ from $X$. What if instead we need to predict $X$ from $Y$ (minimizing **horizontal** residuals $(x_i - \hat{x}_i)^2$)? That produces a **second, distinct** regression line $\mathcal{D}_{X/Y}: x = a'y + b'$, which meets $\mathcal{D}_{Y/X}$ at the center of gravity $G(\bar{x}, \bar{y})$.
+
+::: {.block-theorem}
+**Regression Line of $X$ on $Y$ ($\mathcal{D}_{X/Y}$) & Coefficient of Determination $R^2$:**
+
+1. **Regression Line of $X$ on $Y$ ($\mathcal{D}_{X/Y}: x = a' y + b'$):**
+
+   When $V(Y) > 0$, the unique line minimizing $\sum_{i=1}^n (x_i - (a' y_i + b'))^2$ has coefficients:
+
+   $$a' = \frac{\text{Cov}(X, Y)}{V(Y)} = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (y_i - \bar{y})^2} \qquad \text{and} \qquad b' = \bar{x} - a'\bar{y}$$
+   Both $\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$ intersect at **$G(\bar{x}, \bar{y})$**.
+
+2. **Connection to Pearson's Correlation Coefficient $r$ & $R^2$:**
+
+   Multiplying the two slopes $a = \dfrac{\text{Cov}(X, Y)}{V(X)}$ and $a' = \dfrac{\text{Cov}(X, Y)}{V(Y)}$ yields:
+
+   $$a \cdot a' = \frac{[\text{Cov}(X, Y)]^2}{V(X) \cdot V(Y)} = r^2 = R^2$$
+
+   - The **coefficient of determination** $R^2 = r^2 \in [0, 1]$ represents the **proportion of total variance in $Y$ explained by the linear model** $y = ax + b$.
+   - The two regression lines $\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$ coincide into a **single line** if and only if $R^2 = 1$ ($|r| = 1$, all points perfectly aligned).
+:::
+
+::: {.block-attention}
+**Do *Not* Invert $y = ax + b$ to Get $\mathcal{D}_{X/Y}$!**
+
+Solving $\mathcal{D}_{Y/X}: y = ax + b$ for $x$ gives $x = \frac{1}{a}y - \frac{b}{a}$, which has slope $\frac{1}{a}$—**not** $a' = \frac{r^2}{a}$! Unless $|r| = 1$, $\frac{1}{a} \neq a'$. Always use $\mathcal{D}_{Y/X}$ when predicting $Y$ from $X$, and $\mathcal{D}_{X/Y}$ when predicting $X$ from $Y$.
+:::
+
+::: {.block-preview}
+**NumWorks Calculator Tip (`Regression` App — Line Fitting & Predictions):**
+
+To fit $\mathcal{D}_{Y/X}$ and predict values on NumWorks:
+1. In the **Regression** app (`Graph` tab), press **`OK`** (or select **`Regression`**) and choose **`Linear` ($y = ax + b$)** to display the exact slope $a$, intercept $b$, and $R^2$ below the scatter plot.
+2. Select **`Predict Y given X`** (or **`Find X given Y`**) in the regression menu to evaluate forecasts without intermediate rounding errors.
+3. *(Note: Because NumWorks fits $Y$ on $X$ by default, swap columns `X1` and `Y1` if you ever need the regression line $\mathcal{D}_{X/Y}$ of $X$ on $Y$.)*
+:::
+
+
+::: {.block-example}
+**Example 2: Computing Both Regression Lines & $R^2$ from Summary Statistics**
+
+For a bivariate dataset of $n = 10$ observations, summary statistics give $\bar{x} = 8$, $\bar{y} = 20$, $V(X) = 16$, $V(Y) = 25$, and $\text{Cov}(X, Y) = 18$:
+
+a. Find the equations of both least-squares regression lines $\mathcal{D}_{Y/X}$ ($y = ax + b$) and $\mathcal{D}_{X/Y}$ ($x = a'y + b'$).
+b. Compute the coefficient of determination $R^2$ and interpret its meaning in context.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find $\mathcal{D}_{Y/X}: y = ax + b$:**
+
+$$a = \frac{\text{Cov}(X, Y)}{V(X)} = \frac{18}{16} = 1.125, \qquad b = \bar{y} - a\bar{x} = 20 - 1.125 \cdot 8 = 20 - 9 = 11$$
+$$\mathcal{D}_{Y/X}: \quad \mathbf{y = 1.125x + 11}$$
+
+**Step 2: Find $\mathcal{D}_{X/Y}: x = a'y + b'$:**
+
+$$a' = \frac{\text{Cov}(X, Y)}{V(Y)} = \frac{18}{25} = 0.72, \qquad b' = \bar{x} - a'\bar{y} = 8 - 0.72 \cdot 20 = 8 - 14.4 = -6.4$$
+$$\mathcal{D}_{X/Y}: \quad \mathbf{x = 0.72y - 6.4}$$
+
+**Step 3: Compute $R^2 = a \cdot a'$ and interpret:**
+
+$$R^2 = a \cdot a' = 1.125 \cdot 0.72 = \mathbf{0.81} \quad (81\%)$$
+This means that **$81\%$ of the variation in $Y$ is explained** by the linear relationship with $X$ (and $r = +\sqrt{0.81} = 0.90$, since $\text{Cov}(X, Y) > 0$).
+:::
+:::
+
+::: {.block-example}
+**Example 3: Recovering Summary Means & Correlation from Given Regression Equations**
+
+In an economic study, the two least-squares regression lines are given by:
+
+$$\mathcal{D}_{Y/X}: \; y = 0.8x + 4 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = 0.8y + 1$$
+Find the coordinates of the center of gravity $G(\bar{x}, \bar{y})$ and Pearson's correlation coefficient $r$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Find $G(\bar{x}, \bar{y})$ as the intersection of $\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$:**
+
+Since both lines pass through $G(\bar{x}, \bar{y})$, $(\bar{x}, \bar{y})$ satisfies both equations simultaneously:
+
+$$\begin{cases}
+\bar{y} = 0.8\bar{x} + 4 & (1) \\
+\bar{x} = 0.8\bar{y} + 1 & (2)
+\end{cases}$$
+Substitute $(1)$ into $(2)$:
+
+$$\bar{x} = 0.8(0.8\bar{x} + 4) + 1 = 0.64\bar{x} + 3.2 + 1 \implies 0.36\bar{x} = 4.2 \implies \bar{x} = \frac{4.2}{0.36} = \frac{35}{3}$$
+Substituting $\bar{x} = \dfrac{35}{3}$ into $(1)$ gives:
+
+$$\bar{y} = 0.8 \cdot \frac{35}{3} + 4 = \frac{28}{3} + \frac{12}{3} = \frac{40}{3}$$
+Hence, the center of gravity is $\mathbf{G\left(\dfrac{35}{3},\; \dfrac{40}{3}\right)}$.
+
+**Step 2: Deduce $r$ from $r^2 = a \cdot a'$ and the common sign of the slopes:**
+
+$$r^2 = a \cdot a' = 0.8 \cdot 0.8 = 0.64 \implies |r| = \sqrt{0.64} = 0.8$$
+Because both slopes $a = 0.8 > 0$ and $a' = 0.8 > 0$ are positive, $r$ is positive: **$\mathbf{r = 0.8}$**.
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Computing the Least-Squares Regression Line $\mathcal{D}_{Y/X}$**
+
+A delivery company tracks the distance $x_i$ (in $\text{km}$) and delivery time $y_i$ (in minutes) for $n = 5$ local trips:
+
+| Trip $i$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|---|---|---|---|---|---|
+| **Distance $x_i$ ($\text{km}$)** | $4$ | $6$ | $8$ | $10$ | $12$ |
+| **Time $y_i$ ($\text{min}$)** | $13$ | $18$ | $21$ | $27$ | $31$ |
+
+a. Find the center of gravity $G(\bar{x}, \bar{y})$, $V(X)$, and $\text{Cov}(X, Y)$.
+b. Determine the exact equation $y = ax + b$ of the least-squares regression line $\mathcal{D}_{Y/X}$.
+c. Compute the predicted value $\hat{y}_3$ and the residual $e_3 = y_3 - \hat{y}_3$ for Trip $3$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\bar{x} = 8$, $\bar{y} = 22 \implies G(8, 22)$; $V(X) = \dfrac{16 + 4 + 0 + 4 + 16}{5} = 8$; $\text{Cov}(X, Y) = \dfrac{(-4)(-9) + (-2)(-4) + 0 + (2)(5) + (4)(9)}{5} = \dfrac{90}{5} = 18$. <br>
+b. $a = \dfrac{18}{8} = 2.25$, $b = 22 - 2.25 \cdot 8 = 4 \implies y = 2.25x + 4$. <br>
+c. $\hat{y}_3 = 2.25(8) + 4 = 22$, so the residual is $e_3 = 21 - 22 = -1$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Both Regression Lines ($\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$) & $R^2$**
+
+For a sample of $n = 12$ bivariate measurements, summary statistics give $\bar{x} = 10$, $\bar{y} = 15$, $\sigma_x = 4$, $\sigma_y = 5$, and $\text{Cov}(X, Y) = -16$:
+
+a. Find the equations of both regression lines $\mathcal{D}_{Y/X}$ ($y = ax + b$) and $\mathcal{D}_{X/Y}$ ($x = a'y + b'$).
+b. Compute Pearson's correlation coefficient $r$ and the coefficient of determination $R^2$, and state what percentage of the variance in $Y$ is explained by the linear regression on $X$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $V(X) = 16 \implies a = \dfrac{-16}{16} = -1$, $b = 15 - (-1)(10) = 25 \implies \mathcal{D}_{Y/X}: y = -x + 25$. <br>
+   $V(Y) = 25 \implies a' = \dfrac{-16}{25} = -0.64$, $b' = 10 - (-0.64)(15) = 19.6 \implies \mathcal{D}_{X/Y}: x = -0.64y + 19.6$. <br>
+b. $r = \dfrac{-16}{4 \cdot 5} = -0.80$ and $R^2 = (-0.80)^2 = 0.64$ ($64\%$ of the variance in $Y$ is explained).
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Recovering $G(\bar{x}, \bar{y})$ and $r$ from Given Regression Lines**
+
+In a laboratory experiment, the two least-squares regression lines are:
+$$\mathcal{D}_{Y/X}: \; y = -0.6x + 14 \qquad \text{and} \qquad \mathcal{D}_{X/Y}: \; x = -1.35y + 23.9$$
+
+a. Find the exact coordinates of the center of gravity $G(\bar{x}, \bar{y})$.
+b. Determine Pearson's correlation coefficient $r$ (remembering to check the sign of the slopes!).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Solving $\bar{y} = -0.6\bar{x} + 14$ and $\bar{x} = -1.35(-0.6\bar{x} + 14) + 23.9 = 0.81\bar{x} + 5$ gives $0.19\bar{x} = 5 \implies \bar{x} = \dfrac{500}{19} \approx 26.32$ and $\bar{y} = -\dfrac{300}{19} + \dfrac{266}{19} = -\dfrac{34}{19} \approx -1.79$, so $G\left(\dfrac{500}{19},\; -\dfrac{34}{19}\right)$. <br>
+b. $r^2 = (-0.6)(-1.35) = 0.81 \implies |r| = 0.9$; since both slopes are negative, $r = -0.9$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Proving That the Sum of Vertical Residuals Is Zero**
+
+Let $\mathcal{D}_{Y/X}: y = ax + b$ be the least-squares regression line of $Y$ on $X$, where $b = \bar{y} - a\bar{x}$ and $\hat{y}_i = a x_i + b$:
+
+a. Show that for every observation $i \in \{1, \dots, n\}$, the residual $e_i = y_i - \hat{y}_i$ can be written as $e_i = (y_i - \bar{y}) - a(x_i - \bar{x})$.
+b. Deduce algebraically that $\sum_{i=1}^{n} e_i = 0$ and $\sum_{i=1}^{n} (x_i - \bar{x}) e_i = 0$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $e_i = y_i - (a x_i + \bar{y} - a\bar{x}) = (y_i - \bar{y}) - a(x_i - \bar{x})$. <br>
+b. Summing over $i$: $\sum e_i = \sum (y_i - \bar{y}) - a\sum (x_i - \bar{x}) = 0 - a(0) = 0$. <br> Similarly, $\sum (x_i - \bar{x})e_i = \sum (x_i - \bar{x})(y_i - \bar{y}) - a\sum (x_i - \bar{x})^2 = n\,\text{Cov}(X,Y) - \dfrac{\text{Cov}(X,Y)}{V(X)} \cdot n\,V(X) = 0$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Interpreting the Two Regression Lines $\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$**
+
+The diagram below shows both regression lines $\mathcal{D}_{Y/X}$ (in emerald, minimizing vertical residuals) and $\mathcal{D}_{X/Y}$ (in purple, minimizing horizontal residuals) intersecting at $G(10, 12)$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 245" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes -->
+  <line x1="45" y1="205" x2="425" y2="205" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="65" y1="222" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="414" y="220" fill="#94a3b8" font-size="11">x</text>
+  <text x="48" y="28" fill="#94a3b8" font-size="11">y</text>
+
+  <!-- Dashed guides to G(230, 115) -->
+  <line x1="230" y1="115" x2="230" y2="205" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="65" y1="115" x2="230" y2="115" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <text x="223" y="220" fill="#f59e0b" font-size="11" font-weight="bold">10</text>
+  <text x="46" y="119" fill="#f59e0b" font-size="11" font-weight="bold">12</text>
+
+  <!-- Line D_{Y/X} (shallower slope a = 0.6): passes through (90, 171) -> (230, 115) -> (380, 55) -->
+  <line x1="90" y1="171" x2="380" y2="55" stroke="#10b981" stroke-width="2.5"/>
+  <text x="325" y="48" fill="#10b981" font-size="11.5" font-weight="bold">D_{Y/X}: y = 0.6x + 6</text>
+
+  <!-- Line D_{X/Y} (steeper in y-vs-x, slope 1/a' = 1/0.6 = 1.67): passes through (145, 195) -> (230, 115) -> (315, 35) -->
+  <line x1="145" y1="195" x2="315" y2="35" stroke="#a855f7" stroke-width="2.5"/>
+  <text x="155" y="34" fill="#a855f7" font-size="11.5" font-weight="bold">D_{X/Y}: x = 0.6y + 2.8</text>
+
+  <!-- Intersection G(10, 12) -->
+  <circle cx="230" cy="115" r="5" fill="#f59e0b"/>
+  <text x="240" y="124" fill="#f59e0b" font-size="11.5" font-weight="bold">G(10, 12)</text>
+</svg>
+</div>
+```
+
+a. Using the equations labeled on the graph, verify that both lines intersect at $G(10, 12)$ and compute the correlation coefficient $r$.
+b. If $|r|$ increased from $0.6$ toward $1$, how would the angle between the two regression lines $\mathcal{D}_{Y/X}$ and $\mathcal{D}_{X/Y}$ change?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. At $x = 10$, $y = 0.6(10) + 6 = 12$; at $y = 12$, $x = 0.6(12) + 2.8 = 10$. Since $r^2 = 0.6 \cdot 0.6 = 0.36$ and both slopes are positive, $r = 0.6$. <br>
+b. As $|r| \to 1$, the two lines rotate closer together (the angle between them shrinks toward $0^\circ$) until they merge into a single line when $|r| = 1$.
+</div>
+</details>
+:::

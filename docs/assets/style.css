@@ -1445,3 +1445,25 @@ Breakpoint Mobile (767) Tablet (1100)*/
         margin-right: auto !important;
     }
 }
+
+
+/* Compact, full-width tables that keep formulas on one line */
+.block-theorem table,
+.block-preview table,
+.block-definition table,
+.block-solution table,
+main table {
+  display: table;
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+.block-theorem th, .block-theorem td,
+.block-preview th, .block-preview td,
+.block-definition th, .block-definition td,
+.block-solution th, .block-solution td,
+main th, main td {
+  white-space: nowrap;
+}
+
+

@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
+<link href="../../5_Appendices/1_Revision/ch1_Revision.html" rel="next">
 <link href="../../4_Stochastics/1_BivariateStatistics/ch1_BivariateStatistics.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -82,6 +83,35 @@ $$
 $$
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/style.css">
 
@@ -203,6 +233,24 @@ $$
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -231,9 +279,1127 @@ $$
 
 </header>
 
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-stochastics-continuous-pdf" id="toc-sec-stochastics-continuous-pdf">1. Continuous Random Variables &amp; Density Functions</a></li>
+  <li><a href="#sec-stochastics-cdf-expectation-variance" id="toc-sec-stochastics-cdf-expectation-variance">2. Cumulative Distribution Function, Expectation &amp; Variance</a></li>
+  <li><a href="#sec-stochastics-normal-distribution" id="toc-sec-stochastics-normal-distribution">3. The Normal Distribution</a></li>
+  <li><a href="#sec-stochastics-standardisation-modelling" id="toc-sec-stochastics-standardisation-modelling">4. Standardisation &amp; Normal Modelling</a></li>
+  </ul>
+</nav>
+<section id="sec-stochastics-continuous-pdf" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-continuous-pdf">1. Continuous Random Variables &amp; Density Functions</h2>
+<p>In Year 5 and Year 6 probability, we studied <strong>discrete random variables</strong>—such as the number of heads in <span class="math inline">\(10\)</span> coin tosses or the number of defective items in a batch—where probabilities are assigned to isolated integer values <span class="math inline">\(P(X = k)\)</span> and summed using <span class="math inline">\(\sum\)</span>. Many real-world measurements, however—such as waiting times, heights, temperatures, or battery lifetimes—can take <strong>any real value</strong> inside a continuous interval.</p>
+<p>In this section, we transition from discrete sums to <strong>continuous probability density functions (PDFs)</strong> <span class="math inline">\(f(x)\)</span>, compute interval probabilities <span class="math inline">\(P(a \leq X \leq b)\)</span> as <strong>areas under the density curve</strong>, and study our first continuous model: the <strong>continuous uniform distribution</strong> <span class="math inline">\(\mathcal{U}([a, b])\)</span>.</p>
+<hr>
+<section id="continuous-random-variables-probability-density-functions-pdf" class="level3">
+<h3 class="anchored" data-anchor-id="continuous-random-variables-probability-density-functions-pdf">Continuous Random Variables &amp; Probability Density Functions (PDF)</h3>
+<p>When a random variable <span class="math inline">\(X\)</span> varies continuously over an interval <span class="math inline">\(I \subseteq \mathbb{R}\)</span>, the probability of hitting any <strong>single exact point</strong> <span class="math inline">\(x_0\)</span> is zero (<span class="math inline">\(P(X = x_0) = 0\)</span>) because an interval of width zero has zero area. Instead, probability is distributed continuously across intervals via a non-negative <strong>density function</strong> <span class="math inline">\(f(x)\)</span>.</p>
+<div class="block-definition">
+<p><strong>Probability Density Function (PDF) &amp; Interval Probabilities:</strong></p>
+<p>A function <span class="math inline">\(f\)</span> defined on an interval <span class="math inline">\(I \subseteq \mathbb{R}\)</span> (or on <span class="math inline">\(\mathbb{R}\)</span>) is a <strong>probability density function (PDF)</strong> if it satisfies two fundamental axioms:</p>
+<ol type="1">
+<li><p><strong>Non-Negativity:</strong> <span class="math inline">\(f(x) \geq 0\)</span> for all <span class="math inline">\(x \in I\)</span>.</p></li>
+<li><p><strong>Unit Total Area:</strong> The total area under the curve <span class="math inline">\(y = f(x)\)</span> equals <span class="math inline">\(1\)</span>:</p>
+<p><span class="math display">\[\int_I f(x)\,dx = 1\]</span></p></li>
+</ol>
+<p>A continuous random variable <span class="math inline">\(X\)</span> has density <span class="math inline">\(f\)</span> if, for every subinterval <span class="math inline">\([a, b] \subseteq I\)</span> (<span class="math inline">\(a \leq b\)</span>):</p>
+<p><span class="math display">\[P(a \leq X \leq b) = \int_a^b f(x)\,dx\]</span></p>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Probability as Area Under a Density Curve: P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</div>
+  <svg viewbox="0 0 480 235" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Axes -->
+    <line x1="40" y1="195" x2="445" y2="195" stroke="#64748b" stroke-width="1.5"></line>
+    <line x1="65" y1="212" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+    <text x="434" y="210" fill="#94a3b8" font-size="11">x</text>
+    <text x="42" y="28" fill="#94a3b8" font-size="11">f(x)</text>
+
+    <!-- Shaded Area P(a <= X <= b) between x = 165 and x = 315 -->
+    <path d="M 165 195 L 165 92 C 215 62, 265 68, 315 118 L 315 195 Z" fill="rgba(6, 182, 212, 0.28)"></path>
+    <text x="240" y="148" fill="#06b6d4" font-size="11.5" font-weight="bold" text-anchor="middle">P(a ≤ X ≤ b)</text>
+    <text x="240" y="164" fill="#06b6d4" font-size="10.5" text-anchor="middle">= ∫ₐᵇ f(x) dx</text>
+
+    <!-- Vertical boundary lines at a and b -->
+    <line x1="165" y1="92" x2="165" y2="195" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <line x1="315" y1="118" x2="315" y2="195" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <text x="161" y="211" fill="#f59e0b" font-size="11" font-weight="bold">a</text>
+    <text x="311" y="211" fill="#f59e0b" font-size="11" font-weight="bold">b</text>
+
+    <!-- Full density curve y = f(x) (total area = 1) -->
+    <path d="M 65 195 C 105 192, 130 115, 165 92 C 215 62, 265 68, 315 118 C 355 158, 390 190, 430 195" fill="none" stroke="#10b981" stroke-width="2.5"></path>
+    <text x="240" y="54" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">Total Area Under f(x) = 1</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>Strict vs.&nbsp;Non-Strict Inequalities Are Identical for Continuous Variables!</strong></p>
+<p>Because <span class="math inline">\(P(X = a) = \int_a^a f(x)\,dx = 0\)</span> and <span class="math inline">\(P(X = b) = 0\)</span> for every continuous random variable <span class="math inline">\(X\)</span>:</p>
+<p><span class="math display">\[P(a \leq X \leq b) = P(a &lt; X \leq b) = P(a \leq X &lt; b) = P(a &lt; X &lt; b) = \int_a^b f(x)\,dx\]</span> Additionally, remember that <span class="math inline">\(f(x)\)</span> is a <strong>density</strong> (probability per unit length), <em>not</em> a probability—so <span class="math inline">\(f(x)\)</span> can exceed <span class="math inline">\(1\)</span> on narrow intervals as long as the <strong>total area</strong> equals <span class="math inline">\(1\)</span>!</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding the Normalization Constant <span class="math inline">\(k\)</span> &amp; Interval Probability</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> takes values in <span class="math inline">\([0, 3]\)</span> with probability density function <span class="math inline">\(f(x) = k x^2\)</span>:</p>
+<ol type="a">
+<li>Determine the exact positive constant <span class="math inline">\(k\)</span> so that <span class="math inline">\(f\)</span> is a valid probability density function on <span class="math inline">\([0, 3]\)</span>.</li>
+<li>Using your value of <span class="math inline">\(k\)</span>, compute the exact probability <span class="math inline">\(P(1 \leq X \leq 2)\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Apply the unit total area condition <span class="math inline">\(\displaystyle \int_0^3 f(x)\,dx = 1\)</span>:</strong></p>
+<p><span class="math display">\[\int_0^3 k x^2\,dx = k \left[\frac{x^3}{3}\right]_0^3 = k \left(\frac{27}{3} - 0\right) = 9k\]</span> Setting <span class="math inline">\(9k = 1\)</span> yields:</p>
+<p><span class="math display">\[k = \mathbf{\frac{1}{9}}\]</span> <em>(Quick check: for <span class="math inline">\(k = \frac{1}{9} &gt; 0\)</span>, <span class="math inline">\(f(x) = \frac{1}{9}x^2 \geq 0\)</span> on <span class="math inline">\([0, 3]\)</span>.)</em></p>
+<p><strong>Step 2: Compute <span class="math inline">\(P(1 \leq X \leq 2) = \displaystyle \int_1^2 \frac{1}{9}x^2\,dx\)</span>:</strong></p>
+<p><span class="math display">\[P(1 \leq X \leq 2) = \frac{1}{9} \left[\frac{x^3}{3}\right]_1^2 = \frac{1}{9}\left(\frac{8}{3} - \frac{1}{3}\right) = \frac{1}{9} \cdot \frac{7}{3} = \mathbf{\frac{7}{27}} \approx \mathbf{0.2593}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="the-continuous-uniform-distribution-ua-b-exponential-density" class="level3">
+<h3 class="anchored" data-anchor-id="the-continuous-uniform-distribution-ua-b-exponential-density">The Continuous Uniform Distribution U([a, b]) &amp; Exponential Density</h3>
+<p>Two fundamental continuous distributions appear frequently across probability modeling: the <strong>uniform distribution</strong>, which models a random choice that is completely equally likely anywhere in an interval <span class="math inline">\([a, b]\)</span>, and the <strong>exponential distribution</strong>, which models waiting times and component lifetimes on <span class="math inline">\([0, +\infty[\)</span>.</p>
+<div class="block-definition">
+<p><strong>Continuous Uniform Distribution <span class="math inline">\(\mathcal{U}([a, b])\)</span>:</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> follows the <strong>uniform distribution</strong> on <span class="math inline">\([a, b]\)</span> (<span class="math inline">\(a &lt; b\)</span>), denoted <span class="math inline">\(X \sim \mathcal{U}([a, b])\)</span>, if its probability density function is constant across <span class="math inline">\([a, b]\)</span>:</p>
+<p><span class="math display">\[f(x) = \begin{cases}
+\dfrac{1}{b - a} &amp; \text{if } x \in [a, b] \\
+0 &amp; \text{otherwise}
+\end{cases}\]</span> For any subinterval <span class="math inline">\([c, d] \subseteq [a, b]\)</span>, probability is simply the <strong>ratio of interval lengths</strong>:</p>
+<p><span class="math display">\[P(c \leq X \leq d) = \int_c^d \frac{1}{b - a}\,dx = \frac{d - c}{b - a}\]</span></p>
+</div>
+<div class="block-definition">
+<p><strong>Exponential Distribution <span class="math inline">\(\mathcal{E}(\lambda)\)</span> (<span class="math inline">\(\lambda &gt; 0\)</span>):</strong></p>
+<p>A continuous random variable <span class="math inline">\(T\)</span> taking values in <span class="math inline">\([0, +\infty[\)</span> follows the <strong>exponential distribution</strong> with rate parameter <span class="math inline">\(\lambda &gt; 0\)</span>, denoted <span class="math inline">\(T \sim \mathcal{E}(\lambda)\)</span>, if its probability density function is:</p>
+<p><span class="math display">\[f(t) = \begin{cases}
+\lambda e^{-\lambda t} &amp; \text{if } t \geq 0 \\
+0 &amp; \text{if } t &lt; 0
+\end{cases}\]</span> For any <span class="math inline">\(0 \leq c \leq d\)</span>, <span class="math inline">\(P(c \leq T \leq d) = \displaystyle \int_c^d \lambda e^{-\lambda t}\,dt = e^{-\lambda c} - e^{-\lambda d}\)</span>, and <span class="math inline">\(P(T &gt; t_0) = e^{-\lambda t_0}\)</span>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Bus Waiting Time Using the Uniform Distribution <span class="math inline">\(\mathcal{U}([0, 15])\)</span></strong></p>
+<p>A shuttle bus arrives at a station every <span class="math inline">\(15\)</span> minutes. A commuter arrives at the stop at a completely random time, so the waiting time <span class="math inline">\(X\)</span> (in minutes) follows <span class="math inline">\(X \sim \mathcal{U}([0, 15])\)</span>:</p>
+<ol type="a">
+<li>Write the probability density function <span class="math inline">\(f(x)\)</span> of <span class="math inline">\(X\)</span>.</li>
+<li>Compute the probability that the commuter waits <strong>between <span class="math inline">\(4\)</span> and <span class="math inline">\(10\)</span> minutes</strong>.</li>
+<li>Compute the probability that the commuter waits <strong>at least <span class="math inline">\(12\)</span> minutes</strong>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: State the uniform density <span class="math inline">\(f(x)\)</span> on <span class="math inline">\([0, 15]\)</span>:</strong></p>
+<p>Here <span class="math inline">\(a = 0\)</span> and <span class="math inline">\(b = 15\)</span>, so the constant height of the rectangle is <span class="math inline">\(\dfrac{1}{15 - 0} = \dfrac{1}{15}\)</span>:</p>
+<p><span class="math display">\[f(x) = \begin{cases} \dfrac{1}{15} &amp; \text{if } x \in [0, 15] \\ 0 &amp; \text{otherwise} \end{cases}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(P(4 \leq X \leq 10)\)</span>:</strong></p>
+<p><span class="math display">\[P(4 \leq X \leq 10) = \frac{10 - 4}{15 - 0} = \frac{6}{15} = \mathbf{\frac{2}{5}} = \mathbf{0.40}\]</span></p>
+<p><strong>Step 3: Compute <span class="math inline">\(P(X \geq 12) = P(12 \leq X \leq 15)\)</span>:</strong></p>
+<p><span class="math display">\[P(X \geq 12) = \frac{15 - 12}{15 - 0} = \frac{3}{15} = \mathbf{\frac{1}{5}} = \mathbf{0.20}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Electronic Component Lifetime Using an Exponential Density</strong></p>
+<p>The lifetime <span class="math inline">\(T\)</span> (in thousands of hours) of an LED bulb follows an exponential distribution with rate parameter <span class="math inline">\(\lambda = 0.2\)</span>, so its density is <span class="math inline">\(f(t) = 0.2 e^{-0.2t}\)</span> on <span class="math inline">\([0, +\infty[\)</span>:</p>
+<ol type="a">
+<li>Verify using an improper integral that <span class="math inline">\(\displaystyle \int_0^{+\infty} 0.2 e^{-0.2t}\,dt = 1\)</span>.</li>
+<li>Compute the exact probability (and decimal approximation to four places) that a randomly selected bulb lasts <strong>more than <span class="math inline">\(5\,000\)</span> hours</strong> (<span class="math inline">\(T &gt; 5\)</span>).</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Verify the unit total area condition on <span class="math inline">\([0, +\infty[\)</span>:</strong></p>
+<p><span class="math display">\[\int_0^{+\infty} 0.2 e^{-0.2t}\,dt = \lim_{b \to +\infty} \Bigl[-e^{-0.2t}\Bigr]_0^b = \lim_{b \to +\infty} \bigl(-e^{-0.2b} - (-e^0)\bigr) = 0 + 1 = 1\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(P(T &gt; 5)\)</span>:</strong></p>
+<p><span class="math display">\[P(T &gt; 5) = \int_5^{+\infty} 0.2 e^{-0.2t}\,dt = \lim_{b \to +\infty} \Bigl[-e^{-0.2t}\Bigr]_5^b = 0 - (-e^{-0.2 \cdot 5}) = \mathbf{e^{-1}} \approx \mathbf{0.3679}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Verifying Density Functions &amp; Finding Normalization Constants</strong></p>
+<p>For each function <span class="math inline">\(f\)</span> on the given interval <span class="math inline">\(I\)</span>, determine the exact constant <span class="math inline">\(k &gt; 0\)</span> so that <span class="math inline">\(f\)</span> is a probability density function, and compute the requested probability:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(f(x) = k(4 - x^2)\)</span> on <span class="math inline">\([0, 2]\)</span>; find <span class="math inline">\(P(0 \leq X \leq 1)\)</span></li>
+<li><span class="math inline">\(f(x) = \dfrac{k}{x^2}\)</span> on <span class="math inline">\([1, 4]\)</span>; find <span class="math inline">\(P(2 \leq X \leq 4)\)</span></li>
+<li><span class="math inline">\(f(x) = k e^{-3x}\)</span> on <span class="math inline">\([0, +\infty[\)</span>; find <span class="math inline">\(P(X \geq 1)\)</span></li>
+<li><span class="math inline">\(f(x) = k \sin x\)</span> on <span class="math inline">\(\left[0, \dfrac{\pi}{2}\right]\)</span>; find <span class="math inline">\(P\!\left(0 \leq X \leq \dfrac{\pi}{3}\right)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(k = \dfrac{3}{16}\)</span>; <span class="math inline">\(P(0 \leq X \leq 1) = \dfrac{11}{16}\)</span></li>
+<li><span class="math inline">\(k = \dfrac{4}{3}\)</span>; <span class="math inline">\(P(2 \leq X \leq 4) = \dfrac{1}{3}\)</span></li>
+<li><span class="math inline">\(k = 3\)</span>; <span class="math inline">\(P(X \geq 1) = e^{-3}\)</span></li>
+<li><span class="math inline">\(k = 1\)</span>; <span class="math inline">\(P\!\left(0 \leq X \leq \dfrac{\pi}{3}\right) = \dfrac{1}{2}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Continuous Uniform Distribution <span class="math inline">\(\mathcal{U}([a, b])\)</span></strong></p>
+<p>A digital sensor rounds arrival timestamps to the nearest minute, creating a rounding error <span class="math inline">\(X\)</span> (in seconds) modeled by <span class="math inline">\(X \sim \mathcal{U}([-30, 30])\)</span>:</p>
+<ol type="a">
+<li>Write the probability density function <span class="math inline">\(f(x)\)</span> of <span class="math inline">\(X\)</span> on <span class="math inline">\([-30, 30]\)</span>.</li>
+<li>Compute the probability that the rounding error is <strong>within <span class="math inline">\(10\)</span> seconds</strong> of the true time (<span class="math inline">\(|X| \leq 10\)</span>).</li>
+<li>Compute the probability that the rounding error is <strong>strictly greater than <span class="math inline">\(18\)</span> seconds</strong> (<span class="math inline">\(X &gt; 18\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(f(x) = \dfrac{1}{30 - (-30)} = \dfrac{1}{60}\)</span> for <span class="math inline">\(x \in [-30, 30]\)</span>, and <span class="math inline">\(0\)</span> otherwise. <br></li>
+<li><span class="math inline">\(P(-10 \leq X \leq 10) = \dfrac{10 - (-10)}{60} = \dfrac{20}{60} = \dfrac{1}{3}\)</span>. <br></li>
+<li><span class="math inline">\(P(18 &lt; X \leq 30) = \dfrac{30 - 18}{60} = \dfrac{12}{60} = \dfrac{1}{5} = 0.20\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Exponential Lifetime &amp; Memoryless Property</strong></p>
+<p>The time <span class="math inline">\(T\)</span> (in minutes) between incoming calls at a customer support desk follows an exponential distribution with density <span class="math inline">\(f(t) = 0.5 e^{-0.5t}\)</span> on <span class="math inline">\([0, +\infty[\)</span>:</p>
+<ol type="a">
+<li>Find the exact probability that the next call arrives <strong>within <span class="math inline">\(2\)</span> minutes</strong> (<span class="math inline">\(0 \leq T \leq 2\)</span>).</li>
+<li>Find the exact probability that the clerk waits <strong>more than <span class="math inline">\(4\)</span> minutes</strong> (<span class="math inline">\(T &gt; 4\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(P(0 \leq T \leq 2) = \displaystyle \int_0^2 0.5 e^{-0.5t}\,dt = 1 - e^{-1} \approx 0.6321\)</span>. <br></li>
+<li><span class="math inline">\(P(T &gt; 4) = \displaystyle \int_4^{+\infty} 0.5 e^{-0.5t}\,dt = e^{-2} \approx 0.1353\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Memoryless Property of the Exponential Distribution</strong></p>
+<p>Let <span class="math inline">\(T \sim \mathcal{E}(\lambda)\)</span> (<span class="math inline">\(\lambda &gt; 0\)</span>) with density <span class="math inline">\(f(t) = \lambda e^{-\lambda t}\)</span> on <span class="math inline">\([0, +\infty[\)</span>, so that <span class="math inline">\(P(T &gt; t) = e^{-\lambda t}\)</span> for all <span class="math inline">\(t \geq 0\)</span>:</p>
+<ol type="a">
+<li>Using the conditional probability definition <span class="math inline">\(P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}\)</span>, prove that for any <span class="math inline">\(s &gt; 0\)</span> and <span class="math inline">\(t &gt; 0\)</span>: <span class="math display">\[P(T &gt; s + t \mid T &gt; s) = P(T &gt; t)\]</span></li>
+<li>Interpret this <strong>memoryless property</strong> in plain words for a component whose lifetime follows an exponential distribution.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Since <span class="math inline">\(\{T &gt; s + t\} \subset \{T &gt; s\}\)</span>, <span class="math inline">\(P(T &gt; s + t \mid T &gt; s) = \dfrac{P(T &gt; s + t)}{P(T &gt; s)} = \dfrac{e^{-\lambda(s + t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T &gt; t)\)</span>. <br></li>
+<li>Given that a component has already survived <span class="math inline">\(s\)</span> hours, the probability that it survives at least <span class="math inline">\(t\)</span> additional hours is identical to that of a brand-new component—it does not “age” or wear out over time.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading &amp; Integrating a Piecewise Triangular PDF</strong></p>
+<p>The graph below shows a symmetric <strong>triangular probability density function</strong> <span class="math inline">\(f(x)\)</span> defined on <span class="math inline">\([0, 4]\)</span> with peak height <span class="math inline">\(h\)</span> at <span class="math inline">\(x = 2\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 225" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes: Origin at (65, 185), x-scale: 85px = 1 unit (0 to 4 -> 340px), y-scale: 240px = 1 unit (h=0.5 -> 120px -> py=65) -->
+  <line x1="45" y1="185" x2="435" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="65" y1="205" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="424" y="201" fill="#94a3b8" font-size="11">x</text>
+  <text x="40" y="28" fill="#94a3b8" font-size="11">f(x)</text>
+
+  <!-- X ticks (0 to 4) -->
+  <text x="53" y="201" fill="#64748b" font-size="10">0</text>
+  <text x="147" y="201" fill="#f59e0b" font-size="10" font-weight="bold">1</text>
+  <text x="232" y="201" fill="#06b6d4" font-size="10" font-weight="bold">2</text>
+  <text x="317" y="201" fill="#f59e0b" font-size="10" font-weight="bold">3</text>
+  <text x="402" y="201" fill="#64748b" font-size="10">4</text>
+
+  <!-- Peak height guide h -->
+  <line x1="65" y1="65" x2="235" y2="65" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <text x="52" y="69" fill="#a855f7" font-size="11" font-weight="bold">h</text>
+
+  <!-- Shaded central region P(1 <= X <= 3): (150,185), (150,125), (235,65), (320,125), (320,185) -->
+  <polygon points="150,185 150,125 235,65 320,125 320,185" fill="rgba(6, 182, 212, 0.25)"></polygon>
+  <text x="235" y="146" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">P(1 ≤ X ≤ 3)</text>
+
+  <!-- Vertical dashed markers at x=1 and x=3 -->
+  <line x1="150" y1="125" x2="150" y2="185" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"></line>
+  <line x1="320" y1="125" x2="320" y2="185" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"></line>
+
+  <!-- Triangular PDF outline -->
+  <polyline points="65,185 235,65 405,185" fill="none" stroke="#10b981" stroke-width="2.5"></polyline>
+  <circle cx="235" cy="65" r="4" fill="#a855f7"></circle>
+</svg>
+</div>
+<ol type="a">
+<li>Using the triangle area formula <span class="math inline">\(\mathcal{A} = \dfrac{1}{2} \times \text{base} \times \text{height} = 1\)</span>, determine the exact peak height <span class="math inline">\(h\)</span> and write the piecewise formula for <span class="math inline">\(f(x)\)</span> on <span class="math inline">\([0, 2]\)</span> and <span class="math inline">\([2, 4]\)</span>.</li>
+<li>Compute the shaded probability <span class="math inline">\(P(1 \leq X \leq 3)\)</span> (either geometrically or by integrating <span class="math inline">\(f(x)\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\dfrac{1}{2} \cdot 4 \cdot h = 1 \implies h = \dfrac{1}{2} = 0.5\)</span>; <span class="math inline">\(f(x) = \begin{cases} \dfrac{1}{4}x &amp; \text{if } x \in [0, 2] \\ 1 - \dfrac{1}{4}x &amp; \text{if } x \in [2, 4] \\ 0 &amp; \text{otherwise} \end{cases}\)</span>. <br></li>
+<li>Each unshaded outer triangle on <span class="math inline">\([0, 1]\)</span> and <span class="math inline">\([3, 4]\)</span> has base <span class="math inline">\(1\)</span> and height <span class="math inline">\(\dfrac{1}{4}\)</span>, hence area <span class="math inline">\(\dfrac{1}{2} \cdot 1 \cdot \dfrac{1}{4} = \dfrac{1}{8}\)</span>; thus <span class="math inline">\(P(1 \leq X \leq 3) = 1 - 2\left(\dfrac{1}{8}\right) = \dfrac{3}{4} = 0.75\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stochastics-cdf-expectation-variance" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-cdf-expectation-variance">2. Cumulative Distribution Function, Expectation &amp; Variance</h2>
+<p>In Section 1, we defined continuous random variables through their probability density function <span class="math inline">\(f(x)\)</span>, computing interval probabilities <span class="math inline">\(P(a \leq X \leq b)\)</span> as integrals <span class="math inline">\(\int_a^b f(x)\,dx\)</span>. Evaluating a separate integral every time we need a probability—or solving for a percentile threshold such as the <strong>median</strong>—becomes repetitive unless we accumulate the area once and for all.</p>
+<p>In this section, we define the <strong>cumulative distribution function (CDF)</strong> <span class="math inline">\(F(x) = P(X \leq x)\)</span>, relate <span class="math inline">\(F\)</span> and <span class="math inline">\(f\)</span> through the Fundamental Theorem of Calculus (<span class="math inline">\(F'(x) = f(x)\)</span>), and extend <strong>expected value</strong> <span class="math inline">\(E(X)\)</span>, <strong>variance</strong> <span class="math inline">\(V(X)\)</span>, and <strong>standard deviation</strong> <span class="math inline">\(\sigma(X)\)</span> from discrete sums to continuous integrals.</p>
+<hr>
+<section id="the-cumulative-distribution-function-fx-quantiles" class="level3">
+<h3 class="anchored" data-anchor-id="the-cumulative-distribution-function-fx-quantiles">The Cumulative Distribution Function F(x) &amp; Quantiles</h3>
+<p>For any continuous random variable <span class="math inline">\(X\)</span> with density <span class="math inline">\(f(x)\)</span>, the cumulative distribution function <span class="math inline">\(F(x)\)</span> tracks the total accumulated probability from <span class="math inline">\(-\infty\)</span> up to <span class="math inline">\(x\)</span>.</p>
+<div class="block-definition">
+<p><strong>Cumulative Distribution Function (CDF) &amp; Quantiles:</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be a continuous random variable with probability density function <span class="math inline">\(f\)</span>:</p>
+<ol type="1">
+<li><p><strong>Cumulative Distribution Function <span class="math inline">\(F\)</span>:</strong> For every <span class="math inline">\(x \in \mathbb{R}\)</span>,</p>
+<p><span class="math display">\[F(x) = P(X \leq x) = \int_{-\infty}^{x} f(t)\,dt\]</span></p></li>
+<li><p><strong>Key Properties of <span class="math inline">\(F(x)\)</span>:</strong></p>
+<ul>
+<li><strong>Interval Probabilities:</strong> For all <span class="math inline">\(a &lt; b\)</span>, <span class="math inline">\(P(a \leq X \leq b) = F(b) - F(a)\)</span> and <span class="math inline">\(P(X &gt; a) = 1 - F(a)\)</span>.</li>
+<li><strong>Monotonicity &amp; Limits:</strong> <span class="math inline">\(F\)</span> is continuous and non-decreasing on <span class="math inline">\(\mathbb{R}\)</span>, with <span class="math inline">\(\lim_{x \to -\infty} F(x) = 0\)</span> and <span class="math inline">\(\lim_{x \to +\infty} F(x) = 1\)</span>.</li>
+<li><strong>Derivative Link:</strong> At every point where <span class="math inline">\(f\)</span> is continuous, <strong><span class="math inline">\(F'(x) = f(x)\)</span></strong>.</li>
+</ul></li>
+<li><p><strong>Quantiles &amp; Median (<span class="math inline">\(m\)</span>):</strong> For any proportion <span class="math inline">\(p \in ]0, 1[\)</span>, the <strong><span class="math inline">\(p\)</span>-quantile</strong> <span class="math inline">\(q_p\)</span> is the threshold satisfying <span class="math inline">\(F(q_p) = p\)</span>. In particular:</p>
+<ul>
+<li><strong>Median <span class="math inline">\(m\)</span> (<span class="math inline">\(q_{0.5}\)</span>):</strong> <span class="math inline">\(F(m) = \dfrac{1}{2} = 0.5\)</span> (splits the area under <span class="math inline">\(f\)</span> into two equal halves of <span class="math inline">\(0.5\)</span>).</li>
+<li><strong>Lower &amp; Upper Quartiles (<span class="math inline">\(Q_1, Q_3\)</span>):</strong> <span class="math inline">\(F(Q_1) = 0.25\)</span> and <span class="math inline">\(F(Q_3) = 0.75\)</span>.</li>
+</ul></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">PDF f(x) vs. CDF F(x) = P(X ≤ x) for Uniform Distribution U([a, b])</div>
+  <svg viewbox="0 0 520 220" width="100%" style="max-width:500px; display:block; margin:auto;">
+    <!-- Left Panel: PDF f(x) -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="215" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="25" y1="130" x2="195" y2="130" stroke="#64748b" stroke-width="1.3"></line>
+      <line x1="25" y1="130" x2="25" y2="18" stroke="#64748b" stroke-width="1.3"></line>
+      <text x="188" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="10" y="26" fill="#94a3b8" font-size="10">f(t)</text>
+
+      <!-- Shaded area up to x (from a=50 to x=122) -->
+      <rect x="50" y="55" width="72" height="75" fill="rgba(6, 182, 212, 0.28)"></rect>
+      <text x="86" y="96" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">Area = F(x)</text>
+
+      <!-- Full PDF box [a=50, b=165] -->
+      <rect x="50" y="55" width="115" height="75" fill="none" stroke="#10b981" stroke-width="2.2"></rect>
+      <line x1="122" y1="55" x2="122" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"></line>
+
+      <text x="47" y="143" fill="#94a3b8" font-size="10">a</text>
+      <text x="119" y="143" fill="#f59e0b" font-size="10.5" font-weight="bold">x</text>
+      <text x="162" y="143" fill="#94a3b8" font-size="10">b</text>
+      <text x="10" y="59" fill="#10b981" font-size="9.5" font-weight="bold">1/(b−a)</text>
+
+      <text x="107" y="176" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Density f(t)</text>
+    </g>
+
+    <!-- Right Panel: CDF F(x) -->
+    <g transform="translate(275, 20)">
+      <rect x="0" y="0" width="225" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="30" y1="130" x2="205" y2="130" stroke="#64748b" stroke-width="1.3"></line>
+      <line x1="30" y1="130" x2="30" y2="18" stroke="#64748b" stroke-width="1.3"></line>
+      <text x="198" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="12" y="26" fill="#94a3b8" font-size="10">F(x)</text>
+
+      <!-- F(x) = 1 horizontal line -->
+      <line x1="30" y1="38" x2="200" y2="38" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,3"></line>
+      <text x="18" y="42" fill="#94a3b8" font-size="10">1</text>
+      <text x="18" y="133" fill="#94a3b8" font-size="10">0</text>
+
+      <!-- Piecewise CDF ramp: 0 up to a=55, linear ramp to (b=170, y=38), 1 after b -->
+      <polyline points="30,130 55,130 170,38 200,38" fill="none" stroke="#a855f7" stroke-width="2.5"></polyline>
+
+      <!-- Guide at x = 127 -> F(x) = 130 - (72/115)*92 = 72.4 -->
+      <line x1="127" y1="72.4" x2="127" y2="130" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+      <line x1="30" y1="72.4" x2="127" y2="72.4" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="4,3"></line>
+      <circle cx="127" cy="72.4" r="4" fill="#f59e0b"></circle>
+
+      <text x="52" y="143" fill="#94a3b8" font-size="10">a</text>
+      <text x="124" y="143" fill="#f59e0b" font-size="10.5" font-weight="bold">x</text>
+      <text x="167" y="143" fill="#94a3b8" font-size="10">b</text>
+      <text x="8" y="76" fill="#06b6d4" font-size="9.5" font-weight="bold">F(x)</text>
+
+      <text x="112" y="176" fill="#a855f7" font-size="11" font-weight="bold" text-anchor="middle">Cumulative F(x) = P(X ≤ x)</text>
+    </g>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding the CDF <span class="math inline">\(F(x)\)</span> &amp; Median of an Exponential Random Variable</strong></p>
+<p>Let <span class="math inline">\(T \sim \mathcal{E}(\lambda)\)</span> (<span class="math inline">\(\lambda &gt; 0\)</span>) have probability density function <span class="math inline">\(f(t) = \lambda e^{-\lambda t}\)</span> for <span class="math inline">\(t \geq 0\)</span> (and <span class="math inline">\(0\)</span> for <span class="math inline">\(t &lt; 0\)</span>):</p>
+<ol type="a">
+<li>Derive the cumulative distribution function <span class="math inline">\(F(t) = P(T \leq t)\)</span> for all <span class="math inline">\(t \in \mathbb{R}\)</span>.</li>
+<li>Find the exact formula for the <strong>median lifetime</strong> <span class="math inline">\(m\)</span> in terms of <span class="math inline">\(\lambda\)</span>, and evaluate <span class="math inline">\(m\)</span> when <span class="math inline">\(\lambda = 0.2\text{ hr}^{-1}\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Integrate <span class="math inline">\(f(u) = \lambda e^{-\lambda u}\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> for <span class="math inline">\(t \geq 0\)</span>:</strong> For <span class="math inline">\(t &lt; 0\)</span>, <span class="math inline">\(F(t) = 0\)</span>. For <span class="math inline">\(t \geq 0\)</span>:</p>
+<p><span class="math display">\[F(t) = \int_0^t \lambda e^{-\lambda u}\,du = \Bigl[-e^{-\lambda u}\Bigr]_0^t = -e^{-\lambda t} - (-e^0) = 1 - e^{-\lambda t}\]</span> Thus, across all of <span class="math inline">\(\mathbb{R}\)</span>:</p>
+<p><span class="math display">\[F(t) = \begin{cases} 0 &amp; \text{if } t &lt; 0 \\ 1 - e^{-\lambda t} &amp; \text{if } t \geq 0 \end{cases}\]</span></p>
+<p><strong>Step 2: Solve <span class="math inline">\(F(m) = 0.5\)</span> for the median lifetime <span class="math inline">\(m\)</span>:</strong></p>
+<p><span class="math display">\[1 - e^{-\lambda m} = 0.5 \iff e^{-\lambda m} = 0.5 = \frac{1}{2}\]</span> Taking <span class="math inline">\(\ln\)</span> of both sides gives <span class="math inline">\(-\lambda m = -\ln 2\)</span>, so:</p>
+<p><span class="math display">\[m = \mathbf{\frac{\ln 2}{\lambda}}\]</span> When <span class="math inline">\(\lambda = 0.2\text{ hr}^{-1}\)</span>, <span class="math inline">\(m = \dfrac{\ln 2}{0.2} = \mathbf{5\ln 2} \approx \mathbf{3.47\text{ hours}}\)</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="expectation-variance-standard-deviation-of-continuous-variables" class="level3">
+<h3 class="anchored" data-anchor-id="expectation-variance-standard-deviation-of-continuous-variables">Expectation, Variance &amp; Standard Deviation of Continuous Variables</h3>
+<p>In Year 6, we computed the expected value <span class="math inline">\(E(X) = \sum x_i P(X = x_i)\)</span> and variance <span class="math inline">\(V(X) = E(X^2) - [E(X)]^2\)</span> of discrete random variables by summing over isolated outcomes. For a continuous random variable <span class="math inline">\(X\)</span> with density <span class="math inline">\(f(x)\)</span> on an interval <span class="math inline">\(I\)</span>, we simply replace the discrete sum <span class="math inline">\(\sum\)</span> with a <strong>definite integral</strong> <span class="math inline">\(\int_I\)</span>.</p>
+<div class="block-definition">
+<p><strong>Expected Value, Variance &amp; Standard Deviation (Continuous Case):</strong></p>
+<p>Let <span class="math inline">\(X\)</span> be a continuous random variable with probability density function <span class="math inline">\(f\)</span> on an interval <span class="math inline">\(I\)</span>:</p>
+<ol type="1">
+<li><p><strong>Expected Value (Mean) <span class="math inline">\(\mu = E(X)\)</span>:</strong></p>
+<p><span class="math display">\[E(X) = \int_I x \cdot f(x)\,dx\]</span> <em>(Geometrically, <span class="math inline">\(E(X)\)</span> is the <strong>balance point / center of mass</strong> along the <span class="math inline">\(x\)</span>-axis of the region under <span class="math inline">\(y = f(x)\)</span>.)</em></p></li>
+<li><p><strong>Variance <span class="math inline">\(V(X)\)</span> &amp; Standard Deviation <span class="math inline">\(\sigma(X)\)</span>:</strong></p>
+<p><span class="math display">\[V(X) = \int_I \bigl(x - E(X)\bigr)^2 f(x)\,dx = \left(\int_I x^2 \cdot f(x)\,dx\right) - \bigl[E(X)\bigr]^2\]</span> <span class="math display">\[\sigma(X) = \sqrt{V(X)}\]</span></p></li>
+<li><p><strong>Linearity Properties:</strong> For all real constants <span class="math inline">\(a, b \in \mathbb{R}\)</span>:</p>
+<p><span class="math display">\[E(aX + b) = a E(X) + b, \qquad V(aX + b) = a^2 V(X), \qquad \sigma(aX + b) = |a|\sigma(X)\]</span></p></li>
+</ol>
+</div>
+<div class="block-theorem">
+<p><strong>Mean &amp; Variance of Our Two Standard Continuous Distributions:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Distribution</strong></th>
+<th><strong>PDF <span class="math inline">\(f(x)\)</span></strong></th>
+<th><strong>Mean <span class="math inline">\(E(X)\)</span></strong></th>
+<th><strong>Variance <span class="math inline">\(V(X)\)</span></strong></th>
+<th><strong>Standard Deviation <span class="math inline">\(\sigma(X)\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Uniform <span class="math inline">\(\mathcal{U}([a, b])\)</span></strong></td>
+<td><span class="math inline">\(\dfrac{1}{b - a}\)</span> on <span class="math inline">\([a, b]\)</span></td>
+<td><span class="math inline">\(\dfrac{a + b}{2}\)</span></td>
+<td><span class="math inline">\(\dfrac{(b - a)^2}{12}\)</span></td>
+<td><span class="math inline">\(\dfrac{b - a}{\sqrt{12}}\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Exponential <span class="math inline">\(\mathcal{E}(\lambda)\)</span></strong></td>
+<td><span class="math inline">\(\lambda e^{-\lambda x}\)</span> on <span class="math inline">\([0, +\infty[\)</span></td>
+<td><span class="math inline">\(\dfrac{1}{\lambda}\)</span></td>
+<td><span class="math inline">\(\dfrac{1}{\lambda^2}\)</span></td>
+<td><span class="math inline">\(\dfrac{1}{\lambda}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Computing <span class="math inline">\(E(X)\)</span>, <span class="math inline">\(V(X)\)</span>, and <span class="math inline">\(\sigma(X)\)</span> for a Polynomial PDF</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> on <span class="math inline">\([0, 2]\)</span> has probability density function <span class="math inline">\(f(x) = \dfrac{3}{8}x^2\)</span>:</p>
+<ol type="a">
+<li>Compute the expected value <span class="math inline">\(E(X)\)</span>.</li>
+<li>Compute the variance <span class="math inline">\(V(X)\)</span> and standard deviation <span class="math inline">\(\sigma(X)\)</span> (exact and rounded to three decimal places).</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute <span class="math inline">\(E(X) = \displaystyle \int_0^2 x \cdot f(x)\,dx\)</span>:</strong></p>
+<p><span class="math display">\[E(X) = \int_0^2 x \cdot \frac{3}{8}x^2\,dx = \frac{3}{8}\int_0^2 x^3\,dx = \frac{3}{8}\left[\frac{x^4}{4}\right]_0^2 = \frac{3}{8} \cdot \frac{16}{4} = \mathbf{\frac{3}{2}} = \mathbf{1.5}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(E(X^2) = \displaystyle \int_0^2 x^2 \cdot f(x)\,dx\)</span>:</strong></p>
+<p><span class="math display">\[E(X^2) = \int_0^2 x^2 \cdot \frac{3}{8}x^2\,dx = \frac{3}{8}\int_0^2 x^4\,dx = \frac{3}{8}\left[\frac{x^5}{5}\right]_0^2 = \frac{3}{8} \cdot \frac{32}{5} = \frac{12}{5} = 2.4\]</span></p>
+<p><strong>Step 3: Apply the König–Huygens shortcut <span class="math inline">\(V(X) = E(X^2) - [E(X)]^2\)</span>:</strong></p>
+<p><span class="math display">\[V(X) = \frac{12}{5} - \left(\frac{3}{2}\right)^2 = \frac{12}{5} - \frac{9}{4} = \frac{48 - 45}{20} = \mathbf{\frac{3}{20}} = \mathbf{0.15}\]</span> <span class="math display">\[\sigma(X) = \sqrt{\frac{3}{20}} = \mathbf{\frac{\sqrt{15}}{10}} \approx \mathbf{0.387}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Proving <span class="math inline">\(E(T) = \dfrac{1}{\lambda}\)</span> for the Exponential Distribution via Integration by Parts</strong></p>
+<p>Let <span class="math inline">\(T \sim \mathcal{E}(\lambda)\)</span> (<span class="math inline">\(\lambda &gt; 0\)</span>) with density <span class="math inline">\(f(t) = \lambda e^{-\lambda t}\)</span> on <span class="math inline">\([0, +\infty[\)</span>. Prove using integration by parts that <span class="math inline">\(E(T) = \dfrac{1}{\lambda}\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the improper integral <span class="math inline">\(E(T) = \displaystyle \int_0^{+\infty} t \cdot \lambda e^{-\lambda t}\,dt\)</span>:</strong></p>
+<p>Choose <span class="math inline">\(u(t) = t\)</span> (<span class="math inline">\(u'(t) = 1\)</span>) and <span class="math inline">\(v'(t) = \lambda e^{-\lambda t}\)</span> (<span class="math inline">\(v(t) = -e^{-\lambda t}\)</span>). On <span class="math inline">\([0, b]\)</span>:</p>
+<p><span class="math display">\[\int_0^b t \cdot \lambda e^{-\lambda t}\,dt = \Bigl[-t e^{-\lambda t}\Bigr]_0^b - \int_0^b (-e^{-\lambda t})\,dt = -b e^{-\lambda b} + \left[-\frac{1}{\lambda}e^{-\lambda t}\right]_0^b = -b e^{-\lambda b} - \frac{1}{\lambda}e^{-\lambda b} + \frac{1}{\lambda}\]</span></p>
+<p><strong>Step 2: Take the limit as <span class="math inline">\(b \to +\infty\)</span> using the exponential growth hierarchy:</strong></p>
+<p>Since <span class="math inline">\(\lambda &gt; 0\)</span>, <span class="math inline">\(\lim_{b \to +\infty} b e^{-\lambda b} = 0\)</span> and <span class="math inline">\(\lim_{b \to +\infty} e^{-\lambda b} = 0\)</span>, leaving:</p>
+<p><span class="math display">\[E(T) = 0 - 0 + \frac{1}{\lambda} = \mathbf{\frac{1}{\lambda}}\]</span> <em>(For instance, if LED bulbs fail at rate <span class="math inline">\(\lambda = 0.2\)</span> per thousand hours, their mean lifetime is <span class="math inline">\(E(T) = \frac{1}{0.2} = 5\,000\text{ hours}\)</span>—notice that <span class="math inline">\(E(T) = \frac{1}{\lambda}\)</span> is strictly larger than the median <span class="math inline">\(m = \frac{\ln 2}{\lambda} \approx \frac{0.693}{\lambda}\)</span> because of the long right tail!)</em></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Computing the CDF <span class="math inline">\(F(x)\)</span>, Quartiles &amp; Median</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> on <span class="math inline">\([0, 2]\)</span> has probability density function <span class="math inline">\(f(x) = \dfrac{1}{2}x\)</span>:</p>
+<ol type="a">
+<li>Derive the cumulative distribution function <span class="math inline">\(F(x) = P(X \leq x)\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span> (on <span class="math inline">\(]-\infty, 0[\)</span>, <span class="math inline">\([0, 2]\)</span>, and <span class="math inline">\(]2, +\infty[\)</span>).</li>
+<li>Use <span class="math inline">\(F(x)\)</span> to compute <span class="math inline">\(P(1 \leq X \leq \sqrt{3})\)</span> and <span class="math inline">\(P(X &gt; 1.5)\)</span>.</li>
+<li>Find the exact <strong>median</strong> <span class="math inline">\(m\)</span> and <strong>lower quartile</strong> <span class="math inline">\(Q_1\)</span> of <span class="math inline">\(X\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(F(x) = \begin{cases} 0 &amp; \text{if } x &lt; 0 \\ \dfrac{1}{4}x^2 &amp; \text{if } x \in [0, 2] \\ 1 &amp; \text{if } x &gt; 2 \end{cases}\)</span>. <br></li>
+<li><span class="math inline">\(P(1 \leq X \leq \sqrt{3}) = F(\sqrt{3}) - F(1) = \dfrac{3}{4} - \dfrac{1}{4} = \dfrac{1}{2} = 0.50\)</span>; <span class="math inline">\(P(X &gt; 1.5) = 1 - F(1.5) = 1 - \dfrac{9}{16} = \dfrac{7}{16} = 0.4375\)</span>. <br></li>
+<li><span class="math inline">\(\dfrac{1}{4}m^2 = 0.5 \implies m = \sqrt{2} \approx 1.414\)</span>; <span class="math inline">\(\dfrac{1}{4}Q_1^2 = 0.25 \implies Q_1 = 1\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Expectation, Variance &amp; Standard Deviation</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> on <span class="math inline">\([1, 3]\)</span> has probability density function <span class="math inline">\(f(x) = \dfrac{3}{26}x^2\)</span>:</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(\displaystyle \int_1^3 \dfrac{3}{26}x^2\,dx = 1\)</span> and compute the expected value <span class="math inline">\(E(X)\)</span>.</li>
+<li>Compute <span class="math inline">\(E(X^2)\)</span>, the variance <span class="math inline">\(V(X)\)</span>, and the standard deviation <span class="math inline">\(\sigma(X)\)</span> (rounded to three decimal places).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\dfrac{3}{26}\left[\dfrac{x^3}{3}\right]_1^3 = \dfrac{26}{26} = 1\)</span>; <span class="math inline">\(E(X) = \dfrac{3}{26}\left[\dfrac{x^4}{4}\right]_1^3 = \dfrac{3}{26} \cdot \dfrac{80}{4} = \dfrac{30}{13} \approx 2.308\)</span>. <br></li>
+<li><span class="math inline">\(E(X^2) = \dfrac{3}{26}\left[\dfrac{x^5}{5}\right]_1^3 = \dfrac{3}{26} \cdot \dfrac{242}{5} = \dfrac{363}{65} \approx 5.585\)</span>; <span class="math inline">\(V(X) = \dfrac{363}{65} - \left(\dfrac{30}{13}\right)^2 = \dfrac{4719 - 4500}{845} = \dfrac{219}{845} \approx 0.2592 \implies \sigma(X) \approx 0.509\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Uniform &amp; Exponential Summary Parameters</strong></p>
+<ol type="1">
+<li>A tram arrives every <span class="math inline">\(12\)</span> minutes, so waiting time <span class="math inline">\(X\)</span> (in minutes) follows <span class="math inline">\(X \sim \mathcal{U}([0, 12])\)</span>. State <span class="math inline">\(E(X)\)</span>, <span class="math inline">\(V(X)\)</span>, <span class="math inline">\(\sigma(X)\)</span>, and the median waiting time <span class="math inline">\(m\)</span>.</li>
+<li>The time <span class="math inline">\(T\)</span> (in hours) between server requests follows <span class="math inline">\(T \sim \mathcal{E}(4)\)</span> (<span class="math inline">\(\lambda = 4\text{ hr}^{-1}\)</span>). State <span class="math inline">\(E(T)\)</span> (in minutes), <span class="math inline">\(\sigma(T)\)</span> (in minutes), and the exact median time <span class="math inline">\(m\)</span> (in hours).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(E(X) = \dfrac{0 + 12}{2} = 6\text{ min}\)</span>, <span class="math inline">\(V(X) = \dfrac{12^2}{12} = 12\)</span>, <span class="math inline">\(\sigma(X) = \sqrt{12} = 2\sqrt{3} \approx 3.46\text{ min}\)</span>, and <span class="math inline">\(m = 6\text{ min}\)</span>. <br></li>
+<li><span class="math inline">\(E(T) = \dfrac{1}{4}\text{ hr} = 15\text{ min}\)</span>, <span class="math inline">\(\sigma(T) = \dfrac{1}{4}\text{ hr} = 15\text{ min}\)</span>, and <span class="math inline">\(m = \dfrac{\ln 2}{4}\text{ hr}\)</span> (<span class="math inline">\(\approx 10.40\text{ min}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Proving <span class="math inline">\(V(X) = \dfrac{(b - a)^2}{12}\)</span> for <span class="math inline">\(\mathcal{U}([a, b])\)</span></strong></p>
+<p>Let <span class="math inline">\(X \sim \mathcal{U}([a, b])\)</span> (<span class="math inline">\(a &lt; b\)</span>) with density <span class="math inline">\(f(x) = \dfrac{1}{b - a}\)</span> on <span class="math inline">\([a, b]\)</span> and expected value <span class="math inline">\(E(X) = \dfrac{a + b}{2}\)</span>:</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(E(X^2) = \displaystyle \int_a^b \dfrac{x^2}{b - a}\,dx\)</span> and simplify using <span class="math inline">\(b^3 - a^3 = (b - a)(a^2 + ab + b^2)\)</span>.</li>
+<li>Deduce that <span class="math inline">\(V(X) = E(X^2) - \bigl[E(X)\bigr]^2 = \dfrac{(b - a)^2}{12}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(E(X^2) = \dfrac{1}{b - a}\left[\dfrac{x^3}{3}\right]_a^b = \dfrac{b^3 - a^3}{3(b - a)} = \dfrac{a^2 + ab + b^2}{3}\)</span>. <br></li>
+<li><span class="math inline">\(V(X) = \dfrac{a^2 + ab + b^2}{3} - \dfrac{(a + b)^2}{4} = \dfrac{4a^2 + 4ab + 4b^2 - 3a^2 - 6ab - 3b^2}{12} = \dfrac{a^2 - 2ab + b^2}{12} = \dfrac{(b - a)^2}{12}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Recovering the PDF <span class="math inline">\(f(x)\)</span> from a Given CDF Graph</strong></p>
+<p>The graph below shows the cumulative distribution function <span class="math inline">\(F(x) = P(X \leq x)\)</span> of a continuous random variable <span class="math inline">\(X\)</span> defined on <span class="math inline">\([0, 3]\)</span>, where <span class="math inline">\(F(x) = \dfrac{1}{9}(6x - x^2)\)</span> for <span class="math inline">\(x \in [0, 3]\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 225" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes: Origin at (65, 185), x-scale: 100px = 1 unit (0 to 3.5), y-scale: 140px = 1 unit (1 -> py=45) -->
+  <line x1="40" y1="185" x2="430" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+  <line x1="65" y1="205" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"></line>
+  <text x="418" y="201" fill="#94a3b8" font-size="11">x</text>
+  <text x="38" y="28" fill="#94a3b8" font-size="11">F(x)</text>
+
+  <!-- Ticks -->
+  <text x="53" y="201" fill="#64748b" font-size="10">0</text>
+  <text x="162" y="201" fill="#64748b" font-size="10">1</text>
+  <text x="262" y="201" fill="#64748b" font-size="10">2</text>
+  <text x="362" y="201" fill="#06b6d4" font-size="10" font-weight="bold">3</text>
+  <text x="46" y="49" fill="#10b981" font-size="10" font-weight="bold">1</text>
+
+  <!-- Horizontal asymptote / plateau y = 1 -->
+  <line x1="65" y1="45" x2="420" y2="45" stroke="#10b981" stroke-width="1.3" stroke-dasharray="4,3"></line>
+
+  <!-- Median guide at F(m) = 0.5 -> py = 185 - 70 = 115, m = 3 - sqrt(4.5) ≈ 0.879 -> px = 65 + 87.9 = 152.9 -->
+  <line x1="65" y1="115" x2="152.9" y2="115" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="152.9" y1="115" x2="152.9" y2="185" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <text x="42" y="119" fill="#f59e0b" font-size="10" font-weight="bold">0.5</text>
+  <text x="148" y="201" fill="#f59e0b" font-size="10" font-weight="bold">m</text>
+
+  <!-- CDF curve: 0 on (-inf,0], exact quadratic Bezier on [0,3] from (65,185) to (365,45) with control (215, 45), 1 on [3,+inf) -->
+  <line x1="40" y1="185" x2="65" y2="185" stroke="#a855f7" stroke-width="2.5"></line>
+  <path d="M 65 185 Q 215 45 365 45" fill="none" stroke="#a855f7" stroke-width="2.6"></path>
+  <line x1="365" y1="45" x2="420" y2="45" stroke="#a855f7" stroke-width="2.5"></line>
+
+  <circle cx="152.9" cy="115" r="4" fill="#f59e0b"></circle>
+  <circle cx="365" cy="45" r="4" fill="#06b6d4"></circle>
+</svg>
+</div>
+<ol type="a">
+<li>Differentiate <span class="math inline">\(F(x)\)</span> on <span class="math inline">\([0, 3]\)</span> to find the probability density function <span class="math inline">\(f(x)\)</span>, and verify that <span class="math inline">\(f(x) \geq 0\)</span> on <span class="math inline">\([0, 3]\)</span>.</li>
+<li>Solve <span class="math inline">\(F(m) = 0.5\)</span> to find the exact median <span class="math inline">\(m\)</span> marked on the graph.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(f(x) = F'(x) = \dfrac{1}{9}(6 - 2x) = \dfrac{2}{9}(3 - x)\)</span> for <span class="math inline">\(x \in [0, 3]\)</span> (and <span class="math inline">\(0\)</span> otherwise), which satisfies <span class="math inline">\(f(x) \geq 0\)</span> since <span class="math inline">\(3 - x \geq 0\)</span> on <span class="math inline">\([0, 3]\)</span>. <br></li>
+<li><span class="math inline">\(\dfrac{1}{9}(6m - m^2) = \dfrac{1}{2} \iff 2m^2 - 12m + 9 = 0 \implies m = \dfrac{12 - \sqrt{72}}{4} = 3 - \dfrac{3\sqrt{2}}{2} \approx 0.879\)</span> (keeping the root in <span class="math inline">\([0, 3]\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stochastics-normal-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-normal-distribution">3. The Normal Distribution</h2>
+<p>In Sections 1 and 2, we studied continuous distributions defined on bounded intervals (<span class="math inline">\(\mathcal{U}([a, b])\)</span>) or one-sided intervals (<span class="math inline">\(\mathcal{E}(\lambda)\)</span>). In nature, medicine, industrial manufacturing, and exam grading, measurements clustered around a central average—such as adult heights, blood pressure, or bolt diameters—almost always follow a symmetric <strong>bell-shaped curve</strong>.</p>
+<p>In this section, we define the <strong>normal (Gaussian) distribution</strong> <span class="math inline">\(\mathcal{N}(\mu, \sigma^2)\)</span>, exploit its <strong>symmetry</strong> around the mean <span class="math inline">\(\mu\)</span> to compute tail and interval probabilities, and apply the <strong>68–95–99.7 empirical rule</strong>.</p>
+<hr>
+<section id="the-normal-distribution-bell-curve-symmetry" class="level3">
+<h3 class="anchored" data-anchor-id="the-normal-distribution-bell-curve-symmetry">The Normal Distribution &amp; Bell-Curve Symmetry</h3>
+<p>A normal distribution is completely determined by two parameters: its <strong>mean</strong> <span class="math inline">\(\mu \in \mathbb{R}\)</span>, which locates the center of symmetry of the bell curve, and its <strong>standard deviation</strong> <span class="math inline">\(\sigma &gt; 0\)</span>, which controls how wide or narrow the bell is.</p>
+<div class="block-definition">
+<p><strong>Normal (Gaussian) Distribution <span class="math inline">\(\mathcal{N}(\mu, \sigma^2)\)</span>:</strong></p>
+<p>A continuous random variable <span class="math inline">\(X\)</span> follows a <strong>normal distribution</strong> with mean <span class="math inline">\(\mu \in \mathbb{R}\)</span> and variance <span class="math inline">\(\sigma^2 &gt; 0\)</span> (<span class="math inline">\(\sigma &gt; 0\)</span>), denoted <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span>, if its probability density function on <span class="math inline">\(\mathbb{R}\)</span> is:</p>
+<p><span class="math display">\[f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{1}{2}\left(\frac{x - \mu}{\sigma}\right)^2\right) \qquad (x \in \mathbb{R})\]</span></p>
+<p><strong>Key Geometric Properties of the Gaussian Bell Curve:</strong></p>
+<ol type="1">
+<li><p><strong>Expected Value, Median, Mode &amp; Variance:</strong> <span class="math inline">\(E(X) = \text{Median}(X) = \text{Mode}(X) = \mu\)</span>, <span class="math inline">\(V(X) = \sigma^2\)</span>, and <span class="math inline">\(\sigma(X) = \sigma\)</span>.</p></li>
+<li><p><strong>Line of Symmetry (<span class="math inline">\(x = \mu\)</span>):</strong> The curve <span class="math inline">\(y = f(x)\)</span> is symmetric about the vertical line <span class="math inline">\(x = \mu\)</span>, so:</p>
+<p><span class="math display">\[P(X \leq \mu) = P(X \geq \mu) = 0.5 \qquad \text{and} \qquad P(X \leq \mu - h) = P(X \geq \mu + h) \quad (\forall h &gt; 0)\]</span></p></li>
+<li><p><strong>Inflection Points:</strong> The curve changes concavity at <span class="math inline">\(x = \mu - \sigma\)</span> and <span class="math inline">\(x = \mu + \sigma\)</span> (one standard deviation on either side of <span class="math inline">\(\mu\)</span>).</p></li>
+<li><p><strong>No Elementary Antiderivative:</strong> Because (e<sup>{-x</sup>2/2}) has no closed-form elementary primitive, normal probabilities are evaluated via <strong>symmetry</strong>, <strong>NumWorks (<code>Probability</code> () <code>Normal</code>)</strong>, or <strong>standardization</strong> (Section 4).</p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">The 68–95–99.7 Empirical Rule for X ~ N(μ, σ²)</div>
+  <svg viewbox="0 0 500 245" width="100%" style="max-width:480px; display:block; margin:auto;">
+    <!-- Base axis: mu at x=250, 1 sigma = 65px -> mu-3s=55, mu-2s=120, mu-s=185, mu+s=315, mu+2s=380, mu+3s=445; baseline y=185, peak y=45 -->
+    <line x1="35" y1="185" x2="465" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+
+    <!-- Shaded central ±1σ band [185, 315] -->
+    <path d="M 185 185 L 185 100 C 208 65, 228 45, 250 45 C 272 45, 292 65, 315 100 L 315 185 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+
+    <!-- Shaded ±2σ wings [120, 185] and [315, 380] -->
+    <path d="M 120 185 L 120 166 C 145 156, 165 130, 185 100 L 185 185 Z" fill="rgba(6, 182, 212, 0.22)"></path>
+    <path d="M 315 185 L 315 100 C 335 130, 355 156, 380 166 L 380 185 Z" fill="rgba(6, 182, 212, 0.22)"></path>
+
+    <!-- Vertical dashed dividers at μ, μ±σ, μ±2σ -->
+    <line x1="250" y1="45" x2="250" y2="185" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"></line>
+    <line x1="185" y1="100" x2="185" y2="185" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,3"></line>
+    <line x1="315" y1="100" x2="315" y2="185" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3,3"></line>
+    <line x1="120" y1="166" x2="120" y2="185" stroke="#06b6d4" stroke-width="1.3" stroke-dasharray="3,3"></line>
+    <line x1="380" y1="166" x2="380" y2="185" stroke="#06b6d4" stroke-width="1.3" stroke-dasharray="3,3"></line>
+
+    <!-- Bell curve outline -->
+    <path d="M 45 184 C 75 183, 98 176, 120 166 C 145 156, 165 130, 185 100 C 208 65, 228 45, 250 45 C 272 45, 292 65, 315 100 C 335 130, 355 156, 380 166 C 402 176, 425 183, 455 184" fill="none" stroke="#a855f7" stroke-width="2.5"></path>
+
+    <!-- X-axis tick labels -->
+    <text x="55" y="201" fill="#64748b" font-size="10" text-anchor="middle">μ−3σ</text>
+    <text x="120" y="201" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">μ−2σ</text>
+    <text x="185" y="201" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">μ−σ</text>
+    <text x="250" y="201" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">μ</text>
+    <text x="315" y="201" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">μ+σ</text>
+    <text x="380" y="201" fill="#06b6d4" font-size="10" font-weight="bold" text-anchor="middle">μ+2σ</text>
+    <text x="445" y="201" fill="#64748b" font-size="10" text-anchor="middle">μ+3σ</text>
+
+    <!-- Empirical Rule bracket labels -->
+    <text x="250" y="138" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">≈ 68.3%</text>
+    <text x="250" y="220" fill="#06b6d4" font-size="10.5" font-weight="bold" text-anchor="middle">←────── ≈ 95.4% within μ ± 2σ ──────→</text>
+    <text x="250" y="236" fill="#a855f7" font-size="10" text-anchor="middle">←──────────── ≈ 99.7% within μ ± 3σ ────────────→</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Using Bell-Curve Symmetry Without a Calculator</strong></p>
+<p>Suppose the systolic blood pressure <span class="math inline">\(X\)</span> (in <span class="math inline">\(\text{mmHg}\)</span>) of healthy adults follows <span class="math inline">\(X \sim \mathcal{N}(120, 10^2)\)</span> (<span class="math inline">\(\mu = 120\)</span>, <span class="math inline">\(\sigma = 10\)</span>). Given that <span class="math inline">\(P(X \leq 135) \approx 0.9332\)</span>, compute each probability using <strong>only</strong> bell-curve symmetry:</p>
+<ol type="a">
+<li><span class="math inline">\(P(X &gt; 135)\)</span></li>
+<li><span class="math inline">\(P(X \leq 105)\)</span></li>
+<li><span class="math inline">\(P(105 \leq X \leq 135)\)</span></li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Use the complement rule for <span class="math inline">\(P(X &gt; 135)\)</span>:</strong></p>
+<p><span class="math display">\[P(X &gt; 135) = 1 - P(X \leq 135) = 1 - 0.9332 = \mathbf{0.0668}\]</span></p>
+<p><strong>Step 2: Use symmetry around <span class="math inline">\(\mu = 120\)</span> for <span class="math inline">\(P(X \leq 105)\)</span>:</strong></p>
+<p>Notice that <span class="math inline">\(135 = 120 + 15\)</span> and <span class="math inline">\(105 = 120 - 15\)</span> lie at the exact same distance (<span class="math inline">\(h = 15\)</span>) on opposite sides of <span class="math inline">\(\mu = 120\)</span>:</p>
+<p><span class="math display">\[P(X \leq 105) = P(X \leq \mu - 15) = P(X \geq \mu + 15) = P(X &gt; 135) = \mathbf{0.0668}\]</span></p>
+<p><strong>Step 3: Subtract both symmetric outer tails from <span class="math inline">\(1\)</span> to find <span class="math inline">\(P(105 \leq X \leq 135)\)</span>:</strong></p>
+<p><span class="math display">\[P(105 \leq X \leq 135) = 1 - P(X &lt; 105) - P(X &gt; 135) = 1 - 0.0668 - 0.0668 = \mathbf{0.8664}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="the-689599.7-empirical-rule-numworks-quantiles" class="level3">
+<h3 class="anchored" data-anchor-id="the-689599.7-empirical-rule-numworks-quantiles">The 68–95–99.7 Empirical Rule &amp; NumWorks Quantiles</h3>
+<p>Even without evaluating a normal integral, three benchmark intervals centered at <span class="math inline">\(\mu\)</span> capture almost all of the probability mass of any normal distribution <span class="math inline">\(\mathcal{N}(\mu, \sigma^2)\)</span>. On European Baccalaureate Paper 2 exams, you will also solve <strong>inverse normal</strong> problems: given a target tail or central probability <span class="math inline">\(p\)</span>, find the cutoff value <span class="math inline">\(x_0\)</span> using NumWorks (<code>Probability</code> <span class="math inline">\(\to\)</span> <code>Normal</code>).</p>
+<div class="block-theorem">
+<p><strong>The 68–95–99.7 Empirical Rule:</strong></p>
+<p>For any normal random variable <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span>:</p>
+<ol type="1">
+<li><p><strong>Within <span class="math inline">\(1\)</span> standard deviation (<span class="math inline">\(\mu \pm \sigma\)</span>):</strong></p>
+<p><span class="math display">\[P(\mu - \sigma \leq X \leq \mu + \sigma) \approx 0.6827 \quad (\approx 68\%)\]</span></p></li>
+<li><p><strong>Within <span class="math inline">\(2\)</span> standard deviations (<span class="math inline">\(\mu \pm 2\sigma\)</span>):</strong></p>
+<p><span class="math display">\[P(\mu - 2\sigma \leq X \leq \mu + 2\sigma) \approx 0.9545 \quad (\approx 95\%)\]</span></p></li>
+<li><p><strong>Within <span class="math inline">\(3\)</span> standard deviations (<span class="math inline">\(\mu \pm 3\sigma\)</span>):</strong></p>
+<p><span class="math display">\[P(\mu - 3\sigma \leq X \leq \mu + 3\sigma) \approx 0.9973 \quad (\approx 99.7\%)\]</span></p></li>
+</ol>
+</div>
+<div class="block-preview">
+<p><strong>NumWorks Calculator Tip (<code>Probability</code> App <span class="math inline">\(\to\)</span> <code>Normal</code>):</strong></p>
+<p>On NumWorks, select <strong>Normal</strong>, enter <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>, and pick the matching icon at the top-left of the curve:</p>
+<ul>
+<li><strong>Left tail</strong> (<span class="math inline">\(P(X \leq x_0) = p\)</span>), <strong>Right tail</strong> (<span class="math inline">\(P(X \geq x_0) = p\)</span>), or <strong>Interval</strong> (<span class="math inline">\(P(a \leq X \leq b) = p\)</span>).</li>
+<li>Enter the boundary value(s) to compute <span class="math inline">\(p\)</span>, or enter the target probability <span class="math inline">\(p\)</span> directly in the probability box to solve for the cutoff <span class="math inline">\(x_0\)</span>!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Applying the 68–95–99.7 Rule to Industrial Quality Control</strong></p>
+<p>A bottling machine fills juice cartons with volumes <span class="math inline">\(X\)</span> (in <span class="math inline">\(\text{mL}\)</span>) modeled by <span class="math inline">\(X \sim \mathcal{N}(500, 4^2)\)</span> (<span class="math inline">\(\mu = 500\text{ mL}\)</span>, <span class="math inline">\(\sigma = 4\text{ mL}\)</span>). Using the 68–95–99.7 rule (<span class="math inline">\(0.6827\)</span>, <span class="math inline">\(0.9545\)</span>, <span class="math inline">\(0.9973\)</span>), estimate the percentage of cartons containing:</p>
+<ol type="a">
+<li>Between <span class="math inline">\(496\text{ mL}\)</span> and <span class="math inline">\(504\text{ mL}\)</span>.</li>
+<li>Less than <span class="math inline">\(492\text{ mL}\)</span>.</li>
+<li>Between <span class="math inline">\(492\text{ mL}\)</span> and <span class="math inline">\(504\text{ mL}\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Express each boundary in terms of <span class="math inline">\(\mu = 500\)</span> and <span class="math inline">\(\sigma = 4\)</span>:</strong></p>
+<p><span class="math inline">\(496 = 500 - 1(4) = \mu - \sigma\)</span> and <span class="math inline">\(504 = 500 + 1(4) = \mu + \sigma\)</span>, so:</p>
+<p><span class="math display">\[P(496 \leq X \leq 504) = P(\mu - \sigma \leq X \leq \mu + \sigma) \approx \mathbf{68.27\%}\]</span></p>
+<p><strong>Step 2: Use symmetry for the left tail <span class="math inline">\(P(X &lt; 492)\)</span>:</strong></p>
+<p><span class="math inline">\(492 = 500 - 2(4) = \mu - 2\sigma\)</span>. Since <span class="math inline">\(P(\mu - 2\sigma \leq X \leq \mu + 2\sigma) \approx 0.9545\)</span>, the two outer tails share <span class="math inline">\(1 - 0.9545 = 0.0455\)</span> equally:</p>
+<p><span class="math display">\[P(X &lt; 492) = \frac{1 - 0.9545}{2} = \frac{0.0455}{2} = \mathbf{0.02275} \quad (\mathbf{2.28\%})\]</span></p>
+<p><strong>Step 3: Combine half-intervals for <span class="math inline">\(P(492 \leq X \leq 504)\)</span>:</strong></p>
+<p>Split <span class="math inline">\([492, 504]\)</span> at the mean <span class="math inline">\(\mu = 500\)</span>:</p>
+<p><span class="math display">\[\begin{aligned}
+P(492 \leq X \leq 504) &amp;= P(\mu - 2\sigma \leq X \leq \mu) + P(\mu \leq X \leq \mu + \sigma) \\
+&amp;\approx \frac{0.9545}{2} + \frac{0.6827}{2} = 0.47725 + 0.34135 = \mathbf{0.8186} \quad (\mathbf{81.86\%})
+\end{aligned}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Finding Normal Cutoff Thresholds via NumWorks (Paper 2)</strong></p>
+<p>Scores <span class="math inline">\(X\)</span> on an international aptitude test follow <span class="math inline">\(X \sim \mathcal{N}(100, 15^2)\)</span> (<span class="math inline">\(\mu = 100\)</span>, <span class="math inline">\(\sigma = 15\)</span>):</p>
+<ol type="a">
+<li>What minimum score <span class="math inline">\(x_0\)</span> places a candidate in the <strong>top <span class="math inline">\(5\%\)</span></strong> of all test-takers (<span class="math inline">\(P(X \geq x_0) = 0.05\)</span>)?</li>
+<li>Find the symmetric interval <span class="math inline">\([100 - h,\, 100 + h]\)</span> centered at the mean that contains the <strong>middle <span class="math inline">\(90\%\)</span></strong> of all scores.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Convert <span class="math inline">\(P(X \geq x_0) = 0.05\)</span> to a left-tail probability:</strong></p>
+<p><span class="math display">\[P(X \geq x_0) = 0.05 \iff P(X \leq x_0) = 1 - 0.05 = 0.95\]</span> Using <strong>NumWorks <code>Normal(100, 15)</code></strong> (right tail <span class="math inline">\(P(X \geq x_0) = 0.05\)</span>, or left tail <span class="math inline">\(P(X \leq x_0) = 0.95\)</span>) gives:</p>
+<p><span class="math display">\[x_0 \approx \mathbf{124.7}\]</span></p>
+<p><strong>Step 2: Convert the central <span class="math inline">\(90\%\)</span> interval to a left-tail probability for the upper bound <span class="math inline">\(100 + h\)</span>:</strong></p>
+<p>The remaining <span class="math inline">\(10\%\)</span> splits into <span class="math inline">\(5\%\)</span> below <span class="math inline">\(100 - h\)</span> and <span class="math inline">\(5\%\)</span> above <span class="math inline">\(100 + h\)</span>, so <span class="math inline">\(P(X \leq 100 + h) = 0.95\)</span>:</p>
+<p><span class="math display">\[100 + h \approx 124.67 \implies h \approx 24.67 \implies 100 - h \approx 75.33\]</span> Thus, the middle <span class="math inline">\(90\%\)</span> of scores lie in <strong><span class="math inline">\([\mathbf{75.3},\; \mathbf{124.7}]\)</span></strong>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Bell-Curve Symmetry Without a Calculator (Paper 1)</strong></p>
+<p>The daily commuting time <span class="math inline">\(X\)</span> (in minutes) of employees at a company is modeled by <span class="math inline">\(X \sim \mathcal{N}(35, 6^2)\)</span> (<span class="math inline">\(\mu = 35\)</span>, <span class="math inline">\(\sigma = 6\)</span>). Given that <span class="math inline">\(P(X \leq 44) \approx 0.9332\)</span>, determine each probability <strong>without a calculator</strong>:</p>
+<div class="grid-2">
+<ol type="1">
+<li><span class="math inline">\(P(X &gt; 44)\)</span></li>
+<li><span class="math inline">\(P(X \leq 26)\)</span></li>
+<li><span class="math inline">\(P(26 \leq X \leq 44)\)</span></li>
+<li><span class="math inline">\(P(35 \leq X \leq 44)\)</span></li>
+</ol>
+</div>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div class="grid-2" style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(1 - 0.9332 = 0.0668\)</span></li>
+<li><span class="math inline">\(0.0668\)</span> <em>(since <span class="math inline">\(26 = 35 - 9\)</span> and <span class="math inline">\(44 = 35 + 9\)</span>)</em></li>
+<li><span class="math inline">\(1 - 2(0.0668) = 0.8664\)</span></li>
+<li><span class="math inline">\(0.9332 - 0.5000 = 0.4332\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Applying the 68–95–99.7 Empirical Rule</strong></p>
+<p>Adult female heights in a population follow <span class="math inline">\(X \sim \mathcal{N}(166, 6.5^2)\)</span> (<span class="math inline">\(\mu = 166\text{ cm}\)</span>, <span class="math inline">\(\sigma = 6.5\text{ cm}\)</span>). Using the 68–95–99.7 rule (<span class="math inline">\(0.6827\)</span>, <span class="math inline">\(0.9545\)</span>, <span class="math inline">\(0.9973\)</span>), estimate the proportion of women whose height is:</p>
+<ol type="a">
+<li>Between <span class="math inline">\(153\text{ cm}\)</span> and <span class="math inline">\(179\text{ cm}\)</span>.</li>
+<li>Taller than <span class="math inline">\(172.5\text{ cm}\)</span>.</li>
+<li>Between <span class="math inline">\(159.5\text{ cm}\)</span> and <span class="math inline">\(185.5\text{ cm}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\([153, 179] = [\mu - 2\sigma, \mu + 2\sigma] \implies \approx 0.9545\)</span> (<span class="math inline">\(95.45\%\)</span>). <br></li>
+<li><span class="math inline">\(172.5 = \mu + \sigma \implies P(X &gt; \mu + \sigma) \approx \dfrac{1 - 0.6827}{2} = 0.15865\)</span> (<span class="math inline">\(15.87\%\)</span>). <br></li>
+<li><span class="math inline">\([159.5, 185.5] = [\mu - \sigma, \mu + 3\sigma] \implies \approx \dfrac{0.6827}{2} + \dfrac{0.9973}{2} = 0.34135 + 0.49865 = 0.8400\)</span> (<span class="math inline">\(84.00\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Normal Probabilities &amp; Inverse Cutoffs (Paper 2)</strong></p>
+<p>The mass <span class="math inline">\(M\)</span> (in grams) of loaves of bread baked at a bakery follows <span class="math inline">\(M \sim \mathcal{N}(800, 12^2)\)</span>:</p>
+<ol type="a">
+<li>Compute <span class="math inline">\(P(785 \leq M \leq 820)\)</span> and <span class="math inline">\(P(M &lt; 775)\)</span> (rounded to four decimal places).</li>
+<li>The bakery rejects the lightest <span class="math inline">\(2\%\)</span> of all loaves (<span class="math inline">\(P(M &lt; m_0) = 0.02\)</span>). Find the minimum acceptable mass <span class="math inline">\(m_0\)</span> (to one decimal place).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Using NumWorks <code>Normal(800, 12)</code>: <span class="math inline">\(P(785 \leq M \leq 820) \approx 0.8465\)</span> (interval mode) and <span class="math inline">\(P(M &lt; 775) \approx 0.0186\)</span> (left-tail mode). <br></li>
+<li>Using NumWorks <code>Normal(800, 12)</code> (left tail <span class="math inline">\(P(M &lt; m_0) = 0.02\)</span>): <span class="math inline">\(m_0 \approx 775.4\text{ g}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Proving the Inflection Points of the Gaussian Bell Curve</strong></p>
+<p>Consider the standard normal density function <span class="math inline">\(\varphi(x) = \dfrac{1}{\sqrt{2\pi}}e^{-x^2/2}\)</span> (<span class="math inline">\(\mu = 0\)</span>, <span class="math inline">\(\sigma = 1\)</span>):</p>
+<ol type="a">
+<li>Compute the first derivative <span class="math inline">\(\varphi'(x)\)</span> and the second derivative <span class="math inline">\(\varphi''(x)\)</span> using the Chain Rule and Product Rule.</li>
+<li>Solve <span class="math inline">\(\varphi''(x) = 0\)</span> and verify that <span class="math inline">\(\varphi''(x)\)</span> changes sign at <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(x = 1\)</span> (confirming that the inflection points of <span class="math inline">\(\mathcal{N}(\mu, \sigma^2)\)</span> always lie at <span class="math inline">\(x = \mu \pm \sigma\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\varphi'(x) = -\dfrac{x}{\sqrt{2\pi}}e^{-x^2/2}\)</span> and <span class="math inline">\(\varphi''(x) = \dfrac{x^2 - 1}{\sqrt{2\pi}}e^{-x^2/2}\)</span>. <br></li>
+<li>Since <span class="math inline">\(\dfrac{1}{\sqrt{2\pi}}e^{-x^2/2} &gt; 0\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span>, <span class="math inline">\(\varphi''(x) = 0 \iff x^2 - 1 = 0 \iff x = \pm 1\)</span>; <span class="math inline">\(\varphi''(x) &lt; 0\)</span> (concave down) on <span class="math inline">\(]-1, 1[\)</span> and <span class="math inline">\(\varphi''(x) &gt; 0\)</span> (concave up) outside <span class="math inline">\([-1, 1]\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Comparing Two Normal Distributions Visually</strong></p>
+<p>The diagram below displays the density curves of two normal random variables <span class="math inline">\(X_1 \sim \mathcal{N}(\mu_1, \sigma_1^2)\)</span> (cyan) and <span class="math inline">\(X_2 \sim \mathcal{N}(\mu_2, \sigma_2^2)\)</span> (amber):</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 480 230" width="100%" style="max-width:460px; display:block; margin:auto;">
+  <!-- Base axis -->
+  <line x1="35" y1="185" x2="450" y2="185" stroke="#64748b" stroke-width="1.5"></line>
+
+  <!-- Axis ticks -->
+  <line x1="165" y1="35" x2="165" y2="185" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <text x="165" y="202" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">40</text>
+
+  <line x1="295" y1="95" x2="295" y2="185" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <text x="295" y="202" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">55</text>
+
+  <!-- Curve X1 (tall, narrow, centered at 165) -->
+  <path d="M 65 184 C 100 183, 120 155, 138 100 C 150 62, 157 35, 165 35 C 173 35, 180 62, 192 100 C 210 155, 230 183, 265 184" fill="none" stroke="#06b6d4" stroke-width="2.6"></path>
+  <text x="112" y="54" fill="#06b6d4" font-size="12" font-weight="bold">Curve X₁</text>
+
+  <!-- Curve X2 (shorter, wider, centered at 295) -->
+  <path d="M 135 184 C 185 183, 215 162, 245 130 C 268 106, 281 95, 295 95 C 309 95, 322 106, 345 130 C 375 162, 405 183, 445 184" fill="none" stroke="#f59e0b" stroke-width="2.6"></path>
+  <text x="362" y="96" fill="#f59e0b" font-size="12" font-weight="bold">Curve X₂</text>
+</svg>
+</div>
+<ol type="a">
+<li>Read the means <span class="math inline">\(\mu_1\)</span> and <span class="math inline">\(\mu_2\)</span> directly from the lines of symmetry of the two curves.</li>
+<li>Explain why <span class="math inline">\(\sigma_1 &lt; \sigma_2\)</span>, and explain why the peak of Curve <span class="math inline">\(X_1\)</span> <em>must</em> be higher than the peak of Curve <span class="math inline">\(X_2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\mu_1 = 40\)</span> and <span class="math inline">\(\mu_2 = 55\)</span>. <br></li>
+<li>Curve <span class="math inline">\(X_1\)</span> is more tightly concentrated around its mean than Curve <span class="math inline">\(X_2\)</span>, so <span class="math inline">\(\sigma_1 &lt; \sigma_2\)</span>; because the total area under every probability density curve equals <span class="math inline">\(1\)</span>, a narrower bell curve must rise taller (specifically, peak height is <span class="math inline">\(\dfrac{1}{\sigma\sqrt{2\pi}}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-stochastics-standardisation-modelling" class="level2">
+<h2 class="anchored" data-anchor-id="sec-stochastics-standardisation-modelling">4. Standardisation &amp; Normal Modelling</h2>
+<p>In Section 3, we explored the normal distribution <span class="math inline">\(\mathcal{N}(\mu, \sigma^2)\)</span> for fixed, known parameters <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>. What happens, however, when we want to compare scores across two different scales—or when <strong><span class="math inline">\(\mu\)</span> or <span class="math inline">\(\sigma\)</span> itself is unknown</strong> and must be recovered from a known probability condition?</p>
+<p>In this final section, we convert any normal random variable <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span> into the <strong>standard normal distribution</strong> <span class="math inline">\(Z \sim \mathcal{N}(0, 1)\)</span> via the <strong><span class="math inline">\(z\)</span>-score transformation</strong> <span class="math inline">\(Z = \dfrac{X - \mu}{\sigma}\)</span>, solve for unknown parameters <span class="math inline">\((\mu, \sigma)\)</span>, and apply normal modeling to multi-step European Baccalaureate problems.</p>
+<hr>
+<section id="the-standard-normal-distribution-n0-1-z-scores" class="level3">
+<h3 class="anchored" data-anchor-id="the-standard-normal-distribution-n0-1-z-scores">The Standard Normal Distribution N(0, 1) &amp; z-Scores</h3>
+<p>By subtracting the mean <span class="math inline">\(\mu\)</span> (shifting the center to <span class="math inline">\(0\)</span>) and dividing by the standard deviation <span class="math inline">\(\sigma\)</span> (rescaling the spread to <span class="math inline">\(1\)</span>), every normal distribution collapses onto one single universal bell curve: the <strong>standard normal distribution</strong> <span class="math inline">\(\mathcal{N}(0, 1)\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Standardisation Theorem (<span class="math inline">\(z\)</span>-Score Transformation):</strong></p>
+<p>If <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span> (<span class="math inline">\(\sigma &gt; 0\)</span>), then the standardized random variable:</p>
+<p><span class="math display">\[Z = \frac{X - \mu}{\sigma}\]</span> follows the <strong>standard normal distribution</strong> <span class="math inline">\(Z \sim \mathcal{N}(0, 1)\)</span> with mean <span class="math inline">\(E(Z) = 0\)</span>, variance <span class="math inline">\(V(Z) = 1\)</span>, and standard deviation <span class="math inline">\(\sigma(Z) = 1\)</span>.</p>
+<p><strong>Consequences for Probabilities &amp; Quantiles:</strong></p>
+<ol type="1">
+<li><p><strong>Interval Conversion:</strong> For all <span class="math inline">\(a &lt; b\)</span>,</p>
+<p><span class="math display">\[P(a \leq X \leq b) = P\!\left(\frac{a - \mu}{\sigma} \leq Z \leq \frac{b - \mu}{\sigma}\right)\]</span></p></li>
+<li><p><strong>Standard Normal CDF <span class="math inline">\(\Phi(z) = P(Z \leq z)\)</span>:</strong></p>
+<p><span class="math display">\[\Phi(-z) = 1 - \Phi(z) \qquad \text{and} \qquad P(-z \leq Z \leq z) = 2\Phi(z) - 1 \quad (\forall z \geq 0)\]</span></p></li>
+<li><p><strong>Unstandardising (<span class="math inline">\(z \to x\)</span>):</strong> Solving <span class="math inline">\(z = \dfrac{x - \mu}{\sigma}\)</span> for <span class="math inline">\(x\)</span> recovers the original measurement:</p>
+<p><span class="math display">\[x = \mu + z \cdot \sigma\]</span></p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Standardisation: Mapping Any X ~ N(μ, σ²) onto Z = (X − μ)/σ ~ N(0, 1)</div>
+  <svg viewbox="0 0 520 220" width="100%" style="max-width:500px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-std-z" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"></path>
+      </marker>
+    </defs>
+
+    <!-- Left Panel: General Normal X ~ N(μ, σ²) -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="205" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="15" y1="130" x2="190" y2="130" stroke="#64748b" stroke-width="1.3"></line>
+      <!-- Shaded area up to x -->
+      <path d="M 22 129 C 52 128, 72 95, 95 45 C 106 68, 118 92, 130 108 L 130 130 Z" fill="rgba(6, 182, 212, 0.25)"></path>
+      <!-- Bell curve -->
+      <path d="M 22 129 C 52 128, 72 95, 95 45 C 118 95, 138 128, 182 129" fill="none" stroke="#06b6d4" stroke-width="2.3"></path>
+      <line x1="95" y1="45" x2="95" y2="130" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"></line>
+      <line x1="130" y1="108" x2="130" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"></line>
+      <text x="95" y="144" fill="#94a3b8" font-size="10" text-anchor="middle">μ</text>
+      <text x="130" y="144" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">x</text>
+      <text x="102" y="176" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">X ~ N(μ, σ²)</text>
+    </g>
+
+    <!-- Transformation Arrow -->
+    <text x="260" y="82" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Z = (X − μ)/σ</text>
+    <line x1="230" y1="95" x2="288" y2="95" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-std-z)"></line>
+
+    <!-- Right Panel: Standard Normal Z ~ N(0, 1) -->
+    <g transform="translate(295, 20)">
+      <rect x="0" y="0" width="205" height="155" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"></rect>
+      <line x1="15" y1="130" x2="190" y2="130" stroke="#64748b" stroke-width="1.3"></line>
+      <!-- Shaded area up to z -->
+      <path d="M 22 129 C 52 128, 75 90, 102 38 C 114 64, 126 90, 138 108 L 138 130 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+      <!-- Bell curve -->
+      <path d="M 22 129 C 52 128, 75 90, 102 38 C 129 90, 152 128, 182 129" fill="none" stroke="#10b981" stroke-width="2.3"></path>
+      <line x1="102" y1="38" x2="102" y2="130" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"></line>
+      <line x1="138" y1="108" x2="138" y2="130" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3,2"></line>
+      <text x="102" y="144" fill="#94a3b8" font-size="10" text-anchor="middle">0</text>
+      <text x="138" y="144" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">z</text>
+      <text x="102" y="176" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Z ~ N(0, 1) (Equal Area)</text>
+    </g>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Comparing Performances Across Two Different Scales Using <span class="math inline">\(z\)</span>-Scores</strong></p>
+<p>In the European Baccalaureate, a student scores <span class="math inline">\(78\)</span> in Mathematics, where grades follow <span class="math inline">\(\mathcal{N}(68, 8^2)\)</span>, and <span class="math inline">\(84\)</span> in Physics, where grades follow <span class="math inline">\(\mathcal{N}(75, 6^2)\)</span>:</p>
+<ol type="a">
+<li>Compute the student’s standardized <span class="math inline">\(z\)</span>-score in both subjects.</li>
+<li>In which subject did the student perform better <strong>relative to the cohort</strong>, and what percentage of students scored lower than them in Mathematics?</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compute <span class="math inline">\(z = \dfrac{x - \mu}{\sigma}\)</span> for both subjects:</strong></p>
+<p><span class="math display">\[z_{\text{Math}} = \frac{78 - 68}{8} = \frac{10}{8} = \mathbf{1.25} \qquad \text{and} \qquad z_{\text{Physics}} = \frac{84 - 75}{6} = \frac{9}{6} = \mathbf{1.50}\]</span></p>
+<p><strong>Step 2: Compare relative standing &amp; evaluate <span class="math inline">\(\Phi(1.25)\)</span>:</strong></p>
+<p>Because <span class="math inline">\(z_{\text{Physics}} = 1.50 &gt; z_{\text{Math}} = 1.25\)</span>, the student placed further above the class average in <strong>Physics</strong> (<span class="math inline">\(1.50\)</span> standard deviations above the mean vs.&nbsp;<span class="math inline">\(1.25\)</span> in Mathematics). Using NumWorks <code>Normal(0, 1)</code> (left tail <span class="math inline">\(P(Z \leq 1.25)\)</span>), we obtain <span class="math inline">\(\Phi(1.25) \approx \mathbf{0.8944}\)</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="finding-unknown-parameters-μ-σ-normal-modelling" class="level3">
+<h3 class="anchored" data-anchor-id="finding-unknown-parameters-μ-σ-normal-modelling">Finding Unknown Parameters (μ, σ) &amp; Normal Modelling</h3>
+<p>A signature European Baccalaureate Paper 2 question gives a normal variable <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span> where <strong>either <span class="math inline">\(\mu\)</span> or <span class="math inline">\(\sigma\)</span> (or both!) is unknown</strong>, alongside one or two probability conditions such as <span class="math inline">\(P(X \leq x_0) = p\)</span>. Because NumWorks needs numerical values for <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> to compute quantiles directly on <span class="math inline">\(X\)</span>,</p>
+<div class="block-preview">
+<p><strong>Protocol: Solving for Unknown <span class="math inline">\(\mu\)</span> and/or <span class="math inline">\(\sigma\)</span> via Standardisation</strong></p>
+<ol type="1">
+<li><p><strong>Translate the probability into a left-tail condition <span class="math inline">\(P(X \leq x_0) = p\)</span>:</strong> If given <span class="math inline">\(P(X \geq x_0) = \alpha\)</span>, rewrite as <span class="math inline">\(P(X \leq x_0) = 1 - \alpha\)</span>.</p></li>
+<li><p><strong>Standardize to <span class="math inline">\(Z = \dfrac{X - \mu}{\sigma} \sim \mathcal{N}(0, 1)\)</span>:</strong></p>
+<p><span class="math display">\[P\!\left(Z \leq \frac{x_0 - \mu}{\sigma}\right) = p\]</span></p></li>
+<li><p><strong>Find <span class="math inline">\(z_0 = \Phi^{-1}(p)\)</span> using NumWorks <code>Normal(0, 1)</code></strong> (enter <span class="math inline">\(p\)</span> in left-tail mode <span class="math inline">\(P(Z \leq z_0) = p\)</span>; watch the sign: <span class="math inline">\(z_0 &lt; 0\)</span> whenever <span class="math inline">\(p &lt; 0.5\)</span>, and <span class="math inline">\(z_0 &gt; 0\)</span> whenever <span class="math inline">\(p &gt; 0.5\)</span>!).</p></li>
+<li><p><strong>Solve the linear equation <span class="math inline">\(\dfrac{x_0 - \mu}{\sigma} = z_0\)</span></strong> (or solve a <span class="math inline">\(2 \times 2\)</span> linear system if both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are unknown).</p></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Finding an Unknown Standard Deviation <span class="math inline">\(\sigma\)</span></strong></p>
+<p>A machine fills bags of coffee beans with mass <span class="math inline">\(X\)</span> (in grams) following <span class="math inline">\(X \sim \mathcal{N}(500, \sigma^2)\)</span> (<span class="math inline">\(\mu = 500\text{ g}\)</span>). Quality-control standards require that <strong>at most <span class="math inline">\(4\%\)</span></strong> of bags weigh less than <span class="math inline">\(492\text{ g}\)</span> (<span class="math inline">\(P(X &lt; 492) = 0.04\)</span>). Find the required standard deviation <span class="math inline">\(\sigma\)</span> (to two decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Standardize <span class="math inline">\(P(X &lt; 492) = 0.04\)</span> using <span class="math inline">\(Z = \dfrac{X - 500}{\sigma} \sim \mathcal{N}(0, 1)\)</span>:</strong></p>
+<p><span class="math display">\[P\!\left(Z &lt; \frac{492 - 500}{\sigma}\right) = 0.04 \iff P\!\left(Z &lt; -\frac{8}{\sigma}\right) = 0.04\]</span></p>
+<p><strong>Step 2: Use <code>Normal(0, 1)</code> to find the standard normal quantile <span class="math inline">\(z_0\)</span>:</strong></p>
+<p>Using <strong>NumWorks <code>Normal(0, 1)</code></strong> with left tail <span class="math inline">\(P(Z \leq z_0) = 0.04\)</span> gives <span class="math inline">\(z_0 \approx -1.7507\)</span>.</p>
+<p><strong>Step 3: Equate <span class="math inline">\(z\)</span>-scores and solve for <span class="math inline">\(\sigma\)</span>:</strong></p>
+<p><span class="math display">\[-\frac{8}{\sigma} = -1.7507 \implies \sigma = \frac{8}{1.7507} \approx \mathbf{4.57\text{ g}}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Recovering Both Unknown Parameters <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> Simultaneously</strong></p>
+<p>The battery life <span class="math inline">\(X\)</span> (in hours) of a smartphone model follows <span class="math inline">\(X \sim \mathcal{N}(\mu, \sigma^2)\)</span>. Testing reveals that <span class="math inline">\(10\%\)</span> of batteries last <strong>less than <span class="math inline">\(18\)</span> hours</strong> (<span class="math inline">\(P(X &lt; 18) = 0.10\)</span>) and <span class="math inline">\(5\%\)</span> last <strong>more than <span class="math inline">\(26\)</span> hours</strong> (<span class="math inline">\(P(X &gt; 26) = 0.05\)</span>). Determine <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> (to two decimal places).</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Standardize both probability conditions to obtain two linear equations in <span class="math inline">\((\mu, \sigma)\)</span>:</strong></p>
+<ul>
+<li><p>Condition 1: Using NumWorks <code>Normal(0, 1)</code> (left tail <span class="math inline">\(P(Z &lt; z_1) = 0.10\)</span>) gives <span class="math inline">\(z_1 \approx -1.2816\)</span>:</p></li>
+<li><p>Condition 2: Using NumWorks <code>Normal(0, 1)</code> (right tail <span class="math inline">\(P(Z &gt; z_2) = 0.05\)</span>) gives <span class="math inline">\(z_2 \approx +1.6449\)</span>:</p>
+<p><span class="math display">\[\frac{26 - \mu}{\sigma} = 1.6449 \iff \mu + 1.6449\sigma = 26 \quad (2)\]</span></p></li>
+</ul>
+<p><strong>Step 2: Subtract equation <span class="math inline">\((1)\)</span> from equation <span class="math inline">\((2)\)</span> to eliminate <span class="math inline">\(\mu\)</span> and find <span class="math inline">\(\sigma\)</span>:</strong></p>
+<p><span class="math display">\[(\mu + 1.6449\sigma) - (\mu - 1.2816\sigma) = 26 - 18 \implies 2.9265\sigma = 8 \implies \sigma = \frac{8}{2.9265} \approx \mathbf{2.73\text{ hours}}\]</span></p>
+<p><strong>Step 3: Substitute <span class="math inline">\(\sigma \approx 2.7336\)</span> back into <span class="math inline">\((1)\)</span> to find <span class="math inline">\(\mu\)</span>:</strong></p>
+<p><span class="math display">\[\mu = 18 + 1.2816(2.7336) \approx 18 + 3.50 = \mathbf{21.50\text{ hours}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Standard Normal Probabilities &amp; <span class="math inline">\(z\)</span>-Score Comparisons (Paper 1 &amp; 2)</strong></p>
+<p>Let <span class="math inline">\(Z \sim \mathcal{N}(0, 1)\)</span> be the standard normal random variable. Given that <span class="math inline">\(\Phi(1.60) = P(Z \leq 1.60) \approx 0.9452\)</span>:</p>
+<ol type="a">
+<li>Without a calculator, determine <span class="math inline">\(P(Z &gt; 1.60)\)</span>, <span class="math inline">\(P(Z \leq -1.60)\)</span>, and <span class="math inline">\(P(-1.60 \leq Z \leq 1.60)\)</span>.</li>
+<li>A student scores <span class="math inline">\(142\)</span> on a test modeled by <span class="math inline">\(\mathcal{N}(120, 15^2)\)</span> and <span class="math inline">\(69\)</span> on a test modeled by <span class="math inline">\(\mathcal{N}(55, 8^2)\)</span>. Compute both <span class="math inline">\(z\)</span>-scores and state on which test the student achieved the higher relative percentile.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(P(Z &gt; 1.60) = 1 - 0.9452 = 0.0548\)</span>; <span class="math inline">\(P(Z \leq -1.60) = 0.0548\)</span>; <span class="math inline">\(P(-1.60 \leq Z \leq 1.60) = 2(0.9452) - 1 = 0.8904\)</span>. <br></li>
+<li><span class="math inline">\(z_1 = \dfrac{142 - 120}{15} = \dfrac{22}{15} \approx 1.47\)</span> and <span class="math inline">\(z_2 = \dfrac{69 - 55}{8} = \dfrac{14}{8} = 1.75\)</span>; since <span class="math inline">\(1.75 &gt; 1.47\)</span>, the student achieved the higher percentile on the second test (<span class="math inline">\(\Phi(1.75) \approx 96.0\%\)</span> vs.&nbsp;<span class="math inline">\(\Phi(1.47) \approx 92.9\%\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Finding an Unknown Mean <span class="math inline">\(\mu\)</span> or Standard Deviation <span class="math inline">\(\sigma\)</span></strong></p>
+<ol type="1">
+<li>The diameter <span class="math inline">\(D\)</span> (in <span class="math inline">\(\text{mm}\)</span>) of precision steel rods follows <span class="math inline">\(D \sim \mathcal{N}(\mu, 0.05^2)\)</span>. If <span class="math inline">\(8\%\)</span> of rods have a diameter <strong>greater than <span class="math inline">\(12.10\text{ mm}\)</span></strong> (<span class="math inline">\(P(D &gt; 12.10) = 0.08\)</span>), find the machine’s mean setting <span class="math inline">\(\mu\)</span> (to three decimal places).</li>
+<li>The reaction time <span class="math inline">\(T\)</span> (in <span class="math inline">\(\text{ms}\)</span>) of athletes follows <span class="math inline">\(T \sim \mathcal{N}(210, \sigma^2)\)</span>. If <span class="math inline">\(15\%\)</span> of athletes react in <strong>less than <span class="math inline">\(185\text{ ms}\)</span></strong> (<span class="math inline">\(P(T &lt; 185) = 0.15\)</span>), find the standard deviation <span class="math inline">\(\sigma\)</span> (to two decimal places).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Using NumWorks <code>Normal(0, 1)</code> (right tail <span class="math inline">\(P(Z &gt; z_1) = 0.08\)</span>): <span class="math inline">\(z_1 \approx 1.4051 \implies \dfrac{12.10 - \mu}{0.05} = 1.4051 \implies \mu = 12.10 - 0.05(1.4051) \approx 12.030\text{ mm}\)</span>. <br></li>
+<li>Using NumWorks <code>Normal(0, 1)</code> (left tail <span class="math inline">\(P(Z &lt; z_2) = 0.15\)</span>): <span class="math inline">\(z_2 \approx -1.0364 \implies \dfrac{185 - 210}{\sigma} = -1.0364 \implies \sigma = \dfrac{25}{1.0364} \approx 24.12\text{ ms}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Solving for Both <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> Simultaneously</strong></p>
+<p>The lifetime <span class="math inline">\(L\)</span> (in hours) of a brand of lithium-ion batteries follows <span class="math inline">\(L \sim \mathcal{N}(\mu, \sigma^2)\)</span>. Quality testing shows that <span class="math inline">\(20\%\)</span> of batteries fail <strong>before <span class="math inline">\(900\)</span> hours</strong> (<span class="math inline">\(P(L &lt; 900) = 0.20\)</span>) and <span class="math inline">\(10\%\)</span> last <strong>longer than <span class="math inline">\(1\,250\)</span> hours</strong> (<span class="math inline">\(P(L &gt; 1250) = 0.10\)</span>):</p>
+<ol type="a">
+<li>Set up a <span class="math inline">\(2 \times 2\)</span> linear system in <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> and solve for both parameters (to one decimal place).</li>
+<li>Using your values of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span>, compute the probability that a randomly selected battery lasts between <span class="math inline">\(1\,000\)</span> and <span class="math inline">\(1\,200\)</span> hours.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Using NumWorks <code>Normal(0, 1)</code>: <span class="math inline">\(\dfrac{900 - \mu}{\sigma} = z_1 \approx -0.8416\)</span> (left tail <span class="math inline">\(0.20\)</span>) and <span class="math inline">\(\dfrac{1250 - \mu}{\sigma} = z_2 \approx +1.2816\)</span> (right tail <span class="math inline">\(0.10\)</span>). Subtracting gives <span class="math inline">\(2.1232\sigma = 350 \implies \sigma \approx 164.8\text{ hours}\)</span> and <span class="math inline">\(\mu = 900 + 0.8416(164.84) \approx 1038.7\text{ hours}\)</span>. <br></li>
+<li>Using NumWorks <code>Normal(1038.7, 164.8)</code> (interval mode): <span class="math inline">\(P(1000 \leq L \leq 1200) \approx 0.429\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Combining Normal Modelling with Binomial Trials</strong></p>
+<p>Apples harvested at an orchard have masses <span class="math inline">\(X\)</span> (in grams) modeled by <span class="math inline">\(X \sim \mathcal{N}(180, 16^2)\)</span>. An apple is classified as <strong>“Premium Grade”</strong> if its mass exceeds <span class="math inline">\(195\text{ g}\)</span>:</p>
+<ol type="a">
+<li>Compute the probability <span class="math inline">\(p = P(X &gt; 195)\)</span> that a randomly picked apple is Premium Grade (to four decimal places).</li>
+<li>A box contains <span class="math inline">\(n = 12\)</span> independently selected apples. Letting <span class="math inline">\(Y \sim \mathcal{B}(12, p)\)</span> denote the number of Premium Grade apples in the box, compute the probability that <strong>at least <span class="math inline">\(3\)</span> apples</strong> in the box are Premium Grade.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Using NumWorks <code>Normal(180, 16)</code> (right tail <span class="math inline">\(P(X &gt; 195)\)</span>): <span class="math inline">\(p = P(Z &gt; 0.9375) \approx 0.1743\)</span>. <br></li>
+<li>Using NumWorks <code>Binomial(12, 0.17425)</code> (right tail <span class="math inline">\(P(Y \geq 3)\)</span>): <span class="math inline">\(P(Y \geq 3) \approx 0.3469\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading Standard Normal Quantiles from a Symmetry Diagram</strong></p>
+<p>The diagram below shows the standard normal curve <span class="math inline">\(Z \sim \mathcal{N}(0, 1)\)</span> with a central shaded area of <span class="math inline">\(0.90\)</span> (<span class="math inline">\(90\%\)</span>) bounded by <span class="math inline">\(-z^*\)</span> and <span class="math inline">\(+z^*\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 225" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Base axis: 0 at x=230, baseline y=180, peak y=40 -->
+  <line x1="35" y1="180" x2="425" y2="180" stroke="#64748b" stroke-width="1.5"></line>
+
+  <!-- Shaded central 90% region between -z* (135) and +z* (325) -->
+  <path d="M 135 180 L 135 144 C 165 112, 195 40, 230 40 C 265 40, 295 112, 325 144 L 325 180 Z" fill="rgba(16, 185, 129, 0.25)"></path>
+  <text x="230" y="132" fill="#10b981" font-size="12" font-weight="bold" text-anchor="middle">Central Area = 0.90</text>
+
+  <!-- Tail labels -->
+  <text x="92" y="166" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">0.05</text>
+  <text x="368" y="166" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">0.05</text>
+
+  <!-- Vertical dashed markers -->
+  <line x1="230" y1="40" x2="230" y2="180" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"></line>
+  <line x1="135" y1="144" x2="135" y2="180" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"></line>
+  <line x1="325" y1="144" x2="325" y2="180" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"></line>
+
+  <!-- Bell curve -->
+  <path d="M 45 179 C 80 178, 108 168, 135 144 C 165 112, 195 40, 230 40 C 265 40, 295 112, 325 144 C 352 168, 380 178, 415 179" fill="none" stroke="#06b6d4" stroke-width="2.5"></path>
+
+  <!-- Axis labels -->
+  <text x="135" y="197" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">−z*</text>
+  <text x="230" y="197" fill="#94a3b8" font-size="11" text-anchor="middle">0</text>
+  <text x="325" y="197" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">+z*</text>
+</svg>
+</div>
+<ol type="a">
+<li>Explain why each unshaded outer tail has area <span class="math inline">\(0.05\)</span>, and use NumWorks <code>Normal(0, 1)</code> (left tail <span class="math inline">\(\Phi(z^*) = 0.95\)</span>, or central interval <span class="math inline">\(0.90\)</span>) to state the value of <span class="math inline">\(z^*\)</span> (to three decimal places).</li>
+<li>A normal variable <span class="math inline">\(X \sim \mathcal{N}(250, 20^2)\)</span> has its middle <span class="math inline">\(90\%\)</span> of values inside <span class="math inline">\([\mu - z^*\sigma,\; \mu + z^*\sigma]\)</span>. Compute this exact interval.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>By symmetry around <span class="math inline">\(0\)</span>, the remaining <span class="math inline">\(1 - 0.90 = 0.10\)</span> splits equally into <span class="math inline">\(0.05\)</span> on each side; using NumWorks <code>Normal(0, 1)</code> gives <span class="math inline">\(z^* \approx 1.645\)</span>. <br></li>
+<li><span class="math inline">\(250 \pm 1.645(20) = 250 \pm 32.9 = [217.1,\; 282.9]\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
 
 
-
+</section>
+</section>
 
 </main> <!-- /main -->
 <aside id="active-section-nav"></aside>
@@ -896,6 +2062,9 @@ $$
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="pagination-link" aria-label="Revision">
+        <span class="nav-page-text"><span class="chapter-title">Revision</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

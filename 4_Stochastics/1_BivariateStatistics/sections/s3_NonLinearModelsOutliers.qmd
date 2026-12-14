@@ -1,0 +1,368 @@
+## 3. Non-Linear Models & Outliers {#sec-stochastics-nonlinear-outliers}
+
+In Section 2, we fitted a straight line $y = ax + b$ to bivariate data whenever the scatter plot followed a linear trend. In many real-world phenomena—such as bacterial growth, radioactive decay, viral spread, or allometric scaling in biology—the scatter plot follows a **distinct curve** rather than a straight line, so fitting $y = ax + b$ directly yields poor predictions and curved residual patterns.
+
+In this section, we straighten curved exponential, logarithmic, and power-law data using **logarithmic changes of variables** ($Y = \ln y$ or $X = \ln x$), recover the original non-linear equation by back-substitution, and examine how **outliers** affect regression models.
+
+---
+
+### Linearizing Exponential, Logarithmic & Power Models
+
+When $(x_i, y_i)$ follows a curved relationship, transforming one or both variables with the natural logarithm $\ln$ turns the curve into a linear equation $Y = A X + B$, allowing us to apply standard least-squares linear regression.
+
+::: {.block-theorem}
+**Standard Linearization Transformations:**
+
+<div style="font-size: 0.88rem; overflow-x: auto;">
+
+| **Model Type** | **Original Curve** | **Change of Variables** | **Linearized Line ($Y = AX + B$)** | **Back-Substitution** |
+|---|---|---|---|---|
+| **Exponential** | $y = k \cdot e^{ax}$ ($k > 0$) | $Y = \ln y$, $X = x$ | $Y = ax + \ln k$ | $a = A$, $k = e^B$ |
+| **Logarithmic** | $y = a \ln x + b$ ($x > 0$) | $Y = y$, $X = \ln x$ | $y = aX + b$ | $a = A$, $b = B$ |
+| **Power Law** | $y = k \cdot x^{a}$ ($x, y > 0$) | $Y = \ln y$, $X = \ln x$ | $Y = aX + \ln k$ | $a = A$, $k = e^B$ |
+
+</div>
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Linearization: Transforming Curved Exponential Data (x, y) into a Straight Line (x, ln y)</div>
+  <svg viewBox="0 0 520 215" width="100%" style="max-width:500px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-lin-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+      </marker>
+    </defs>
+
+    <!-- Left Panel: Exact Exponential Curve y = 7 * e^(0.55x) on x in [0.4, 4.9] -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="195" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="25" y1="130" x2="178" y2="130" stroke="#64748b" stroke-width="1.3"/>
+      <line x1="25" y1="130" x2="25" y2="16" stroke="#64748b" stroke-width="1.3"/>
+      <text x="172" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="14" y="24" fill="#94a3b8" font-size="10">y</text>
+
+      <!-- Exact Exponential curve passing cleanly through all 5 points -->
+      <path d="M 31 123.5 L 43 121.8 L 55 119.5 L 67 116.6 L 79 112.9 L 91 108.1 L 103 102.0 L 115 94.1 L 127 84.1 L 139 71.2 L 151 54.8 L 163 33.8 L 167 25.5" fill="none" stroke="#06b6d4" stroke-width="2.3"/>
+      <circle cx="43" cy="121.8" r="3.8" fill="#06b6d4"/>
+      <circle cx="73" cy="114.9" r="3.8" fill="#06b6d4"/>
+      <circle cx="103" cy="102.0" r="3.8" fill="#06b6d4"/>
+      <circle cx="133" cy="78.1" r="3.8" fill="#06b6d4"/>
+      <circle cx="163" cy="33.8" r="3.8" fill="#06b6d4"/>
+
+      <text x="97" y="172" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">Original: y = k · eᵃˣ (Curved)</text>
+    </g>
+
+    <!-- Transformation Arrow -->
+    <text x="260" y="84" fill="#f59e0b" font-size="11" font-weight="bold" text-anchor="middle">Y = ln(y)</text>
+    <line x1="226" y1="95" x2="290" y2="95" stroke="#f59e0b" stroke-width="2.2" marker-end="url(#arr-lin-tr)"/>
+
+    <!-- Right Panel: Linearized Data (x, Y = ln y) -->
+    <g transform="translate(305, 20)">
+      <rect x="0" y="0" width="195" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+      <line x1="25" y1="130" x2="178" y2="130" stroke="#64748b" stroke-width="1.3"/>
+      <line x1="25" y1="130" x2="25" y2="16" stroke="#64748b" stroke-width="1.3"/>
+      <text x="172" y="143" fill="#94a3b8" font-size="10">x</text>
+      <text x="11" y="24" fill="#94a3b8" font-size="10">ln y</text>
+
+      <!-- Straight line Y = ax + ln k -->
+      <line x1="31" y1="122" x2="167" y2="31.3" stroke="#10b981" stroke-width="2.3"/>
+      <circle cx="43" cy="114" r="3.8" fill="#10b981"/>
+      <circle cx="73" cy="94" r="3.8" fill="#10b981"/>
+      <circle cx="103" cy="74" r="3.8" fill="#10b981"/>
+      <circle cx="133" cy="54" r="3.8" fill="#10b981"/>
+      <circle cx="163" cy="34" r="3.8" fill="#10b981"/>
+
+      <text x="97" y="172" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">Linearized: Y = ax + ln k</text>
+    </g>
+  </svg>
+</div>
+```
+
+::: {.block-preview}
+**Protocol: Fitting an Exponential Model $y = k \cdot e^{ax}$ via Linearization**
+
+1. **Verify $y_i > 0$ and transform:** Compute $Y_i = \ln(y_i)$ for every observation $i = 1, \dots, n$.
+2. **Fit linear regression on $(x_i, Y_i)$:** Find the least-squares regression line $Y = A x + B$ and check that $|r(x, Y)|$ is close to $1$.
+3. **Back-substitute to recover $y = k \cdot e^{ax}$:**
+   $$Y = Ax + B \iff \ln y = Ax + B \iff y = e^{Ax + B} = e^B \cdot e^{Ax}$$
+   Set $a = A$ and $k = e^B$ (rounding as requested in the problem).
+:::
+
+::: {.block-example}
+**Example 1: Fitting an Exponential Decay Model via $Y = \ln y$**
+
+A pharmacist measures the concentration $y_i$ (in $\text{mg/L}$) of a medication in a patient's bloodstream at $x_i$ hours after injection:
+
+| Time $x_i$ ($\text{h}$) | $0$ | $1$ | $2$ | $3$ | $4$ |
+|---|---|---|---|---|---|
+| **Concentration $y_i$ ($\text{mg/L}$)** | $20.0$ | $13.4$ | $9.0$ | $6.0$ | $4.0$ |
+
+Using the change of variables $Y_i = \ln(y_i)$, fit an exponential model $y = k \cdot e^{ax}$ (rounding $a$ and $k$ to two decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Compute $Y_i = \ln(y_i)$ (to three decimal places) and the means $\bar{x}, \bar{Y}$:**
+
+| $i$ | $x_i$ | $y_i$ | $Y_i = \ln(y_i)$ |
+|---|---|---|---|
+| $1$ | $0$ | $20.0$ | $2.996$ |
+| $2$ | $1$ | $13.4$ | $2.595$ |
+| $3$ | $2$ | $9.0$ | $2.197$ |
+| $4$ | $3$ | $6.0$ | $1.792$ |
+| $5$ | $4$ | $4.0$ | $1.386$ |
+
+$$\bar{x} = \frac{0 + 1 + 2 + 3 + 4}{5} = 2 \qquad \text{and} \qquad \bar{Y} = \frac{2.996 + 2.595 + 2.197 + 1.792 + 1.386}{5} = \frac{10.966}{5} = 2.1932$$
+
+**Step 2: Compute the least-squares regression line $Y = Ax + B$ on $(x_i, Y_i)$:**
+
+With $V(X) = \dfrac{4 + 1 + 0 + 1 + 4}{5} = 2$ and $\text{Cov}(X, Y) = \dfrac{(-2)(0.8028) + (-1)(0.4018) + 0 + (1)(-0.4012) + (2)(-0.8072)}{5} = \dfrac{-4.0230}{5} = -0.8046$:
+
+$$A = \frac{-0.8046}{2} = -0.4023 \approx -0.40, \qquad B = 2.1932 - (-0.4023)(2) = 2.9978 \approx 3.00$$
+So the linearized regression equation is $Y = -0.40x + 3.00$.
+
+**Step 3: Back-substitute $Y = \ln y$ to obtain $y = k \cdot e^{ax}$:**
+
+$$\ln y = -0.40x + 2.9978 \implies y = e^{2.9978} \cdot e^{-0.40x} \approx \mathbf{20.04\,e^{-0.40x}}$$
+:::
+:::
+---
+
+### Power-Law & Logarithmic Models and Outlier Analysis
+
+When *both* variables $x_i > 0$ and $y_i > 0$ follow a **power law** $y = k \cdot x^a$ (such as Kepler's third law $T^2 \propto R^3$ or biological scaling laws), taking the natural logarithm of **both** sides ($X = \ln x$ and $Y = \ln y$) yields a straight line $Y = aX + \ln k$.
+
+Alongside choosing the right functional curve, real-world datasets frequently contain **outliers**—unusual observations that sit far away from the main cloud and can distort least-squares slopes and correlation coefficients.
+
+::: {.block-definition}
+**Outliers, High-Leverage Points & Residuals:**
+
+1. **Outlier in $Y$ (Large Vertical Residual):** A data point $(x_i, y_i)$ whose observed $y_i$ lies far from the regression line ($|e_i| = |y_i - \hat{y}_i|$ is unusually large). It inflates the sum of squared residuals $\sum e_i^2$ and lowers $|r|$.
+2. **High-Leverage Point (Extreme $x_i$):** A data point whose $x$-coordinate $x_i$ lies far from the mean $\bar{x}$. Because least squares minimizes $\sum (y_i - \hat{y}_i)^2$, a high-leverage point that deviates from the trend acts like a long lever arm, pulling the slope $a$ and intercept $b$ sharply toward itself.
+3. **Handling Protocol:** Never delete an outlier silently! Always check whether it reflects a **measurement/recording error** (correct or remove with justification) or a **genuine extreme phenomenon** (compare the regression equations and $r$ **with** and **without** the outlier).
+:::
+
+::: {.block-example}
+**Example 2: Fitting a Power-Law Model ($y = k \cdot x^a$) via Log–Log Linearization**
+
+In a physics experiment, the period $y_i$ (in seconds) of a pendulum is measured for $n = 4$ lengths $x_i$ (in meters):
+
+| Length $x_i$ ($\text{m}$) | $0.25$ | $0.50$ | $1.00$ | $2.00$ |
+|---|---|---|---|---|
+| **Period $y_i$ ($\text{s}$)** | $1.00$ | $1.42$ | $2.01$ | $2.84$ |
+
+Using $X_i = \ln(x_i)$ and $Y_i = \ln(y_i)$, fit a power-law model $y = k \cdot x^a$ (rounding $a$ and $k$ to two decimal places).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Transform both variables via $X_i = \ln(x_i)$ and $Y_i = \ln(y_i)$:**
+
+| $i$ | $x_i$ | $y_i$ | $X_i = \ln(x_i)$ | $Y_i = \ln(y_i)$ |
+|---|---|---|---|---|
+| $1$ | $0.25$ | $1.00$ | $-1.386$ | $0.000$ |
+| $2$ | $0.50$ | $1.42$ | $-0.693$ | $0.351$ |
+| $3$ | $1.00$ | $2.01$ | $0.000$ | $0.698$ |
+| $4$ | $2.00$ | $2.84$ | $0.693$ | $1.044$ |
+
+$$\bar{X} = \frac{-1.386 - 0.693 + 0 + 0.693}{4} = -0.3465, \qquad \bar{Y} = \frac{0 + 0.351 + 0.698 + 1.044}{4} = 0.5233$$
+
+**Step 2: Compute the regression line $Y = AX + B$ on $(X_i, Y_i)$:**
+
+With $V(X) = \dfrac{(-1.0395)^2 + (-0.3465)^2 + (0.3465)^2 + (1.0395)^2}{4} = \dfrac{2.4014}{4} = 0.6004$ and $\text{Cov}(X, Y) = 0.3014$:
+
+$$A = \frac{0.3014}{0.6004} \approx 0.50, \qquad B = 0.5233 - 0.5020(-0.3465) \approx 0.6972 \approx 0.70$$
+So the log–log regression equation is $Y = 0.50X + 0.70$.
+
+**Step 3: Back-substitute $X = \ln x$ and $Y = \ln y$ to recover $y = k \cdot x^a$:**
+
+$$\ln y = 0.50\ln x + 0.6972 \iff y = e^{0.6972} \cdot x^{0.50} \approx \mathbf{2.01\,x^{0.50}} \quad (\approx 2.01\sqrt{x})$$
+*(This matches the theoretical pendulum formula $T = \frac{2\pi}{\sqrt{g}}\sqrt{L} \approx 2.006\sqrt{L}$!)*
+:::
+:::
+
+::: {.block-example}
+**Example 3: Quantifying the Impact of an Outlier on Regression**
+
+A teacher records study hours $x_i$ and test scores $y_i$ for $5$ students: $(2, 60)$, $(4, 70)$, $(6, 80)$, $(8, 90)$, and one outlier $(10, 40)$ (a student who fell ill during the exam):
+
+a. Show that for the first $4$ consistent students, the regression line is $y = 5x + 50$ with $r = 1$.
+b. With all $5$ students included ($\bar{x} = 6$, $\bar{y} = 68$, $V(X) = 8$, $\text{Cov}(X, Y) = 0$), state the new regression line and correlation coefficient $r$, and explain the distortion.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Verify the clean regression line on the first $4$ points $(2,60), (4,70), (6,80), (8,90)$:**
+
+Every one of the four points satisfies $y = 5x + 50$ exactly ($5(2)+50=60$, $5(4)+50=70$, $5(6)+50=80$, $5(8)+50=90$), so $\mathcal{D}_{Y/X}: \mathbf{y = 5x + 50}$ and $\mathbf{r = 1}$.
+
+**Step 2: Compute the distorted regression line with all $5$ points included:**
+
+Using $\bar{x} = 6$, $\bar{y} = 68$, $V(X) = 8$, and $\text{Cov}(X, Y) = 0$:
+
+$$a = \frac{\text{Cov}(X, Y)}{V(X)} = \frac{0}{8} = 0, \qquad b = \bar{y} - a\bar{x} = 68 - 0 = 68$$
+Thus, the regression line collapses to a flat horizontal line **$\mathbf{y = 68}$** with **$\mathbf{r = 0}$**!
+
+**Step 3: State the statistical conclusion:**
+
+Because $(10, 40)$ is a high-leverage outlier ($x_5 = 10$ is the largest $x$-value while $y_5 = 40$ is far below the trend), it completely destroys the slope ($5 \to 0$) and correlation ($1 \to 0$). Reporting the clean model $y = 5x + 50$ while flagging $(10, 40)$ separately is essential.
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Linearizing an Exponential Growth Dataset**
+
+The number of active users $y_i$ (in thousands) of a mobile app is recorded $x_i$ months after launch:
+
+| Month $x_i$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|---|---|---|---|---|---|
+| **Users $y_i$ (thousands)** | $3.0$ | $4.5$ | $6.7$ | $10.1$ | $15.2$ |
+
+a. Complete a table of values for $Y_i = \ln(y_i)$ (rounded to three decimal places) and find the least-squares regression line $Y = Ax + B$ on $(x_i, Y_i)$.
+b. Back-substitute $Y = \ln y$ to express the model in exponential form $y = k \cdot e^{ax}$ (rounding $a$ and $k$ to two decimal places).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $Y_i$: $1.099,\; 1.504,\; 1.902,\; 2.313,\; 2.721$; $\bar{x} = 3$, $\bar{Y} = 1.9078$, $V(X) = 2$, $\text{Cov}(X, Y) = 0.8106 \implies Y = 0.4053x + 0.6919$ (or $Y \approx 0.41x + 0.69$). <br>
+b. $y = e^{0.6919} e^{0.4053x} \approx 2.00\,e^{0.41x}$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Fitting a Logarithmic Model ($y = a \ln x + b$)**
+
+An agricultural study tests how fertilizer dosage $x_i$ (in $\text{g/m}^2$, $x_i > 0$) affects crop yield $y_i$ (in $\text{kg/m}^2$). Using the change of variables $X_i = \ln(x_i)$, summary statistics for $n = 6$ plots yield $\bar{X} = 2.0$, $\bar{y} = 8.4$, $V(X) = 1.5$, and $\text{Cov}(X, y) = 3.6$:
+
+a. Find the least-squares regression line $y = A X + B$ relating $y$ to $X = \ln x$.
+b. Write the non-linear logarithmic model $y = a \ln x + b$ and use it to predict the yield when the dosage is $x = e^3 \approx 20.09\text{ g/m}^2$.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $A = \dfrac{3.6}{1.5} = 2.4$, $B = 8.4 - 2.4(2.0) = 3.6 \implies y = 2.4X + 3.6$. <br>
+b. $y = 2.4\ln x + 3.6$; at $x = e^3$, $\hat{y} = 2.4(3) + 3.6 = 10.8\text{ kg/m}^2$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Power-Law Model ($y = k \cdot x^a$) from Log–Log Regression**
+
+For $n = 5$ species of mammals, body mass $x_i$ (in $\text{kg}$) and metabolic rate $y_i$ (in $\text{kcal/day}$) are transformed via $X_i = \ln(x_i)$ and $Y_i = \ln(y_i)$, giving the linearized regression line:
+$$Y = 0.75X + 4.25$$
+
+a. Recover the power-law equation $y = k \cdot x^a$ in terms of $x$ and $y$ (rounding $k$ to one decimal place).
+b. According to this model, by what factor does metabolic rate $y$ increase when body mass $x$ is multiplied by $16$?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\ln y = 0.75\ln x + 4.25 \implies y = e^{4.25} x^{0.75} \approx 70.1\,x^{0.75}$ (Kleiber's $\frac{3}{4}$-power metabolic scaling law). <br>
+b. Multiplying $x$ by $16$ multiplies $y$ by $16^{0.75} = 16^{3/4} = 2^3 = 8$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Identifying & Evaluating Outlier Leverage**
+
+Consider the four aligned points $(1, 3)$, $(2, 5)$, $(3, 7)$, and $(4, 9)$, plus a fifth point $(9, k)$ ($k \in \mathbb{R}$):
+
+a. Show that for the first four points alone, the regression line is $y = 2x + 1$.
+b. Find the value of $k$ for which adding $(9, k)$ leaves the regression slope completely unchanged ($a = 2$).
+c. Suppose instead a data-entry typo records $(9, 4)$ ($k = 4$). Explain qualitatively why $x_5 = 9$ pulls the regression line downward far more strongly than an outlier at $x = 2.5$ would.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Every point satisfies $y = 2x + 1$ ($2(1)+1=3$, $2(2)+1=5$, $2(3)+1=7$, $2(4)+1=9$). <br>
+b. The slope stays $2$ when $(9, k)$ lies directly on the existing line: $k = 2(9) + 1 = 19$. <br>
+c. Because $x_5 = 9$ is far from the mean $\bar{x}$, it has **high leverage**: $(x_5 - \bar{x})$ is large, so its vertical deviation $(y_5 - \hat{y}_5)$ contributes a large weight $(x_5 - \bar{x})(y_5 - \hat{y}_5)$ to $\text{Cov}(X, Y)$, tilting the slope sharply downward.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Diagnosing Model Fit from Residual Plots**
+
+The two residual plots below display $e_i = y_i - \hat{y}_i$ versus $x_i$ after fitting a straight line $y = ax + b$ to two different datasets:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 500 215" width="100%" style="max-width:480px; display:block; margin:auto;">
+  <!-- Left Panel: Random scatter around e = 0 (Good linear fit) -->
+  <g transform="translate(25, 20)">
+    <rect x="0" y="0" width="205" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="22" y1="75" x2="188" y2="75" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="22" y1="135" x2="22" y2="15" stroke="#64748b" stroke-width="1.3"/>
+    <text x="10" y="79" fill="#10b981" font-size="10" font-weight="bold">0</text>
+    <text x="10" y="24" fill="#94a3b8" font-size="10">eᵢ</text>
+    <text x="180" y="88" fill="#94a3b8" font-size="10">x</text>
+
+    <circle cx="38" cy="54" r="4" fill="#06b6d4"/>
+    <circle cx="62" cy="96" r="4" fill="#06b6d4"/>
+    <circle cx="88" cy="60" r="4" fill="#06b6d4"/>
+    <circle cx="114" cy="92" r="4" fill="#06b6d4"/>
+    <circle cx="140" cy="52" r="4" fill="#06b6d4"/>
+    <circle cx="168" cy="88" r="4" fill="#06b6d4"/>
+
+    <text x="102" y="172" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">Residual Plot A</text>
+  </g>
+
+  <!-- Right Panel: U-shaped curved pattern (Exact quadratic passing through all 6 dots) -->
+  <g transform="translate(270, 20)">
+    <rect x="0" y="0" width="205" height="150" rx="6" fill="rgba(15, 23, 42, 0.55)" stroke="#1e293b" stroke-width="1.2"/>
+    <line x1="22" y1="75" x2="188" y2="75" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="22" y1="135" x2="22" y2="15" stroke="#64748b" stroke-width="1.3"/>
+    <text x="10" y="79" fill="#f59e0b" font-size="10" font-weight="bold">0</text>
+    <text x="10" y="24" fill="#94a3b8" font-size="10">eᵢ</text>
+    <text x="180" y="88" fill="#94a3b8" font-size="10">x</text>
+
+    <!-- Exact quadratic Bézier: endpoints (38, 34) & (170, 34), vertex at (104, 112) => control y = 2*112 - 34 = 190 -->
+    <path d="M 38 34 Q 104 190 170 34" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="3,2" opacity="0.75"/>
+    <circle cx="38" cy="34.0" r="4" fill="#a855f7"/>
+    <circle cx="64" cy="82.2" r="4" fill="#a855f7"/>
+    <circle cx="90" cy="108.5" r="4" fill="#a855f7"/>
+    <circle cx="118" cy="108.5" r="4" fill="#a855f7"/>
+    <circle cx="144" cy="82.2" r="4" fill="#a855f7"/>
+    <circle cx="170" cy="34.0" r="4" fill="#a855f7"/>
+
+    <text x="102" y="172" fill="#a855f7" font-size="11.5" font-weight="bold" text-anchor="middle">Residual Plot B</text>
+  </g>
+
+</svg>
+</div>
+```
+
+a. Which residual plot indicates that a **linear model** $y = ax + b$ is appropriate? Justify your answer.
+b. What does the U-shaped curve in **Residual Plot B** tell you about the underlying relationship between $x$ and $y$, and what should you try next?
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. **Residual Plot A**, because the residuals bounce randomly above and below $e = 0$ with no systematic pattern. <br>
+b. The U-shaped pattern shows that the true relationship is **curved (non-linear)**—a straight line overpredicts in the middle ($e_i < 0$) and underpredicts at both ends ($e_i > 0$). You should apply a non-linear transformation (such as exponential or power-law linearization).
+</div>
+</details>
+:::

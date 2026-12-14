@@ -83,6 +83,35 @@ $$
 $$
 </div>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../../assets/style.css">
 
@@ -204,6 +233,24 @@ $$
 </li>
       </ul>
   </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/1_Revision/ch1_Revision.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Revision</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../5_Appendices/2_MockTests/ch2_MockTests.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mock Tests</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -232,9 +279,1119 @@ $$
 
 </header>
 
+<nav id="TOC" role="doc-toc" aria-labelledby="toc-title">
+    <h2 id="toc-title">Chapter Contents</h2>
+   
+  <ul>
+  <li><a href="#sec-geometry-3d-intersections" id="toc-sec-geometry-3d-intersections">1. Intersections of Lines &amp; Planes in Space</a></li>
+  <li><a href="#sec-geometry-orthogonal-projection" id="toc-sec-geometry-orthogonal-projection">2. Orthogonal Projection &amp; Reflections in Space</a></li>
+  <li><a href="#sec-geometry-3d-distances" id="toc-sec-geometry-3d-distances">3. Distances in 3D Space</a></li>
+  <li><a href="#sec-geometry-3d-angles" id="toc-sec-geometry-3d-angles">4. Angles in 3D Space</a></li>
+  </ul>
+</nav>
+<section id="sec-geometry-3d-intersections" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-3d-intersections">1. Intersections of Lines &amp; Planes in Space</h2>
+<p>In Chapter 2, we classified when lines and planes are parallel or perpendicular using their direction vectors <span class="math inline">\(\vec{d}\)</span> and normal vectors <span class="math inline">\(\vec{n}\)</span>. When geometric objects are <strong>not</strong> parallel, they pierce or slice through one another—creating points or lines of intersection that form the foundation for 3D projections, distances, and angles.</p>
+<p>In this section, we compute the <strong>exact intersection point</strong> of a line and a plane (<span class="math inline">\(\mathcal{D} \cap \mathcal{P}\)</span>), find the <strong>parametric line of intersection</strong> of two non-parallel planes (<span class="math inline">\(\mathcal{P}_1 \cap \mathcal{P}_2\)</span>), and classify how <strong>three planes</strong> intersect in space.</p>
+<hr>
+<section id="intersection-of-a-line-and-a-plane" class="level3">
+<h3 class="anchored" data-anchor-id="intersection-of-a-line-and-a-plane">Intersection of a Line and a Plane</h3>
+<p>Consider a line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> and a plane <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span> with normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span>. Substituting the parametric coordinates <span class="math inline">\((x(t), y(t), z(t))\)</span> of <span class="math inline">\(\mathcal{D}\)</span> directly into the Cartesian equation of <span class="math inline">\(\mathcal{P}\)</span> reduces the 3D geometry problem to a single linear equation in <span class="math inline">\(t\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Line–Plane Intersection Theorem (<span class="math inline">\(\mathcal{D} \cap \mathcal{P}\)</span>):</strong></p>
+<p>Let <span class="math inline">\(\mathcal{D}: \begin{cases} x = x_A + d_1 t \\ y = y_A + d_2 t \\ z = z_A + d_3 t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span>:</p>
+<ol type="1">
+<li><p><strong>Unique Intersection Point (<span class="math inline">\(\vec{d} \cdot \vec{n} \neq 0\)</span>):</strong></p>
+<p>Substituting <span class="math inline">\((x(t), y(t), z(t))\)</span> into <span class="math inline">\(\mathcal{P}\)</span> yields <span class="math inline">\((\vec{d} \cdot \vec{n})t + (a x_A + b y_A + c z_A + d) = 0\)</span>, which gives a <strong>unique parameter</strong>:</p>
+<p><span class="math display">\[t_I = -\frac{a x_A + b y_A + c z_A + d}{\vec{d} \cdot \vec{n}}\]</span> Plugging <span class="math inline">\(t_I\)</span> back into <span class="math inline">\(\mathcal{D}\)</span> produces the unique piercing point <span class="math inline">\(I(x(t_I), y(t_I), z(t_I))\)</span>.</p></li>
+<li><p><strong>No Intersection or Full Containment (<span class="math inline">\(\vec{d} \cdot \vec{n} = 0\)</span>, i.e., <span class="math inline">\(\mathcal{D} \parallel \mathcal{P}\)</span>):</strong></p>
+<ul>
+<li>If <span class="math inline">\(a x_A + b y_A + c z_A + d \neq 0\)</span>, the equation has <strong>no solution</strong> (<span class="math inline">\(\mathcal{D} \cap \mathcal{P} = \emptyset\)</span>).</li>
+<li>If <span class="math inline">\(a x_A + b y_A + c z_A + d = 0\)</span>, the equation holds for <strong>all <span class="math inline">\(t \in \mathbb{R}\)</span></strong> (<span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span>).</li>
+</ul></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Line D Piercing Plane P at a Unique Point I (when d · n ≠ 0)</div>
+  <svg viewbox="0 0 480 255" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-int-d" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+      </marker>
+      <marker id="arr-int-n" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,180 340,205 430,115 145,90" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+    <text x="342" y="126" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Normal vector n (purple, pointing up from left side of plane) -->
+    <line x1="150" y1="152" x2="150" y2="42" stroke="#a855f7" stroke-width="2.4" marker-end="url(#arr-int-n)"></line>
+    <polyline points="150,139 163,140 163,153" fill="none" stroke="#94a3b8" stroke-width="1.2"></polyline>
+    <text x="159" y="54" fill="#a855f7" font-size="11.5" font-weight="bold">n ⊥ P</text>
+
+    <!-- Lower hidden segment of line D (below plane, dashed) from I(245, 148) to (185, 238) -->
+    <line x1="245" y1="148" x2="185" y2="238" stroke="#06b6d4" stroke-width="2.2" stroke-dasharray="4,3" opacity="0.75"></line>
+
+    <!-- Upper visible segment of line D (above plane, solid) from (318, 38) to I(245, 148) -->
+    <line x1="318" y1="38" x2="245" y2="148" stroke="#06b6d4" stroke-width="2.5"></line>
+    <text x="325" y="46" fill="#06b6d4" font-size="12" font-weight="bold">Line D</text>
+
+    <!-- Direction vector d along line D -->
+    <line x1="285" y1="88" x2="255" y2="133" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-int-d)"></line>
+    <text x="282" y="114" fill="#10b981" font-size="12" font-weight="bold">d</text>
+
+    <!-- Intersection point I -->
+    <circle cx="245" cy="148" r="5" fill="#f59e0b"></circle>
+    <text x="255" y="156" fill="#f59e0b" font-size="11.5" font-weight="bold">I = D ∩ P</text>
+  </svg>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Finding the Piercing Point of a Line and a Plane</strong></p>
+<p>In an orthonormal coordinate system, find the coordinates of the intersection point <span class="math inline">\(I\)</span> of the plane <span class="math inline">\(\mathcal{P}: 2x - y + 3z - 9 = 0\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by: <span class="math display">\[\mathcal{D}: \begin{cases} x = 1 + t \\ y = 2 - 2t \\ z = -1 + t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Verify that <span class="math inline">\(\mathcal{D}\)</span> is not parallel to <span class="math inline">\(\mathcal{P}\)</span> using <span class="math inline">\(\vec{d} \cdot \vec{n}\)</span>:</strong></p>
+<p>Here <span class="math inline">\(\vec{d}\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\)</span>, so:</p>
+<p><span class="math display">\[\vec{d} \cdot \vec{n} = 1 \cdot 2 + (-2) \cdot (-1) + 1 \cdot 3 = 2 + 2 + 3 = 7 \neq 0\]</span> Because <span class="math inline">\(\vec{d} \cdot \vec{n} \neq 0\)</span>, the line <span class="math inline">\(\mathcal{D}\)</span> pierces <span class="math inline">\(\mathcal{P}\)</span> at a unique point <span class="math inline">\(I\)</span>.</p>
+<p><strong>Step 2: Substitute the parametric coordinates <span class="math inline">\((x(t), y(t), z(t))\)</span> into <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<p><span class="math display">\[2(1 + t) - (2 - 2t) + 3(-1 + t) - 9 = 0\]</span> <span class="math display">\[2 + 2t - 2 + 2t - 3 + 3t - 9 = 0 \implies 7t - 12 = 0 \implies t = \frac{12}{7}\]</span></p>
+<p><strong>Step 3: Substitute <span class="math inline">\(t = \dfrac{12}{7}\)</span> back into <span class="math inline">\(\mathcal{D}\)</span> to obtain the coordinates of <span class="math inline">\(I\)</span>:</strong></p>
+<p><span class="math display">\[x_I = 1 + \frac{12}{7} = \frac{19}{7}, \qquad y_I = 2 - 2\left(\frac{12}{7}\right) = -\frac{10}{7}, \qquad z_I = -1 + \frac{12}{7} = \frac{5}{7}\]</span> Hence, the intersection point is <span class="math inline">\(\mathbf{I\left(\dfrac{19}{7},\; -\dfrac{10}{7},\; \dfrac{5}{7}\right)}\)</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="intersection-of-two-planes-three-plane-systems" class="level3">
+<h3 class="anchored" data-anchor-id="intersection-of-two-planes-three-plane-systems">Intersection of Two Planes &amp; Three-Plane Systems</h3>
+<p>When two planes <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> have non-collinear normal vectors (<span class="math inline">\(\vec{n}_1 \times \vec{n}_2 \neq \vec{0}\)</span>), they slice through each other along a unique straight line <span class="math inline">\(\mathcal{D} = \mathcal{P}_1 \cap \mathcal{P}_2\)</span>. Adding a third plane <span class="math inline">\(\mathcal{P}_3\)</span> leads to a <span class="math inline">\(3 \times 3\)</span> linear system whose geometric solution is either a single point, a common line, or empty.</p>
+<div class="block-theorem">
+<p><strong>Two-Plane &amp; Three-Plane Intersections:</strong></p>
+<ol type="1">
+<li><p><strong>Line of Intersection of Two Non-Parallel Planes (<span class="math inline">\(\mathcal{P}_1 \cap \mathcal{P}_2 = \mathcal{D}\)</span>):</strong></p>
+<p>Let <span class="math inline">\(\mathcal{P}_1: a_1 x + b_1 y + c_1 z + d_1 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: a_2 x + b_2 y + c_2 z + d_2 = 0\)</span> with <span class="math inline">\(\vec{n}_1 \times \vec{n}_2 \neq \vec{0}\)</span>:</p>
+<ul>
+<li><strong>Parametric Method:</strong> Set one coordinate equal to a parameter <span class="math inline">\(t \in \mathbb{R}\)</span> (choose a variable that does not vanish when solving the remaining <span class="math inline">\(2 \times 2\)</span> system) and express the other two coordinates linearly in terms of <span class="math inline">\(t\)</span>.</li>
+<li><strong>Cross-Product Shortcut:</strong> A direction vector of <span class="math inline">\(\mathcal{D}\)</span> is always given immediately by <span class="math inline">\(\vec{d} = \vec{n}_1 \times \vec{n}_2\)</span>, because <span class="math inline">\(\mathcal{D}\)</span> lies in both planes and is therefore perpendicular to both <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span>.</li>
+</ul></li>
+<li><p><strong>Intersection of Three Planes (<span class="math inline">\(\mathcal{P}_1 \cap \mathcal{P}_2 \cap \mathcal{P}_3\)</span>):</strong></p>
+<p>Solving the <span class="math inline">\(3 \times 3\)</span> system of Cartesian equations yields one of three outcomes when no two planes are parallel:</p>
+<ul>
+<li><strong>Unique intersection point <span class="math inline">\(I(x_I, y_I, z_I)\)</span></strong> (when the three normal vectors <span class="math inline">\(\vec{n}_1, \vec{n}_2, \vec{n}_3\)</span> are non-coplanar, i.e., <span class="math inline">\(\det(\vec{n}_1, \vec{n}_2, \vec{n}_3) \neq 0\)</span>).</li>
+<li><strong>Common line of intersection <span class="math inline">\(\mathcal{D}\)</span></strong> (all three planes belong to the same “book-pages” pencil of planes sharing a line).</li>
+<li><strong>Empty intersection (<span class="math inline">\(\emptyset\)</span>)</strong> (the three planes form an infinite triangular prism).</li>
+</ul></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Parametric Line of Intersection of Two Planes</strong></p>
+<p>In an orthonormal coordinate system, consider the two planes <span class="math inline">\(\mathcal{P}_1: x + 2y - z - 3 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: 2x - y + z - 1 = 0\)</span>:</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> intersect along a line <span class="math inline">\(\mathcal{D}\)</span>.</li>
+<li>Find a parametric representation of <span class="math inline">\(\mathcal{D} = \mathcal{P}_1 \cap \mathcal{P}_2\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Compare the normal vectors <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span>:</strong></p>
+<p><span class="math display">\[\vec{n}_1 = \begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \qquad \text{and} \qquad \vec{n}_2 = \begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}\]</span> Since <span class="math inline">\(\dfrac{1}{2} \neq \dfrac{2}{-1}\)</span>, <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span> are non-collinear, so <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> intersect along a unique line <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<p><strong>Step 2: Set <span class="math inline">\(x = t\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and solve the <span class="math inline">\(2 \times 2\)</span> system for <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span>:</strong></p>
+<p><span class="math display">\[\begin{cases}
+t + 2y - z - 3 = 0 &amp; (1) \\
+2t - y + z - 1 = 0 &amp; (2)
+\end{cases}\]</span> Adding <span class="math inline">\((1)\)</span> and <span class="math inline">\((2)\)</span> eliminates <span class="math inline">\(z\)</span> immediately:</p>
+<p><span class="math display">\[(t + 2y - z - 3) + (2t - y + z - 1) = 0 \implies 3t + y - 4 = 0 \implies y = 4 - 3t\]</span> Substituting <span class="math inline">\(y = 4 - 3t\)</span> into <span class="math inline">\((1)\)</span> gives: <span class="math display">\[t + 2(4 - 3t) - z - 3 = 0 \implies -5t + 5 - z = 0 \implies z = 5 - 5t\]</span></p>
+<p><strong>Step 3: Write the parametric representation of <span class="math inline">\(\mathcal{D}\)</span>:</strong> <span class="math display">\[\mathcal{D}: \begin{cases}
+x = t \\
+y = 4 - 3t \\
+z = 5 - 5t
+\end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Intersection Point of Three Planes</strong></p>
+<p>Find the unique intersection point <span class="math inline">\(I\)</span> of the three planes: <span class="math display">\[\mathcal{P}_1: x + y + z - 6 = 0, \qquad \mathcal{P}_2: 2x - y + z - 3 = 0, \qquad \mathcal{P}_3: x + 2y - z - 2 = 0\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Set up the <span class="math inline">\(3 \times 3\)</span> linear system:</strong> <span class="math display">\[\begin{cases}
+x + y + z = 6 &amp; (1) \\
+2x - y + z = 3 &amp; (2) \\
+x + 2y - z = 2 &amp; (3)
+\end{cases}\]</span></p>
+<p><strong>Step 2: Eliminate <span class="math inline">\(z\)</span> by adding <span class="math inline">\((1) + (3)\)</span> and <span class="math inline">\((2) + (3)\)</span>:</strong></p>
+<ul>
+<li>Adding <span class="math inline">\((1) + (3)\)</span>: <span class="math inline">\((x + y + z) + (x + 2y - z) = 6 + 2 \implies 2x + 3y = 8 \quad (4)\)</span></li>
+<li>Adding <span class="math inline">\((2) + (3)\)</span>: <span class="math inline">\((2x - y + z) + (x + 2y - z) = 3 + 2 \implies 3x + y = 5 \implies y = 5 - 3x \quad (5)\)</span></li>
+</ul>
+<p><strong>Step 3: Solve for <span class="math inline">\(x\)</span>, <span class="math inline">\(y\)</span>, and <span class="math inline">\(z\)</span>:</strong></p>
+<p>Substitute <span class="math inline">\(y = 5 - 3x\)</span> into <span class="math inline">\((4)\)</span>:</p>
+<p><span class="math display">\[2x + 3(5 - 3x) = 8 \implies 2x + 15 - 9x = 8 \implies -7x = -7 \implies x = 1\]</span> Then <span class="math inline">\(y = 5 - 3(1) = 2\)</span>, and substituting <span class="math inline">\(x = 1, y = 2\)</span> into <span class="math inline">\((1)\)</span> gives <span class="math inline">\(1 + 2 + z = 6 \implies z = 3\)</span>. Hence, the three planes meet at the unique point <span class="math inline">\(\mathbf{I(1, 2, 3)}\)</span>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice" class="level3">
+<h3 class="anchored" data-anchor-id="practice">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Intersection of a Line and a Plane</strong></p>
+<p>In an orthonormal coordinate system, determine the intersection <span class="math inline">\(\mathcal{D} \cap \mathcal{P}\)</span> for each pair (give the coordinates of the intersection point <span class="math inline">\(I\)</span> if unique, or state whether <span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span> or <span class="math inline">\(\mathcal{D} \cap \mathcal{P} = \emptyset\)</span>):</p>
+<ol type="1">
+<li><span class="math inline">\(\mathcal{D}: \begin{cases} x = 2 + 3t \\ y = -1 + t \\ z = 4 - 2t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and <span class="math inline">\(\mathcal{P}: x + 2y - z + 1 = 0\)</span></li>
+<li><span class="math inline">\(\mathcal{D}: \begin{cases} x = 1 + 2t \\ y = 3 - t \\ z = 2 + t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and <span class="math inline">\(\mathcal{P}: 2x + 3y - z - 9 = 0\)</span></li>
+<li><span class="math inline">\(\mathcal{D}: \begin{cases} x = -1 + t \\ y = 2 + 2t \\ z = 3 - t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and <span class="math inline">\(\mathcal{P}: 3x - y + z + 5 = 0\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Substituting gives <span class="math inline">\(7t - 3 = 0 \implies t = \dfrac{3}{7}\)</span>, giving unique point <span class="math inline">\(I\left(\dfrac{23}{7},\; -\dfrac{4}{7},\; \dfrac{22}{7}\right)\)</span>. <br></li>
+<li><span class="math inline">\(\vec{d} \cdot \vec{n} = 4 - 3 - 1 = 0\)</span>, and <span class="math inline">\(A(1, 3, 2) \in \mathcal{P}\)</span> (<span class="math inline">\(2 + 9 - 2 - 9 = 0\)</span>), so <span class="math inline">\(\mathcal{D} \subset \mathcal{P}\)</span> (infinitely many points). <br></li>
+<li><span class="math inline">\(\vec{d} \cdot \vec{n} = 3 - 2 - 1 = 0\)</span>, and <span class="math inline">\(A(-1, 2, 3) \notin \mathcal{P}\)</span> (<span class="math inline">\(-3 - 2 + 3 + 5 = 3 \neq 0\)</span>), so <span class="math inline">\(\mathcal{D} \cap \mathcal{P} = \emptyset\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Line of Intersection of Two Planes</strong></p>
+<p>Consider the two planes <span class="math inline">\(\mathcal{P}_1: 2x + y - 3z + 1 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: x - y + 2z - 4 = 0\)</span>:</p>
+<ol type="a">
+<li>Verify that <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> are not parallel.</li>
+<li>Find a parametric representation of the line of intersection <span class="math inline">\(\mathcal{D} = \mathcal{P}_1 \cap \mathcal{P}_2\)</span> by setting <span class="math inline">\(z = t\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>).</li>
+<li>Verify that a direction vector <span class="math inline">\(\vec{d}\)</span> of <span class="math inline">\(\mathcal{D}\)</span> is collinear with <span class="math inline">\(\vec{n}_1 \times \vec{n}_2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{n}_1\begin{pmatrix} 2 \\ 1 \\ -3 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}_2\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}\)</span> are not proportional (<span class="math inline">\(\frac{2}{1} \neq \frac{1}{-1}\)</span>). <br></li>
+<li>Setting <span class="math inline">\(z = t\)</span>: adding <span class="math inline">\(2x + y = 3t - 1\)</span> and <span class="math inline">\(x - y = 4 - 2t\)</span> gives <span class="math inline">\(x = 1 + \dfrac{1}{3}t\)</span> and <span class="math inline">\(y = -3 + \dfrac{7}{3}t\)</span>, so <span class="math inline">\(\mathcal{D}: \begin{cases} x = 1 + \frac{1}{3}t \\ y = -3 + \frac{7}{3}t \\ z = t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>). <br></li>
+<li><span class="math inline">\(\vec{n}_1 \times \vec{n}_2 = \begin{pmatrix} -1 \\ -7 \\ -3 \end{pmatrix} = -3\begin{pmatrix} 1/3 \\ 7/3 \\ 1 \end{pmatrix} = -3\vec{d}\)</span> (collinear).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Intersection of Three Planes</strong></p>
+<p>Solve each <span class="math inline">\(3 \times 3\)</span> system to determine the geometric intersection <span class="math inline">\(\mathcal{P}_1 \cap \mathcal{P}_2 \cap \mathcal{P}_3\)</span>:</p>
+<ol type="1">
+<li><span class="math inline">\(\begin{cases} x - y + 2z = 5 \\ 2x + y - z = 4 \\ x + 2y + z = 7 \end{cases}\)</span></li>
+<li><span class="math inline">\(\begin{cases} x + y - z = 2 \\ 2x - y + z = 1 \\ 3x + 0y + 0z = 5 \end{cases}\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li>Unique intersection point <span class="math inline">\(I(2, 1, 2)\)</span>. <br></li>
+<li>Adding the first two equations gives <span class="math inline">\(3x = 3 \implies x = 1\)</span>, which contradicts the third equation <span class="math inline">\(3x = 5\)</span>; hence <span class="math inline">\(\mathcal{P}_1 \cap \mathcal{P}_2 \cap \mathcal{P}_3 = \emptyset\)</span> (triangular prism).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Finding a Line Intersecting Two Skew Lines Through a Given Point</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(P(1, 0, 2)\)</span> and the two skew lines: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = t \\ y = 1 + t \\ z = 1 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 2 \\ y = s \\ z = 3 + s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Find a Cartesian equation of the plane <span class="math inline">\(\mathcal{P}_1\)</span> containing <span class="math inline">\(P\)</span> and <span class="math inline">\(\mathcal{D}_1\)</span>.</li>
+<li>Find the intersection point <span class="math inline">\(B = \mathcal{P}_1 \cap \mathcal{D}_2\)</span>, and deduce a parametric representation of the unique line <span class="math inline">\(\Delta = (PB)\)</span> that passes through <span class="math inline">\(P\)</span> and intersects both <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\mathcal{P}_1\)</span> passes through <span class="math inline">\(A(0, 1, 1) \in \mathcal{D}_1\)</span> with spanning vectors <span class="math inline">\(\vec{d}_1\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{AP}\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}\)</span>, giving normal <span class="math inline">\(\vec{n}_1 = \vec{d}_1 \times \overrightarrow{AP} = \begin{pmatrix} 0 \\ -2 \\ -2 \end{pmatrix}\)</span> (or <span class="math inline">\(\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\)</span>) and Cartesian equation <span class="math inline">\(\mathcal{P}_1: y + z - 2 = 0\)</span>. <br></li>
+<li>Substituting <span class="math inline">\(\mathcal{D}_2\)</span> into <span class="math inline">\(\mathcal{P}_1\)</span> gives <span class="math inline">\(s + (3 + s) - 2 = 2s + 1 = 0 \implies s = -\dfrac{1}{2}\)</span>, so <span class="math inline">\(B\left(2,\, -\dfrac{1}{2},\, \dfrac{5}{2}\right)\)</span>. <br> The line <span class="math inline">\(\Delta = (PB)\)</span> has direction <span class="math inline">\(\overrightarrow{PB}\begin{pmatrix} 1 \\ -1/2 \\ 1/2 \end{pmatrix}\)</span> (or <span class="math inline">\(\begin{pmatrix} 2 \\ -1 \\ 1 \end{pmatrix}\)</span>) and parametric representation <span class="math inline">\(\Delta: \begin{cases} x = 1 + 2k \\ y = -k \\ z = 2 + k \end{cases}\)</span> (<span class="math inline">\(k \in \mathbb{R}\)</span>), meeting <span class="math inline">\(\mathcal{D}_1\)</span> at <span class="math inline">\(A(0, 1, 1)\)</span> (<span class="math inline">\(k = -\frac{1}{2}, t = 0\)</span>) and <span class="math inline">\(\mathcal{D}_2\)</span> at <span class="math inline">\(B\left(2, -\frac{1}{2}, \frac{5}{2}\right)\)</span> (<span class="math inline">\(k = \frac{1}{2}, s = -\frac{1}{2}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Reading the Intersection Line of Two Planes</strong></p>
+<p>The diagram below shows two intersecting planes <span class="math inline">\(\mathcal{P}_1: x + y + z - 4 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: x - y + z - 2 = 0\)</span> meeting along the line <span class="math inline">\(\mathcal{D}\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 250" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <defs>
+    <marker id="arr-2pl-d" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+    </marker>
+  </defs>
+
+  <!-- Back-left flap of Plane P2 (horizontal-ish sheet behind crease) -->
+  <polygon points="105,130 235,105 165,185 35,210" fill="rgba(168, 85, 247, 0.14)" stroke="#a855f7" stroke-width="1.6"></polygon>
+
+  <!-- Back-top flap of Plane P1 (inclined sheet above crease) -->
+  <polygon points="165,185 235,105 235,25 165,105" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="1.6"></polygon>
+
+  <!-- Front-right flap of Plane P2 (in front of crease) -->
+  <polygon points="165,185 235,105 405,72 335,152" fill="rgba(168, 85, 247, 0.18)" stroke="#a855f7" stroke-width="1.6"></polygon>
+
+  <!-- Bottom-front flap of Plane P1 (below crease, dashed hidden top part) -->
+  <polygon points="165,185 235,105 235,165 165,245" fill="rgba(6, 182, 212, 0.12)" stroke="#06b6d4" stroke-width="1.4" stroke-dasharray="4,3"></polygon>
+
+  <!-- Exact Line of Intersection D = P1 ∩ P2 along the crease -->
+  <line x1="140" y1="213.6" x2="260" y2="76.4" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6,3"></line>
+
+  <!-- Direction vector d along the crease -->
+  <line x1="185" y1="162.1" x2="222" y2="119.9" stroke="#10b981" stroke-width="3" marker-end="url(#arr-2pl-d)"></line>
+
+  <!-- Clean, non-overlapping labels -->
+  <text x="174" y="64" fill="#06b6d4" font-size="12" font-weight="bold">Plane P₁</text>
+  <text x="328" y="106" fill="#a855f7" font-size="12" font-weight="bold">Plane P₂</text>
+  <text x="266" y="75" fill="#f59e0b" font-size="11.5" font-weight="bold">D = P₁ ∩ P₂</text>
+  <text x="216" y="152" fill="#10b981" font-size="11.5" font-weight="bold">d = n₁ × n₂</text>
+</svg>
+</div>
+
+<ol type="a">
+<li>Compute <span class="math inline">\(\vec{n}_1 \times \vec{n}_2\)</span> to verify that <span class="math inline">\(\vec{d}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}\)</span> is a direction vector of <span class="math inline">\(\mathcal{D}\)</span>.</li>
+<li>Solve the system <span class="math inline">\(\begin{cases} x + y + z - 4 = 0 \\ x - y + z - 2 = 0 \end{cases}\)</span> by setting <span class="math inline">\(z = t\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) to write a parametric representation of <span class="math inline">\(\mathcal{D}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{n}_1 \times \vec{n}_2 = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} \times \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 0 \\ -2 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} = 2\vec{d}\)</span>. <br></li>
+<li>Subtracting the two equations gives <span class="math inline">\(2y - 2 = 0 \implies y = 1\)</span>; adding gives <span class="math inline">\(2x + 2z - 6 = 0 \implies x = 3 - z\)</span>. With <span class="math inline">\(z = t\)</span>, <span class="math inline">\(\mathcal{D}: \begin{cases} x = 3 - t \\ y = 1 \\ z = t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-orthogonal-projection" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-orthogonal-projection">2. Orthogonal Projection &amp; Reflections in Space</h2>
+<p>In Section 1, we found where a general slanted line pierces a plane. In 3D geometry, computer graphics, and physics, the single most important piercing line is the one dropped <strong>perpendicularly</strong> from an external point <span class="math inline">\(M\)</span> onto a plane <span class="math inline">\(\mathcal{P}\)</span> or onto a line <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<p>In this section, we define <strong>orthogonal projection</strong> onto a plane and onto a line, derive step-by-step coordinate algorithms to find the <strong>foot of the perpendicular</strong> <span class="math inline">\(H\)</span>, and locate the <strong>orthogonal reflection (symmetric point)</strong> <span class="math inline">\(M'\)</span> across a plane or line.</p>
+<hr>
+<section id="orthogonal-projection-reflection-across-a-plane" class="level3">
+<h3 class="anchored" data-anchor-id="orthogonal-projection-reflection-across-a-plane">Orthogonal Projection &amp; Reflection Across a Plane</h3>
+<p>Let <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span> be a plane with normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span> in an orthonormal coordinate system, and let <span class="math inline">\(M(x_M, y_M, z_M)\)</span> be a point in space. Dropping a perpendicular line <span class="math inline">\(\Delta\)</span> from <span class="math inline">\(M\)</span> to <span class="math inline">\(\mathcal{P}\)</span> uses <span class="math inline">\(\vec{n}\)</span> directly as its direction vector.</p>
+<div class="block-definition">
+<p><strong>Orthogonal Projection &amp; Reflection Across a Plane <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<ol type="1">
+<li><strong>Orthogonal Projection <span class="math inline">\(H\)</span>:</strong> The <strong>orthogonal projection</strong> of a point <span class="math inline">\(M\)</span> onto a plane <span class="math inline">\(\mathcal{P}\)</span> is the unique intersection point <span class="math inline">\(H = \Delta \cap \mathcal{P}\)</span> of <span class="math inline">\(\mathcal{P}\)</span> with the line <span class="math inline">\(\Delta(M;\, \vec{n})\)</span> passing through <span class="math inline">\(M\)</span> perpendicular to <span class="math inline">\(\mathcal{P}\)</span> (equivalently, <span class="math inline">\(\overrightarrow{MH}\)</span> is collinear with <span class="math inline">\(\vec{n}\)</span> and <span class="math inline">\(H \in \mathcal{P}\)</span>).</li>
+<li><strong>Orthogonal Reflection (Symmetric Point) <span class="math inline">\(M'\)</span>:</strong> The <strong>reflection</strong> (or <strong>orthogonal symmetric</strong>) of <span class="math inline">\(M\)</span> across <span class="math inline">\(\mathcal{P}\)</span> is the unique point <span class="math inline">\(M'\)</span> such that <span class="math inline">\(H\)</span> is the <strong>midpoint</strong> of segment <span class="math inline">\([MM']\)</span>: <span class="math display">\[\overrightarrow{OM'} = 2\overrightarrow{OH} - \overrightarrow{OM} \qquad \Longleftrightarrow \qquad \begin{cases} x_{M'} = 2x_H - x_M \\ y_{M'} = 2y_H - y_M \\ z_{M'} = 2z_H - z_M \end{cases}\]</span></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Orthogonal Projection H and Symmetric Reflection M' Across Plane P</div>
+  <svg viewbox="0 0 480 270" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-proj-n" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,155 340,180 430,105 145,80" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+    <text x="342" y="116" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Normal vector n on left side of plane -->
+    <line x1="145" y1="138" x2="145" y2="52" stroke="#a855f7" stroke-width="2.4" marker-end="url(#arr-proj-n)"></line>
+    <polyline points="145,126 157,127 157,139" fill="none" stroke="#94a3b8" stroke-width="1.2"></polyline>
+    <text x="154" y="64" fill="#a855f7" font-size="11.5" font-weight="bold">n(a, b, c)</text>
+
+    <!-- Upper perpendicular segment MH (solid) from M(255, 42) to H(255, 134) -->
+    <line x1="255" y1="42" x2="255" y2="134" stroke="#10b981" stroke-width="2.4"></line>
+    <polyline points="255,121 268,122 268,135" fill="none" stroke="#10b981" stroke-width="1.4"></polyline>
+
+    <!-- Lower perpendicular segment HM' (dashed below plane) from H(255, 134) to M'(255, 226) -->
+    <line x1="255" y1="134" x2="255" y2="226" stroke="#10b981" stroke-width="2.2" stroke-dasharray="4,3"></line>
+
+    <!-- Equal-length tick marks on MH and HM' -->
+    <line x1="249" y1="88" x2="261" y2="88" stroke="#f59e0b" stroke-width="1.8"></line>
+    <line x1="249" y1="180" x2="261" y2="180" stroke="#f59e0b" stroke-width="1.8"></line>
+
+    <!-- Points M, H, M' -->
+    <circle cx="255" cy="42" r="4.5" fill="#f59e0b"></circle>
+    <text x="264" y="46" fill="#f59e0b" font-size="11.5" font-weight="bold">M (original point)</text>
+
+    <circle cx="255" cy="134" r="4.5" fill="#10b981"></circle>
+    <text x="266" y="143" fill="#10b981" font-size="11.5" font-weight="bold">H (projection)</text>
+
+    <circle cx="255" cy="226" r="4.5" fill="#a855f7"></circle>
+    <text x="264" y="230" fill="#a855f7" font-size="11.5" font-weight="bold">M' (reflection)</text>
+  </svg>
+</div>
+<div class="block-preview">
+<p><strong>Protocol: Finding the Orthogonal Projection <span class="math inline">\(H\)</span> of <span class="math inline">\(M\)</span> onto <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span></strong></p>
+<ol type="1">
+<li><strong>Write the perpendicular line <span class="math inline">\(\Delta(M;\, \vec{n})\)</span>:</strong> Using <span class="math inline">\(\vec{n}\begin{pmatrix} a \\ b \\ c \end{pmatrix}\)</span> as the direction vector: <span class="math display">\[\Delta: \begin{cases} x = x_M + a t \\ y = y_M + b t \\ z = z_M + c t \end{cases} \qquad (t \in \mathbb{R})\]</span></li>
+<li><strong>Substitute <span class="math inline">\(\Delta\)</span> into <span class="math inline">\(\mathcal{P}\)</span> to solve for <span class="math inline">\(t_H\)</span>:</strong> <span class="math display">\[a(x_M + a t) + b(y_M + b t) + c(z_M + c t) + d = 0 \implies t_H = -\frac{a x_M + b y_M + c z_M + d}{a^2 + b^2 + c^2}\]</span></li>
+<li><strong>Evaluate <span class="math inline">\(H(x_M + a t_H,\; y_M + b t_H,\; z_M + c t_H)\)</span></strong> (and if needed, <span class="math inline">\(M'\)</span> satisfies <span class="math inline">\(x_{M'} = 2x_H - x_M\)</span>, etc.).</li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Orthogonal Projection &amp; Reflection of a Point Across a Plane</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(M(3, -1, 5)\)</span> and the plane <span class="math inline">\(\mathcal{P}: 2x - y + 2z - 8 = 0\)</span>:</p>
+<ol type="a">
+<li>Find the coordinates of the orthogonal projection <span class="math inline">\(H\)</span> of <span class="math inline">\(M\)</span> onto <span class="math inline">\(\mathcal{P}\)</span>.</li>
+<li>Deduce the coordinates of the reflection <span class="math inline">\(M'\)</span> of <span class="math inline">\(M\)</span> across <span class="math inline">\(\mathcal{P}\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Write a parametric representation of the perpendicular line <span class="math inline">\(\Delta(M;\, \vec{n})\)</span>:</strong></p>
+<p>A normal vector of <span class="math inline">\(\mathcal{P}\)</span> is <span class="math inline">\(\vec{n}\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\)</span>, so the line <span class="math inline">\(\Delta\)</span> passing through <span class="math inline">\(M(3, -1, 5)\)</span> perpendicular to <span class="math inline">\(\mathcal{P}\)</span> is: <span class="math display">\[\Delta: \begin{cases}
+x = 3 + 2t \\
+y = -1 - t \\
+z = 5 + 2t
+\end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<p><strong>Step 2: Find <span class="math inline">\(H = \Delta \cap \mathcal{P}\)</span> by substituting <span class="math inline">\(\Delta\)</span> into <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<p><span class="math display">\[2(3 + 2t) - (-1 - t) + 2(5 + 2t) - 8 = 0\]</span> <span class="math display">\[6 + 4t + 1 + t + 10 + 4t - 8 = 0 \implies 9t + 9 = 0 \implies t_H = -1\]</span> Substituting <span class="math inline">\(t_H = -1\)</span> into <span class="math inline">\(\Delta\)</span> gives the orthogonal projection: <span class="math display">\[x_H = 3 + 2(-1) = 1, \qquad y_H = -1 - (-1) = 0, \qquad z_H = 5 + 2(-1) = 3 \implies \mathbf{H(1, 0, 3)}\]</span></p>
+<p><strong>Step 3: Compute the reflection <span class="math inline">\(M'\)</span> using <span class="math inline">\(H = \text{midpoint}[MM']\)</span>:</strong></p>
+<p><span class="math display">\[x_{M'} = 2(1) - 3 = -1, \qquad y_{M'} = 2(0) - (-1) = 1, \qquad z_{M'} = 2(3) - 5 = 1 \implies \mathbf{M'(-1, 1, 1)}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="orthogonal-projection-of-a-point-onto-a-line-line-onto-a-plane" class="level3">
+<h3 class="anchored" data-anchor-id="orthogonal-projection-of-a-point-onto-a-line-line-onto-a-plane">Orthogonal Projection of a Point onto a Line &amp; Line onto a Plane</h3>
+<p>When projecting a point <span class="math inline">\(M\)</span> onto a <strong>3D line</strong> <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> instead of a plane, we have two equivalent methods: either solve <span class="math inline">\(\overrightarrow{MH} \cdot \vec{d} = 0\)</span> directly along <span class="math inline">\(\mathcal{D}\)</span>, or intersect <span class="math inline">\(\mathcal{D}\)</span> with the unique plane <span class="math inline">\(\mathcal{Q}\)</span> passing through <span class="math inline">\(M\)</span> perpendicular to <span class="math inline">\(\mathcal{D}\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Orthogonal Projections Involving Lines in Space:</strong></p>
+<ol type="1">
+<li><p><strong>Orthogonal Projection <span class="math inline">\(H\)</span> of a Point <span class="math inline">\(M\)</span> onto a Line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span>:</strong> The orthogonal projection <span class="math inline">\(H \in \mathcal{D}\)</span> is the unique point <span class="math inline">\(H(t_H)\)</span> on <span class="math inline">\(\mathcal{D}\)</span> satisfying: <span class="math display">\[\overrightarrow{MH(t_H)} \cdot \vec{d} = 0 \qquad \Longleftrightarrow \qquad t_H = \frac{\overrightarrow{AM} \cdot \vec{d}}{\|\vec{d}\|^2}\]</span> <em>(Equivalently, <span class="math inline">\(H = \mathcal{D} \cap \mathcal{Q}\)</span>, where <span class="math inline">\(\mathcal{Q}\)</span> is the plane through <span class="math inline">\(M\)</span> with normal vector <span class="math inline">\(\vec{d}\)</span>.)</em></p></li>
+<li><p><strong>Orthogonal Projection <span class="math inline">\(\mathcal{D}'\)</span> of a Line <span class="math inline">\(\mathcal{D}\)</span> onto a Plane <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<ul>
+<li>If <span class="math inline">\(\mathcal{D} \perp \mathcal{P}\)</span>, the orthogonal projection of <span class="math inline">\(\mathcal{D}\)</span> onto <span class="math inline">\(\mathcal{P}\)</span> collapses to a <strong>single point</strong> <span class="math inline">\(H = \mathcal{D} \cap \mathcal{P}\)</span>.</li>
+<li>If <span class="math inline">\(\mathcal{D}\)</span> is <strong>not</strong> perpendicular to <span class="math inline">\(\mathcal{P}\)</span>, its orthogonal projection <span class="math inline">\(\mathcal{D}'\)</span> onto <span class="math inline">\(\mathcal{P}\)</span> is a <strong>line</strong> inside <span class="math inline">\(\mathcal{P}\)</span> obtained by projecting two distinct points <span class="math inline">\(A, B \in \mathcal{D}\)</span> onto <span class="math inline">\(\mathcal{P}\)</span> (getting <span class="math inline">\(H_A, H_B \in \mathcal{P}\)</span>, so <span class="math inline">\(\mathcal{D}' = (H_A H_B)\)</span>)—or by intersecting <span class="math inline">\(\mathcal{P}\)</span> with the projecting plane <span class="math inline">\(\mathcal{R}\)</span> containing <span class="math inline">\(\mathcal{D}\)</span> and perpendicular to <span class="math inline">\(\mathcal{P}\)</span>.</li>
+</ul></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Orthogonal Projection &amp; Reflection of a Point Across a 3D Line</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(P(4, 1, -2)\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by:</p>
+<p><span class="math display">\[\mathcal{D}: \begin{cases} x = 1 + 2t \\ y = -1 + t \\ z = 2 - t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Find the coordinates of the orthogonal projection <span class="math inline">\(H\)</span> of <span class="math inline">\(P\)</span> onto <span class="math inline">\(\mathcal{D}\)</span>.</li>
+<li>Deduce the coordinates of the reflection <span class="math inline">\(P'\)</span> of <span class="math inline">\(P\)</span> across <span class="math inline">\(\mathcal{D}\)</span>.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Express the variable vector <span class="math inline">\(\overrightarrow{PM(t)}\)</span> for <span class="math inline">\(M(t) \in \mathcal{D}\)</span>:</strong></p>
+<p>For any <span class="math inline">\(t \in \mathbb{R}\)</span>, <span class="math inline">\(M(1 + 2t,\, -1 + t,\, 2 - t) \in \mathcal{D}\)</span>, so:</p>
+<p><span class="math display">\[\overrightarrow{PM(t)} = \begin{pmatrix} (1 + 2t) - 4 \\ (-1 + t) - 1 \\ (2 - t) - (-2) \end{pmatrix} = \begin{pmatrix} 2t - 3 \\ t - 2 \\ 4 - t \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Solve <span class="math inline">\(\overrightarrow{PH} \cdot \vec{d} = 0\)</span> with <span class="math inline">\(\vec{d}\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}\)</span>:</strong></p>
+<p><span class="math display">\[2(2t - 3) + 1(t - 2) + (-1)(4 - t) = 0\]</span> <span class="math display">\[4t - 6 + t - 2 - 4 + t = 0 \implies 6t - 12 = 0 \implies t_H = 2\]</span> Substituting <span class="math inline">\(t_H = 2\)</span> into <span class="math inline">\(\mathcal{D}\)</span> gives:</p>
+<p><span class="math display">\[H\bigl(1 + 2(2),\; -1 + 2,\; 2 - 2\bigr) = \mathbf{H(5, 1, 0)}\]</span></p>
+<p><strong>Step 3: Compute the reflection <span class="math inline">\(P'\)</span> across <span class="math inline">\(\mathcal{D}\)</span> using <span class="math inline">\(H = \text{midpoint}[PP']\)</span>:</strong></p>
+<p><span class="math display">\[x_{P'} = 2(5) - 4 = 6, \qquad y_{P'} = 2(1) - 1 = 1, \qquad z_{P'} = 2(0) - (-2) = 2 \implies \mathbf{P'(6, 1, 2)}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Orthogonal Projection of a Line onto a Plane</strong></p>
+<p>Find a parametric representation of the orthogonal projection <span class="math inline">\(\mathcal{D}'\)</span> of the line <span class="math inline">\(\mathcal{D}: \begin{cases} x = 1 + t \\ y = 2 - t \\ z = 3 + 2t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) onto the plane <span class="math inline">\(\mathcal{P}: x + y + z - 3 = 0\)</span>.</p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Project the starting point <span class="math inline">\(A(1, 2, 3) \in \mathcal{D}\)</span> onto <span class="math inline">\(\mathcal{P}\)</span> to obtain <span class="math inline">\(H_A\)</span>:</strong></p>
+<p>The perpendicular line through <span class="math inline">\(A(1, 2, 3)\)</span> with direction <span class="math inline">\(\vec{n}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}\)</span> is <span class="math inline">\((1 + k,\, 2 + k,\, 3 + k)\)</span>. Substituting into <span class="math inline">\(\mathcal{P}\)</span>:</p>
+<p><span class="math display">\[(1 + k) + (2 + k) + (3 + k) - 3 = 0 \implies 3k + 3 = 0 \implies k = -1 \implies H_A(0, 1, 2)\]</span></p>
+<p><strong>Step 2: Project a second point <span class="math inline">\(B(2, 1, 5) \in \mathcal{D}\)</span> (<span class="math inline">\(t = 1\)</span>) onto <span class="math inline">\(\mathcal{P}\)</span> to obtain <span class="math inline">\(H_B\)</span>:</strong></p>
+<p><em>(Shortcut: Notice <span class="math inline">\(B\)</span> already satisfies <span class="math inline">\(2 + 1 + 5 - 3 = 5\)</span>, or even faster, find the piercing point <span class="math inline">\(I = \mathcal{D} \cap \mathcal{P}\)</span> since <span class="math inline">\(I\)</span> projects onto itself!)</em></p>
+<p>Substituting <span class="math inline">\(\mathcal{D}\)</span> into <span class="math inline">\(\mathcal{P}\)</span> gives <span class="math inline">\((1 + t) + (2 - t) + (3 + 2t) - 3 = 2t + 3 = 0 \implies t_I = -\dfrac{3}{2}\)</span>, giving the fixed piercing point:</p>
+<p><span class="math display">\[I\left(-\frac{1}{2},\; \frac{7}{2},\; 0\right) \in \mathcal{D} \cap \mathcal{P}\]</span></p>
+<p><strong>Step 3: Write the parametric equation of the projected line <span class="math inline">\(\mathcal{D}' = (H_A I)\)</span>:</strong></p>
+<p>A direction vector of <span class="math inline">\(\mathcal{D}'\)</span> is <span class="math inline">\(\overrightarrow{H_A I} = \begin{pmatrix} -1/2 - 0 \\ 7/2 - 1 \\ 0 - 2 \end{pmatrix} = \begin{pmatrix} -1/2 \\ 5/2 \\ -2 \end{pmatrix}\)</span> (or multiplying by <span class="math inline">\(2\)</span>, <span class="math inline">\(\vec{d}'\begin{pmatrix} -1 \\ 5 \\ -4 \end{pmatrix}\)</span>):</p>
+<p><span class="math display">\[\mathcal{D}': \begin{cases}
+x = -s \\
+y = 1 + 5s \\
+z = 2 - 4s
+\end{cases} \qquad (s \in \mathbb{R})\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-1" class="level3">
+<h3 class="anchored" data-anchor-id="practice-1">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Orthogonal Projection &amp; Reflection Across a Plane</strong></p>
+<p>In an orthonormal coordinate system, consider the plane <span class="math inline">\(\mathcal{P}: x - 2y + 2z - 6 = 0\)</span> and the point <span class="math inline">\(A(4, -3, 5)\)</span>:</p>
+<ol type="a">
+<li>Find the coordinates of the orthogonal projection <span class="math inline">\(H\)</span> of <span class="math inline">\(A\)</span> onto <span class="math inline">\(\mathcal{P}\)</span>.</li>
+<li>Deduce the coordinates of the symmetric reflection <span class="math inline">\(A'\)</span> of <span class="math inline">\(A\)</span> across <span class="math inline">\(\mathcal{P}\)</span>.</li>
+<li>Verify that the midpoint of segment <span class="math inline">\([AA']\)</span> satisfies the Cartesian equation of <span class="math inline">\(\mathcal{P}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Line <span class="math inline">\(\Delta(A;\, \vec{n})\)</span> is <span class="math inline">\((4 + t,\, -3 - 2t,\, 5 + 2t)\)</span>; substituting into <span class="math inline">\(\mathcal{P}\)</span> gives <span class="math inline">\((4 + t) - 2(-3 - 2t) + 2(5 + 2t) - 6 = 9t + 14 = 0 \implies t_H = -\dfrac{14}{9}\)</span>, giving <span class="math inline">\(H\left(\dfrac{22}{9},\; \dfrac{1}{9},\; \dfrac{17}{9}\right)\)</span>. <br></li>
+<li><span class="math inline">\(A'\left(2 \cdot \dfrac{22}{9} - 4,\; 2 \cdot \dfrac{1}{9} - (-3),\; 2 \cdot \dfrac{17}{9} - 5\right) = A'\left(\dfrac{8}{9},\; \dfrac{29}{9},\; -\dfrac{11}{9}\right)\)</span>. <br></li>
+<li>Midpoint is <span class="math inline">\(H\)</span>, and <span class="math inline">\(\dfrac{22}{9} - 2\left(\dfrac{1}{9}\right) + 2\left(\dfrac{17}{9}\right) - 6 = \dfrac{54}{9} - 6 = 0\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Orthogonal Projection &amp; Reflection Across a 3D Line</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(B(2, 5, 1)\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by: <span class="math display">\[\mathcal{D}: \begin{cases} x = 1 + t \\ y = 2 + 2t \\ z = -1 + 2t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Find the coordinates of the orthogonal projection <span class="math inline">\(H\)</span> of <span class="math inline">\(B\)</span> onto <span class="math inline">\(\mathcal{D}\)</span>.</li>
+<li>Deduce the coordinates of the reflection <span class="math inline">\(B'\)</span> of <span class="math inline">\(B\)</span> across <span class="math inline">\(\mathcal{D}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\overrightarrow{BM(t)} \cdot \vec{d} = 1(t - 1) + 2(2t - 3) + 2(2t - 2) = 9t - 11 = 0 \implies t_H = \dfrac{11}{9}\)</span>, giving <span class="math inline">\(H\left(\dfrac{20}{9},\; \dfrac{40}{9},\; \dfrac{13}{9}\right)\)</span>. <br></li>
+<li><span class="math inline">\(B'\left(\dfrac{22}{9},\; \dfrac{35}{9},\; \dfrac{17}{9}\right)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Plane of Symmetry (Perpendicular Bisector Plane)</strong></p>
+<p>Given two distinct points <span class="math inline">\(P(1, -2, 4)\)</span> and <span class="math inline">\(Q(5, 2, -2)\)</span> in an orthonormal coordinate system, find a Cartesian equation of the <strong>perpendicular bisector plane</strong> (<em>plan médiateur</em>) <span class="math inline">\(\Pi\)</span> of segment <span class="math inline">\([PQ]\)</span>—the set of all points <span class="math inline">\(M(x, y, z)\)</span> equidistant from <span class="math inline">\(P\)</span> and <span class="math inline">\(Q\)</span>.</p>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<p>The plane <span class="math inline">\(\Pi\)</span> passes through the midpoint <span class="math inline">\(I(3, 0, 1)\)</span> of <span class="math inline">\([PQ]\)</span> with normal vector <span class="math inline">\(\overrightarrow{PQ}\begin{pmatrix} 4 \\ 4 \\ -6 \end{pmatrix}\)</span> (or <span class="math inline">\(\vec{n}\begin{pmatrix} 2 \\ 2 \\ -3 \end{pmatrix}\)</span>), giving <span class="math inline">\(2(x - 3) + 2(y - 0) - 3(z - 1) = 0 \implies 2x + 2y - 3z - 3 = 0\)</span>.</p>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Orthogonal Projection of a Line onto a Plane via Projecting Plane</strong></p>
+<p>Consider the line <span class="math inline">\(\mathcal{D}: \begin{cases} x = 2 + t \\ y = 1 - t \\ z = 3 + t \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>) and the plane <span class="math inline">\(\mathcal{P}: 2x + y - z - 4 = 0\)</span>:</p>
+<ol type="a">
+<li>Find a Cartesian equation of the <strong>projecting plane</strong> <span class="math inline">\(\mathcal{Q}\)</span> that contains <span class="math inline">\(\mathcal{D}\)</span> and is perpendicular to <span class="math inline">\(\mathcal{P}\)</span>. <em>(Hint: <span class="math inline">\(\vec{n}_{\mathcal{Q}} = \vec{d} \times \vec{n}_{\mathcal{P}}\)</span>.)</em></li>
+<li>Express the orthogonal projection <span class="math inline">\(\mathcal{D}'\)</span> of <span class="math inline">\(\mathcal{D}\)</span> onto <span class="math inline">\(\mathcal{P}\)</span> as the line of intersection <span class="math inline">\(\mathcal{P} \cap \mathcal{Q}\)</span>, and write a parametric representation of <span class="math inline">\(\mathcal{D}'\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{n}_{\mathcal{Q}} = \begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix} \times \begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix} = \begin{pmatrix} 0 \\ 3 \\ 3 \end{pmatrix}\)</span> (or <span class="math inline">\(\begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\)</span>); substituting <span class="math inline">\(A(2, 1, 3) \in \mathcal{D}\)</span> gives <span class="math inline">\(\mathcal{Q}: y + z - 4 = 0\)</span>. <br></li>
+<li>Solving <span class="math inline">\(\begin{cases} 2x + y - z - 4 = 0 \\ y + z - 4 = 0 \end{cases}\)</span> with <span class="math inline">\(z = s\)</span> gives <span class="math inline">\(y = 4 - s\)</span> and <span class="math inline">\(x = s\)</span>, so <span class="math inline">\(\mathcal{D}': \begin{cases} x = s \\ y = 4 - s \\ z = s \end{cases}\)</span> (<span class="math inline">\(s \in \mathbb{R}\)</span>).</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Projecting a Line Segment onto a Plane from a 3D Diagram</strong></p>
+<p>The diagram below shows a segment <span class="math inline">\([AB]\)</span> with <span class="math inline">\(A(2, 1, 5)\)</span> and <span class="math inline">\(B(4, 3, 1)\)</span> projected orthogonally onto the horizontal plane <span class="math inline">\(\mathcal{P}: z = 1\)</span> at points <span class="math inline">\(H_A\)</span> and <span class="math inline">\(H_B\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 460 250" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Plane P: z = 1 -->
+  <polygon points="55,185 350,210 430,130 135,105" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+  <text x="342" y="142" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+  <!-- Original segment AB above plane: A(155, 45), B(315, 115) -->
+  <line x1="155" y1="45" x2="315" y2="115" stroke="#f59e0b" stroke-width="2.6"></line>
+
+  <!-- Projected segment H_A H_B inside plane: H_A(155, 158), H_B(315, 172) -->
+  <line x1="155" y1="158" x2="315" y2="172" stroke="#10b981" stroke-width="2.6"></line>
+
+  <!-- Vertical projection drops -->
+  <line x1="155" y1="45" x2="155" y2="158" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="4,3"></line>
+  <polyline points="155,146 167,147 167,159" fill="none" stroke="#a855f7" stroke-width="1.2"></polyline>
+
+  <line x1="315" y1="115" x2="315" y2="172" stroke="#a855f7" stroke-width="1.8" stroke-dasharray="4,3"></line>
+  <polyline points="315,160 327,161 327,173" fill="none" stroke="#a855f7" stroke-width="1.2"></polyline>
+
+  <!-- Points & Labels -->
+  <circle cx="155" cy="45" r="4.5" fill="#f59e0b"></circle>
+  <text x="112" y="42" fill="#f59e0b" font-size="11" font-weight="bold">A(2, 1, 5)</text>
+
+  <circle cx="315" cy="115" r="4.5" fill="#f59e0b"></circle>
+  <text x="323" y="115" fill="#f59e0b" font-size="11" font-weight="bold">B(4, 3, 1)</text>
+
+  <circle cx="155" cy="158" r="4.5" fill="#10b981"></circle>
+  <text x="122" y="176" fill="#10b981" font-size="11" font-weight="bold">Hₐ</text>
+
+  <circle cx="315" cy="172" r="4.5" fill="#10b981"></circle>
+  <text x="322" y="186" fill="#10b981" font-size="11" font-weight="bold">Hᵦ</text>
+</svg>
+</div>
+<ol type="a">
+<li>State the coordinates of <span class="math inline">\(H_A\)</span> and <span class="math inline">\(H_B\)</span> (note that <span class="math inline">\(B\)</span> already lies on <span class="math inline">\(\mathcal{P}: z = 1\)</span>!).</li>
+<li>Write a parametric representation of the projected line <span class="math inline">\(\mathcal{D}' = (H_A H_B)\)</span> and compare the true length <span class="math inline">\(AB\)</span> with the projected length <span class="math inline">\(H_A H_B\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(H_A(2, 1, 1)\)</span> and <span class="math inline">\(H_B(4, 3, 1)\)</span> (since <span class="math inline">\(z_B = 1\)</span>, <span class="math inline">\(B \in \mathcal{P}\)</span> so <span class="math inline">\(H_B = B\)</span>). <br></li>
+<li>With <span class="math inline">\(\overrightarrow{H_A H_B}\begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}\)</span> (or <span class="math inline">\(\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\)</span>), <span class="math inline">\(\mathcal{D}': \begin{cases} x = 2 + t \\ y = 1 + t \\ z = 1 \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>). True length <span class="math inline">\(AB = \sqrt{4 + 4 + 16} = \sqrt{24} = 2\sqrt{6}\)</span>, whereas projected length <span class="math inline">\(H_A H_B = \sqrt{4 + 4 + 0} = \sqrt{8} = 2\sqrt{2} &lt; AB\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-3d-distances" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-3d-distances">3. Distances in 3D Space</h2>
+<p>In Section 2, we found the exact coordinates of the orthogonal projection <span class="math inline">\(H\)</span> of a point <span class="math inline">\(M\)</span> onto a plane <span class="math inline">\(\mathcal{P}\)</span> or a line <span class="math inline">\(\mathcal{D}\)</span> by solving a linear system. When a problem only asks for the <strong>shortest distance</strong> from <span class="math inline">\(M\)</span> to <span class="math inline">\(\mathcal{P}\)</span> or <span class="math inline">\(\mathcal{D}\)</span>—without needing the coordinates of the foot <span class="math inline">\(H\)</span> itself—vector projection and cross-product formulas give the exact distance in a single line.</p>
+<p>In this section, we derive and apply the closed-form formulas for the <strong>distance from a point to a plane</strong>, the <strong>distance between two parallel planes</strong>, the <strong>distance from a point to a 3D line</strong>, and the <strong>shortest distance between two skew lines</strong>.</p>
+<hr>
+<section id="distance-from-a-point-to-a-plane-between-parallel-planes" class="level3">
+<h3 class="anchored" data-anchor-id="distance-from-a-point-to-a-plane-between-parallel-planes">Distance from a Point to a Plane &amp; Between Parallel Planes</h3>
+<p>In an orthonormal coordinate system, the shortest distance from a point <span class="math inline">\(M\)</span> to a plane <span class="math inline">\(\mathcal{P}\)</span> is the length of the perpendicular segment <span class="math inline">\(MH\)</span> dropped onto <span class="math inline">\(\mathcal{P}\)</span>. Projecting the vector <span class="math inline">\(\overrightarrow{AM}\)</span> (for any point <span class="math inline">\(A \in \mathcal{P}\)</span>) onto the normal vector <span class="math inline">\(\vec{n}\)</span> yields two direct distance formulas:</p>
+<div class="block-theorem">
+<p><strong>Point-to-Plane &amp; Parallel-Plane Distance Formulas:</strong></p>
+<p>In an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>:</p>
+<ol type="1">
+<li><p><strong>Point <span class="math inline">\(M(x_M, y_M, z_M)\)</span> to Plane <span class="math inline">\(\mathcal{P}: ax + by + cz + d = 0\)</span>:</strong></p>
+<p><span class="math display">\[d(M, \mathcal{P}) = \frac{|a x_M + b y_M + c z_M + d|}{\sqrt{a^2 + b^2 + c^2}}\]</span></p></li>
+<li><p><strong>Two Parallel Planes <span class="math inline">\(\mathcal{P}_1: ax + by + cz + d_1 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: ax + by + cz + d_2 = 0\)</span>:</strong></p>
+<p><em>(First scale one equation if needed so both share identical coefficients <span class="math inline">\(a, b, c\)</span>.)</em> <span class="math display">\[d(\mathcal{P}_1, \mathcal{P}_2) = \frac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}\]</span></p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Point-to-Plane Distance: d(M, P) = |AM · n| / ||n|| = |axₘ + byₘ + czₘ + d| / √(a² + b² + c²)</div>
+  <svg viewbox="0 0 480 250" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-dist-n" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+      <marker id="arr-dist-am" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#06b6d4"></path>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,190 340,215 430,130 145,105" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+    <text x="342" y="142" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Normal vector n at H(275, 162) -->
+    <line x1="275" y1="162" x2="275" y2="32" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5,3" marker-end="url(#arr-dist-n)"></line>
+    <text x="285" y="44" fill="#a855f7" font-size="11.5" font-weight="bold">n(a, b, c)</text>
+
+    <!-- Perpendicular distance segment MH (emerald) from M(275, 72) to H(275, 162) -->
+    <line x1="275" y1="72" x2="275" y2="162" stroke="#10b981" stroke-width="2.8"></line>
+    <polyline points="275,149 262,148 262,161" fill="none" stroke="#10b981" stroke-width="1.4"></polyline>
+    <text x="284" y="118" fill="#10b981" font-size="11.5" font-weight="bold">d(M, P) = MH</text>
+
+    <!-- Dashed horizontal projection guide from M(275, 72) to line through A -->
+    <line x1="165" y1="172" x2="275" y2="162" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4,3"></line>
+
+    <!-- Slanted vector AM from A(165, 172) to M(275, 72) -->
+    <line x1="165" y1="172" x2="271" y2="75.5" stroke="#06b6d4" stroke-width="2.3" marker-end="url(#arr-dist-am)"></line>
+    <text x="192" y="114" fill="#06b6d4" font-size="11.5" font-weight="bold">AM</text>
+
+    <!-- Points A, H, M -->
+    <circle cx="165" cy="172" r="4.5" fill="#94a3b8"></circle>
+    <text x="135" y="188" fill="#94a3b8" font-size="11" font-weight="bold">A ∈ P</text>
+
+    <circle cx="275" cy="162" r="4.5" fill="#10b981"></circle>
+    <text x="268" y="178" fill="#10b981" font-size="11" font-weight="bold">H</text>
+
+    <circle cx="275" cy="72" r="4.5" fill="#f59e0b"></circle>
+    <text x="235" y="66" fill="#f59e0b" font-size="11.5" font-weight="bold">M(xₘ, yₘ, zₘ)</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong>Match the Coefficients <span class="math inline">\((a, b, c)\)</span> Before Using <span class="math inline">\(\frac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}\)</span>!</strong></p>
+<p>Suppose <span class="math inline">\(\mathcal{P}_1: 2x - y + 2z - 3 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: 4x - 2y + 4z + 9 = 0\)</span>. You <strong>cannot</strong> plug <span class="math inline">\(d_1 = -3\)</span> and <span class="math inline">\(d_2 = 9\)</span> directly into the formula until both equations have identical <span class="math inline">\((a, b, c)\)</span> coefficients! Divide <span class="math inline">\(\mathcal{P}_2\)</span> by <span class="math inline">\(2\)</span> first (<span class="math inline">\(2x - y + 2z + \frac{9}{2} = 0\)</span>), so <span class="math inline">\(d_1 = -3\)</span>, <span class="math inline">\(d_2 = \frac{9}{2}\)</span>, and <span class="math inline">\(\sqrt{a^2 + b^2 + c^2} = \sqrt{4 + 1 + 4} = 3\)</span>.</p>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Point-to-Plane Distance &amp; Distance Between Parallel Planes</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(M(2, -3, 1)\)</span> and the two planes: <span class="math display">\[\mathcal{P}_1: 2x - y + 2z - 4 = 0 \qquad \text{and} \qquad \mathcal{P}_2: 4x - 2y + 4z + 10 = 0\]</span></p>
+<ol type="a">
+<li>Compute the exact distance <span class="math inline">\(d(M, \mathcal{P}_1)\)</span>.</li>
+<li>Verify that <span class="math inline">\(\mathcal{P}_1 \parallel \mathcal{P}_2\)</span> and compute the exact distance <span class="math inline">\(d(\mathcal{P}_1, \mathcal{P}_2)\)</span> between the two planes.</li>
+</ol>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Apply the point-to-plane distance formula for <span class="math inline">\(M(2, -3, 1)\)</span> and <span class="math inline">\(\mathcal{P}_1\)</span>:</strong></p>
+<p>Here <span class="math inline">\(a = 2, b = -1, c = 2, d = -4\)</span>, so <span class="math inline">\(\|\vec{n}_1\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3\)</span>:</p>
+<p><span class="math display">\[d(M, \mathcal{P}_1) = \frac{|2 \cdot 2 - (-3) + 2 \cdot 1 - 4|}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{|4 + 3 + 2 - 4|}{3} = \mathbf{\frac{5}{3}}\]</span></p>
+<p><strong>Step 2: Normalize <span class="math inline">\(\mathcal{P}_2\)</span> to share the same coefficients <span class="math inline">\((2, -1, 2)\)</span> as <span class="math inline">\(\mathcal{P}_1\)</span>:</strong></p>
+<p>Dividing the equation of <span class="math inline">\(\mathcal{P}_2\)</span> by <span class="math inline">\(2\)</span> yields:</p>
+<p><span class="math display">\[\mathcal{P}_2: \quad 2x - y + 2z + 5 = 0\]</span> Since both planes share the normal vector <span class="math inline">\(\vec{n}\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\)</span> while <span class="math inline">\(d_1 = -4 \neq d_2 = 5\)</span>, <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> are strictly parallel.</p>
+<p><strong>Step 3: Compute <span class="math inline">\(d(\mathcal{P}_1, \mathcal{P}_2)\)</span> using <span class="math inline">\(\dfrac{|d_2 - d_1|}{\sqrt{a^2 + b^2 + c^2}}\)</span>:</strong></p>
+<p><span class="math display">\[d(\mathcal{P}_1, \mathcal{P}_2) = \frac{|5 - (-4)|}{\sqrt{2^2 + (-1)^2 + 2^2}} = \frac{9}{3} = \mathbf{3}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="distance-from-a-point-to-a-3d-line-shortest-distance-between-skew-lines" class="level3">
+<h3 class="anchored" data-anchor-id="distance-from-a-point-to-a-3d-line-shortest-distance-between-skew-lines">Distance from a Point to a 3D Line &amp; Shortest Distance Between Skew Lines</h3>
+<p>When measuring the distance from a point <span class="math inline">\(M\)</span> to a 3D line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span>, remember that the parallelogram spanned by <span class="math inline">\(\overrightarrow{AM}\)</span> and <span class="math inline">\(\vec{d}\)</span> has area <span class="math inline">\(\|\overrightarrow{AM} \times \vec{d}\| = (\text{base}) \times (\text{height}) = \|\vec{d}\| \cdot d(M, \mathcal{D})\)</span>. Dividing by <span class="math inline">\(\|\vec{d}\|\)</span> gives the exact distance immediately without needing the foot of the perpendicular!</p>
+<p>Similarly, for two <strong>skew lines</strong> <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d}_1)\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d}_2)\)</span>, the vector <span class="math inline">\(\vec{n} = \vec{d}_1 \times \vec{d}_2\)</span> is perpendicular to <strong>both</strong> lines, so the shortest gap between them is the scalar projection of <span class="math inline">\(\overrightarrow{AB}\)</span> onto <span class="math inline">\(\vec{d}_1 \times \vec{d}_2\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Point-to-Line &amp; Skew-Line Distance Formulas:</strong></p>
+<p>In a right-handed orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>:</p>
+<ol type="1">
+<li><p><strong>Distance from Point <span class="math inline">\(M\)</span> to Line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span>:</strong></p>
+<p><span class="math display">\[d(M, \mathcal{D}) = \frac{\|\overrightarrow{AM} \times \vec{d}\|}{\|\vec{d}\|}\]</span> <em>(This formula works identically for the distance between <strong>two parallel lines</strong> <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d})\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d})\)</span>: simply compute <span class="math inline">\(d(B, \mathcal{D}_1) = \dfrac{\|\overrightarrow{AB} \times \vec{d}\|}{\|\vec{d}\|}\)</span>.)</em></p></li>
+<li><p><strong>Shortest Distance Between Two Skew Lines <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d}_1)\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d}_2)\)</span> (<span class="math inline">\(\vec{d}_1 \times \vec{d}_2 \neq \vec{0}\)</span>):</strong></p>
+<p><span class="math display">\[d(\mathcal{D}_1, \mathcal{D}_2) = \frac{\bigl|(\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB}\bigr|}{\|\vec{d}_1 \times \vec{d}_2\|}\]</span> <em>(Notice that <span class="math inline">\(d(\mathcal{D}_1, \mathcal{D}_2) = 0 \iff (\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB} = 0 \iff \mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> intersect!)</em></p></li>
+</ol>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Distance from a Point to a 3D Line via Cross Product</strong></p>
+<p>In a right-handed orthonormal coordinate system, compute the exact distance from the point <span class="math inline">\(M(3, 1, -2)\)</span> to the line <span class="math inline">\(\mathcal{D}\)</span> defined by:</p>
+<p><span class="math display">\[\mathcal{D}: \begin{cases} x = 1 + 2t \\ y = -1 + t \\ z = 2 - 2t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Read a base point <span class="math inline">\(A \in \mathcal{D}\)</span> and direction vector <span class="math inline">\(\vec{d}\)</span>, and compute <span class="math inline">\(\overrightarrow{AM}\)</span>:</strong></p>
+<p>Setting <span class="math inline">\(t = 0\)</span> gives <span class="math inline">\(A(1, -1, 2) \in \mathcal{D}\)</span>, and the direction vector is <span class="math inline">\(\vec{d}\begin{pmatrix} 2 \\ 1 \\ -2 \end{pmatrix}\)</span>:</p>
+<p><span class="math display">\[\overrightarrow{AM} = \begin{pmatrix} 3 - 1 \\ 1 - (-1) \\ -2 - 2 \end{pmatrix} = \begin{pmatrix} 2 \\ 2 \\ -4 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(\overrightarrow{AM} \times \vec{d}\)</span> and its norm:</strong></p>
+<p><span class="math display">\[\overrightarrow{AM} \times \vec{d} = \begin{pmatrix} 2 \cdot (-2) - (-4) \cdot 1 \\ (-4) \cdot 2 - 2 \cdot (-2) \\ 2 \cdot 1 - 2 \cdot 2 \end{pmatrix} = \begin{pmatrix} -4 + 4 \\ -8 + 4 \\ 2 - 4 \end{pmatrix} = \begin{pmatrix} 0 \\ -4 \\ -2 \end{pmatrix}\]</span> <span class="math display">\[\|\overrightarrow{AM} \times \vec{d}\| = \sqrt{0^2 + (-4)^2 + (-2)^2} = \sqrt{20} = 2\sqrt{5}\]</span></p>
+<p><strong>Step 3: Divide by <span class="math inline">\(\|\vec{d}\|\)</span> to find <span class="math inline">\(d(M, \mathcal{D})\)</span>:</strong></p>
+<p>Since <span class="math inline">\(\|\vec{d}\| = \sqrt{2^2 + 1^2 + (-2)^2} = \sqrt{9} = 3\)</span>:</p>
+<p><span class="math display">\[d(M, \mathcal{D}) = \frac{\|\overrightarrow{AM} \times \vec{d}\|}{\|\vec{d}\|} = \mathbf{\frac{2\sqrt{5}}{3}}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Shortest Distance Between Two Skew Lines</strong></p>
+<p>Find the exact shortest distance between the two skew lines <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> in a right-handed orthonormal coordinate system: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 1 + t \\ y = 2 - t \\ z = 3 + 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 2 - s \\ y = 1 + 2s \\ z = 1 + s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Extract base points <span class="math inline">\(A \in \mathcal{D}_1\)</span>, <span class="math inline">\(B \in \mathcal{D}_2\)</span> and direction vectors <span class="math inline">\(\vec{d}_1, \vec{d}_2\)</span>:</strong></p>
+<p><span class="math display">\[A(1, 2, 3), \quad \vec{d}_1 = \begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix} \qquad \text{and} \qquad B(2, 1, 1), \quad \vec{d}_2 = \begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix}\]</span> The connecting vector is <span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} 2 - 1 \\ 1 - 2 \\ 1 - 3 \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \\ -2 \end{pmatrix}\)</span>.</p>
+<p><strong>Step 2: Compute the common normal <span class="math inline">\(\vec{n} = \vec{d}_1 \times \vec{d}_2\)</span> and its norm:</strong></p>
+<p><span class="math display">\[\vec{n} = \vec{d}_1 \times \vec{d}_2 = \begin{pmatrix} (-1) \cdot 1 - 2 \cdot 2 \\ 2 \cdot (-1) - 1 \cdot 1 \\ 1 \cdot 2 - (-1) \cdot (-1) \end{pmatrix} = \begin{pmatrix} -5 \\ -3 \\ 1 \end{pmatrix}\]</span> <span class="math display">\[\|\vec{d}_1 \times \vec{d}_2\| = \sqrt{(-5)^2 + (-3)^2 + 1^2} = \sqrt{25 + 9 + 1} = \sqrt{35}\]</span></p>
+<p><strong>Step 3: Apply <span class="math inline">\(d(\mathcal{D}_1, \mathcal{D}_2) = \dfrac{|(\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB}|}{\|\vec{d}_1 \times \vec{d}_2\|}\)</span>:</strong></p>
+<p><span class="math display">\[(\vec{d}_1 \times \vec{d}_2) \cdot \overrightarrow{AB} = (-5) \cdot 1 + (-3) \cdot (-1) + 1 \cdot (-2) = -5 + 3 - 2 = -4\]</span> <span class="math display">\[d(\mathcal{D}_1, \mathcal{D}_2) = \frac{|-4|}{\sqrt{35}} = \frac{4}{\sqrt{35}} = \mathbf{\frac{4\sqrt{35}}{35}}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-2" class="level3">
+<h3 class="anchored" data-anchor-id="practice-2">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Point-to-Plane &amp; Parallel-Plane Distances</strong></p>
+<p>In an orthonormal coordinate system, consider the point <span class="math inline">\(P(3, -2, 4)\)</span> and the planes: <span class="math display">\[\mathcal{P}_1: 2x + y - 2z + 7 = 0 \qquad \text{and} \qquad \mathcal{P}_2: 6x + 3y - 6z - 15 = 0\]</span></p>
+<ol type="a">
+<li>Compute the exact distance <span class="math inline">\(d(P, \mathcal{P}_1)\)</span>.</li>
+<li>Show that <span class="math inline">\(\mathcal{P}_1 \parallel \mathcal{P}_2\)</span> and compute the exact distance <span class="math inline">\(d(\mathcal{P}_1, \mathcal{P}_2)\)</span> between them.</li>
+<li>Find the two real values of <span class="math inline">\(k\)</span> such that the point <span class="math inline">\(Q(k, 1, 2)\)</span> lies at distance <span class="math inline">\(3\)</span> from <span class="math inline">\(\mathcal{P}_1\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(d(P, \mathcal{P}_1) = \dfrac{|2(3) + (-2) - 2(4) + 7|}{\sqrt{4 + 1 + 4}} = \dfrac{|6 - 2 - 8 + 7|}{3} = \dfrac{3}{3} = 1\)</span>. <br></li>
+<li>Dividing <span class="math inline">\(\mathcal{P}_2\)</span> by <span class="math inline">\(3\)</span> gives <span class="math inline">\(2x + y - 2z - 5 = 0\)</span>; <span class="math inline">\(d(\mathcal{P}_1, \mathcal{P}_2) = \dfrac{|-5 - 7|}{3} = \dfrac{12}{3} = 4\)</span>. <br></li>
+<li><span class="math inline">\(\dfrac{|2k + 1 - 4 + 7|}{3} = 3 \iff |2k + 4| = 9 \implies 2k + 4 = \pm 9 \implies k = \dfrac{5}{2}\)</span> or <span class="math inline">\(k = -\dfrac{13}{2}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Distance from a Point to a 3D Line &amp; Between Parallel Lines</strong></p>
+<p>In a right-handed orthonormal coordinate system, consider the point <span class="math inline">\(A(2, 0, 3)\)</span> and the two lines: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 1 + t \\ y = -1 + 2t \\ z = 2 - 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4 - 2s \\ y = 1 - 4s \\ z = 5 + 4s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Compute the exact distance <span class="math inline">\(d(A, \mathcal{D}_1)\)</span> using the cross-product formula.</li>
+<li>Verify that <span class="math inline">\(\mathcal{D}_1 \parallel \mathcal{D}_2\)</span> and compute the exact distance <span class="math inline">\(d(\mathcal{D}_1, \mathcal{D}_2)\)</span> between the two parallel lines.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>With <span class="math inline">\(M_1(1, -1, 2) \in \mathcal{D}_1\)</span> and <span class="math inline">\(\vec{d}_1\begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}\)</span> (<span class="math inline">\(\|\vec{d}_1\| = 3\)</span>): <span class="math inline">\(\overrightarrow{M_1 A} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}\)</span>, <span class="math inline">\(\overrightarrow{M_1 A} \times \vec{d}_1 = \begin{pmatrix} -4 \\ 3 \\ 1 \end{pmatrix}\)</span>, so <span class="math inline">\(d(A, \mathcal{D}_1) = \dfrac{\sqrt{16 + 9 + 1}}{3} = \dfrac{\sqrt{26}}{3}\)</span>. <br></li>
+<li><span class="math inline">\(\vec{d}_2 = -2\vec{d}_1\)</span> (<span class="math inline">\(\mathcal{D}_1 \parallel \mathcal{D}_2\)</span>); with <span class="math inline">\(M_2(4, 1, 5) \in \mathcal{D}_2\)</span>, <span class="math inline">\(\overrightarrow{M_1 M_2} = \begin{pmatrix} 3 \\ 2 \\ 3 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{M_1 M_2} \times \vec{d}_1 = \begin{pmatrix} -10 \\ 9 \\ 4 \end{pmatrix}\)</span>, so <span class="math inline">\(d(\mathcal{D}_1, \mathcal{D}_2) = \dfrac{\sqrt{100 + 81 + 16}}{3} = \dfrac{\sqrt{197}}{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Shortest Distance Between Two Skew Lines</strong></p>
+<p>In a right-handed orthonormal coordinate system, consider the two skew lines: <span class="math display">\[\mathcal{D}_1: \begin{cases} x = 2 + t \\ y = 1 + t \\ z = 1 - t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 1 - s \\ y = 3 + 2s \\ z = 4 + s \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Compute <span class="math inline">\(\vec{d}_1 \times \vec{d}_2\)</span> and verify that <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> are not parallel.</li>
+<li>Compute the exact shortest distance <span class="math inline">\(d(\mathcal{D}_1, \mathcal{D}_2)\)</span> between the two lines.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(\vec{d}_1\begin{pmatrix} 1 \\ 1 \\ -1 \end{pmatrix} \times \vec{d}_2\begin{pmatrix} -1 \\ 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 3 \\ 0 \\ 3 \end{pmatrix} \neq \vec{0}\)</span>. <br></li>
+<li>With <span class="math inline">\(A(2, 1, 1) \in \mathcal{D}_1\)</span> and <span class="math inline">\(B(1, 3, 4) \in \mathcal{D}_2\)</span>, <span class="math inline">\(\overrightarrow{AB} = \begin{pmatrix} -1 \\ 2 \\ 3 \end{pmatrix}\)</span>, so <span class="math inline">\(d(\mathcal{D}_1, \mathcal{D}_2) = \dfrac{|3(-1) + 0(2) + 3(3)|}{\sqrt{9 + 0 + 9}} = \dfrac{6}{3\sqrt{2}} = \sqrt{2}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Sphere Tangent to a Plane</strong></p>
+<p>In an orthonormal coordinate system, consider the sphere <span class="math inline">\(\mathcal{S}\)</span> centered at <span class="math inline">\(\Omega(3, -1, 2)\)</span> and tangent to the plane <span class="math inline">\(\mathcal{P}: 2x - 2y + z + 5 = 0\)</span>:</p>
+<ol type="a">
+<li>Determine the exact radius <span class="math inline">\(R\)</span> of the sphere <span class="math inline">\(\mathcal{S}\)</span> and write its Cartesian equation <span class="math inline">\((x - x_\Omega)^2 + (y - y_\Omega)^2 + (z - z_\Omega)^2 = R^2\)</span>.</li>
+<li>Find the exact coordinates of the unique <strong>point of tangency</strong> <span class="math inline">\(T = \mathcal{S} \cap \mathcal{P}\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(R = d(\Omega, \mathcal{P}) = \dfrac{|2(3) - 2(-1) + 1(2) + 5|}{\sqrt{4 + 4 + 1}} = \dfrac{15}{3} = 5\)</span>, giving <span class="math inline">\((x - 3)^2 + (y + 1)^2 + (z - 2)^2 = 25\)</span>. <br></li>
+<li><span class="math inline">\(T\)</span> is the orthogonal projection of <span class="math inline">\(\Omega\)</span> onto <span class="math inline">\(\mathcal{P}\)</span>: substituting <span class="math inline">\((3 + 2t, -1 - 2t, 2 + t)\)</span> into <span class="math inline">\(\mathcal{P}\)</span> gives <span class="math inline">\(9t + 15 = 0 \implies t = -\dfrac{5}{3}\)</span>, so <span class="math inline">\(T\left(-\dfrac{1}{3},\; \dfrac{7}{3},\; \dfrac{1}{3}\right)\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Altitude &amp; Volume of a 3D Pyramid Using Point-to-Plane Distance</strong></p>
+<p>The diagram below shows a triangular pyramid (tetrahedron) <span class="math inline">\(SABC\)</span> with base vertices <span class="math inline">\(A(1, 0, 0)\)</span>, <span class="math inline">\(B(0, 2, 0)\)</span>, <span class="math inline">\(C(0, 0, 2)\)</span> and apex <span class="math inline">\(S(4, 3, 5)\)</span> in an orthonormal coordinate system:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 440 250" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Base triangle ABC -->
+  <polygon points="95,190 345,190 230,145" fill="rgba(6, 182, 212, 0.16)" stroke="#06b6d4" stroke-width="2"></polygon>
+  <line x1="95" y1="190" x2="230" y2="145" stroke="#06b6d4" stroke-width="1.5" stroke-dasharray="4,3"></line>
+
+  <!-- Lateral edges from S(225, 38) -->
+  <line x1="225" y1="38" x2="95" y2="190" stroke="#94a3b8" stroke-width="1.8"></line>
+  <line x1="225" y1="38" x2="345" y2="190" stroke="#94a3b8" stroke-width="1.8"></line>
+  <line x1="225" y1="38" x2="230" y2="145" stroke="#94a3b8" stroke-width="1.8"></line>
+
+  <!-- Altitude h = d(S, (ABC)) -->
+  <line x1="225" y1="38" x2="225" y2="173" stroke="#10b981" stroke-width="2.2" stroke-dasharray="5,3"></line>
+  <polyline points="225,161 237,161 237,173" fill="none" stroke="#10b981" stroke-width="1.3"></polyline>
+  <text x="172" y="114" fill="#10b981" font-size="11" font-weight="bold">h = d(S, (ABC))</text>
+
+  <!-- Vertices -->
+  <circle cx="95" cy="190" r="4" fill="#f59e0b"></circle>
+  <text x="54" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">A(1, 0, 0)</text>
+
+  <circle cx="345" cy="190" r="4" fill="#f59e0b"></circle>
+  <text x="316" y="208" fill="#f59e0b" font-size="10.5" font-weight="bold">B(0, 2, 0)</text>
+
+  <circle cx="230" cy="145" r="4" fill="#06b6d4"></circle>
+  <text x="238" y="146" fill="#06b6d4" font-size="10.5" font-weight="bold">C(0, 0, 2)</text>
+
+  <circle cx="225" cy="38" r="4.5" fill="#a855f7"></circle>
+  <text x="234" y="42" fill="#a855f7" font-size="11" font-weight="bold">S(4, 3, 5)</text>
+</svg>
+</div>
+<ol type="a">
+<li>Verify that <span class="math inline">\(2x + y + z - 2 = 0\)</span> is a Cartesian equation of the base plane <span class="math inline">\((ABC)\)</span>, and compute the exact altitude <span class="math inline">\(h = d\bigl(S, (ABC)\bigr)\)</span>.</li>
+<li>Compute the base area <span class="math inline">\(\mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\|\overrightarrow{AB} \times \overrightarrow{AC}\|\)</span> and deduce the volume <span class="math inline">\(V = \dfrac{1}{3}\,\mathcal{A}_{\triangle ABC} \cdot h\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li><span class="math inline">\(A, B, C\)</span> satisfy <span class="math inline">\(2x + y + z - 2 = 0\)</span>; <span class="math inline">\(h = d\bigl(S, (ABC)\bigr) = \dfrac{|2(4) + 3 + 5 - 2|}{\sqrt{4 + 1 + 1}} = \dfrac{14}{\sqrt{6}} = \dfrac{7\sqrt{6}}{3}\)</span>. <br></li>
+<li><span class="math inline">\(\overrightarrow{AB} \times \overrightarrow{AC} = \begin{pmatrix} 4 \\ 2 \\ 2 \end{pmatrix} \implies \mathcal{A}_{\triangle ABC} = \dfrac{1}{2}\sqrt{16 + 4 + 4} = \sqrt{6}\text{ u.a.}\)</span>, so <span class="math inline">\(V = \dfrac{1}{3} \cdot \sqrt{6} \cdot \dfrac{14}{\sqrt{6}} = \dfrac{14}{3}\text{ u.v.}\)</span></li>
+</ol>
+</div>
+</details>
+</div>
+</section>
+</section>
+<section id="sec-geometry-3d-angles" class="level2">
+<h2 class="anchored" data-anchor-id="sec-geometry-3d-angles">4. Angles in 3D Space</h2>
+<p>In Section 1 of Chapter 1, we used the dot product <span class="math inline">\(\vec{u} \cdot \vec{v} = \|\vec{u}\|\|\vec{v}\|\cos\theta\)</span> to compute the angle <span class="math inline">\(\theta \in [0, \pi]\)</span> between two <strong>directed vectors</strong>. When measuring the geometric angle between <strong>lines</strong> and <strong>planes</strong> in space, however, direction arrows can point in opposite ways even though the geometric lines or planes themselves form a single <strong>acute</strong> angle <span class="math inline">\(\theta \in \left[0, \dfrac{\pi}{2}\right]\)</span> (<span class="math inline">\(0^\circ \leq \theta \leq 90^\circ\)</span>).</p>
+<p>In this section, we establish the exact trigonometric formulas for the <strong>angle between two lines</strong>, the <strong>angle between a line and a plane</strong>, and the <strong>dihedral angle between two planes</strong> in <span class="math inline">\(\mathbb{R}^3\)</span>.</p>
+<hr>
+<section id="angle-between-two-lines-between-a-line-and-a-plane" class="level3">
+<h3 class="anchored" data-anchor-id="angle-between-two-lines-between-a-line-and-a-plane">Angle Between Two Lines &amp; Between a Line and a Plane</h3>
+<p>Because a line <span class="math inline">\(\mathcal{D}\)</span> has two opposite direction vectors (<span class="math inline">\(\vec{d}\)</span> and <span class="math inline">\(-\vec{d}\)</span>), wrapping the dot product in <strong>absolute value bars</strong> <span class="math inline">\(|\dots|\)</span> automatically selects the acute (or right) geometric angle <span class="math inline">\(\theta \in \left[0, \dfrac{\pi}{2}\right]\)</span>. When measuring the angle <span class="math inline">\(\alpha\)</span> between a line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> and a plane <span class="math inline">\(\mathcal{P}\)</span> (with normal <span class="math inline">\(\vec{n}\)</span>), <span class="math inline">\(\alpha\)</span> is the <strong>complement</strong> of the angle <span class="math inline">\(\beta\)</span> between <span class="math inline">\(\vec{d}\)</span> and <span class="math inline">\(\vec{n}\)</span>, so <span class="math inline">\(\sin\alpha = \cos\beta\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Acute Angle Formulas for Lines and Planes in <span class="math inline">\(\mathbb{R}^3\)</span>:</strong></p>
+<p>In an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>:</p>
+<ol type="1">
+<li><p><strong>Angle <span class="math inline">\(\theta \in \left[0, \dfrac{\pi}{2}\right]\)</span> Between Two Lines <span class="math inline">\(\mathcal{D}_1(A;\, \vec{d}_1)\)</span> and <span class="math inline">\(\mathcal{D}_2(B;\, \vec{d}_2)\)</span>:</strong></p>
+<p><em>(Applies whether <span class="math inline">\(\mathcal{D}_1\)</span> and <span class="math inline">\(\mathcal{D}_2\)</span> intersect or are skew!)</em> <span class="math display">\[\cos\theta = \frac{|\vec{d}_1 \cdot \vec{d}_2|}{\|\vec{d}_1\| \cdot \|\vec{d}_2\|}\]</span></p></li>
+<li><p><strong>Angle <span class="math inline">\(\alpha \in \left[0, \dfrac{\pi}{2}\right]\)</span> Between a Line <span class="math inline">\(\mathcal{D}(A;\, \vec{d})\)</span> and a Plane <span class="math inline">\(\mathcal{P}\)</span> (Normal <span class="math inline">\(\vec{n}\)</span>):</strong></p>
+<p><span class="math display">\[\sin\alpha = \frac{|\vec{d} \cdot \vec{n}|}{\|\vec{d}\| \cdot \|\vec{n}\|}\]</span></p></li>
+</ol>
+</div>
+<div class="visual-wrapper">
+  <div class="visual-title">Line–Plane Angle α Is Complementary to Normal Angle β: sin(α) = cos(β) = |d · n| / (||d|| · ||n||)</div>
+  <svg viewbox="0 0 480 255" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <defs>
+      <marker id="arr-ang-n" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#a855f7"></path>
+      </marker>
+      <marker id="arr-ang-d" viewbox="0 0 10 10" refx="8" refy="5" markerwidth="6" markerheight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+      </marker>
+    </defs>
+
+    <!-- Perspective Plane P -->
+    <polygon points="55,190 350,215 430,135 135,110" fill="rgba(6, 182, 212, 0.14)" stroke="#06b6d4" stroke-width="1.8"></polygon>
+    <text x="68" y="178" fill="#06b6d4" font-size="12.5" font-weight="bold">Plane P</text>
+
+    <!-- Piercing point I(210, 165) -->
+    <!-- Normal vector n pointing straight up from I(210, 165) to (210, 35) -->
+    <line x1="210" y1="165" x2="210" y2="35" stroke="#a855f7" stroke-width="2.5" marker-end="url(#arr-ang-n)"></line>
+    <text x="172" y="46" fill="#a855f7" font-size="11.5" font-weight="bold">n ⊥ P</text>
+
+    <!-- Projected line D' inside Plane P from I(210, 165) to (375, 165) -->
+    <line x1="210" y1="165" x2="375" y2="165" stroke="#06b6d4" stroke-width="1.8" stroke-dasharray="5,3"></line>
+    <text x="335" y="182" fill="#06b6d4" font-size="11" font-weight="bold">Projection D'</text>
+
+    <!-- Right-angle marker between n and D' -->
+    <polyline points="210,151 224,151 224,165" fill="none" stroke="#94a3b8" stroke-width="1.2"></polyline>
+
+    <!-- Slanted Line D from I(210, 165) up-right to (365, 58) -->
+    <line x1="210" y1="165" x2="365" y2="58" stroke="#f59e0b" stroke-width="2.4"></line>
+    <text x="372" y="64" fill="#f59e0b" font-size="12" font-weight="bold">Line D</text>
+
+    <!-- Direction vector d along Line D -->
+    <line x1="210" y1="165" x2="296" y2="105.6" stroke="#10b981" stroke-width="2.8" marker-end="url(#arr-ang-d)"></line>
+    <text x="276" y="102" fill="#10b981" font-size="12" font-weight="bold">d</text>
+
+    <!-- Angle beta between n and d -->
+    <path d="M 210 120 A 45 45 0 0 1 247 139.5" fill="none" stroke="#a855f7" stroke-width="2"></path>
+    <text x="223" y="112" fill="#a855f7" font-size="11.5" font-weight="bold">β</text>
+
+    <!-- Angle alpha between D' and d -->
+    <path d="M 262 165 A 52 52 0 0 0 253 135.5" fill="none" stroke="#10b981" stroke-width="2"></path>
+    <text x="268" y="154" fill="#10b981" font-size="11.5" font-weight="bold">α = 90° − β</text>
+
+    <!-- Piercing dot I -->
+    <circle cx="210" cy="165" r="4.5" fill="#f59e0b"></circle>
+    <text x="196" y="182" fill="#f59e0b" font-size="11" font-weight="bold">I</text>
+  </svg>
+</div>
+<div class="block-attention">
+<p><strong><span class="math inline">\(\cos\theta\)</span> for Two Lines vs.&nbsp;<span class="math inline">\(\sin\alpha\)</span> for a Line and a Plane!</strong></p>
+<ul>
+<li><strong>Two lines (<span class="math inline">\(\vec{d}_1, \vec{d}_2\)</span>):</strong> Use <strong><span class="math inline">\(\cos\theta\)</span></strong> (<span class="math inline">\(\theta = 0^\circ\)</span> when <span class="math inline">\(\vec{d}_1 \parallel \vec{d}_2\)</span>, and <span class="math inline">\(\theta = 90^\circ\)</span> when <span class="math inline">\(\vec{d}_1 \perp \vec{d}_2\)</span>).</li>
+<li><strong>Line and plane (<span class="math inline">\(\vec{d}, \vec{n}\)</span>):</strong> Use <strong><span class="math inline">\(\sin\alpha\)</span></strong>! When a line is parallel to a plane, <span class="math inline">\(\vec{d} \perp \vec{n}\)</span>, so <span class="math inline">\(\vec{d} \cdot \vec{n} = 0 \implies \sin\alpha = 0 \implies \alpha = 0^\circ\)</span>. Mixing up <span class="math inline">\(\sin\)</span> and <span class="math inline">\(\cos\)</span> turns every angle into its complement <span class="math inline">\(90^\circ - \alpha\)</span>!</li>
+</ul>
+</div>
+<div class="block-example">
+<p><strong>Example 1: Angle Between a Line and a Plane</strong></p>
+<p>In an orthonormal coordinate system, compute the exact sine and the degree measure (to <span class="math inline">\(0.1^\circ\)</span>) of the acute angle <span class="math inline">\(\alpha\)</span> between the plane <span class="math inline">\(\mathcal{P}: 2x - y + 2z - 5 = 0\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by: <span class="math display">\[\mathcal{D}: \begin{cases} x = 1 + t \\ y = 3 - 2t \\ z = -1 + 2t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Extract the direction vector <span class="math inline">\(\vec{d}\)</span> of <span class="math inline">\(\mathcal{D}\)</span> and the normal vector <span class="math inline">\(\vec{n}\)</span> of <span class="math inline">\(\mathcal{P}\)</span>:</strong></p>
+<p><span class="math display">\[\vec{d} = \begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{n} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(|\vec{d} \cdot \vec{n}|\)</span>, <span class="math inline">\(\|\vec{d}\|\)</span>, and <span class="math inline">\(\|\vec{n}\|\)</span>:</strong></p>
+<p><span class="math display">\[|\vec{d} \cdot \vec{n}| = |1 \cdot 2 + (-2) \cdot (-1) + 2 \cdot 2| = |2 + 2 + 4| = 8\]</span> <span class="math display">\[\|\vec{d}\| = \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt{9} = 3 \qquad \text{and} \qquad \|\vec{n}\| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3\]</span></p>
+<p><strong>Step 3: Apply <span class="math inline">\(\sin\alpha = \dfrac{|\vec{d} \cdot \vec{n}|}{\|\vec{d}\| \cdot \|\vec{n}\|}\)</span> and solve for <span class="math inline">\(\alpha\)</span>:</strong></p>
+<p><span class="math display">\[\sin\alpha = \frac{8}{3 \cdot 3} = \mathbf{\frac{8}{9}} \implies \alpha = \arcsin\!\left(\frac{8}{9}\right) \approx \mathbf{62.7^\circ}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="dihedral-angle-between-two-planes" class="level3">
+<h3 class="anchored" data-anchor-id="dihedral-angle-between-two-planes">Dihedral Angle Between Two Planes</h3>
+<p>When two planes <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> intersect along a line <span class="math inline">\(\mathcal{D}\)</span>, they form two pairs of supplementary angles (<span class="math inline">\(\theta\)</span> and <span class="math inline">\(180^\circ - \theta\)</span>). By convention, the <strong>geometric (dihedral) angle</strong> between <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> is the <strong>acute or right angle</strong> <span class="math inline">\(\theta \in \left[0, \dfrac{\pi}{2}\right]\)</span>, which equals the acute angle between their normal vectors <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span>.</p>
+<div class="block-theorem">
+<p><strong>Angle Between Two Planes <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span>:</strong></p>
+<p>In an orthonormal coordinate system <span class="math inline">\((O;\, \vec{i}, \vec{j}, \vec{k})\)</span>, let <span class="math inline">\(\mathcal{P}_1: a_1 x + b_1 y + c_1 z + d_1 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: a_2 x + b_2 y + c_2 z + d_2 = 0\)</span> have normal vectors <span class="math inline">\(\vec{n}_1\begin{pmatrix} a_1 \\ b_1 \\ c_1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}_2\begin{pmatrix} a_2 \\ b_2 \\ c_2 \end{pmatrix}\)</span>. The acute angle <span class="math inline">\(\theta \in \left[0, \dfrac{\pi}{2}\right]\)</span> between <span class="math inline">\(\mathcal{P}_1\)</span> and <span class="math inline">\(\mathcal{P}_2\)</span> satisfies:</p>
+<p><span class="math display">\[\cos\theta = \frac{|\vec{n}_1 \cdot \vec{n}_2|}{\|\vec{n}_1\| \cdot \|\vec{n}_2\|} = \frac{|a_1 a_2 + b_1 b_2 + c_1 c_2|}{\sqrt{a_1^2 + b_1^2 + c_1^2}\sqrt{a_2^2 + b_2^2 + c_2^2}}\]</span></p>
+</div>
+<div class="block-preview">
+<p><strong>Summary Reference: Which Trig Function to Use for 3D Angles?</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Geometric Pair</strong></th>
+<th><strong>Vectors Used</strong></th>
+<th><strong>Formula for Acute Angle <span class="math inline">\(\theta \in [0, 90^\circ]\)</span></strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Line <span class="math inline">\(\mathcal{D}_1\)</span> &amp; Line <span class="math inline">\(\mathcal{D}_2\)</span></strong></td>
+<td>Direction vectors <span class="math inline">\(\vec{d}_1, \vec{d}_2\)</span></td>
+<td><span class="math inline">\(\cos\theta = \dfrac{|\vec{d}_1 \cdot \vec{d}_2|}{\|\vec{d}_1\| \cdot \|\vec{d}_2\|}\)</span></td>
+</tr>
+<tr class="even">
+<td><strong>Plane <span class="math inline">\(\mathcal{P}_1\)</span> &amp; Plane <span class="math inline">\(\mathcal{P}_2\)</span></strong></td>
+<td>Normal vectors <span class="math inline">\(\vec{n}_1, \vec{n}_2\)</span></td>
+<td><span class="math inline">\(\cos\theta = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{\|\vec{n}_1\| \cdot \|\vec{n}_2\|}\)</span></td>
+</tr>
+<tr class="odd">
+<td><strong>Line <span class="math inline">\(\mathcal{D}\)</span> &amp; Plane <span class="math inline">\(\mathcal{P}\)</span></strong></td>
+<td>Direction <span class="math inline">\(\vec{d}\)</span> &amp; Normal <span class="math inline">\(\vec{n}\)</span></td>
+<td><span class="math inline">\(\sin\theta = \dfrac{|\vec{d} \cdot \vec{n}|}{\|\vec{d}\| \cdot \|\vec{n}\|}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="block-example">
+<p><strong>Example 2: Dihedral Angle Between Two Planes</strong></p>
+<p>In an orthonormal coordinate system, compute the exact cosine and the degree measure (to <span class="math inline">\(0.1^\circ\)</span>) of the acute angle <span class="math inline">\(\theta\)</span> between the two planes:</p>
+<p><span class="math display">\[\mathcal{P}_1: x + 2y - 2z + 3 = 0 \qquad \text{and} \qquad \mathcal{P}_2: 2x - y + 3z - 7 = 0\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Read the normal vectors <span class="math inline">\(\vec{n}_1\)</span> and <span class="math inline">\(\vec{n}_2\)</span> from the Cartesian equations:</strong></p>
+<p><span class="math display">\[\vec{n}_1 = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix} \qquad \text{and} \qquad \vec{n}_2 = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(|\vec{n}_1 \cdot \vec{n}_2|\)</span>, <span class="math inline">\(\|\vec{n}_1\|\)</span>, and <span class="math inline">\(\|\vec{n}_2\|\)</span>:</strong></p>
+<p><span class="math display">\[|\vec{n}_1 \cdot \vec{n}_2| = |1 \cdot 2 + 2 \cdot (-1) + (-2) \cdot 3| = |2 - 2 - 6| = |-6| = 6\]</span> <span class="math display">\[\|\vec{n}_1\| = \sqrt{1^2 + 2^2 + (-2)^2} = \sqrt{9} = 3 \qquad \text{and} \qquad \|\vec{n}_2\| = \sqrt{2^2 + (-1)^2 + 3^2} = \sqrt{14}\]</span></p>
+<p><strong>Step 3: Apply <span class="math inline">\(\cos\theta = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{\|\vec{n}_1\| \cdot \|\vec{n}_2\|}\)</span> and find <span class="math inline">\(\theta\)</span>:</strong></p>
+<p><span class="math display">\[\cos\theta = \frac{6}{3\sqrt{14}} = \frac{2}{\sqrt{14}} = \mathbf{\frac{\sqrt{14}}{7}} \implies \theta = \arccos\!\left(\frac{\sqrt{14}}{7}\right) \approx \mathbf{57.7^\circ}\]</span></p>
+</div>
+</div>
+<div class="block-example">
+<p><strong>Example 3: Acute Angle Between Two Skew Lines</strong></p>
+<p>Find the exact cosine and the degree measure (to <span class="math inline">\(0.1^\circ\)</span>) of the acute angle <span class="math inline">\(\theta\)</span> between the two lines:</p>
+<p><span class="math display">\[\mathcal{D}_1: \begin{cases} x = 3 - t \\ y = 1 + 2t \\ z = 2 + 2t \end{cases} \quad (t \in \mathbb{R}) \qquad \text{and} \qquad \mathcal{D}_2: \begin{cases} x = 4s \\ y = 2 - 3s \\ z = 1 \end{cases} \quad (s \in \mathbb{R})\]</span></p>
+<div class="block-solution">
+<p><strong>Solution Steps:</strong></p>
+<p><strong>Step 1: Extract the direction vectors <span class="math inline">\(\vec{d}_1\)</span> and <span class="math inline">\(\vec{d}_2\)</span>:</strong></p>
+<p><span class="math display">\[\vec{d}_1 = \begin{pmatrix} -1 \\ 2 \\ 2 \end{pmatrix} \qquad \text{and} \qquad \vec{d}_2 = \begin{pmatrix} 4 \\ -3 \\ 0 \end{pmatrix}\]</span></p>
+<p><strong>Step 2: Compute <span class="math inline">\(|\vec{d}_1 \cdot \vec{d}_2|\)</span>, <span class="math inline">\(\|\vec{d}_1\|\)</span>, and <span class="math inline">\(\|\vec{d}_2\|\)</span>:</strong></p>
+<p><span class="math display">\[|\vec{d}_1 \cdot \vec{d}_2| = |(-1) \cdot 4 + 2 \cdot (-3) + 2 \cdot 0| = |-4 - 6 + 0| = |-10| = 10\]</span> <span class="math display">\[\|\vec{d}_1\| = \sqrt{(-1)^2 + 2^2 + 2^2} = \sqrt{9} = 3 \qquad \text{and} \qquad \|\vec{d}_2\| = \sqrt{4^2 + (-3)^2 + 0^2} = \sqrt{25} = 5\]</span></p>
+<p><strong>Step 3: Apply <span class="math inline">\(\cos\theta = \dfrac{|\vec{d}_1 \cdot \vec{d}_2|}{\|\vec{d}_1\| \cdot \|\vec{d}_2\|}\)</span> and solve for <span class="math inline">\(\theta\)</span>:</strong></p>
+<p><span class="math display">\[\cos\theta = \frac{10}{3 \cdot 5} = \mathbf{\frac{2}{3}} \implies \theta = \arccos\!\left(\frac{2}{3}\right) \approx \mathbf{48.2^\circ}\]</span></p>
+</div>
+</div>
+<hr>
+</section>
+<section id="practice-3" class="level3">
+<h3 class="anchored" data-anchor-id="practice-3">Practice</h3>
+<div class="block-exercise">
+<p><strong>Exercise 1: Acute Angle Between Two Lines</strong></p>
+<p>In an orthonormal coordinate system, find the exact cosine and the degree measure (to <span class="math inline">\(0.1^\circ\)</span>) of the acute angle <span class="math inline">\(\theta\)</span> between each pair of lines:</p>
+<ol type="1">
+<li><span class="math inline">\(\mathcal{D}_1: \begin{cases} x = 1 + 2t \\ y = 3 - t \\ z = 2 + 2t \end{cases}\)</span> and <span class="math inline">\(\mathcal{D}_2: \begin{cases} x = 4 - s \\ y = 1 + 2s \\ z = 5 - 2s \end{cases}\)</span></li>
+<li>Line <span class="math inline">\((AB)\)</span> through <span class="math inline">\(A(1, 0, -1)\)</span> and <span class="math inline">\(B(3, 2, 0)\)</span>, and line <span class="math inline">\((CD)\)</span> through <span class="math inline">\(C(2, -1, 4)\)</span> and <span class="math inline">\(D(3, -1, 3)\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\cos\theta = \dfrac{|-2 - 2 - 4|}{3 \cdot 3} = \dfrac{8}{9} \implies \theta \approx 27.3^\circ\)</span>. <br></li>
+<li>With <span class="math inline">\(\overrightarrow{AB}\begin{pmatrix} 2 \\ 2 \\ 1 \end{pmatrix}\)</span> and <span class="math inline">\(\overrightarrow{CD}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix}\)</span>: <span class="math inline">\(\cos\theta = \dfrac{|2 + 0 - 1|}{3 \cdot \sqrt{2}} = \dfrac{1}{3\sqrt{2}} = \dfrac{\sqrt{2}}{6} \implies \theta \approx 76.4^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 2: Angle Between a Line and a Plane</strong></p>
+<p>In an orthonormal coordinate system, consider the plane <span class="math inline">\(\mathcal{P}: 3x - 2y + 6z - 12 = 0\)</span> and the line <span class="math inline">\(\mathcal{D}\)</span> defined by: <span class="math display">\[\mathcal{D}: \begin{cases} x = 2 + t \\ y = -1 + 4t \\ z = 1 - t \end{cases} \qquad (t \in \mathbb{R})\]</span></p>
+<ol type="a">
+<li>Compute the exact value of <span class="math inline">\(\sin\alpha\)</span>, where <span class="math inline">\(\alpha \in \left[0, \dfrac{\pi}{2}\right]\)</span> is the angle between <span class="math inline">\(\mathcal{D}\)</span> and <span class="math inline">\(\mathcal{P}\)</span>.</li>
+<li>Deduce the measure of <span class="math inline">\(\alpha\)</span> in degrees (rounded to <span class="math inline">\(0.1^\circ\)</span>).</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>With <span class="math inline">\(\vec{d}\begin{pmatrix} 1 \\ 4 \\ -1 \end{pmatrix}\)</span> (<span class="math inline">\(\|\vec{d}\| = \sqrt{18} = 3\sqrt{2}\)</span>) and <span class="math inline">\(\vec{n}\begin{pmatrix} 3 \\ -2 \\ 6 \end{pmatrix}\)</span> (<span class="math inline">\(\|\vec{n}\| = \sqrt{49} = 7\)</span>): <span class="math inline">\(\sin\alpha = \dfrac{|3 - 8 - 6|}{3\sqrt{2} \cdot 7} = \dfrac{11}{21\sqrt{2}} = \dfrac{11\sqrt{2}}{42}\)</span>. <br></li>
+<li><span class="math inline">\(\alpha = \arcsin\!\left(\dfrac{11\sqrt{2}}{42}\right) \approx 21.7^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 3: Dihedral Angle Between Two Planes</strong></p>
+<p>Find the exact cosine and the degree measure (to <span class="math inline">\(0.1^\circ\)</span>) of the acute dihedral angle <span class="math inline">\(\theta\)</span> between each pair of planes:</p>
+<ol type="1">
+<li><span class="math inline">\(\mathcal{P}_1: x - y + z - 2 = 0\)</span> and <span class="math inline">\(\mathcal{P}_2: 2x + y - 2z + 5 = 0\)</span></li>
+<li><span class="math inline">\(\mathcal{P}_1: 3x + 4y - 10 = 0\)</span> and the vertical coordinate plane <span class="math inline">\(\mathcal{P}_2: y = 0\)</span></li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="1">
+<li><span class="math inline">\(\cos\theta = \dfrac{|2 - 1 - 2|}{\sqrt{3} \cdot 3} = \dfrac{1}{3\sqrt{3}} = \dfrac{\sqrt{3}}{9} \implies \theta \approx 78.9^\circ\)</span>. <br></li>
+<li>With <span class="math inline">\(\vec{n}_1\begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}_2\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\)</span>: <span class="math inline">\(\cos\theta = \dfrac{|4|}{5 \cdot 1} = \dfrac{4}{5} \implies \theta \approx 36.9^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 4: [Advanced Challenge] Finding a Plane Forming a Given Angle with a Coordinate Plane</strong></p>
+<p>Consider the line <span class="math inline">\(\mathcal{D}\)</span> defined by <span class="math inline">\(\begin{cases} x = 0 \\ y = t \\ z = 0 \end{cases}\)</span> (<span class="math inline">\(t \in \mathbb{R}\)</span>, the <span class="math inline">\(y\)</span>-axis):</p>
+<ol type="a">
+<li>Show that every plane <span class="math inline">\(\mathcal{P}_m\)</span> containing the <span class="math inline">\(y\)</span>-axis (and not vertical) can be written in the form <span class="math inline">\(mx + z = 0\)</span> (<span class="math inline">\(m \in \mathbb{R}\)</span>), and state its normal vector <span class="math inline">\(\vec{n}_m\)</span>.</li>
+<li>Find the two exact values of <span class="math inline">\(m \in \mathbb{R}\)</span> for which the plane <span class="math inline">\(\mathcal{P}_m\)</span> forms an acute dihedral angle of <span class="math inline">\(\theta = 60^\circ\)</span> (<span class="math inline">\(\dfrac{\pi}{3}\text{ rad}\)</span>) with the horizontal plane <span class="math inline">\((xOy): z = 0\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Passing through <span class="math inline">\(O(0,0,0)\)</span> gives <span class="math inline">\(d = 0\)</span>, and containing <span class="math inline">\(\vec{j}\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\)</span> gives <span class="math inline">\(b = 0\)</span>; dividing by <span class="math inline">\(c \neq 0\)</span> leaves <span class="math inline">\(mx + z = 0\)</span> with normal vector <span class="math inline">\(\vec{n}_m\begin{pmatrix} m \\ 0 \\ 1 \end{pmatrix}\)</span>. <br></li>
+<li>Using <span class="math inline">\(\vec{n}_{(xOy)}\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\)</span> and <span class="math inline">\(\cos 60^\circ = \dfrac{1}{2}\)</span>: <span class="math inline">\(\dfrac{|1|}{\sqrt{m^2 + 1} \cdot 1} = \dfrac{1}{2} \iff \sqrt{m^2 + 1} = 2 \iff m^2 = 3 \implies m = \pm\sqrt{3}\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
+<div class="block-exercise">
+<p><strong>Exercise 5: Dihedral Angle &amp; Space-Diagonal Angle Inside a Cube</strong></p>
+<p>The diagram below shows a unit cube <span class="math inline">\(ABCDEFGH\)</span> equipped with the orthonormal coordinate system <span class="math inline">\((A;\, \overrightarrow{AB}, \overrightarrow{AD}, \overrightarrow{AE})\)</span>, highlighting the diagonal plane <span class="math inline">\((ABGH)\)</span> (in cyan) and the base plane <span class="math inline">\((ABCD)\)</span>:</p>
+<div class="visual-wrapper">
+<svg viewbox="0 0 440 265" width="100%" style="max-width:420px; display:block; margin:auto;">
+  <!-- Back hidden edges -->
+  <line x1="145" y1="185" x2="210" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="210" y1="140" x2="340" y2="140" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+  <line x1="210" y1="140" x2="210" y2="35" stroke="#64748b" stroke-width="1.4" stroke-dasharray="4,3"></line>
+
+  <!-- Shaded diagonal plane (ABGH): A(145,185), B(275,185), G(340,35), H(210,35) -->
+  <polygon points="145,185 275,185 340,35 210,35" fill="rgba(6, 182, 212, 0.20)" stroke="#06b6d4" stroke-width="2.2"></polygon>
+
+  <!-- Visible cube edges -->
+  <polygon points="145,185 275,185 275,80 145,80" fill="none" stroke="#94a3b8" stroke-width="1.6"></polygon>
+  <polygon points="275,185 340,140 340,35 275,80" fill="none" stroke="#94a3b8" stroke-width="1.6"></polygon>
+  <polygon points="145,80 275,80 340,35 210,35" fill="none" stroke="#94a3b8" stroke-width="1.6"></polygon>
+
+  <!-- Dihedral angle arc at B between BC and BG -->
+  <path d="M 304 165 A 36 36 0 0 0 289 152" fill="none" stroke="#f59e0b" stroke-width="2"></path>
+  <text x="307" y="153" fill="#f59e0b" font-size="11" font-weight="bold">θ</text>
+
+  <!-- Vertex labels -->
+  <circle cx="145" cy="185" r="3.5" fill="#94a3b8"></circle><text x="129" y="192" fill="#94a3b8" font-size="11" font-weight="bold">A</text>
+  <circle cx="275" cy="185" r="4" fill="#f59e0b"></circle><text x="279" y="196" fill="#f59e0b" font-size="11" font-weight="bold">B</text>
+  <circle cx="340" cy="140" r="3.5" fill="#94a3b8"></circle><text x="347" y="144" fill="#94a3b8" font-size="11">C</text>
+  <circle cx="210" cy="140" r="3.5" fill="#94a3b8"></circle><text x="195" y="136" fill="#94a3b8" font-size="11">D</text>
+  <circle cx="145" cy="80" r="3.5" fill="#94a3b8"></circle><text x="129" y="82" fill="#94a3b8" font-size="11">E</text>
+  <circle cx="275" cy="80" r="3.5" fill="#94a3b8"></circle><text x="280" y="88" fill="#94a3b8" font-size="11">F</text>
+  <circle cx="340" cy="35" r="4" fill="#06b6d4"></circle><text x="347" y="38" fill="#06b6d4" font-size="11" font-weight="bold">G</text>
+  <circle cx="210" cy="35" r="4" fill="#06b6d4"></circle><text x="197" y="32" fill="#06b6d4" font-size="11" font-weight="bold">H</text>
+</svg>
+</div>
+<ol type="a">
+<li>Verify that <span class="math inline">\(y - z = 0\)</span> is a Cartesian equation of the diagonal plane <span class="math inline">\((ABGH)\)</span>, and use the dihedral angle formula with the base plane <span class="math inline">\((ABCD): z = 0\)</span> to prove that <span class="math inline">\(\theta = 45^\circ\)</span>.</li>
+<li>Compute the acute angle <span class="math inline">\(\alpha\)</span> (in degrees, to <span class="math inline">\(0.1^\circ\)</span>) between the space diagonal line <span class="math inline">\((AG)\)</span> and the top face plane <span class="math inline">\((EFGH): z = 1\)</span>.</li>
+</ol>
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+Check Final Answers
+</summary>
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+<ol type="a">
+<li>Points <span class="math inline">\(A(0,0,0)\)</span>, <span class="math inline">\(B(1,0,0)\)</span>, <span class="math inline">\(G(1,1,1)\)</span>, and <span class="math inline">\(H(0,1,1)\)</span> all satisfy <span class="math inline">\(y - z = 0\)</span>. With <span class="math inline">\(\vec{n}_1\begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}_2\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\)</span>: <span class="math inline">\(\cos\theta = \dfrac{|-1|}{\sqrt{2} \cdot 1} = \dfrac{\sqrt{2}}{2} \implies \theta = 45^\circ\)</span>. <br></li>
+<li>With <span class="math inline">\(\overrightarrow{AG}\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}\)</span> and <span class="math inline">\(\vec{n}_{(EFGH)}\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\)</span>: <span class="math inline">\(\sin\alpha = \dfrac{|1|}{\sqrt{3} \cdot 1} = \dfrac{\sqrt{3}}{3} \implies \alpha = \arcsin\!\left(\dfrac{\sqrt{3}}{3}\right) \approx 35.3^\circ\)</span>.</li>
+</ol>
+</div>
+</details>
+</div>
 
 
-
+</section>
+</section>
 
 </main> <!-- /main -->
 <aside id="active-section-nav"></aside>

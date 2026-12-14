@@ -1,0 +1,317 @@
+## 1. Continuous Random Variables & Density Functions {#sec-stochastics-continuous-pdf}
+
+In Year 5 and Year 6 probability, we studied **discrete random variables**—such as the number of heads in $10$ coin tosses or the number of defective items in a batch—where probabilities are assigned to isolated integer values $P(X = k)$ and summed using $\sum$. Many real-world measurements, however—such as waiting times, heights, temperatures, or battery lifetimes—can take **any real value** inside a continuous interval.
+
+In this section, we transition from discrete sums to **continuous probability density functions (PDFs)** $f(x)$, compute interval probabilities $P(a \leq X \leq b)$ as **areas under the density curve**, and study our first continuous model: the **continuous uniform distribution** $\mathcal{U}([a, b])$.
+
+---
+
+### Continuous Random Variables & Probability Density Functions (PDF)
+
+When a random variable $X$ varies continuously over an interval $I \subseteq \mathbb{R}$, the probability of hitting any **single exact point** $x_0$ is zero ($P(X = x_0) = 0$) because an interval of width zero has zero area. Instead, probability is distributed continuously across intervals via a non-negative **density function** $f(x)$.
+
+::: {.block-definition}
+**Probability Density Function (PDF) & Interval Probabilities:**
+
+A function $f$ defined on an interval $I \subseteq \mathbb{R}$ (or on $\mathbb{R}$) is a **probability density function (PDF)** if it satisfies two fundamental axioms:
+
+1. **Non-Negativity:** $f(x) \geq 0$ for all $x \in I$.
+2. **Unit Total Area:** The total area under the curve $y = f(x)$ equals $1$:
+
+   $$\int_I f(x)\,dx = 1$$
+
+A continuous random variable $X$ has density $f$ if, for every subinterval $[a, b] \subseteq I$ ($a \leq b$):
+
+$$P(a \leq X \leq b) = \int_a^b f(x)\,dx$$
+:::
+
+```{=html}
+<div class="visual-wrapper">
+  <div class="visual-title">Probability as Area Under a Density Curve: P(a ≤ X ≤ b) = ∫ₐᵇ f(x) dx</div>
+  <svg viewBox="0 0 480 235" width="100%" style="max-width:460px; display:block; margin:auto;">
+    <!-- Axes -->
+    <line x1="40" y1="195" x2="445" y2="195" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="65" y1="212" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"/>
+    <text x="434" y="210" fill="#94a3b8" font-size="11">x</text>
+    <text x="42" y="28" fill="#94a3b8" font-size="11">f(x)</text>
+
+    <!-- Shaded Area P(a <= X <= b) between x = 165 and x = 315 -->
+    <path d="M 165 195 L 165 92 C 215 62, 265 68, 315 118 L 315 195 Z" fill="rgba(6, 182, 212, 0.28)"/>
+    <text x="240" y="148" fill="#06b6d4" font-size="11.5" font-weight="bold" text-anchor="middle">P(a ≤ X ≤ b)</text>
+    <text x="240" y="164" fill="#06b6d4" font-size="10.5" text-anchor="middle">= ∫ₐᵇ f(x) dx</text>
+
+    <!-- Vertical boundary lines at a and b -->
+    <line x1="165" y1="92" x2="165" y2="195" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <line x1="315" y1="118" x2="315" y2="195" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4,3"/>
+    <text x="161" y="211" fill="#f59e0b" font-size="11" font-weight="bold">a</text>
+    <text x="311" y="211" fill="#f59e0b" font-size="11" font-weight="bold">b</text>
+
+    <!-- Full density curve y = f(x) (total area = 1) -->
+    <path d="M 65 195 C 105 192, 130 115, 165 92 C 215 62, 265 68, 315 118 C 355 158, 390 190, 430 195" fill="none" stroke="#10b981" stroke-width="2.5"/>
+    <text x="240" y="54" fill="#10b981" font-size="11.5" font-weight="bold" text-anchor="middle">Total Area Under f(x) = 1</text>
+  </svg>
+</div>
+```
+
+::: {.block-attention}
+**Strict vs. Non-Strict Inequalities Are Identical for Continuous Variables!**
+
+Because $P(X = a) = \int_a^a f(x)\,dx = 0$ and $P(X = b) = 0$ for every continuous random variable $X$:
+
+$$P(a \leq X \leq b) = P(a < X \leq b) = P(a \leq X < b) = P(a < X < b) = \int_a^b f(x)\,dx$$
+Additionally, remember that $f(x)$ is a **density** (probability per unit length), *not* a probability—so $f(x)$ can exceed $1$ on narrow intervals as long as the **total area** equals $1$!
+:::
+
+::: {.block-example}
+**Example 1: Finding the Normalization Constant $k$ & Interval Probability**
+
+A continuous random variable $X$ takes values in $[0, 3]$ with probability density function $f(x) = k x^2$:
+
+a. Determine the exact positive constant $k$ so that $f$ is a valid probability density function on $[0, 3]$.
+b. Using your value of $k$, compute the exact probability $P(1 \leq X \leq 2)$.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Apply the unit total area condition $\displaystyle \int_0^3 f(x)\,dx = 1$:**
+
+$$\int_0^3 k x^2\,dx = k \left[\frac{x^3}{3}\right]_0^3 = k \left(\frac{27}{3} - 0\right) = 9k$$
+Setting $9k = 1$ yields:
+
+$$k = \mathbf{\frac{1}{9}}$$
+*(Quick check: for $k = \frac{1}{9} > 0$, $f(x) = \frac{1}{9}x^2 \geq 0$ on $[0, 3]$.)*
+
+**Step 2: Compute $P(1 \leq X \leq 2) = \displaystyle \int_1^2 \frac{1}{9}x^2\,dx$:**
+
+$$P(1 \leq X \leq 2) = \frac{1}{9} \left[\frac{x^3}{3}\right]_1^2 = \frac{1}{9}\left(\frac{8}{3} - \frac{1}{3}\right) = \frac{1}{9} \cdot \frac{7}{3} = \mathbf{\frac{7}{27}} \approx \mathbf{0.2593}$$
+:::
+:::
+---
+
+### The Continuous Uniform Distribution U([a, b]) & Exponential Density
+
+Two fundamental continuous distributions appear frequently across probability modeling: the **uniform distribution**, which models a random choice that is completely equally likely anywhere in an interval $[a, b]$, and the **exponential distribution**, which models waiting times and component lifetimes on $[0, +\infty[$.
+
+::: {.block-definition}
+**Continuous Uniform Distribution $\mathcal{U}([a, b])$:**
+
+A continuous random variable $X$ follows the **uniform distribution** on $[a, b]$ ($a < b$), denoted $X \sim \mathcal{U}([a, b])$, if its probability density function is constant across $[a, b]$:
+
+$$f(x) = \begin{cases}
+\dfrac{1}{b - a} & \text{if } x \in [a, b] \\
+0 & \text{otherwise}
+\end{cases}$$
+For any subinterval $[c, d] \subseteq [a, b]$, probability is simply the **ratio of interval lengths**:
+
+$$P(c \leq X \leq d) = \int_c^d \frac{1}{b - a}\,dx = \frac{d - c}{b - a}$$
+:::
+
+::: {.block-definition}
+**Exponential Distribution $\mathcal{E}(\lambda)$ ($\lambda > 0$):**
+
+A continuous random variable $T$ taking values in $[0, +\infty[$ follows the **exponential distribution** with rate parameter $\lambda > 0$, denoted $T \sim \mathcal{E}(\lambda)$, if its probability density function is:
+
+$$f(t) = \begin{cases}
+\lambda e^{-\lambda t} & \text{if } t \geq 0 \\
+0 & \text{if } t < 0
+\end{cases}$$
+For any $0 \leq c \leq d$, $P(c \leq T \leq d) = \displaystyle \int_c^d \lambda e^{-\lambda t}\,dt = e^{-\lambda c} - e^{-\lambda d}$, and $P(T > t_0) = e^{-\lambda t_0}$.
+:::
+
+::: {.block-example}
+**Example 2: Bus Waiting Time Using the Uniform Distribution $\mathcal{U}([0, 15])$**
+
+A shuttle bus arrives at a station every $15$ minutes. A commuter arrives at the stop at a completely random time, so the waiting time $X$ (in minutes) follows $X \sim \mathcal{U}([0, 15])$:
+
+a. Write the probability density function $f(x)$ of $X$.
+b. Compute the probability that the commuter waits **between $4$ and $10$ minutes**.
+c. Compute the probability that the commuter waits **at least $12$ minutes**.
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: State the uniform density $f(x)$ on $[0, 15]$:**
+
+Here $a = 0$ and $b = 15$, so the constant height of the rectangle is $\dfrac{1}{15 - 0} = \dfrac{1}{15}$:
+
+$$f(x) = \begin{cases} \dfrac{1}{15} & \text{if } x \in [0, 15] \\ 0 & \text{otherwise} \end{cases}$$
+
+**Step 2: Compute $P(4 \leq X \leq 10)$:**
+
+$$P(4 \leq X \leq 10) = \frac{10 - 4}{15 - 0} = \frac{6}{15} = \mathbf{\frac{2}{5}} = \mathbf{0.40}$$
+
+**Step 3: Compute $P(X \geq 12) = P(12 \leq X \leq 15)$:**
+
+$$P(X \geq 12) = \frac{15 - 12}{15 - 0} = \frac{3}{15} = \mathbf{\frac{1}{5}} = \mathbf{0.20}$$
+:::
+:::
+
+::: {.block-example}
+**Example 3: Electronic Component Lifetime Using an Exponential Density**
+
+The lifetime $T$ (in thousands of hours) of an LED bulb follows an exponential distribution with rate parameter $\lambda = 0.2$, so its density is $f(t) = 0.2 e^{-0.2t}$ on $[0, +\infty[$:
+
+a. Verify using an improper integral that $\displaystyle \int_0^{+\infty} 0.2 e^{-0.2t}\,dt = 1$.
+b. Compute the exact probability (and decimal approximation to four places) that a randomly selected bulb lasts **more than $5\,000$ hours** ($T > 5$).
+
+::: {.block-solution}
+**Solution Steps:**
+
+**Step 1: Verify the unit total area condition on $[0, +\infty[$:**
+
+$$\int_0^{+\infty} 0.2 e^{-0.2t}\,dt = \lim_{b \to +\infty} \Bigl[-e^{-0.2t}\Bigr]_0^b = \lim_{b \to +\infty} \bigl(-e^{-0.2b} - (-e^0)\bigr) = 0 + 1 = 1$$
+
+**Step 2: Compute $P(T > 5)$:**
+
+$$P(T > 5) = \int_5^{+\infty} 0.2 e^{-0.2t}\,dt = \lim_{b \to +\infty} \Bigl[-e^{-0.2t}\Bigr]_5^b = 0 - (-e^{-0.2 \cdot 5}) = \mathbf{e^{-1}} \approx \mathbf{0.3679}$$
+:::
+:::
+---
+
+### Practice
+
+::: {.block-exercise}
+**Exercise 1: Verifying Density Functions & Finding Normalization Constants**
+
+For each function $f$ on the given interval $I$, determine the exact constant $k > 0$ so that $f$ is a probability density function, and compute the requested probability:
+
+::: {.grid-2}
+1. $f(x) = k(4 - x^2)$ on $[0, 2]$; find $P(0 \leq X \leq 1)$
+2. $f(x) = \dfrac{k}{x^2}$ on $[1, 4]$; find $P(2 \leq X \leq 4)$
+3. $f(x) = k e^{-3x}$ on $[0, +\infty[$; find $P(X \geq 1)$
+4. $f(x) = k \sin x$ on $\left[0, \dfrac{\pi}{2}\right]$; find $P\!\left(0 \leq X \leq \dfrac{\pi}{3}\right)$
+:::
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+::: {.grid-2 style="margin-top: 0.6rem; font-size: 0.95rem;"}
+1. $k = \dfrac{3}{16}$; $P(0 \leq X \leq 1) = \dfrac{11}{16}$
+2. $k = \dfrac{4}{3}$; $P(2 \leq X \leq 4) = \dfrac{1}{3}$
+3. $k = 3$; $P(X \geq 1) = e^{-3}$
+4. $k = 1$; $P\!\left(0 \leq X \leq \dfrac{\pi}{3}\right) = \dfrac{1}{2}$
+:::
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 2: Continuous Uniform Distribution $\mathcal{U}([a, b])$**
+
+A digital sensor rounds arrival timestamps to the nearest minute, creating a rounding error $X$ (in seconds) modeled by $X \sim \mathcal{U}([-30, 30])$:
+
+a. Write the probability density function $f(x)$ of $X$ on $[-30, 30]$.
+b. Compute the probability that the rounding error is **within $10$ seconds** of the true time ($|X| \leq 10$).
+c. Compute the probability that the rounding error is **strictly greater than $18$ seconds** ($X > 18$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $f(x) = \dfrac{1}{30 - (-30)} = \dfrac{1}{60}$ for $x \in [-30, 30]$, and $0$ otherwise. <br>
+b. $P(-10 \leq X \leq 10) = \dfrac{10 - (-10)}{60} = \dfrac{20}{60} = \dfrac{1}{3}$. <br>
+c. $P(18 < X \leq 30) = \dfrac{30 - 18}{60} = \dfrac{12}{60} = \dfrac{1}{5} = 0.20$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 3: Exponential Lifetime & Memoryless Property**
+
+The time $T$ (in minutes) between incoming calls at a customer support desk follows an exponential distribution with density $f(t) = 0.5 e^{-0.5t}$ on $[0, +\infty[$:
+
+a. Find the exact probability that the next call arrives **within $2$ minutes** ($0 \leq T \leq 2$).
+b. Find the exact probability that the clerk waits **more than $4$ minutes** ($T > 4$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $P(0 \leq T \leq 2) = \displaystyle \int_0^2 0.5 e^{-0.5t}\,dt = 1 - e^{-1} \approx 0.6321$. <br>
+b. $P(T > 4) = \displaystyle \int_4^{+\infty} 0.5 e^{-0.5t}\,dt = e^{-2} \approx 0.1353$.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 4: [Advanced Challenge] Memoryless Property of the Exponential Distribution**
+
+Let $T \sim \mathcal{E}(\lambda)$ ($\lambda > 0$) with density $f(t) = \lambda e^{-\lambda t}$ on $[0, +\infty[$, so that $P(T > t) = e^{-\lambda t}$ for all $t \geq 0$:
+
+a. Using the conditional probability definition $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$, prove that for any $s > 0$ and $t > 0$:
+   $$P(T > s + t \mid T > s) = P(T > t)$$
+b. Interpret this **memoryless property** in plain words for a component whose lifetime follows an exponential distribution.
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. Since $\{T > s + t\} \subset \{T > s\}$, $P(T > s + t \mid T > s) = \dfrac{P(T > s + t)}{P(T > s)} = \dfrac{e^{-\lambda(s + t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T > t)$. <br>
+b. Given that a component has already survived $s$ hours, the probability that it survives at least $t$ additional hours is identical to that of a brand-new component—it does not "age" or wear out over time.
+</div>
+</details>
+:::
+
+::: {.block-exercise}
+**Exercise 5: Reading & Integrating a Piecewise Triangular PDF**
+
+The graph below shows a symmetric **triangular probability density function** $f(x)$ defined on $[0, 4]$ with peak height $h$ at $x = 2$:
+
+```{=html}
+<div class="visual-wrapper">
+<svg viewBox="0 0 460 225" width="100%" style="max-width:440px; display:block; margin:auto;">
+  <!-- Axes: Origin at (65, 185), x-scale: 85px = 1 unit (0 to 4 -> 340px), y-scale: 240px = 1 unit (h=0.5 -> 120px -> py=65) -->
+  <line x1="45" y1="185" x2="435" y2="185" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="65" y1="205" x2="65" y2="20" stroke="#64748b" stroke-width="1.5"/>
+  <text x="424" y="201" fill="#94a3b8" font-size="11">x</text>
+  <text x="40" y="28" fill="#94a3b8" font-size="11">f(x)</text>
+
+  <!-- X ticks (0 to 4) -->
+  <text x="53" y="201" fill="#64748b" font-size="10">0</text>
+  <text x="147" y="201" fill="#f59e0b" font-size="10" font-weight="bold">1</text>
+  <text x="232" y="201" fill="#06b6d4" font-size="10" font-weight="bold">2</text>
+  <text x="317" y="201" fill="#f59e0b" font-size="10" font-weight="bold">3</text>
+  <text x="402" y="201" fill="#64748b" font-size="10">4</text>
+
+  <!-- Peak height guide h -->
+  <line x1="65" y1="65" x2="235" y2="65" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="52" y="69" fill="#a855f7" font-size="11" font-weight="bold">h</text>
+
+  <!-- Shaded central region P(1 <= X <= 3): (150,185), (150,125), (235,65), (320,125), (320,185) -->
+  <polygon points="150,185 150,125 235,65 320,125 320,185" fill="rgba(6, 182, 212, 0.25)"/>
+  <text x="235" y="146" fill="#06b6d4" font-size="11" font-weight="bold" text-anchor="middle">P(1 ≤ X ≤ 3)</text>
+
+  <!-- Vertical dashed markers at x=1 and x=3 -->
+  <line x1="150" y1="125" x2="150" y2="185" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="320" y1="125" x2="320" y2="185" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <!-- Triangular PDF outline -->
+  <polyline points="65,185 235,65 405,185" fill="none" stroke="#10b981" stroke-width="2.5"/>
+  <circle cx="235" cy="65" r="4" fill="#a855f7"/>
+</svg>
+</div>
+```
+
+a. Using the triangle area formula $\mathcal{A} = \dfrac{1}{2} \times \text{base} \times \text{height} = 1$, determine the exact peak height $h$ and write the piecewise formula for $f(x)$ on $[0, 2]$ and $[2, 4]$.
+b. Compute the shaded probability $P(1 \leq X \leq 3)$ (either geometrically or by integrating $f(x)$).
+
+<details style="margin-top: 0.9rem; padding-top: 0.6rem; border-top: 1px dashed rgba(245, 158, 11, 0.35);">
+<summary style="cursor: pointer; color: var(--neon-amber); font-weight: 600; font-size: 0.92rem; user-select: none;">
+  Check Final Answers
+</summary>
+
+<div style="margin-top: 0.6rem; font-size: 0.95rem;">
+a. $\dfrac{1}{2} \cdot 4 \cdot h = 1 \implies h = \dfrac{1}{2} = 0.5$; $f(x) = \begin{cases} \dfrac{1}{4}x & \text{if } x \in [0, 2] \\ 1 - \dfrac{1}{4}x & \text{if } x \in [2, 4] \\ 0 & \text{otherwise} \end{cases}$. <br>
+b. Each unshaded outer triangle on $[0, 1]$ and $[3, 4]$ has base $1$ and height $\dfrac{1}{4}$, hence area $\dfrac{1}{2} \cdot 1 \cdot \dfrac{1}{4} = \dfrac{1}{8}$; thus $P(1 \leq X \leq 3) = 1 - 2\left(\dfrac{1}{8}\right) = \dfrac{3}{4} = 0.75$.
+</div>
+</details>
+:::
+
+

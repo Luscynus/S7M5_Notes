@@ -6,5 +6,3 @@
 
 {{< include sections/s3_NthRoots.qmd >}}
 
-
-

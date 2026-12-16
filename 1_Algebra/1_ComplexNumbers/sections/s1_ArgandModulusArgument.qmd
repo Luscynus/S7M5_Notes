@@ -100,10 +100,12 @@ To locate a point $M(a, b)$ using polar coordinates $(r, \theta)$ instead of rec
 Let $z = a + bi$ be a non-zero complex number ($z \neq 0$) represented by point $M(a, b)$:
 
 1. **Modulus ($|z|$ or $r$):** The Euclidean distance from the origin $O$ to $M$:
+
    $$r = |z| = \sqrt{a^2 + b^2}$$
    *(For $z = 0$, $|0| = 0$. Note also that $z \cdot \bar{z} = a^2 + b^2 = |z|^2$.)*
 
 2. **Argument ($\arg(z)$ or $\theta$):** Any directed angle $(\vec{e}_1, \overrightarrow{OM})$ measured in radians counterclockwise from the positive real axis. Since adding full rotations gives the same direction, $\arg(z)$ is defined modulo $2\pi$:
+
    $$\theta = \arg(z) \pmod{2\pi}$$
    where $\theta$ satisfies:
    $$\cos\theta = \frac{a}{r} \qquad \text{and} \qquad \sin\theta = \frac{b}{r}$$
